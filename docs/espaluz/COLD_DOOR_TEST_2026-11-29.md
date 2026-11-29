@@ -1,7 +1,7 @@
 # EspaLuz COLD door: 0 / 12 strict passes (29 Nov 2026, 18:3x-19:03 UTC)
 
 Why this test: the 23 Nov strict families (8/10) always tapped a landing PATH BUTTON first. Real people arrive cold (film, ad,
-search) and type "Hola" / "What do you do?" with no path (`docs/oracle/ESPALUZ_REAL_USERS_AND_WHY_NO_PAYERS_2026-11-29.md`).
+search) and type "Hola" / "What do you do?" with no path (aideazz-private-docs `docs/02-portfolio/EVAL_2026/espaluz/ESPALUZ_REAL_USERS_AND_WHY_NO_PAYERS_2026-11-29.md`).
 Runner: EspaLuzWhatsApp `scripts/synthetic_cold.py` (`02b1b2b`), run 1012, live bots, synthetic ids only, replies never
 delivered. Raw results: Oracle `~/_session-backups/synthetic-cold-2026-11-29T1903.json`.
 

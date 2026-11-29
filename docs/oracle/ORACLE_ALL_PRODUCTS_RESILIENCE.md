@@ -1,10 +1,10 @@
 # AIdeazz products — where they run, what they are for, and how to rescue them
 
-**Rewritten 29 Nov 2026 on Elena's go.** The previous 3,329-line version is kept whole, unedited, at
-[`archive/ORACLE_ALL_PRODUCTS_RESILIENCE_until_2026-11-29.md`](./archive/ORACLE_ALL_PRODUCTS_RESILIENCE_until_2026-11-29.md).
-Why it was rewritten: [`RESILIENCE_DOC_AUDIT_2026-11-29.md`](./RESILIENCE_DOC_AUDIT_2026-11-29.md) (16 claims wrong against
-live) and [`RESILIENCE_DOC_EVALUATION_BY_PURPOSE_2026-11-29.md`](./RESILIENCE_DOC_EVALUATION_BY_PURPOSE_2026-11-29.md)
-(no product had a full card).
+**Rewritten 29 Nov 2026 on Elena's go.** Every evaluation behind it lives in ONE folder, in the private repo:
+aideazz-private-docs `docs/02-portfolio/EVAL_2026/` (index: `README.md` there). That holds the previous 3,329-line version, kept whole
+(`resilience/archive/`), why it was rewritten (`resilience/RESILIENCE_DOC_AUDIT_2026-11-29.md`: 16 claims wrong against
+live; `resilience/RESILIENCE_DOC_EVALUATION_BY_PURPOSE_2026-11-29.md`: no product had a full card), the market-fit
+review and its re-check, and the EspaLuz evidence. This doc stays here because every agent reads it here.
 
 This file has three jobs, and only three:
 
@@ -23,7 +23,7 @@ This file has three jobs, and only three:
 - **This repo is public.** No IPs, no port numbers, no keys or key prefixes, no personal or customer contacts, no
   HubSpot record ids, no security weaknesses (those go to the private repo
   `docs/07-planning-tracking/oracle/`).
-- **Market fit** comes from the 29 Nov market-fit review, re-checked the same day in [`MARKET_FIT_REVIEW_REEVALUATION_2026-11-29.md`](./MARKET_FIT_REVIEW_REEVALUATION_2026-11-29.md): **SELL** (a market pays for it), **PROOF** (it earns trust from
+- **Market fit** comes from the 29 Nov market-fit review, re-checked the same day in aideazz-private-docs `docs/02-portfolio/EVAL_2026/``review/REEVALUATION_2026-11-29.md`: **SELL** (a market pays for it), **PROOF** (it earns trust from
   employers or clients but is not sold), **KILL** (stop spending time on it; the lesson stays).
 
 ---
@@ -118,7 +118,7 @@ They are 101 and 93 commits behind GitHub (live 29 Nov); code is deployed by nam
 
 | Product inside | What it is | Runs as | Goal | Fit | Works | Broken / why | Could improve |
 |---|---|---|---|---|---|---|---|
-| **EspaLuz WhatsApp** | The main chat channel; every new contact becomes a quiet HubSpot deal | systemd `espaluz-whatsapp` | Paying family subscriptions | PROOF (demo for WhatsApp-agent clients) | Active (live); synthetic-family round chat 12/12 (23 Nov) | 0 outside payers ever; 51 real people, 43 of them gone after day one; first reply is a 2,764-char canned menu (live 29 Nov, `ESPALUZ_REAL_USERS_AND_WHY_NO_PAYERS_2026-11-29.md`) | First reply + traffic, not price |
+| **EspaLuz WhatsApp** | The main chat channel; every new contact becomes a quiet HubSpot deal | systemd `espaluz-whatsapp` | Paying family subscriptions | PROOF (demo for WhatsApp-agent clients) | Active (live); synthetic-family round chat 12/12 (23 Nov) | 0 outside payers ever; 51 real people, 43 of them gone after day one; first reply is a 2,764-char canned menu (live 29 Nov, aideazz-private-docs `docs/02-portfolio/EVAL_2026/``espaluz/`) | First reply + traffic, not price |
 | **EspaLuz Telegram** | Same brain on Telegram | systemd `espaluz-familybot` | Same | KILL as a separate channel (keep the brain) | Active (live) | — | — |
 | **Payments webhook** | One receiver for PagueloFacil (EspaLuz and the aideazz pay page) and PayPal; a payment counts once however often it arrives | systemd `espaluz-payments-webhook` | Money in, counted once | — | Active (live) | Only family/owner payers so far (inv) | — |
 | **JSON guard + DB dump** | Snapshots 27 JSON files every 15 min; nightly dumps of the EspaLuz databases (14 days) | timer `espaluz-json-guard`; cron 07:23 UTC `~/backups/espaluz-pg/dump.sh` | Never lose customer state | — | Dump files dated 28 and 29 Nov (live) | The dumps stay on the server (see Part 2, "Lose the server") | Copy them off the server |
