@@ -80,11 +80,11 @@ services do not use them (checked 29 Nov: no Oracle cron or script points at the
 
 | Repository | Visibility | What it is | Archive state |
 |---|---|---|---|
-| `AILA` | PRIVATE | Design docs only | To archive |
-| `hive` | PUBLIC | A fork of someone else's framework | To archive |
-| `aideazz-pitch-deck` | PUBLIC | 2025 pitch deck (last push June 2025) | To archive |
-| `aw-client-report-portal` | PUBLIC | Client report portal (excluded by Elena). Its Oracle copy `~/aw-portal` has no git link, so it keeps running | To archive |
-| `manukora-sop-brief` | PUBLIC | Excluded by Elena | To archive |
+| `AILA` | PRIVATE | Design docs only | **Archived 29 Nov** (GitHub shows it archived) |
+| `hive` | PUBLIC | A fork of someone else's framework | **Archived 29 Nov** (GitHub shows it archived) |
+| `aideazz-pitch-deck` | PUBLIC | 2025 pitch deck (last push June 2025) | **Archived 29 Nov** (GitHub shows it archived) |
+| `aw-client-report-portal` | PUBLIC | Client report portal (excluded by Elena). Its Oracle copy `~/aw-portal` has no git link, so it keeps running | **Archived 29 Nov** (GitHub shows it archived) |
+| `manukora-sop-brief` | PUBLIC | Excluded by Elena | **Archived 29 Nov** (GitHub shows it archived) |
 | `AILA-licensed`, `AIPA_AITCF-licensed`, `EspaLuzWhatsApp-licensed`, `EspaLuzFamilybot-licensed`, `EspaLuz_Influencer-licensed`, `VibeJobHunterAIPA_AIMCF-licensed`, `atlas-captures-licensed`, `dragontrade-agent-licensed` | PRIVATE | The 8 mirrors behind the DataVendor listing ("8 Private Repos", $74,851, live since 10 Sep) | **Waiting for Elena's yes:** archiving may affect a live sale listing |
 
 ---
