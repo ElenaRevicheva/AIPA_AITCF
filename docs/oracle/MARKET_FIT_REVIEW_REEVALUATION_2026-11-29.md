@@ -91,9 +91,9 @@ Two facts both reviewers missed:
 
 | Claim | Re-check (truth snapshot, synthetic ids removed) | Grade |
 |---|---|---|
-| About 69 real people, 32 active in 30 days, 8 on Telegram | **71** real, **33** active in 30 days, **9** Telegram, 36 WhatsApp, 26 web | CONFIRMED (within ±2) |
-| 0 outside payers | 70 `not_paid`, 1 `unverified_claim`, 16 internal (family) payers | CONFIRMED; the 1 unverified claim should be looked at by a human |
-| The truth layer reports 303 because it counts synthetic families | Today: `real_people: 305`, of which 234 are synthetic | CONFIRMED, still unfixed |
+| About 69 real people, 32 active in 30 days, 8 on Telegram | **51** real (corrected same day: 20 of the 26 "web" people are `@family.espaluz.lat` twins of synthetic Telegram families), **13** active in 30 days, 36 WhatsApp, 9 Telegram, 6 web. Evidence: `ESPALUZ_REAL_USERS_AND_WHY_NO_PAYERS_2026-11-29.md` | CORRECTED (review overcounted by 18) |
+| 0 outside payers | 50 `not_paid`, 1 `unverified_claim`, 16 internal (family) payers | CONFIRMED; the 1 unverified claim should be looked at by a human |
+| The truth layer reports 303 because it counts synthetic families | Today: `real_people: 305`, of which 234 synthetic ids + 20 web twins of synthetic families | CONFIRMED, still unfixed |
 | After paying on PayPal the family must send their email or subscription ID to unlock | `espaluz_bridge.py` lines 4029, 4052, 5295 say exactly that | CONFIRMED: a real conversion leak |
 | 14-day trial | `user_trial_system.py:60` | CONFIRMED |
 | "Try 20 messages" link broken | Fixed and live 29 Nov (NOW.md) | CORRECTED (fixed after the review) |
@@ -165,7 +165,7 @@ Two facts both reviewers missed:
 - **Measurement debt:** Atlas replies since 16 Nov, the 1 unverified EspaLuz payment claim, the CMO post actually
   appearing on LinkedIn, the Sprinter repo section. Each verdict above is only as good as these counts.
 - **Interview lines must be re-worded** where the number means something narrower: Torre 36%, "the client asked for
-  more", "69 real people" (now 71).
+  more", "69 real people" (now 51, and 43 of them left on day one).
 
 ## 5. What needs Elena's yes (nothing was done)
 

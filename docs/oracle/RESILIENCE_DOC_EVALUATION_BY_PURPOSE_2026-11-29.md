@@ -63,7 +63,7 @@ Columns: **D** what it is · **R** repo · **W** where it runs · **G** goal · 
 | **Research fan-out + source-check** (`llm-fanout.ts`, `source-check.ts`) | ❌ | ❌ | ❌ | ❌ | ⚠️ SELL (29 Nov table only) | ❌ | ❌ | ❌ | **The only product that earned money in 2026 ($2,500, 27 Nov) has no card** |
 | /ops own CRM (`queue-page`, `queue-routes`) | ⚠️ | ⚠️ | ⚠️ | ❌ | ✅ KILL | ❌ | ❌ | ❌ | Not said: frozen since 2 Nov, use unproven (28 Nov inventory) |
 | OpenClaw feeder jobs (deal digest, proof sheet, production-truth sheet, study packs, fallback alert, fact-check every 2 min) | ⚠️ | ⚠️ | ⚠️ | ❌ | — | ❌ | ❌ | ❌ | Only the deal digest is documented; the 21–25 Oct jobs are missing |
-| EspaLuz watch jobs (truth-sync, people-watch, chain alert, funnel, film scoreboard) | ❌ | ❌ | ❌ | ❌ | — | ❌ | ❌ | ❌ | **Live bug not recorded:** the truth log today says `real_people: 305`, with `trials_active: 235`. Synthetic test families are still counted as real (the real count is about 69, per the 28 Nov inventory) |
+| EspaLuz watch jobs (truth-sync, people-watch, chain alert, funnel, film scoreboard) | ❌ | ❌ | ❌ | ❌ | — | ❌ | ❌ | ❌ | **Live bug not recorded:** the truth log today says `real_people: 305`, with `trials_active: 235`. Synthetic test families are still counted as real (the real count is 51 on 29 Nov: see `ESPALUZ_REAL_USERS_AND_WHY_NO_PAYERS_2026-11-29.md`) |
 | Model-tier switch (`model-tier.cjs`, hourly) | ❌ | ❌ | ❌ | ❌ | — | ❌ | ❌ | ❌ | 0 mentions. It decides which AI answers first for the whole fleet |
 | Podcast publisher → podcast.aideazz.xyz | ⚠️ | ✅ | ✅ | ⚠️ | ✅ KILL as money | ⚠️ | ❌ | ❌ | Not said: no episode since 30 Oct |
 | Small guards (GitHub token watch, Trello Cita sort, agents-team snapshot, hiring-lane sync) | ⚠️ | ⚠️ | ⚠️ | ⚠️ | — | ⚠️ | ❌ | ❌ | Only the token watch is described |
@@ -89,7 +89,7 @@ Columns: **D** what it is · **R** repo · **W** where it runs · **G** goal · 
 
 | Product inside | D | R | W | G | F | OK | X | E | What the doc misses or gets wrong |
 |---|---|---|---|---|---|---|---|---|---|
-| EspaLuz WhatsApp bot | ✅ | ✅ | ✅ | ⚠️ | ✅ PROOF | ⚠️ | ⚠️ | ❌ | The newest product facts are June/Aug. Not said: 0 outside payers, about 69 real people (28 Nov inventory) |
+| EspaLuz WhatsApp bot | ✅ | ✅ | ✅ | ⚠️ | ✅ PROOF | ⚠️ | ⚠️ | ❌ | The newest product facts are June/Aug. Not said: 0 outside payers, 51 real people (29 Nov recount) |
 | EspaLuz Telegram bot | ✅ | ✅ | ✅ | ⚠️ | ✅ KILL as separate channel | ⚠️ | ⚠️ | ❌ | Same |
 | Payments webhook (PagueloFacil + PayPal; also takes aideazz service payments) | ✅ | ✅ | ✅ | ✅ | — | ⚠️ | ✅ | — | The Oracle-only hook block is documented well |
 | JSON-state guard timer + nightly DB dump | ⚠️ | ⚠️ | ⚠️ | ⚠️ | — | ⚠️ | ❌ | ❌ | The dump (`~/backups/espaluz-pg/`, 07:23 daily) is not mentioned, and **it sits on the same disk as the database** |
