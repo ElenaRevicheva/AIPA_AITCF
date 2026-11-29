@@ -36,3 +36,18 @@ delivered. Raw results: Oracle `~/_session-backups/synthetic-cold-2026-11-29T190
   a free-text answer is never parsed as a country unless it is one.
 - The price line moves to the second reply (still honest, still the same words).
 Then re-run `synthetic_cold.py` (target: >= 10/12 strict) and the 23 Nov path families (must stay >= 8/10).
+
+## Deep evaluation against what is ALREADY built (Elena: "we fixed exactly this thousands of times - evaluate deeply")
+The cold-arrival design EXISTS and is NOT to be rebuilt: the EspaLuz map at first contact (12 Nov, both bots), the short
+menu by default (19 Nov, both bots), the welcoming questionnaire (Telegram onboarding: country -> name -> ...; web
+questionnaire answers reach the bots since 15 Nov), path arrivals that skip all of it (19-23 Nov, 8/10 strict).
+The 0/12 comes from DEFECTS inside that design, not from a missing design:
+| # | Defect (code) | Built design it breaks |
+|---|---|---|
+| 1 | Telegram questionnaire, country step: any non-country text -> English "I didn't recognize 'Hola' as a country", the question is dropped (`main.py` ~7044). WhatsApp got this fix on 18 Nov ("a stranger's question during setup is answered") - the Telegram twin was never made. | "a newcomer may type any word and still gets clear guidance" |
+| 2 | Telegram map + questionnaire are English-only (`ONBOARDING_MESSAGES`, `espaluz_map_text`), whatever the person writes or their Telegram language. | bilingual / their language |
+| 3 | WhatsApp: no country asked (country "comes up in conversation" since 23 Nov), but every prompt falls back to `detected_country or "panama"` (`espaluz_bridge.py` 2489, 2525, 2798, 3001, 3010, 3078, 3545). | "never assume" - Costa Rica / Mexico / Argentina families told about Panamá |
+| 4 | WhatsApp "short" menu = 19 lines, 1,321 characters (measured 29 Nov) - a full phone screen on a single "Hola". | "a clear, short menu" |
+| 5 | The bilingual teaching line ("In English you'd say…", "En español se dice…") fires on a cold greeting / a meta-question ("What do you do?") and on Telegram replaced the answer. | teaching stays (feedback_espaluz_bilingual_teaching_stays) - but not on "what is this?" |
+Design choices the strict critics disliked but that are Elena's to decide (NOT defects): price line first (23 Nov), voice
+note + class link on the first answer, the map on first contact.
