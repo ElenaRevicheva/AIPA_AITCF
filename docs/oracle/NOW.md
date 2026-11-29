@@ -502,6 +502,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (main session) | 29 Nov ~14:30 | Rewrite of the resilience doc into 3 parts on Elena's go (product catalog by repo · Oracle rescue · 4everland rescue); old file archived whole | `docs/oracle/ORACLE_ALL_PRODUCTS_RESILIENCE.md`, new `docs/oracle/archive/ORACLE_ALL_PRODUCTS_RESILIENCE_until_2026-11-29.md`. No code, no service | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
