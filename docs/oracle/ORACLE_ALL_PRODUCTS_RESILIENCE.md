@@ -47,6 +47,46 @@ PM2 — `cto-aipa`, `whitespace`, `serpapi-jobs`, `n8n`, `dragontrade-main`, `dr
 systemd — `espaluz-whatsapp`, `espaluz-familybot`, `espaluz-payments-webhook`, `espaluz-influencer`, `vibejobhunter`,
 `vibejobhunter-web`, `aw-portal`. User unit — `openclaw-gateway`. Also running: `nginx`, `postgresql@16-main`, `pm2-ubuntu`.
 
+
+## The 15 repositories Elena keeps (her list, 29 Nov)
+
+Elena, 29 Nov: keep these 15 alive, each serving a purpose. No rebuilding and no big features: connect the pieces
+that exist, debug and fix surgically. **Targets** (decision of 29 Nov, `PORTFOLIO_TWO_TARGETS_2026-11-29.md` in this
+folder): **Job** = the job search; **EspaLuz** = make EspaLuz earn. "Neither" means kept by Elena, but serving neither
+target today: a candidate for pausing its running jobs, never for deletion.
+
+| Repository | Visibility | What it holds | Where it runs | Serves | Catalog |
+|---|---|---|---|---|---|
+| `aideazz-private-docs` | PRIVATE | All private documentation: every evaluation (`docs/02-portfolio/EVAL_2026/`), career, plans, the course | Nowhere (documents only). Same on GitHub `main`, the laptop and Oracle `~/aideazz-private-docs` (Oracle pulls every 15 min) | Both | — |
+| `AIPA_AITCF` | PUBLIC | cto-aipa: the back office (CTO bot, apply kits, coach feeders, EspaLuz watchers, listeners, blog, wiki) | Oracle PM2 `cto-aipa` + ~35 crons + AWS Lambda | Both | §1.1 |
+| `VibeJobHunterAIPA_AIMCF` | PUBLIC | VibeJobHunter + the marketing co-founder (CMO) | Oracle systemd `vibejobhunter`, `vibejobhunter-web`; PM2 `serpapi-jobs` | Job | §1.2 |
+| `openclaw-vibejob-shortlist` | PUBLIC | OpenClaw interview coach + the job shortlist | Oracle user unit `openclaw-gateway`; cron every 6 h | Job | §1.3 |
+| `EspaLuzWhatsApp` | PRIVATE | EspaLuz on WhatsApp + the payments webhook | Oracle systemd `espaluz-whatsapp`, `espaluz-payments-webhook` | EspaLuz | §1.4 |
+| `EspaLuzFamilybot` | PRIVATE | EspaLuz on Telegram | Oracle systemd `espaluz-familybot` | EspaLuz | §1.4 |
+| `EspaLuz_Influencer` | PUBLIC | Nightly EspaLuz social posts and films | Oracle systemd `espaluz-influencer` + Make | EspaLuz | §1.4 |
+| `ascent-saas-builder` | PRIVATE | app.espaluz.lat, the EspaLuz web app | Lovable + Supabase (not Oracle) | EspaLuz | §1.5 |
+| `aideazz` | PUBLIC | aideazz.xyz: portfolio, blog, AI Ops Wiki, pay page | 4everland (not Oracle) | Job (proof for applications) | §1.9 |
+| `atuona` | PUBLIC | atuona.xyz: art gallery, films, poems, NFTs | 4everland | Neither (art; KILL as money) | §1.9 |
+| `aideazz-podcast` | PUBLIC | podcast.aideazz.xyz | 4everland, pushed by cto-aipa | Neither (KILL as money) | §1.9 |
+| `atlas-shifted` | PUBLIC | Atlas ad radar + WHITESPACE scanner | Oracle PM2 `whitespace` | Neither today (Atlas emailing is a pause candidate) | §1.7 |
+| `atlas-captures` | PUBLIC | Weekly off-server backup of Atlas ad data | GitHub only, pushed by Atlas | Neither today (keeps Atlas data safe) | §1.7, §2.9 |
+| `dragontrade-agent` | PUBLIC | ALGOM: the X bot for crypto beginners | Oracle PM2 `dragontrade-*`, `algom-*` (`algom-stream` crash-loops) | Neither (pause candidate) | §1.8 |
+| `aideazz-ops-dashboard` | PUBLIC | No files listed on GitHub (last push 29 Oct). The old ops dashboard it belongs to is in §1.10 | — | Neither (dropped in the 29 Nov review) | §1.10 |
+
+## Repositories going to the archive (Elena, 29 Nov)
+
+Archived on GitHub means read-only and kept whole: never deleted, never wiped, unarchived with one click. Running
+services do not use them (checked 29 Nov: no Oracle cron or script points at them).
+
+| Repository | Visibility | What it is | Archive state |
+|---|---|---|---|
+| `AILA` | PRIVATE | Design docs only | To archive |
+| `hive` | PUBLIC | A fork of someone else's framework | To archive |
+| `aideazz-pitch-deck` | PUBLIC | 2025 pitch deck (last push June 2025) | To archive |
+| `aw-client-report-portal` | PUBLIC | Client report portal (excluded by Elena). Its Oracle copy `~/aw-portal` has no git link, so it keeps running | To archive |
+| `manukora-sop-brief` | PUBLIC | Excluded by Elena | To archive |
+| `AILA-licensed`, `AIPA_AITCF-licensed`, `EspaLuzWhatsApp-licensed`, `EspaLuzFamilybot-licensed`, `EspaLuz_Influencer-licensed`, `VibeJobHunterAIPA_AIMCF-licensed`, `atlas-captures-licensed`, `dragontrade-agent-licensed` | PRIVATE | The 8 mirrors behind the DataVendor listing ("8 Private Repos", $74,851, live since 10 Sep) | **Waiting for Elena's yes:** archiving may affect a live sale listing |
+
 ---
 
 ## 1.1 Repo `AIPA_AITCF` — laptop `D:\aideazz\ai-cofounders\cto-aipa`, Oracle `~/cto-aipa` (PUBLIC repo)
