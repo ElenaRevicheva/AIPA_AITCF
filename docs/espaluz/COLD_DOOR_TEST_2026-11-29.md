@@ -27,7 +27,7 @@ delivered. Raw results: Oracle `~/_session-backups/synthetic-cold-2026-11-29T190
 6. **Walls and language:** bilingual doubles of every sentence, 1,100-2,500 characters, Portuguese ignored, trilingual price line
    to a Russian speaker.
 
-## Fix (surgical, both bots, no new feature) - waits for Elena's go
+## ~~Fix plan (first draft)~~ SUPERSEDED - it removed the map, menu and questionnaire, which are Elena's built design. Use the "Deep evaluation" section below: fix only the 5 defects.
 "Cold first contact" = a brand-new person with no path code:
 - First answer = what they asked, in THEIR language, <= ~600 characters, ending with ONE question: which country they live in
   and what they need. No price, no menu, no voice note, no class link, no translation line in the first two turns.
