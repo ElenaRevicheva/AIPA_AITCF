@@ -64,7 +64,7 @@ target today: a candidate for pausing its running jobs, never for deletion.
 | `EspaLuzWhatsApp` | PRIVATE | EspaLuz on WhatsApp | Oracle systemd `espaluz-whatsapp` | EspaLuz | §1.4 |
 | `EspaLuzFamilybot` | PRIVATE | EspaLuz on Telegram + the payments webhook (`paypal_webhook_server.py`) + the JSON guard (`json_store_guard.py`) | Oracle systemd `espaluz-familybot`, `espaluz-payments-webhook`, timer `espaluz-json-guard` (all run from `~/EspaLuzFamilybot`, live 29 Nov) | EspaLuz | §1.4 |
 | `EspaLuz_Influencer` | PUBLIC | Nightly EspaLuz social posts and films | Oracle systemd `espaluz-influencer` + Make | EspaLuz | §1.4 |
-| `ascent-saas-builder` | PRIVATE | app.espaluz.lat, the EspaLuz web app | Lovable + Supabase (not Oracle) | EspaLuz | §1.5 |
+| `ascent-saas-builder` | PRIVATE | app.espaluz.lat, the EspaLuz web app; also the server side of the EspaLuz Android app (Supabase `play-verify` checks Google Play purchases). The Android app opens this web app; its own project `D:ideazz\espaluz-android` is not in git | Lovable + Supabase (not Oracle); the Android app on Google Play (closed test) | EspaLuz | §1.5, §1.6 |
 | `aideazz` | PUBLIC | aideazz.xyz: portfolio, blog, AI Ops Wiki, pay page | 4everland (not Oracle) | Job (proof for applications) | §1.9 |
 | `atuona` | PUBLIC | atuona.xyz: art gallery, films, poems, NFTs | 4everland | Neither (art; KILL as money) | §1.9 |
 | `aideazz-podcast` | PUBLIC | podcast.aideazz.xyz | 4everland, pushed by cto-aipa | Neither (KILL as money) | §1.9 |
