@@ -3293,3 +3293,37 @@ moves HEAD and index and never touches working files. Verify with
 Windows CRLF while `git checkout` writes LF, so hashes differ on identical content.
 All services active; `cto-aipa` restarted so `visibility-api.ts`'s dynamic import of the
 tracker could not serve a cached pre-Bright-Data copy.
+
+# November 29 2026 — year-end market-fit review: SELL / PROOF / KILL per product
+
+Nine strict reviewers (one subagent each, buyer personas: COO, agency owner, relocating parent, subscription-growth
+advisor, head of talent, sales VP, clinic owner, video creative director, research-firm partner, ex-VC operator) read and
+tested every repo **read-only**: no edits, no sends, no sign-ups, no restarts. Question asked of every product: does it
+work, does a market pay for it, or is it trash? Full reports + one-page verdicts live in the PRIVATE repo
+`aideazz-private-docs/docs/02-portfolio/EVAL_2026/review/` (`VERDICTS.md`). Nothing below was acted on; every change needs
+Elena's yes.
+
+| Product | Verdict | Why (verified evidence in the private reports) |
+|---|---|---|
+| Research & due diligence (fan-out + source-check) | **SELL** | the only 2026 revenue (one paid engagement, 27 Nov); source-check 18/18 tests; reviewers: priced well below market |
+| AI video ads from the client's own footage (EN/ES) | **SELL** | real buyer (charters, villas, real estate); the 4 existing films advertise our service, so they are samples only |
+| $100 AI-visibility diagnostic for clinics | **SELL?** (reviewers disagree) | 0 outside buyers so far; test with 20 clinics before any build |
+| cto-aipa back office, outreach, wiki, EN runbook | PROOF | employer proof for AI Ops Lead roles |
+| AI Visibility Audit API | PROOF | the SCORE is KILL as a product: our own site scores 100/A+ yet is cited in ~12% of AI prompts |
+| EspaLuz WhatsApp + web app | PROOF | works; 0 outside payers; demo for WhatsApp-agent clients |
+| Atlas Monday capture pipeline | PROOF | runs unattended since June; ad-brief product + cold lead machine KILL (0 replies / ~75) |
+| VibeJobHunter (running system, one lane) | PROOF | KILL as a product to sell; Torre 36% fit vs LinkedIn 0 of 3,565 |
+| Sprinter 8 AM briefing | PROOF | last full proven run 24 Jun; re-verify one real run |
+| /ops CRM | KILL | frozen since 2 Nov, use unproven |
+| EspaLuz Telegram (separate channel), Influencer, Android | KILL / freeze | Influencer: 524 views → 5 visitors → 0 chats; Meta restriction 28 Nov |
+| Atuona art films, NFTs, podcast | KILL as money | move to /horizon; leave live, zero hours |
+| Daily blog as volume | KILL | keep the ~12 buyer posts |
+| ALGOM (dragontrade-agent) | KILL | 4 Oracle processes run for nothing (~2,880 restarts/day, X credits $0) — stop only on Elena's yes |
+| AILA, hive, aideazz-ops-dashboard, cmo-aipa stub, SprintBriefingAgent | KILL | empty or replaced |
+| manukora-sop-brief, aw-portal | excluded by Elena | not evaluated |
+
+**Open risks found by the review (not fixed):** EspaLuz "Try 20 messages without an account" bounces to the home page
+(links `/dashboard`, which redirects signed-out visitors); `espaluz-android` is not in git; a June blog post carries
+invented numbers and 22 pages still mention Redis; Supabase usage to be checked once before 4 Dec. The research machinery
+(scripts, playbook, runs, report draft: 55 files) was backed up to the private repo on 29 Nov; its ~1 GB of source
+files (client, primary, evidence, snapshots) are still laptop-only — too big for git.
