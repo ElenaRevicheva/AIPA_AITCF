@@ -22,7 +22,7 @@ This file has three jobs, and only three:
   and `docs/`. Not here.
 - **This repo is public.** No IPs, no port numbers, no keys or key prefixes, no personal or customer contacts, no
   HubSpot record ids, no security weaknesses (those go to the private repo
-  `docs/07-planning-tracking/oracle/`).
+  `docs/02-portfolio/EVAL_2026/resilience/`).
 - **Market fit** comes from the 29 Nov market-fit review, re-checked the same day in aideazz-private-docs `docs/02-portfolio/EVAL_2026/``review/REEVALUATION_2026-11-29.md`: **SELL** (a market pays for it), **PROOF** (it earns trust from
   employers or clients but is not sold), **KILL** (stop spending time on it; the lesson stays).
 
