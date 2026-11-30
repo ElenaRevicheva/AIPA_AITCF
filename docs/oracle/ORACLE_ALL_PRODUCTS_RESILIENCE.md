@@ -53,25 +53,27 @@ systemd — `espaluz-whatsapp`, `espaluz-familybot`, `espaluz-payments-webhook`,
 Elena, 29 Nov: keep these 15 alive, each serving a purpose. No rebuilding and no big features: connect the pieces
 that exist, debug and fix surgically. **Targets** (decision of 29 Nov, `PORTFOLIO_TWO_TARGETS_2026-11-29.md` in this
 folder): **Job** = the job search; **EspaLuz** = make EspaLuz earn. "Neither" means kept by Elena, but serving neither
-target today: a candidate for pausing its running jobs, never for deletion.
+target today: a candidate for pausing its running jobs, never for deletion. **Clients** = paid client work (Elena,
+30 Nov: a third target; a paid client research engagement was delivered with the research kit in `AIPA_AITCF`, details in private docs). "All three" =
+serves job search, clients and EspaLuz.
 
 | Repository | Visibility | What it holds | Where it runs | Serves | Catalog |
 |---|---|---|---|---|---|
-| `aideazz-private-docs` | PRIVATE | All private documentation: every evaluation (`docs/02-portfolio/EVAL_2026/`), career, plans, the course | Nowhere (documents only). Same on GitHub `main`, the laptop and Oracle `~/aideazz-private-docs` (Oracle pulls every 15 min) | Both | — |
-| `AIPA_AITCF` | PUBLIC | cto-aipa: the back office (CTO bot, apply kits, coach feeders, EspaLuz watchers, listeners, blog, wiki) | Oracle PM2 `cto-aipa` + ~35 crons + AWS Lambda | Both | §1.1 |
+| `aideazz-private-docs` | PRIVATE | All private documentation: every evaluation (`docs/02-portfolio/EVAL_2026/`), career, plans, the course | Nowhere (documents only). Same on GitHub `main`, the laptop and Oracle `~/aideazz-private-docs` (Oracle pulls every 15 min) | All three | — |
+| `AIPA_AITCF` | PUBLIC | cto-aipa: the back office (CTO bot, apply kits, coach feeders, EspaLuz watchers, listeners, blog, wiki) | Oracle PM2 `cto-aipa` + ~35 crons + AWS Lambda | All three (apply kits = Job; leads + the research kit = Clients; EspaLuz watchers) | §1.1 |
 | `VibeJobHunterAIPA_AIMCF` | PUBLIC | VibeJobHunter + the marketing co-founder (CMO) | Oracle systemd `vibejobhunter`, `vibejobhunter-web`; PM2 `serpapi-jobs` | Job | §1.2 |
 | `openclaw-vibejob-shortlist` | PUBLIC | OpenClaw interview coach + the job shortlist | Oracle user unit `openclaw-gateway`; cron every 6 h | Job | §1.3 |
 | `EspaLuzWhatsApp` | PRIVATE | EspaLuz on WhatsApp | Oracle systemd `espaluz-whatsapp` | EspaLuz | §1.4 |
 | `EspaLuzFamilybot` | PRIVATE | EspaLuz on Telegram + the payments webhook (`paypal_webhook_server.py`) + the JSON guard (`json_store_guard.py`) | Oracle systemd `espaluz-familybot`, `espaluz-payments-webhook`, timer `espaluz-json-guard` (all run from `~/EspaLuzFamilybot`, live 29 Nov) | EspaLuz | §1.4 |
 | `EspaLuz_Influencer` | PUBLIC | Nightly EspaLuz social posts and films | Oracle systemd `espaluz-influencer` + Make | EspaLuz | §1.4 |
 | `ascent-saas-builder` | PRIVATE | app.espaluz.lat, the EspaLuz web app; also the server side of the EspaLuz Android app (Supabase `play-verify` checks Google Play purchases). The Android app opens this web app; its own project `D:\aideazz\espaluz-android` is not in git | Lovable + Supabase (not Oracle); the Android app on Google Play (closed test) | EspaLuz | §1.5, §1.6 |
-| `aideazz` | PUBLIC | aideazz.xyz: portfolio, blog, AI Ops Wiki, pay page | 4everland (not Oracle) | Job (proof for applications) | §1.9 |
+| `aideazz` | PUBLIC | aideazz.xyz: portfolio, blog, AI Ops Wiki, pay page | 4everland (not Oracle) | Job + Clients (portfolio has an employer side and a client side; pay page) | §1.9 |
 | `atuona` | PUBLIC | atuona.xyz: art gallery, films, poems, NFTs | 4everland | Neither (art; KILL as money) | §1.9 |
 | `aideazz-podcast` | PUBLIC | podcast.aideazz.xyz | 4everland, pushed by cto-aipa | Neither (KILL as money) | §1.9 |
-| `atlas-shifted` | PUBLIC | Atlas ad radar + WHITESPACE scanner | Oracle PM2 `whitespace` | Neither today (Atlas emailing is a pause candidate) | §1.7 |
-| `atlas-captures` | PUBLIC | Weekly off-server backup of Atlas ad data | GitHub only, pushed by Atlas | Neither today (keeps Atlas data safe) | §1.7, §2.9 |
+| `atlas-shifted` | PUBLIC | Atlas ad radar + WHITESPACE scanner | Oracle PM2 `whitespace` | Clients (Atlas emailing paused for now) | §1.7 |
+| `atlas-captures` | PUBLIC | Weekly off-server backup of Atlas ad data | GitHub only, pushed by Atlas | Clients (keeps Atlas data safe) | §1.7, §2.9 |
 | `dragontrade-agent` | PUBLIC | ALGOM: the X bot for crypto beginners | Oracle PM2 `dragontrade-*`, `algom-*` (`algom-stream` crash-loops) | Neither (pause candidate) | §1.8 |
-| `aideazz-ops-dashboard` | PUBLIC | No files listed on GitHub (last push 29 Oct). The old ops dashboard it belongs to is in §1.10 | — | Neither (dropped in the 29 Nov review) | §1.10 |
+| `aideazz-ops-dashboard` | PUBLIC | The first source of aideazz.xyz/ops (React, 3 commits, last push 29 Oct). GitHub shows it empty because its default branch is `docs`; the code is on `main`. The live /ops page has since been edited directly in `aideazz` (`public/ops/index.html`), its data from cto-aipa (`agents-team-snapshot.cjs`, own-CRM feed) | aideazz.xyz/ops on 4everland | All three (the /ops page: Employer, Client, EspaLuz, Team tabs) | §1.10 |
 
 ## Repositories going to the archive (Elena, 29 Nov)
 
