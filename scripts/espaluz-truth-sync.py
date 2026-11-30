@@ -381,8 +381,18 @@ for keys in P.groups():
     issues = [i for i in (identity_issue(k) for k in keys) if i]
     real_ids = [k for k in keys if not identity_issue(k)]
     internal = None
-    if any(k[3:] in OWNER_EMAILS for k in keys if k.startswith('em:')):
+    # 30 Nov 2026: /ops showed 317 "real users" when 50 were real. Three kinds of non-people were counted:
+    #   - synthetic test families (23 Nov runs): WhatsApp/Telegram ids 9990000… / 99990000… (kept, never deleted)
+    #   - web twins: Supabase kids-memory makes f<hash>@family.espaluz.lat for a BOT user; that person is already
+    #     counted on their bot, so the twin alone is a duplicate, never a second person
+    #   - owner plus-addresses (name+review@…): same inbox as an owner email
+    em_base = lambda k: re.sub(r'\+[^@]*@', '@', k[3:])
+    if any(k[3:] in OWNER_EMAILS or em_base(k) in OWNER_EMAILS for k in keys if k.startswith('em:')):
         internal = 'owner/admin email'
+    elif any(re.sub(r'\D', '', k).startswith(('9990000', '99990000')) for k in keys if k.startswith(('wa:', 'tg:'))):
+        internal = 'synthetic test family (test number 9990000…), kept for testing, not a person'
+    elif real_ids and all(k.startswith('em:') and k.endswith('@family.espaluz.lat') for k in real_ids):
+        internal = 'web twin of a bot user (family.espaluz.lat), already counted on their bot'
     elif any(k[3:] in OWNER_TG for k in keys if k.startswith('tg:')) or any(k[3:] in OWNER_WA for k in keys if k.startswith('wa:')):
         internal = 'owner phone / Telegram'
     elif not real_ids:
