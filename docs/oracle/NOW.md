@@ -1,5 +1,7 @@
 # NOW — the shared session between Cursor and Claude Code
 
+**🔒 30 Nov Claude Code: Lovable shows 16 EspaLuz security findings (7 critical). Some verified REAL in code. Details + handoff prompt ONLY in the private repo: `aideazz-private-docs` docs branch `docs/05-marketing-communications/SECURITY_FINDINGS_HANDOFF_2026-11-30.md`. Do NOT press Lovable 'Fix all' (it rewrites functions the bots call). Fixes need Elena's go. Cold-door 5 defects (docs/espaluz/COLD_DOOR_TEST_2026-11-29.md) also wait for her go.**
+
 **📱 29 Nov Claude Code: RESILIENCE REVIEW PAGE (phone) LIVE** - https://claude.ai/artifact/PPL6wpGveTbDG9k9iWjGXQ (private to Elena). 128 cards built from `ORACLE_ALL_PRODUCTS_RESILIENCE.md` (source: aideazz-private-docs `EVAL_2026/resilience/review-page/build.cjs`, `207d1c2`). Elena marks ✓✗?🔧⏸ + notes; when she says "check my notes", any Claude session reads the page db (ArtifactData `threads`), verifies live, answers under the note. Rebuild + republish after every doc edit.
 
 **🗂️ 29 Nov Claude Code: ALL EVALUATIONS IN ONE FOLDER (Elena's go)** - aideazz-private-docs `main` `docs/02-portfolio/EVAL_2026/` (index `README.md`, private `f343e7a`): 28 Nov year-end evaluation, 29 Nov market-fit review + re-evaluation, resilience audit + evaluation + old doc archive, EspaLuz 51-people evidence. Public duplicates removed from `docs/oracle/` (git history keeps them). The LIVE resilience doc stays here. Private repo `main` is docs-only (no deploy hooks), so pushing there is safe.
