@@ -5539,5 +5539,173 @@
     "phone": "15732268415",
     "cc": "elena.revicheva2016@gmail.com",
     "emailDraft": "docs/selling/drafts/la-conciergerie-panam-espaluz-fu-email.txt"
+  },
+  "mudate-a-panama-espaluz": {
+    "company": "Mudate a Panama",
+    "email": "consultas@mudateapanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825363090",
+    "phone": "5073728850",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mudate-a-panama-espaluz-email.txt",
+    "draft": "docs/selling/drafts/mudate-a-panama-espaluz.txt"
+  },
+  "mudate-a-panama-espaluz-fu": {
+    "company": "Mudate a Panama",
+    "email": "consultas@mudateapanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825363090",
+    "phone": "5073728850",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mudate-a-panama-espaluz-fu-email.txt"
+  },
+  "mulog-mudanza-y-log-stica-espaluz": {
+    "company": "MULOG Mudanza y Logística",
+    "email": "info@mudanzaylogistica.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68823877163",
+    "phone": "50763181798",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mulog-mudanza-y-log-stica-espaluz-email.txt",
+    "draft": "docs/selling/drafts/mulog-mudanza-y-log-stica-espaluz.txt"
+  },
+  "mulog-mudanza-y-log-stica-espaluz-fu": {
+    "company": "MULOG Mudanza y Logística",
+    "email": "info@mudanzaylogistica.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68823877163",
+    "phone": "50763181798",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mulog-mudanza-y-log-stica-espaluz-fu-email.txt"
+  },
+  "ask-panama-espaluz": {
+    "company": "Ask Panama",
+    "email": "info@askpanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68817501071",
+    "phone": "50769333333",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/ask-panama-espaluz-email.txt",
+    "draft": "docs/selling/drafts/ask-panama-espaluz.txt"
+  },
+  "ask-panama-espaluz-fu": {
+    "company": "Ask Panama",
+    "email": "info@askpanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68817501071",
+    "phone": "50769333333",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/ask-panama-espaluz-fu-email.txt"
+  },
+  "smart-move-panama-espaluz": {
+    "company": "SMART Move Panama",
+    "email": "info@smartmovepanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68824024350",
+    "phone": "50763791888",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/smart-move-panama-espaluz-email.txt",
+    "draft": "docs/selling/drafts/smart-move-panama-espaluz.txt"
+  },
+  "smart-move-panama-espaluz-fu": {
+    "company": "SMART Move Panama",
+    "email": "info@smartmovepanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68824024350",
+    "phone": "50763791888",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/smart-move-panama-espaluz-fu-email.txt"
+  },
+  "bestmove-group-espaluz": {
+    "company": "BestMove Group",
+    "email": "panama@bestmovegroup.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68796671745",
+    "phone": "50760774139",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/bestmove-group-espaluz-email.txt",
+    "draft": "docs/selling/drafts/bestmove-group-espaluz.txt"
+  },
+  "bestmove-group-espaluz-fu": {
+    "company": "BestMove Group",
+    "email": "panama@bestmovegroup.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68796671745",
+    "phone": "50760774139",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/bestmove-group-espaluz-fu-email.txt"
+  },
+  "van-horn-transfer-and-storage-company-espaluz": {
+    "company": "Van Horn Transfer And Storage Company",
+    "email": "first_last@mayflower.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825586834",
+    "phone": "18507633965",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/van-horn-transfer-and-storage-company-espaluz-email.txt",
+    "draft": "docs/selling/drafts/van-horn-transfer-and-storage-company-espaluz.txt"
+  },
+  "van-horn-transfer-and-storage-company-espaluz-fu": {
+    "company": "Van Horn Transfer And Storage Company",
+    "email": "first_last@mayflower.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825586834",
+    "phone": "18507633965",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/van-horn-transfer-and-storage-company-espaluz-fu-email.txt"
+  },
+  "expat-tations-espaluz": {
+    "company": "Expat-Tations",
+    "email": "info@expat-tations.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825472426",
+    "phone": "50769642255",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/expat-tations-espaluz-email.txt",
+    "draft": "docs/selling/drafts/expat-tations-espaluz.txt"
+  },
+  "expat-tations-espaluz-fu": {
+    "company": "Expat-Tations",
+    "email": "info@expat-tations.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825472426",
+    "phone": "50769642255",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/expat-tations-espaluz-fu-email.txt"
+  },
+  "logistic-services-and-solutions-espaluz": {
+    "company": "Logistic Services and Solutions",
+    "email": "sales@lsspanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825335392",
+    "phone": "5073927134",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/logistic-services-and-solutions-espaluz-email.txt",
+    "draft": "docs/selling/drafts/logistic-services-and-solutions-espaluz.txt"
+  },
+  "logistic-services-and-solutions-espaluz-fu": {
+    "company": "Logistic Services and Solutions",
+    "email": "sales@lsspanama.com",
+    "offer": "espaluz",
+    "code": "f20261130bb43",
+    "dealId": "68825335392",
+    "phone": "5073927134",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/logistic-services-and-solutions-espaluz-fu-email.txt"
   }
 }
