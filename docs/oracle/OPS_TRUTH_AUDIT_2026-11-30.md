@@ -14,15 +14,15 @@ Six agents are listed: CTO AIPA, VibeJobHunter, EspaLuz, OpenClaw, Atlas, Algom.
 
 ## What is wrong
 
-| # | Problem | Evidence (30 days) | Effect on /ops |
-|---|---|---|---|
-| 1 | **Test families counted as signups** | `espaluz_telegram` user_signup: 98 created. The truth snapshot finds 9 real Telegram people | EspaLuz shows "37 delivered this week". Most are the 23 Nov and 29 Nov test runs |
-| 2 | **Every event shown twice** | user_signup: 98 created + 97 "duplicate" a few seconds apart | The feed is mostly echo. 60 of its 62 lines are HubSpot write receipts |
-| 3 | **"Verified" is a label, not a check** | `agent_outcomes`: every row says `verified_delivered`, and `verified_at` is empty on all of them (0 of ~1,900) | Any "verified" wording would be false |
-| 4 | **Real outcomes are left out** | 30 blog posts published (`content_log`); 64 Atlas outreach emails sent, 0 replies recorded (`outreach_log`); 11 Atlas radar insights; 1,123 CTO code reviews (`agent_outcomes`) | Atlas and the blog look idle while they are working |
-| 5 | **Feed items have no names** | EspaLuz and most VJH lines have `item: null` | "user_signup · client" with no who, so nothing to act on |
-| 6 | **Some agents have no outcome source** | OpenClaw (study packs, coaching) and Algom write nothing to any table; Algom shows "down" although it is a pause candidate | Rows show 0 forever, which reads as broken |
-| 7 | **9 of the 15 repos are missing from /ops** | Listed: VJH, EspaLuz (WhatsApp, Telegram, Influencer), OpenClaw, Atlas, Algom (dragontrade), CTO. Missing: ascent-saas-builder (EspaLuz web app), aideazz (site + blog), atlas-captures, ops-dashboard, private-docs, atuona, podcast | No view of the whole fleet |
+| Problem | Evidence (30 days) | Effect on /ops |
+|---|---|---|
+| 1. Test families counted as signups | `espaluz_telegram` user_signup: 98 created. The truth snapshot finds 9 real Telegram people | EspaLuz shows "37 delivered this week". Most are the 23 Nov and 29 Nov test runs |
+| 2. Every event shown twice | user_signup: 98 created + 97 "duplicate" a few seconds apart | The feed is mostly echo. 60 of its 62 lines are HubSpot write receipts |
+| 3. "Verified" is a label, not a check | `agent_outcomes`: every row says `verified_delivered`, and `verified_at` is empty on all of them (0 of ~1,900) | Any "verified" wording would be false |
+| 4. Real outcomes are left out | 30 blog posts published (`content_log`); 64 Atlas outreach emails sent, 0 replies recorded (`outreach_log`); 11 Atlas radar insights; 1,123 CTO code reviews (`agent_outcomes`) | Atlas and the blog look idle while they are working |
+| 5. Feed items have no names | EspaLuz and most VJH lines have `item: null` | "user_signup · client" with no who, so nothing to act on |
+| 6. Some agents have no outcome source | OpenClaw (study packs, coaching) and Algom write nothing to any table; Algom shows "down" although it is a pause candidate | Rows show 0 forever, which reads as broken |
+| 7. 9 of the 15 repos are missing from /ops | Listed: VJH, EspaLuz (WhatsApp, Telegram, Influencer), OpenClaw, Atlas, Algom (dragontrade), CTO. Missing: ascent-saas-builder (EspaLuz web app), aideazz (site + blog), atlas-captures, ops-dashboard, private-docs, atuona, podcast | No view of the whole fleet |
 
 The cause of #1 is the same as on the truth snapshot (fixed earlier today): test data was added after the
 filter was written, so nothing knew to exclude it. Here the feed has no filter at all.
