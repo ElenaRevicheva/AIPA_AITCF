@@ -512,6 +512,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code | 2 Dec ~12:30 | EspaLuz partner letters: line chosen from Atlas (guarded, anti-churn) + [ESPALUZ-ATLAS] into hs-outcomes-to-atlas; then SEND the 30 Nov batch with Elena's go | `docs/selling/espaluz-kit.cjs`, `scripts/atlas-lead-machine.cjs`, `scripts/hs-outcomes-to-atlas.cjs`, `docs/selling/outreach-registry.json` (30 Nov espaluz rows), Oracle cto-aipa named files (no pm2 restart: scripts only) | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
