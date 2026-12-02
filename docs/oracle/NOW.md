@@ -512,7 +512,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code | 2 Dec ~12:30 | EspaLuz partner letters: line chosen from Atlas (guarded, anti-churn) + [ESPALUZ-ATLAS] into hs-outcomes-to-atlas; then SEND the 30 Nov batch with Elena's go | `docs/selling/espaluz-kit.cjs`, `scripts/atlas-lead-machine.cjs`, `scripts/hs-outcomes-to-atlas.cjs`, `docs/selling/outreach-registry.json` (30 Nov espaluz rows), Oracle cto-aipa named files (no pm2 restart: scripts only) | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -636,6 +635,13 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 2 Dec — EspaLuz partner letters: line chosen from evidence + replies loop + 30 Nov batch SENT (Elena's go)
+- **DONE:** `docs/selling/espaluz-kit.cjs` has 8 approved sentences (`LINE_ES`) + `chooseEspaluzLine`: HOLD the line in use until 30 partners (anti-churn, per `docs/espaluz/PARTNER_MESSAGING_REVIEW_2026-12-02.md`) > replies (>=2 on >=30) > Atlas market (brief.json `expat_language`, <=10 d, basis `observed`, state ENTER) > original pain line. Lead machine logs `ESPALUZ LINE:`, stamps `EspaLuz line: <id>` on the deal description + note, and the first-contact registry row now carries the Outlook PDF (the intro already claimed it) + the PDF lands on the HubSpot note. `hs-outcomes-to-atlas.cjs` reads `[ESPALUZ-ATLAS]` as its own source -> lane `expat_language` + `_espaluz_lines` / `_espaluz_current` (AI-services lanes and `_learn_from` unchanged). Commit `7abe8a0b`; Oracle md5 = commit for all 3 (backups `*.bak-20261202`); scripts only, no pm2 restart needed.
+- **SENT 2 Dec ~13:44 UTC:** 7 of the 8 staged 30 Nov partners via `/go/outreach-email` (Elena Cc, Outlook PDF attached, pain line). PDF backfilled with `scripts/espaluz-backfill-outlook.cjs --code=f20261130bb43 --apply`, PDF on each HubSpot note via `hs-attach-deal-files.cjs --deal=`.
+- **VERIFIED BY:** pm2 log `[go/outreach-email] sent … resend=01a236ff-…` x7; `[resend-webhook] email.delivered` x2 per deal (partner + Cc), 0 bounces, 1 opened; HubSpot: 7 deals at `decisionmakerboughtin` (⏳ Sent). `espaluzLineThisWeek()` on Oracle -> `pain_point · hold: 16 of 30`.
+- **NOT SENT (Elena's move):** Van Horn Transfer deal stays 🔥 — its scraped address is a template placeholder (`first_last@…`), and it is a US (850) mover, not Panama. Find a real address or close it.
+- **RISK:** cold first contact scored 0/12 (`docs/espaluz/COLD_DOOR_TEST_2026-11-29.md`) — partner families who write "vengo de …" hit those defects; review advised fixing before more volume. The review also advised NO PDF on partner letters; Elena chose to attach it (2 Dec).
+
 ### ✅ 1 Dec — Atlas weekly capture watches the EspaLuz market again (Elena's yes)
 DONE: `expat_language` had not been captured since 17 Jul (cheap-mode allowlist `WHITESPACE_CAPTURE_ONLY` in `~/whitespace/.env` listed only the AIGO service lanes, and the 22 Nov EspaLuz refocus never touched it). Appended `expat_language` (backup `.env.bak-20261201-espaluz`, other lines identical). One-off run `node dist/capture.js expat_language`: found=56 written=40; classify + brief rebuilt; EspaLuz reading 1 Dec = authority / WATCH. Data backup pushed to atlas-captures `6a42bad`, laptop synced.
 VERIFIED BY: `getCaptureTargets()` → 9 lanes incl. expat_language for Monday; 40 rows with snapshot_date 2026-12-01.
