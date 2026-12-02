@@ -513,6 +513,7 @@ agents keep it honest.
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
 | Claude Code | 2 Dec ~14:30 | EspaLuz cold-door defects 1,2,3,5 (Elena's go; NOT 4 the menu) — `docs/espaluz/COLD_DOOR_TEST_2026-11-29.md` | EspaLuzWhatsApp `espaluz_bridge.py`; EspaLuzFamilybot `main.py` (+ helper it imports); restarts `espaluz-whatsapp`, `espaluz-familybot` (named-file deploy, no git pull) | — |
+| Claude Code (security) | 2 Dec | Security step 1: kids classroom paywall on the server (private handoff #11), Elena approved the step; deploy only on her go | ascent-saas-builder `supabase/functions/espaluz-chat/index.ts` only; deploy = that one function via supabase CLI | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
