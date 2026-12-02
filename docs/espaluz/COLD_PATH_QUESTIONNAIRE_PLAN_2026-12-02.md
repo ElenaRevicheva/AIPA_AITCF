@@ -28,10 +28,24 @@ has. Check what exists first; connect pieces, touch surgically.
 5. Telegram: decision below. Menu, map, price line, voice note: unchanged.
 6. Optional, separate: kids-memory `profile_fill` accepts the 8 missing keys (Supabase function, ascent push + version check).
 
-## Decisions for Elena
-- Telegram already asks country, name, role, partner, children. Replace role/partner/children with the web questions
-  (no question asked twice), or ask the web questions after them?
-- All 18 questions in a row (skippable at any point), or the first few now and the rest later in conversation?
+## Decisions (Elena, 2 Dec: "Yes, build it this way")
+- Telegram keeps country + name; then the menu and the web questions REPLACE role/partner/children (old steps kept for
+  anyone already mid-way). "Where is home now?" is pre-filled from the country step.
+- All 18 offered, one per message; "luego / later / потом" pauses, "seguir / continue / продолжить" resumes where it
+  stopped, "siguiente / next / дальше" skips one. The family question is not asked of a couple or someone on their own.
+
+## Built and live (2 Dec ~15:40 UTC)
+- Shared `espaluz_enhancements.py` (both bots, byte-identical): `LIFE_QUESTIONS` (twin of the web list) + `life_take`,
+  `life_offer`, `life_start`, `life_after_reply`, `life_answers`. Answers in `heart_language.json` key `<platform>:<id>:life`
+  + `profile_fill` (linked families). `profile_line` / `profile_country` read them; web answers win.
+- Side effects reuse the menu's own switches: the learn answer -> `learn_switch`; Russian heart language ->
+  `set_heart_language`; children typed as "Sofia 8, Marco 5" -> `add_family`.
+- WhatsApp `espaluz_bridge.py` (commit `690b138`): newcomer marked at the welcome; "Hola" -> short menu + Q1; any other
+  first message -> answer, then short menu + Q1. Telegram `main.py` (commit `ae7f7af`): name step -> greeting + short menu + Q2.
+- Known trade-off: the cold-door test's rule A ("no menu in the first turn", <= 1,500 characters) now conflicts with
+  Elena's decision; the test needs her call before its next run is read as a regression.
+- Still optional: kids-memory `profile_fill` accepts only 10 of the 18 keys, so a LINKED family's chat answers for the
+  other 8 reach the bots' replies (local record) but not the web dashboard.
 
 ## Verify
 Cold-door runner (`scripts/synthetic_cold.py`) + path families (`synthetic_families.py`, must stay >= 8/10) + one linked
