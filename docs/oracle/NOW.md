@@ -1,6 +1,6 @@
 # NOW — the shared session between Cursor and Claude Code
 
-**🔒 30 Nov Claude Code: Lovable shows 16 EspaLuz security findings (7 critical). Some verified REAL in code. Details + handoff prompt ONLY in the private repo: `aideazz-private-docs` main branch `docs/05-marketing-communications/SECURITY_FINDINGS_HANDOFF_2026-11-30.md`. Do NOT press Lovable 'Fix all' (it rewrites functions the bots call). Verdict table for all 16 DONE (private 091e939, read-only, nothing fixed); fixes need Elena's go. Cold-door 5 defects (docs/espaluz/COLD_DOOR_TEST_2026-11-29.md) also wait for her go.**
+**🔒 30 Nov Claude Code: Lovable shows 16 EspaLuz security findings (7 critical). Some verified REAL in code. Details + handoff prompt ONLY in the private repo: `aideazz-private-docs` main branch `docs/05-marketing-communications/SECURITY_FINDINGS_HANDOFF_2026-11-30.md`. Do NOT press Lovable 'Fix all' (it rewrites functions the bots call). Verdict table for all 16 DONE (private 091e939, read-only, nothing fixed); fixes need Elena's go. 2 Dec: STEP 1 LIVE - kids classroom paywall on the server (ascent a31ec01, espaluz-chat v441; live: no-account kids call refused, free web trial answers; bot path not live-tested, it skips the check by design). Next steps 2-8 each need her go. Cold-door 5 defects (docs/espaluz/COLD_DOOR_TEST_2026-11-29.md) also wait for her go.**
 
 **📱 29 Nov Claude Code: RESILIENCE REVIEW PAGE (phone) LIVE** - https://claude.ai/artifact/PPL6wpGveTbDG9k9iWjGXQ (private to Elena). 128 cards built from `ORACLE_ALL_PRODUCTS_RESILIENCE.md` (source: aideazz-private-docs `EVAL_2026/resilience/review-page/build.cjs`, `207d1c2`). Elena marks ✓✗?🔧⏸ + notes; when she says "check my notes", any Claude session reads the page db (ArtifactData `threads`), verifies live, answers under the note. Rebuild + republish after every doc edit.
 
@@ -513,7 +513,6 @@ agents keep it honest.
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
 | Claude Code | 2 Dec ~14:30 | EspaLuz cold-door defects 1,2,3,5 (Elena's go; NOT 4 the menu) — `docs/espaluz/COLD_DOOR_TEST_2026-11-29.md` | EspaLuzWhatsApp `espaluz_bridge.py`; EspaLuzFamilybot `main.py` (+ helper it imports); restarts `espaluz-whatsapp`, `espaluz-familybot` (named-file deploy, no git pull) | — |
-| Claude Code (security) | 2 Dec | Security step 1: kids classroom paywall on the server (private handoff #11), Elena approved the step; deploy only on her go | ascent-saas-builder `supabase/functions/espaluz-chat/index.ts` only; deploy = that one function via supabase CLI | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
