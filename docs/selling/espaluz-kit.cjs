@@ -81,16 +81,72 @@ const INTRO_ES = [
 ];
 const CLOSING = ['Saludos,', 'Elena Revicheva', 'Ingeniera de sistemas de IA · Fundadora de AIdeazz AI Lab ✨', 'EspaLuz, tutora de IA para familias: https://app.espaluz.lat'];
 
-function buildEspaluzDraft(lead, code) {
+/**
+ * The ONE sentence that may change (Elena approved 2 Dec 2026, wording polished with ChatGPT). It follows the
+ * segment sentence; everything else in the letter stays the same. Keyed by the Atlas angle ids. pain_point is the
+ * original and the fallback. Honesty rules: no user numbers, no results, no urgency, nothing EspaLuz does not do.
+ * The authority line is phrased as an opportunity for the partner, never as "families already ask you".
+ */
+const LINE_ES = {
+  pain_point: 'Lo más difícil de las primeras semanas casi nunca es el papeleo: es la nota de la escuela, el pediatra, el vecino, el supermercado — todo en español.',
+  authority: 'Las familias que llegan buscan una ayuda de confianza para el español del día a día, y ustedes pueden ser quienes se la recomienden desde el primer día.',
+  social_proof: 'EspaLuz nació de nuestra propia mudanza y está hecha para familias que están viviendo algo parecido a lo que vivimos nosotras.',
+  transformation: 'La meta es que cada familia pase de depender del traductor a desenvolverse por sí sola con la nota de la escuela, el pediatra y los vecinos.',
+  curiosity_gap: '¿Qué es lo primero que una familia necesita resolver en español al llegar? Casi nunca es el papeleo: es la nota de la escuela, el pediatra y el vecino.',
+  novelty: 'EspaLuz no es otra clase de idiomas: es una compañera de IA que recuerda el contexto de cada miembro de la familia y está disponible cuando la necesitan, por WhatsApp.',
+  urgency_scarcity: 'Las primeras semanas son las que más cuentan: es cuando la familia necesita desenvolverse en español en la escuela, con el pediatra y hasta en el supermercado, todo a la vez.',
+  fear_loss: 'Sin el idioma, las primeras semanas pueden hacerse más largas para toda la familia, especialmente para los niños que empiezan en una escuela nueva.',
+};
+const LINE_DEFAULT = 'pain_point';
+
+/**
+ * Which line goes into this week's letters (Select / Learn, docs/espaluz/PARTNER_MESSAGING_REVIEW_2026-12-02.md).
+ * Pure function, no I/O, so it is testable. Order of evidence:
+ *   1. HOLD (anti-churn): the line in use keeps going until it has reached HOLD_MIN partners. No weekly churn.
+ *   2. REPLIES beat the market: among lines that reached HOLD_MIN partners, one with >= MIN_REPLIES real replies
+ *      and the best reply rate wins.
+ *   3. MARKET: Atlas's reading of the EspaLuz market (brief.json `expat_language`) is used only when it is fresh
+ *      (<= MAX_AGE_DAYS), measured on real ads (basis `observed`, not a launch proxy) and says ENTER.
+ *   4. Otherwise the original pain line.
+ * `lines` = per-line deal counts { pain_point: { total, reached, replied, won } } (hs-outcomes-to-atlas `_espaluz_lines`);
+ * `current` = the line in use now (the last stamped one; pain_point before any stamp).
+ */
+const HOLD_MIN = 30;
+const MIN_REPLIES = 2;
+const MAX_AGE_DAYS = 10;
+function chooseEspaluzLine({ reading = null, lines = {}, current = LINE_DEFAULT, now = new Date() } = {}) {
+  const cur = LINE_ES[current] ? current : LINE_DEFAULT;
+  const used = lines[cur]?.total || 0;
+  if (used < HOLD_MIN) return { line: cur, why: `hold: "${cur}" has ${used} of ${HOLD_MIN} partners before any change` };
+  let best = null;
+  for (const [id, o] of Object.entries(lines)) {
+    if (!LINE_ES[id] || (o.reached || 0) < HOLD_MIN) continue;
+    const wins = (o.replied || 0) + (o.won || 0);
+    if (wins < MIN_REPLIES) continue;
+    const rate = wins / o.reached;
+    if (!best || rate > best.rate) best = { id, rate, wins, reached: o.reached };
+  }
+  if (best) return { line: best.id, why: `replies: ${best.wins} of ${best.reached} partners answered "${best.id}"` };
+  const m = reading?.move;
+  const ageDays = reading?.snapshot_date ? (now - new Date(reading.snapshot_date)) / 86400000 : Infinity;
+  if (m && LINE_ES[m.angle] && m.state === 'ENTER' && m.basis === 'observed' && ageDays <= MAX_AGE_DAYS) {
+    return { line: m.angle, why: `market: Atlas ${reading.snapshot_date} says ENTER on "${m.angle}" (measured ads)` };
+  }
+  const seen = m ? `${m.angle}/${m.state}/${m.basis}, ${Number.isFinite(ageDays) ? Math.round(ageDays) + 'd old' : 'no date'}` : 'no reading';
+  return { line: LINE_DEFAULT, why: `fallback: market reading not clear enough (${seen})` };
+}
+
+function buildEspaluzDraft(lead, code, opts = {}) {
   const seg = SEGMENT_LINE[lead.seg] || SEGMENT_LINE.relocation;
   const city = esCity(lead.city);
+  const line = LINE_ES[opts.line] || LINE_ES[LINE_DEFAULT];
   const subject = `${lead.company}: un regalo de bienvenida para las familias que llegan a ${city}`;
   const body = [
     `Estimado equipo de ${lead.company}:`,
     ``,
     ...INTRO_ES,
     ``,
-    `${seg(city)} Lo más difícil de las primeras semanas casi nunca es el papeleo: es la nota de la escuela, el pediatra, el vecino, el supermercado — todo en español.`,
+    `${seg(city)} ${line}`,
     ``,
     `EspaLuz es la compañera de la familia para esa nueva vida en español: responde por WhatsApp, Telegram o en la app, recuerda a cada miembro de la familia y tiene clases para los niños. Funciona en los 21 países de Latinoamérica. Los primeros 14 días son gratis.`,
     ``,
@@ -150,6 +206,14 @@ module.exports = {
   partnerLink,
   partnerWa,
   buildEspaluzDraft,
+  LINE_ES,
+  LINE_DEFAULT,
+  HOLD_MIN,
+  chooseEspaluzLine,
+  OUTLOOK_ES_ATTACHMENT: {
+    path: 'docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf',
+    filename: 'Elena_Revicheva_Professional_Outlook_2026_ES.pdf',
+  },
   buildEspaluzFuDraft,
   buildEspaluzWaDraft,
 };

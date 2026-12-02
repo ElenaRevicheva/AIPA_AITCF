@@ -2,7 +2,7 @@
 /**
  * hs-outcomes-to-atlas.cjs — #4: real CRM outcomes -> Atlas feedback loop.
  *
- * Reads every [CLIENT-MANUAL] + [ATLAS-RADAR] deal from HubSpot, maps each to one of
+ * Reads every [CLIENT-MANUAL] + [CLIENT-ATLAS] + [ATLAS-RADAR] + [ESPALUZ-ATLAS] deal from HubSpot, maps each to one of
  * Elena's service lanes (dealname keywords), buckets its Sales-Pipeline stage into
  * staged/sent/replied/won/lost, and POSTs the per-lane aggregate to Atlas
  * (POST /api/atlas/outcomes, Bearer ATLAS_OUTCOMES_TOKEN). Atlas then serves "what
@@ -73,13 +73,21 @@ async function fetchDeals(prefix) {
   do {
     const res = await hs({
       filterGroups: [{ filters: [{ propertyName: 'dealname', operator: 'CONTAINS_TOKEN', value: prefix }] }],
-      properties: ['dealname', 'dealstage'],
+      properties: ['dealname', 'dealstage', 'description', 'createdate'],
       limit: 100,
       ...(after ? { after } : {}),
     });
     for (const d of res.results || []) {
       const name = d.properties?.dealname || '';
-      if (name.includes(`[${prefix}]`)) out.push({ name, stage: d.properties?.dealstage || '', source: prefix });
+      if (name.includes(`[${prefix}]`)) {
+        out.push({
+          name,
+          stage: d.properties?.dealstage || '',
+          source: prefix,
+          description: d.properties?.description || '',
+          created: d.properties?.createdate || '',
+        });
+      }
     }
     after = res.paging?.next?.after;
   } while (after);
@@ -94,8 +102,11 @@ async function main() {
     ...(await fetchDeals('CLIENT-MANUAL')),
     ...(await fetchDeals('CLIENT-ATLAS')),
     ...(await fetchDeals('ATLAS-RADAR')),
+    // 2 Dec 2026 (Elena: "use what exists, make it work"): the EspaLuz partner letters join the same loop. Own source,
+    // own lane (expat_language), so they never mix with the AI-services scoreboards.
+    ...(await fetchDeals('ESPALUZ-ATLAS')),
   ];
-  console.log(`deals: ${deals.length} ([CLIENT-MANUAL] + [CLIENT-ATLAS] + [ATLAS-RADAR])`);
+  console.log(`deals: ${deals.length} ([CLIENT-MANUAL] + [CLIENT-ATLAS] + [ATLAS-RADAR] + [ESPALUZ-ATLAS])`);
 
   const blank = () => ({ staged: 0, sent: 0, replied: 0, won: 0, lost: 0, other: 0, total: 0 });
   /**
@@ -131,7 +142,7 @@ async function main() {
 
   for (const d of deals) {
     const src = d.source || 'UNKNOWN';
-    const v = lane(d.name);
+    const v = src === 'ESPALUZ-ATLAS' ? 'expat_language' : lane(d.name);
     const bucket = STAGE[d.stage] || 'other';
     bySource[src] = bySource[src] || {};
     bySource[src][v] = bySource[src][v] || blank();
@@ -141,7 +152,8 @@ async function main() {
     // Per-ANGLE: the lead machine stamps " · social_proof" on the deal name. Lane
     // says which service converts; angle says which OPENING converts — the thing
     // Atlas rewrites every Monday and, until now, had no way of grading.
-    const am = String(d.name || '').match(/·\s*([a-z_]+)\s*$/i);
+    // EspaLuz deal names end in the SEGMENT (" · relocation"), not an angle: their line is graded below instead.
+    const am = src === 'ESPALUZ-ATLAS' ? null : String(d.name || '').match(/·\s*([a-z_]+)\s*$/i);
     if (am) {
       const a = am[1].toLowerCase();
       anglesBySource[src] = anglesBySource[src] || {};
@@ -164,9 +176,35 @@ async function main() {
     if (anglesBySource[src]) console.log(`per-angle [${src}]:`, JSON.stringify(anglesBySource[src], null, 2));
   }
 
+  // EspaLuz: which SENTENCE each partner letter carried (lead machine stamps "EspaLuz line: <id>" in the deal
+  // description; deals before 2 Dec carried the original pain line). The lead machine reads this back to choose
+  // next week's line (docs/selling/espaluz-kit.cjs chooseEspaluzLine): replies outweigh the market only with evidence.
+  const espaluz = deals.filter((d) => d.source === 'ESPALUZ-ATLAS');
+  const lineOf = (d) => (String(d.description || '').match(/EspaLuz line:\s*([a-z_]+)/i) || [])[1] || 'pain_point';
+  const espaluzLines = {};
+  for (const d of espaluz) {
+    const id = lineOf(d);
+    const bucket = STAGE[d.stage] || 'other';
+    espaluzLines[id] = espaluzLines[id] || blank();
+    espaluzLines[id][bucket] = (espaluzLines[id][bucket] || 0) + 1;
+    espaluzLines[id].total++;
+  }
+  for (const id of Object.keys(espaluzLines)) espaluzLines[id].reply_rate = rate(espaluzLines[id]);
+  const newest = espaluz.slice().sort((a, b) => String(b.created).localeCompare(String(a.created)))[0];
+  if (espaluz.length) console.log(`
+per-line [ESPALUZ-ATLAS]:`, JSON.stringify(espaluzLines, null, 2), `
+current line: ${lineOf(newest)}`);
+
   // Atlas reads outcomes[vertical], so the payload it consumes must stay keyed by
   // lane — only the SOURCE feeding it changes.
   const outcomes = { ...(bySource[LEARN_FROM] || {}) };
+  // Additive: the EspaLuz lane has its own key, so it shows on /api/atlas/angle for expat_language without
+  // touching any AI-services lane.
+  if (bySource['ESPALUZ-ATLAS']?.expat_language) outcomes.expat_language = bySource['ESPALUZ-ATLAS'].expat_language;
+  if (espaluz.length) {
+    outcomes._espaluz_lines = espaluzLines;
+    outcomes._espaluz_current = lineOf(newest);
+  }
   if (anglesBySource[LEARN_FROM]) outcomes._by_angle = anglesBySource[LEARN_FROM];
   outcomes._by_source = bySource;
   outcomes._learn_from = LEARN_FROM;

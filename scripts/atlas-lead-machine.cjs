@@ -194,6 +194,34 @@ const STAGE_ACT_TODAY = 'qualifiedtobuy'; // 🔥 I Act TODAY
 const PTY = '@8.9824,-79.5199,12z';
 /** Atlas writes this every Monday; the lead machine only ever reads it. */
 const CONCEPTS_PATH = process.env.ATLAS_CONCEPTS_PATH || '/home/ubuntu/whitespace/data/concepts.json';
+/** EspaLuz letters (2 Dec 2026): the fresh weekly market reading + what replies said, both written by others. */
+const BRIEF_PATH = process.env.ATLAS_BRIEF_PATH || '/home/ubuntu/whitespace/data/brief.json';
+const OUTCOMES_PATH = process.env.ATLAS_OUTCOMES_PATH || '/home/ubuntu/whitespace/data/outcomes.json';
+
+/**
+ * This week's EspaLuz sentence: Atlas's `expat_language` reading + per-line reply counts -> kit.chooseEspaluzLine.
+ * Read-only; any missing file just means less evidence, and the chooser then keeps the original pain line.
+ */
+function espaluzLineThisWeek() {
+  let reading = null;
+  let lines = {};
+  let current;
+  try {
+    const b = JSON.parse(fs.readFileSync(BRIEF_PATH, 'utf8'));
+    const v = (b.verticals || []).find((x) => x.vertical === 'expat_language');
+    if (v) reading = { snapshot_date: b.snapshot_date, move: v.move };
+  } catch {
+    /* no brief: market evidence absent */
+  }
+  try {
+    const o = JSON.parse(fs.readFileSync(OUTCOMES_PATH, 'utf8')).outcomes || {};
+    lines = o._espaluz_lines || {};
+    current = o._espaluz_current || undefined;
+  } catch {
+    /* no outcomes: reply evidence absent */
+  }
+  return ESPALUZ_KIT.chooseEspaluzLine({ reading, lines, current });
+}
 
 /**
  * ICPs per Atlas lane — only lanes with a REACHABLE audience.
@@ -1469,15 +1497,18 @@ async function stageLead(lead, audit, angle) {
 /**
  * EspaLuz partner (22 Nov 2026): same CRM shape as stageLead — contact + deal at 🔥 I Act TODAY + HIGH task + note
  * with the one-click EMAIL / WHATSAPP buttons for both touches + registry rows go-wa.ts sends from (Elena in Cc).
- * No audit, no PDF: the kit is the partner's own welcome link + the films. Deal prefix [ESPALUZ-ATLAS] keeps these
+ * No audit. The kit is the partner's own welcome link + the films + the Outlook PDF (2 Dec). Deal prefix [ESPALUZ-ATLAS] keeps these
  * out of hs-outcomes-to-atlas (an AIGO lane report) and makes them one HubSpot search away.
  */
-async function stageEspaluzLead(lead, code) {
+async function stageEspaluzLead(lead, code, pick = null) {
   const slug = `${slugify(lead.company).slice(0, 44)}-espaluz`;
   const L = { ...lead, slug };
   const segLabel = ESPALUZ_KIT.SEGMENT_LABEL[lead.seg] || 'family partner';
   const dealName = `[ESPALUZ-ATLAS] ${lead.company} — family welcome link · ${segLabel}`;
-  const { subject, body } = ESPALUZ_KIT.buildEspaluzDraft(L, code);
+  // 2 Dec 2026: the one variable sentence; stamped on the deal (description) so replies grade the line that was sent.
+  const lineId = pick?.line && ESPALUZ_KIT.LINE_ES[pick.line] ? pick.line : ESPALUZ_KIT.LINE_DEFAULT;
+  const lineStamp = `EspaLuz line: ${lineId} (${pick?.why || 'default'})`;
+  const { subject, body } = ESPALUZ_KIT.buildEspaluzDraft(L, code, { line: lineId });
   if (DRY) return { slug, dealName, dealId: null, subject, body };
 
   const draftRel = `docs/selling/drafts/${slug}-email.txt`;
@@ -1488,7 +1519,7 @@ async function stageEspaluzLead(lead, code) {
     properties: { email: lead.email, company: lead.company, website: lead.website, ...(lead.phone ? { phone: lead.phone } : {}), hs_lead_status: 'NEW' },
   });
   const deal = await hs('POST', '/crm/v3/objects/deals', {
-    properties: { dealname: dealName, dealstage: STAGE_ACT_TODAY, pipeline: 'default', hubspot_owner_id: OWNER },
+    properties: { dealname: dealName, dealstage: STAGE_ACT_TODAY, pipeline: 'default', hubspot_owner_id: OWNER, description: lineStamp },
   });
   if (contact?.id && deal?.id) {
     await hs('PUT', `/crm/v4/objects/deals/${deal.id}/associations/default/contacts/${contact.id}`, undefined).catch(() => {});
@@ -1533,7 +1564,15 @@ async function stageEspaluzLead(lead, code) {
     ...(lead.phone ? { phone: digitsOnly(lead.phone) } : {}),
     cc: ESPALUZ_KIT.ESPALUZ_CC,
   };
-  reg[slug] = { ...common, emailDraft: draftRel, ...(lead.phone ? { draft: waRel } : {}) };
+  // The intro says "también va adjunto en PDF" (23 Nov), so the first contact must carry it: without this row field
+  // the 30 Nov batch was staged claiming an attachment it would not have sent. The FU has no such claim.
+  reg[slug] = {
+    ...common,
+    emailDraft: draftRel,
+    ...(lead.phone ? { draft: waRel } : {}),
+    line: lineId,
+    attachments: [ESPALUZ_KIT.OUTLOOK_ES_ATTACHMENT],
+  };
   reg[fuSlug] = { ...common, emailDraft: fuRel };
   saveRegistry(reg);
 
@@ -1551,10 +1590,21 @@ async function stageEspaluzLead(lead, code) {
     lead.phone ? `<b>Tel:</b> ${lead.phone}<br>` : '',
     lead.rating ? `<b>Google:</b> ${lead.rating}★ (${lead.reviews || 0} reseñas)<br>` : '',
     `<b>Código de la semana:</b> ${code} · <b>enlace del socio:</b> utm_content=${slug}<br>`,
+    `<b>Frase de la semana:</b> ${lineStamp.replace(/</g, '&lt;')}<br>`,
     `<hr><b>Asunto:</b> ${subject}<br><br>`,
     `<pre style="white-space:pre-wrap;font-family:inherit">${body.replace(/</g, '&lt;')}</pre>`,
   ].join('');
-  const note = await hs('POST', '/crm/v3/objects/notes', { properties: { hs_note_body: noteBody, hs_timestamp: Date.now() } });
+  // Same rule as the AIGO deck: the attached PDF must exist IN the CRM too. Best-effort, logged.
+  let attachProps = {};
+  try {
+    const { uploadOutreachFile } = require('./hs-files.cjs');
+    const A = ESPALUZ_KIT.OUTLOOK_ES_ATTACHMENT;
+    const f = await uploadOutreachFile(path.join(ROOT, A.path), A.filename);
+    if (f?.id) attachProps = { hs_attachment_ids: String(f.id) };
+  } catch (e) {
+    console.warn(`      ⚠️ Outlook PDF not attached to the HubSpot note for ${lead.company}: ${String(e.message).slice(0, 100)}`);
+  }
+  const note = await hs('POST', '/crm/v3/objects/notes', { properties: { hs_note_body: noteBody, hs_timestamp: Date.now(), ...attachProps } });
   if (note?.id && deal?.id) {
     await hs('PUT', `/crm/v4/objects/notes/${note.id}/associations/default/deals/${deal.id}`, undefined).catch(() => {});
   }
@@ -1676,7 +1726,9 @@ if (require.main === module) (async () => {
     `[lead-machine] WEEK: ${legs.map((l) => `${l.lane} (${l.role}${Number.isFinite(l.quota) ? ` ≤${l.quota}` : ''})`).join(' → ')}`,
   );
   const espaluzCode = ESPALUZ ? ESPALUZ_KIT.weekCode() : null;
-  if (ESPALUZ) console.log(`[lead-machine] OFFER: EspaLuz family partners · week code ${espaluzCode} · no audit, no PDF`);
+  if (ESPALUZ) console.log(`[lead-machine] OFFER: EspaLuz family partners · week code ${espaluzCode} · no audit · Outlook PDF attached`);
+  const espaluzLine = ESPALUZ ? espaluzLineThisWeek() : null;
+  if (ESPALUZ) console.log(`[lead-machine] ESPALUZ LINE: ${espaluzLine.line} · ${espaluzLine.why}`);
   const known = await loadKnown();
   console.log(`[lead-machine] dedup set: ${known.names.size} companies, ${known.domains.size} domains already worked`);
   const staged = [];
@@ -1790,7 +1842,7 @@ if (require.main === module) (async () => {
         if (fp) known.names.add(fp);
         if (domain) known.domains.add(domain);
         if (ESPALUZ) {
-          const r = await stageEspaluzLead({ ...b, email, lane: leg.lane, query: target.q, seg: target.seg, city: target.city }, espaluzCode);
+          const r = await stageEspaluzLead({ ...b, email, lane: leg.lane, query: target.q, seg: target.seg, city: target.city }, espaluzCode, espaluzLine);
           staged.push({ ...b, email, lane: leg.lane, seg: target.seg, city: target.city, ...r });
           console.log(`   ✅ ${b.company.slice(0, 32)} · EspaLuz ${target.seg} · ${email}`);
           if (DRY && staged.length === 1) console.log(`\n----- first letter (dry run) -----\nSUBJECT: ${r.subject}\n\n${r.body}\n----------------------------------\n`);
@@ -2040,4 +2092,4 @@ async function publishOutreachArtifacts(count) {
  * the drift only surfaces when a prospect gets a letter nobody reviewed.
  * Guarded by require.main so exporting never triggers the run above.
  */
-module.exports = { buildDraft, buildFuDraft, buildWaDraft, buildFuWaDraft, pickBestEmail, mapsSearch, servicesPD, atlasAngle, ANGLE_ES, ANGLE_FALLBACK, noWebsiteSeen };
+module.exports = { buildDraft, buildFuDraft, buildWaDraft, buildFuWaDraft, pickBestEmail, mapsSearch, servicesPD, atlasAngle, ANGLE_ES, ANGLE_FALLBACK, noWebsiteSeen, espaluzLineThisWeek };
