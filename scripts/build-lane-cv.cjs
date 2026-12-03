@@ -41,6 +41,8 @@ if (TEXT_MODE) {
 }
 const { PDFDocument, rgb, PDFString } = require('pdf-lib');
 const fontkit = require('@pdf-lib/fontkit');
+// 3 Dec 2026: every string a CV draws passes cv-guard first: no provenance note, pipeline word, third person or placeholder.
+const { assertPrintable } = require(path.join(__dirname, 'lib', 'cv-guard.cjs'));
 
 const ROOT = path.join(__dirname, '..');
 const CV_DIR = path.join(ROOT, 'docs', 'applications', 'cv-by-lane');
@@ -238,7 +240,7 @@ async function buildLane(lane, job = null) {
   let page;
   let y;
   const drawText = (text, o) =>
-    page.drawText(glyphSafe(text), { x: o.x ?? MARGIN_X, y: o.y, size: o.size, font: o.font, color: o.color ?? INK });
+    page.drawText(glyphSafe(assertPrintable(text, 'CV')), { x: o.x ?? MARGIN_X, y: o.y, size: o.size, font: o.font, color: o.color ?? INK });
   const linkText = (label, uri, x, y0, size, f, color) => {
     drawText(label, { x, y: y0, size, font: f, color: color ?? LINK });
     const w = f.widthOfTextAtSize(label, size);
@@ -317,6 +319,7 @@ async function buildLane(lane, job = null) {
     y -= 14;
   };
   const para = (text, f = regular, size = 8.6, leading = 11.4, color = INK) => {
+    assertPrintable(text, 'CV paragraph'); // whole text first: a phrase can wrap across lines
     for (const line of wrap(f, text, size, CONTENT_W)) {
       ensure(leading + 2);
       drawText(line, { y, size, font: f, color });
@@ -441,6 +444,7 @@ async function buildLane(lane, job = null) {
   };
   /** Wrap mixed bold/regular text; consecutive same-font words are drawn as one string so ATS parsers read words, not letters. Returns where the last line ended. */
   const richPara = (segs, x0, maxW, size = 8.5, leading = 11) => {
+    assertPrintable(segs.map((sg) => sg.t).join(' '), 'CV paragraph'); // whole text first: a phrase can wrap across lines
     const words = segs.flatMap((sg) => glyphSafe(sg.t).split(/\s+/).filter(Boolean).map((w) => ({ w, f: sg.f })));
     const lines = [];
     let cur = [];
@@ -464,7 +468,7 @@ async function buildLane(lane, job = null) {
       }
       groups.forEach((g, i) => {
         if (i) x += space(size);
-        page.drawText(g.t, { x, y, size, font: g.f, color: INK });
+        page.drawText(assertPrintable(g.t, 'CV'), { x, y, size, font: g.f, color: INK });
         x += g.f.widthOfTextAtSize(g.t, size);
       });
       endX = x;
