@@ -16,6 +16,11 @@
  * I Act TODAY become `skipped` (never deleted); an undo file lists every id so
  * `--undo=<file>` puts them back to `new`.
  *
+ * 3 Dec 2026 (Elena: "marked Sent in HubSpot … i hope it will be automatically marked as Sent in my crm as well").
+ * A deal that left I Act TODAY FORWARD — ⏳ Sent, 💬 They replied, ✅ Won — is a job she applied to: its row becomes
+ * `done`, exactly like her own "Did it" (acted_at stamped). Only a deal that went anywhere else is `skipped`. The same
+ * rule repairs rows this sync skipped earlier (acted_at empty = a machine did it, never her own Skip).
+ *
  * Run on Oracle from ~/cto-aipa:
  *   node scripts/queue-hiring-keep-act-today.cjs            # dry run
  *   node scripts/queue-hiring-keep-act-today.cjs --apply
@@ -96,6 +101,23 @@ async function dealPacket(dealId) {
   return { url: url.replace(/&amp;/g, '&'), letter, kit };
 }
 
+// HubSpot stages that mean "she applied": the deal moved forward out of I Act TODAY.
+const FORWARD = new Set(['decisionmakerboughtin', 'contractsent', 'closedwon']);
+const REPAIR = new Set(['decisionmakerboughtin', 'closedwon']);
+
+/** id → current dealstage, for deals that are no longer in I Act TODAY (HubSpot read only). Missing deals are absent. */
+async function dealStages(ids) {
+  const out = new Map();
+  for (let i = 0; i < ids.length; i += 100) {
+    const r = await fetch(`${HS}/crm/v3/objects/deals/batch/read`, { method: 'POST', headers: H(),
+      body: JSON.stringify({ inputs: ids.slice(i, i + 100).map((id) => ({ id })), properties: ['dealstage'] }) });
+    if (!r.ok && r.status !== 207) throw new Error(`HubSpot batch read ${r.status}`);
+    const page = await r.json();
+    for (const d of page.results || []) out.set(String(d.id), d.properties.dealstage || '');
+  }
+  return out;
+}
+
 /** id → dealname of every hiring deal in I Act TODAY. */
 async function actTodayDeals() {
   if (!process.env.HUBSPOT_API_KEY) throw new Error('HUBSPOT_API_KEY missing');
@@ -137,8 +159,10 @@ async function setStatus(c, ids, from, to) {
   const c = await db.getPoolConnection();
   try {
     if (UNDO) {
-      const ids = JSON.parse(fs.readFileSync(UNDO, 'utf8')).skipped_ids;
+      const u = JSON.parse(fs.readFileSync(UNDO, 'utf8'));
+      const ids = u.skipped_ids || [];
       console.log(`undo: ${await setStatus(c, ids, 'skipped', 'new')} of ${ids.length} rows back to new`);
+      for (const [st, list] of Object.entries(u.done_from || {})) console.log(`undo: ${await setStatus(c, list, 'done', st)} of ${list.length} done rows back to ${st}`);
       return;
     }
     const keep = await actTodayDeals();
@@ -157,13 +181,26 @@ async function setStatus(c, ids, from, to) {
     const rows = (await c.execute(
       `SELECT RAWTOHEX(id) AS id, hubspot_deal_id FROM daily_queue WHERE lane = 'hiring' AND status = 'new'`,
       {}, { outFormat: 4002 })).rows || [];
-    const go = rows.filter(r => !(r.HUBSPOT_DEAL_ID && keep.has(String(r.HUBSPOT_DEAL_ID))));
+    let go = rows.filter(r => !(r.HUBSPOT_DEAL_ID && keep.has(String(r.HUBSPOT_DEAL_ID))));
+    // Applied in HubSpot → done. Candidates: rows still open, and rows a machine skipped (acted_at empty).
+    const cand = ((await c.execute(
+      `SELECT RAWTOHEX(id) AS id, hubspot_deal_id, status, title, company FROM daily_queue
+        WHERE lane = 'hiring' AND hubspot_deal_id IS NOT NULL
+          AND (status IN ('new', 'working') OR (status = 'skipped' AND acted_at IS NULL))`,
+      {}, { outFormat: 4002 })).rows || []).filter(r => !keep.has(String(r.HUBSPOT_DEAL_ID)));
+    const stageOf = await dealStages([...new Set(cand.map(r => String(r.HUBSPOT_DEAL_ID)))]);
+    // An already-skipped row is repaired only from ⏳ Sent / ✅ Won: "They replied" also holds auto-detected inbox mail
+    // (job-board digests, invites), which would show as applications she never sent (dry run 3 Dec: 36 such rows).
+    const applied = cand.filter(r => (r.STATUS === 'skipped' ? REPAIR : FORWARD).has(stageOf.get(String(r.HUBSPOT_DEAL_ID))));
+    const appliedIds = new Set(applied.map(r => r.ID));
+    go = go.filter(r => !appliedIds.has(r.ID));
+    applied.forEach(r => console.log(`  applied in HubSpot (${stageOf.get(String(r.HUBSPOT_DEAL_ID))}) · was ${r.STATUS}: ${String(r.TITLE || '').slice(0, 60)} @ ${r.COMPANY || ''}`));
     const linked = new Set(((await c.execute(
       `SELECT DISTINCT hubspot_deal_id FROM daily_queue WHERE lane = 'hiring' AND hubspot_deal_id IS NOT NULL`,
       {}, { outFormat: 4002 })).rows || []).map(r => String(r.HUBSPOT_DEAL_ID)));
     const missing = [...keep].filter(([id]) => !linked.has(id));
     console.log(`${new Date().toISOString()} I Act TODAY: ${keep.size} hiring deals (HubSpot read only) · ` +
-      `queue hiring/new: ${rows.length} · to skip: ${go.length} · to add: ${missing.length} · revived: ${revived}`);
+      `queue hiring/new: ${rows.length} · to skip: ${go.length} · to mark done (applied in HubSpot): ${applied.length} · to add: ${missing.length} · revived: ${revived}`);
     if (!APPLY) { console.log('dry run — nothing changed. Re-run with --apply.'); return; }
 
     const { upsertQueueItem } = require('../dist/daily-queue');
@@ -203,12 +240,23 @@ async function setStatus(c, ids, from, to) {
       }
     }
     console.log(`kit copied: ${copied}/${keep.size} live deals · ${notes} notes · full kit (link🔎🎯🛡️✅📋) on ${full}`);
-    if (!go.length) return;
+    if (!go.length && !applied.length) return;
     const dir = path.join(process.env.HOME || '.', '_session-backups');
     fs.mkdirSync(dir, { recursive: true });
     const undo = path.join(dir, `queue-hiring-cleanup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
-    fs.writeFileSync(undo, JSON.stringify({ at: new Date().toISOString(), skipped_ids: go.map(r => r.ID) }, null, 1));
+    const doneFrom = {}; applied.forEach(r => { (doneFrom[r.STATUS] = doneFrom[r.STATUS] || []).push(r.ID); });
+    fs.writeFileSync(undo, JSON.stringify({ at: new Date().toISOString(), skipped_ids: go.map(r => r.ID), done_from: doneFrom }, null, 1));
     console.log(`undo file → ${undo}`);
+    let done = 0;
+    for (const r of applied) {
+      const u = await c.execute(
+        `UPDATE daily_queue SET status = 'done', acted_at = COALESCE(acted_at, CURRENT_TIMESTAMP), updated_at = CURRENT_TIMESTAMP
+          WHERE id = HEXTORAW(:row_id) AND lane = 'hiring' AND status = :old_status`,
+        { row_id: r.ID, old_status: r.STATUS }, { autoCommit: false });
+      done += u.rowsAffected || 0;
+    }
+    await c.commit();
+    console.log(`done (applied in HubSpot): ${done}`);
     console.log(`skipped: ${await setStatus(c, go.map(r => r.ID), 'new', 'skipped')}`);
   } finally {
     await c.close();
