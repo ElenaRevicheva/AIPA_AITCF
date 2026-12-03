@@ -554,7 +554,9 @@ async function buildLane(lane, job = null) {
       para(body, regular, 8.5, 11);
       y -= 6;
     }
-    if (job.note) para(job.note, italic, 7.6, 10, MUTED);
+    // 3 Dec 2026 (Elena, on the Firstwork CV: "this information should not be shown in resume"). The figures note
+    // ("Figures are minimums from production logs…") is our own provenance record: it stays in cv-bank.json and the
+    // job JSON beside each PDF, and is never printed on a CV a recruiter reads.
   };
 
   addPage(true);
