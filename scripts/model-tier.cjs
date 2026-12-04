@@ -104,6 +104,59 @@ async function probeClaude() {
   } catch (e) { return { state: 'unknown', note: String(e.message).slice(0, 60) }; }
 }
 
+/**
+ * 4 Dec 2026 (Elena: "check OpenAI and Grok top-ups too and also Gemini — just make this check available, but the
+ * waterfall should function as it is encoded"). REPORT ONLY: one 1-token call per provider per hour, the same keys and
+ * default models as the shared chain (src/llm-resilience.ts). It changes NO order and NO .env: free tiers stay first
+ * because she tops up rarely. It only remembers each provider's last answer (provider-credit.json) and writes
+ * "TOP-UP SEEN" when one goes from no-credit to live. Cost: a fraction of a cent per hour on a provider WITH credit,
+ * nothing on one without it; Gemini's call comes out of its free quota.
+ */
+const PROVIDERS = {
+  openai: (v) => ({ url: 'https://api.openai.com/v1/chat/completions', key: v('OPENAI_API_KEY'),
+    headers: (k) => ({ authorization: `Bearer ${k}` }),
+    body: { model: v('OPENAI_FALLBACK_MODEL') || 'gpt-4o-mini', max_tokens: 1, messages: [{ role: 'user', content: 'ok' }] } }),
+  grok: (v) => ({ url: 'https://api.x.ai/v1/chat/completions', key: v('XAI_API_KEY'),
+    headers: (k) => ({ authorization: `Bearer ${k}` }),
+    body: { model: v('XAI_MODEL') || 'grok-4.20-0309-non-reasoning', max_tokens: 1, messages: [{ role: 'user', content: 'ok' }] } }),
+  gemini: (v) => ({ key: v('GEMINI_API_KEY'), headers: () => ({}),
+    url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(v('GEMINI_MODEL') || 'gemini-2.5-flash')}:generateContent`,
+    body: { contents: [{ parts: [{ text: 'ok' }] }], generationConfig: { maxOutputTokens: 1 } } }),
+};
+async function probeOthers() {
+  const env = fs.readFileSync(ENV, 'utf8');
+  const v = (k) => ((env.match(new RegExp(`^${k}=(.*)$`, 'm')) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
+  const out = {};
+  for (const [name, make] of Object.entries(PROVIDERS)) {
+    const p = make(v);
+    if (!p.key) { out[name] = { state: 'unknown', note: 'no key in .env' }; continue; }
+    try {
+      const url = name === 'gemini' ? `${p.url}?key=${encodeURIComponent(p.key)}` : p.url;
+      const r = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(20000),
+        headers: { 'content-type': 'application/json', ...p.headers(p.key) }, body: JSON.stringify(p.body) });
+      if (r.ok) { out[name] = { state: 'live', note: `HTTP ${r.status}` }; continue; }
+      const msg = JSON.stringify(await r.json().catch(() => ({}))).toLowerCase();
+      const empty = /insufficient_quota|exceeded your current quota|billing|credit|spending limit|payment|balance/.test(msg);
+      const freeUsed = name === 'gemini' && r.status === 429;   // free daily quota used up: not a money question
+      out[name] = { state: empty ? 'no-credit' : freeUsed ? 'free-quota-used' : 'unknown', note: `HTTP ${r.status}` };
+    } catch (e) { out[name] = { state: 'unknown', note: String(e.message).slice(0, 60) }; }
+  }
+  return out;
+}
+const CREDIT = path.join(HOME, '.openclaw', 'private', 'provider-credit.json');
+function reportOthers(now) {
+  let prev = {}; try { prev = JSON.parse(fs.readFileSync(CREDIT, 'utf8')); } catch { /* first run */ }
+  const ts = new Date().toISOString();
+  console.log(`${ts} live check (report only, order unchanged): ${Object.entries(now).map(([n, s]) => `${n} ${s.state} (${s.note})`).join(' · ')}`);
+  const next = { ...prev };
+  for (const [n, s] of Object.entries(now)) {
+    if (s.state === 'unknown') continue;   // a network hiccup never overwrites what we last knew
+    if (s.state === 'live' && prev[n] && prev[n].state === 'no-credit') console.log(`${ts} TOP-UP SEEN: ${n} answered again (was no-credit since ${prev[n].since})`);
+    next[n] = { state: s.state, since: prev[n] && prev[n].state === s.state ? prev[n].since : ts, checked: ts };
+  }
+  if (!DRY) fs.writeFileSync(CREDIT, JSON.stringify(next, null, 2));
+}
+
 function apply(tier) {
   const t = TIERS[tier];
   if (!t) throw new Error(`unknown tier ${tier}`);
@@ -158,6 +211,7 @@ function current() {
     if (p.state === 'live' && want === 'free') d = { tier: 'claude', why: `Claude answered a live 1-token check (${p.note}) - credit is there even though no billing email said so` };
     if (p.state === 'no-credit' && want !== 'free') d = { tier: 'free', why: `Claude refused a live 1-token check (${p.note}): credit balance too low` };
     console.log(`${new Date().toISOString()} live Claude check: ${p.state} (${p.note})`);
+    try { reportOthers(await probeOthers()); } catch (e) { console.log(`report-only check failed: ${String(e.message).slice(0, 80)}`); }
     // 25 Oct (Elena: "no daily garbage about my credits"): daily check, but it acts and messages ONLY on a change.
     if (!d || d.tier === now) return console.log(`${new Date().toISOString()} tier stays ${now}${d ? ` (${d.why})` : ' (no billing email in 45 days)'}`);
     tier = d.tier; why = d.why;
