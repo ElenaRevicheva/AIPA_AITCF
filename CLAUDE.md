@@ -287,6 +287,11 @@ the corpus is the asset, and one padded entry devalues all of it.
 
 ### Destination B — the blog (only the strongest)
 
+**Elena, 4 Dec 2026:** only true, truly significant achievements, proven from production logs — never hallucinated,
+simulated or low-value. Written for HER first, then business owners, founders, clients and vibe coders: jargon only when
+explained in plain words. Never name a company she applied to or a client; never publish what would cost her a job or a
+client. A number gate is not a quality gate: the daily auto-post checks numbers only.
+
 Her blog is the visible half of her AEO/GEO/Tech-SEO machine, so a weak post
 costs more than no post. Mark the incident `blog: yes` only when it would stand
 on its own in front of a stranger.
