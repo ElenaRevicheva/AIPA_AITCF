@@ -966,6 +966,88 @@ async function deriveAngleFromEvidence(
   }
 }
 
+/**
+ * ACHIEVEMENT FIRST, KEYWORD SECOND (Elena, 4 Dec 2026).
+ *
+ * The angle used to start from a search phrase and look for facts to fit it, so a true
+ * set of numbers could carry a story that was not an achievement — the 3 Dec post was a
+ * job-search topic. Now the story is picked first, deterministically, from the day's real
+ * work: a wiki incident (a verified session) beats a commit that says something was fixed,
+ * shipped or restored. Job-search and housekeeping lines are never a story. Only then is the
+ * keyword chosen, by word overlap with the rotation keywords and the real Search Console
+ * queries; the model is asked for a phrase only when nothing overlaps. No achievement today →
+ * null, and the caller keeps the previous evidence-angle path.
+ */
+const ACHIEVEMENT_HOUSEKEEPING = /^(chore|ci|docs|style|test|merge)\b|regenerate|refresh journal|daily mirror|agent-memory:|\bclaim(ed)?\b|^CLAUDE\.md|^Contract\b|cursor rule/i;
+const ACHIEVEMENT_PRIVATE = /\b(hubspot|deals?|cv|resume|cover letter|apply|applications?|interview|employers?|recruit\w*|vjh|job\w*|hiring|prospects?|clients?)\b/i;
+const ACHIEVEMENT_RESULT = /\b(fix(ed|es)?|repair(ed)?|restored|recovered|shipped|deployed|live|verified|landed|launched|works|working|resolved|cut|reduced)\b/i;
+
+export function pickAchievementCandidates(evidence: EvidenceBundle): Array<{ text: string; kind: "wiki" | "commit" }> {
+  const out: Array<{ text: string; kind: "wiki" | "commit" }> = [];
+  for (const f of evidence.facts) {
+    if (!f.key.startsWith("wiki.")) continue;
+    const text = `${f.label.replace(/^Wiki incident:\s*/, "")} — ${f.value}`;
+    if (!ACHIEVEMENT_PRIVATE.test(text)) out.push({ text, kind: "wiki" });
+  }
+  for (const f of evidence.facts) {
+    if (!/^git\.(cto-aipa|aideazz)\.\d+$/.test(f.key)) continue;
+    // After a ";" outside brackets a commit usually lists what is still open — not an achievement.
+    const subject = (f.value.replace(/^\S+ \([^)]*\)\s*/, "").replace(/^NOW:\s*/, "").split(/;\s(?![^(]*\))/)[0] ?? "").trim();
+    if (ACHIEVEMENT_HOUSEKEEPING.test(subject) || ACHIEVEMENT_PRIVATE.test(subject)) continue;
+    if (!ACHIEVEMENT_RESULT.test(subject)) continue;
+    out.push({ text: subject, kind: "commit" });
+  }
+  return out.filter((c) => !findNearDuplicate(c.text, titleToSlug(c.text)));
+}
+
+export function bestKeywordFor(text: string, pool: string[]): string | null {
+  const want = dupTokens(text);
+  let best: string | null = null;
+  let bestShared = 0;
+  for (const kw of pool) {
+    let shared = 0;
+    for (const t of dupTokens(kw)) if (want.has(t)) shared++;
+    if (shared > bestShared) { bestShared = shared; best = kw; }
+  }
+  return bestShared >= 2 ? best : null;
+}
+
+async function pickAchievementFirst(
+  anthropic: Anthropic,
+  evidence: EvidenceBundle,
+  gscQueries: string[],
+): Promise<{ keyword: string; brief: string; story: string } | null> {
+  const candidates = pickAchievementCandidates(evidence);
+  const story = candidates[0];
+  if (!story) {
+    console.log("[daily-blog] Achievement first: no achievement in today's evidence — previous angle path");
+    return null;
+  }
+  const pool = [...DAILY_BLOG_TOPIC_BRIEFS.map((t) => t.keyword), ...gscQueries];
+  let keyword = bestKeywordFor(story.text, pool);
+  let from = keyword ? (gscQueries.includes(keyword) ? "Search Console" : "keyword list") : "";
+  if (!keyword) {
+    try {
+      const raw = await claudeWithGroqFallback(
+        anthropic,
+        "claude-haiku-4-5-20251001",
+        60,
+        null,
+        "This work was done and verified in production today:\n" + story.text +
+          "\n\nReply with ONE short search phrase (3-7 words) that a CTO, founder or engineer would type into Google to find an article about this. Reply with the phrase only.",
+        "daily-blog/achievement-keyword",
+      );
+      keyword = (raw.split("\n")[0] ?? "").replace(/^["'\s]+|["'\s.]+$/g, "").slice(0, 80) || null;
+      from = "phrase for this achievement";
+    } catch (e) {
+      console.warn("[daily-blog] Achievement keyword phrase failed:", e);
+    }
+  }
+  if (!keyword) keyword = (story.text.split(/[(;—]/)[0] ?? story.text).trim().slice(0, 80);
+  console.log(`[daily-blog] Achievement first (${story.kind}): ${story.text.slice(0, 140)} → keyword "${keyword}" (${from || "achievement words"})`);
+  return { keyword, brief: story.text, story: story.text };
+}
+
 /** Returns set of topic indices already present in the cache (by keyword match on slug). */
 function getPublishedTopicIndices(): Set<number> {
   const excluded = new Set<number>();
@@ -1391,6 +1473,7 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
   const grounded = (process.env.DAILY_BLOG_GROUNDED ?? "true") === "true";
   let evidence: EvidenceBundle | null = null;
   let buyer: ReturnType<typeof pickBuyerQuestion> = null;
+  let achievement: { keyword: string; brief: string; story: string } | null = null;
   let baseUserPrompt: string;
 
   if (grounded) {
@@ -1412,7 +1495,9 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
     // fallback, with every digit stripped so the model cannot copy it.
     // 28 Oct 2026: a buyer question, while the list lasts, beats an angle about this system.
     buyer = pickBuyerQuestion();
-    let derived = buyer ? null : await deriveAngleFromEvidence(deps.anthropic, evidence, recentTitles);
+    // 4 Dec 2026 (Elena): achievement first, keyword second — the story is a real piece of today's work.
+    achievement = buyer ? null : await pickAchievementFirst(deps.anthropic, evidence, gscQueries);
+    let derived = buyer || achievement ? null : await deriveAngleFromEvidence(deps.anthropic, evidence, recentTitles);
     // 15 Oct 2026: the model only sees the last 30 titles, so it proposed "GA4 sync zero rows" — published 6 Sep —
     // and every retry rewrote that same article. Check the angle against the WHOLE corpus and re-derive once.
     const angleDup = derived ? findNearDuplicate(derived.keyword, titleToSlug(derived.keyword)) : null;
@@ -1426,6 +1511,10 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
       brief = buyer.brief;
       index = -1;
       console.log(`[daily-blog] Buyer question (${buyer.lane}): ${buyer.keyword}`);
+    } else if (achievement) {
+      keyword = achievement.keyword;
+      brief = achievement.brief;
+      index = -1;
     } else if (derived) {
       keyword = derived.keyword;
       brief = derived.brief;
@@ -1435,7 +1524,9 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
     }
 
     baseUserPrompt = `Target SEO keyword (natural use, not stuffing): "${stripUnverifiedNumbers(keyword)}"
-
+${achievement ? `
+THE STORY (required): this article tells ONE real piece of work from the evidence — "${stripUnverifiedNumbers(achievement.story)}". Open with what was done, the goal it served and the production proof from the evidence. The keyword shapes the title, headings and summary; it never changes the story.
+` : ""}
 Angle to explore (theme only — any figure in this sentence is NOT a fact unless it also appears in the evidence): ${stripUnverifiedNumbers(brief)}
 
 ${renderEvidenceForPrompt(evidence)}
