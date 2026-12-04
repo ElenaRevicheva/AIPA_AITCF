@@ -40,6 +40,20 @@ currently running. Write it as a handover note to a colleague who starts blind.
    without one has lost the work even if the code is committed.
 9. **Keep it to one screen per part.** It is a queue, not a history. Delete finished
    lines; git log keeps the record.
+10. **Every lesson cites its source; a correction keeps the old one.**
+    - **Earned 15 Oct 2026:** the VJH judge learned a CTO staging note as Elena's own reason and repeated a fake lesson 8 times.
+    - **Where it applies:** a session that leaves lessons (NOW.md handoff, wiki incident, academy receipt).
+    - **Count:** keep **at most three**, picked by "what would the next agent get wrong without this?".
+    - **Source line:** each lesson ends with `source: cursor <transcript id>#<line number>`
+      (transcripts live in `~/.cursor/projects/*/agent-transcripts/`). When the lesson rests on a file, commit or log line, name that instead.
+    - **Verified or reported:** say which.
+    - **Corrections:** a fact that changed is written `corrects: <old claim> — was X, now Y, because <source>`. Never silently replace it.
+    - **A lesson without a source never goes to another agent.**
+11. **Read the shared agent memory before building.**
+    - **Where it is:** Claude Code's lessons (about 200 one-fact files, most with "Why / How to apply") are mirrored to the
+      private repo `aideazz-private-docs`, folder `agent-memory/`, index `MEMORY.md`. On the laptop: `D:\aideazz\aideazz-private-docs\agent-memory`.
+    - **What to do:** read the index before new work. If a file covers the task, reuse what it names instead of rebuilding.
+    - **Do not edit the mirror:** Claude Code overwrites it. Put new lessons in your NOW.md handoff, with their source line.
 
 ## Why rule 3 is in capitals
 

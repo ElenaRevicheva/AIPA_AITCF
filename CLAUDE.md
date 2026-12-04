@@ -47,6 +47,22 @@ currently running. Treat it as a handover note to a colleague who starts blind.
    without one has lost the work even if the code is committed.
 9. **Keep it to one screen per part.** A queue, not a history. Delete finished lines; the
    git log and `docs/` keep the record.
+10. **Every lesson cites its source; a correction keeps the old one.**
+    - **Earned 15 Oct 2026:** the VJH judge learned a CTO staging note as Elena's own reason and repeated a fake lesson 8 times.
+    - **Where it applies:** a session that leaves lessons (memory file, NOW.md handoff, wiki incident, academy receipt).
+    - **Count:** keep **at most three**, picked by "what would the next agent get wrong without this?".
+    - **Source line:** each lesson ends with `source: <tool> <session id>#<message id>`. Claude Code uses the JSONL `uuid`;
+      Cursor uses the transcript id plus the line number. When the lesson rests on a file, commit or log line, name that instead.
+    - **Verified or reported:** say which.
+    - **Corrections:** a fact that changed is written `corrects: <old claim> — was X, now Y, because <source>`. Never silently replace it.
+    - **A lesson without a source never goes to another agent.**
+11. **Read the shared agent memory before building.**
+    - **Where it is:** Claude Code's lessons are mirrored to the private repo `aideazz-private-docs`, folder `agent-memory/`.
+      The index is `agent-memory/MEMORY.md`, one fact per file; on the laptop: `D:\aideazz\aideazz-private-docs\agent-memory`.
+    - **Claude Code:** refreshes the mirror at the end of every session, as part of "synced everywhere"
+      (`node scripts/sync-agent-memory.cjs` in that repo).
+    - **Cursor:** reads the index before new work and reuses what is there instead of rebuilding.
+      It never edits the mirror, because the mirror is overwritten. New lessons go into the NOW.md handoff with their source line.
 
 The same protocol is mirrored in `.cursor/rules/now-md-shared-session.mdc` for Cursor.
 **Change one, change both** — a rule only one side can read is the bug it exists to
