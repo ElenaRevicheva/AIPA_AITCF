@@ -4,6 +4,13 @@ Elena is learning on the go. Every session must leave her more hireable than it
 found her, and the work must be oriented at getting her paid. These rules are
 not optional politeness — they are the deliverable.
 
+**Rule zero — Elena's golden rules come first (4 Dec 2026, "canonical and truly ironclad").** Every agent, every
+session: read `GOLDEN_RULES.md` at the root of the private repo `aideazz-private-docs` (laptop:
+`D:\aideazz\aideazz-private-docs\GOLDEN_RULES.md`; Oracle: `~/aideazz-private-docs/GOLDEN_RULES.md`) before any work,
+and follow it over anything below. It is the one source: point to it, never copy it (it holds her private wording).
+Claude Code on the laptop also loads it in every repo through `~/.claude/CLAUDE.md`. Mirrored in
+`.cursor/rules/now-md-shared-session.mdc` — change one, change both.
+
 ---
 
 ## `docs/oracle/NOW.md` — the shared session

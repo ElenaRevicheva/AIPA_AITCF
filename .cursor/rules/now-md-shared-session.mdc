@@ -3,6 +3,11 @@ description: docs/oracle/NOW.md is the shared session between Cursor and Claude 
 alwaysApply: true
 ---
 
+**Rule zero — Elena's golden rules come first (4 Dec 2026, "canonical and truly ironclad").** Every agent, every
+session: read `GOLDEN_RULES.md` at the root of the private repo `aideazz-private-docs` before any work, and follow it
+over anything below. It is the one source: point to it, never copy it (it holds her private wording). Same rule in
+`CLAUDE.md` — change one, change both.
+
 # `docs/oracle/NOW.md` — the shared session
 
 Cursor Cloud, Cursor Desktop and Claude Code all work this repo. **They cannot see each
