@@ -291,6 +291,9 @@ the corpus is the asset, and one padded entry devalues all of it.
 simulated or low-value. Written for HER first, then business owners, founders, clients and vibe coders: jargon only when
 explained in plain words. Never name a company she applied to or a client; never publish what would cost her a job or a
 client. A number gate is not a quality gate: the daily auto-post checks numbers only.
+Same day: the FIRST reader is Elena herself — an AI-augmented engineer, not a dev. She opens her wiki and blog to
+remember and be proud of what she achieved. Every post says in plain words what was achieved, the goal it served and
+the production proof; a post she cannot understand is trash. Never edit already-published posts; this applies forward.
 
 Her blog is the visible half of her AEO/GEO/Tech-SEO machine, so a weak post
 costs more than no post. Mark the incident `blog: yes` only when it would stand
