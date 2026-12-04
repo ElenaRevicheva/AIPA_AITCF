@@ -91,8 +91,19 @@ function scrubPublic(s: string): string {
     .replace(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi, '[email]')
     .replace(/Bearer\s+\S+/gi, '[token]')
     .replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, '[ip]')
-    .replace(/\b\d{9,}\b/g, '[id]');
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[id]')
+    .replace(/"?(correlationId|requestId|traceId|groupName|portalId|dealId|contactId)"?\s*[:=]\s*"?[^",}\s]+"?/gi, '$1: [id]')
+    // 4 Dec 2026: an 8-digit HubSpot portal/app id reached a public post through a 429 log line; 9+ was too loose.
+    .replace(/\b\d{6,}\b/g, '[id]');
 }
+
+/**
+ * Lines and logs that must never reach a public article: the job search (HubSpot deals, CVs,
+ * applications, interviews) and clients/prospects. Elena's rule: never publish what would cost
+ * her a job or a client. 4 Dec 2026: a HubSpot 429 line and job-pipeline counts were published.
+ */
+const PRIVATE_LOG_FILE = /^(hs-|hubspot|vjh|job|serpapi|apply|cv|outreach|atlas|prospect|deal|interview|recruit|hiring|stage-|followup|cita|mail|inbox|imap)/i;
+const PRIVATE_LINE = /\b(hubspot|crm|deals?|dealstage|dealname|cv|resume|cover letter|apply|applications?|interview\w*|employers?|recruit\w*|hiring|prospects?|clients?|vjh|serpapi-jobs|job search|job hunt\w*|job posts?|job boards?|inbox|imap)\b|\/crm\//i;
 
 function firstExistingDir(candidates: Array<string | undefined>): string | null {
   for (const d of candidates) {
@@ -176,10 +187,11 @@ async function collectGit(facts: EvidenceFact[]): Promise<void> {
     );
     if (!log) continue;
     const lines = log.split('\n').filter(Boolean);
+    const publicLines = lines.filter((l) => !PRIVATE_LINE.test(l));
     facts.push(
       fact(`git.${repo}.count`, `Commits in ${repo}, last 48h`, `${lines.length}`, `git log --since="48 hours ago" in ${repo}`),
     );
-    lines.slice(0, 6).forEach((l, i) => {
+    publicLines.slice(0, 6).forEach((l, i) => {
       const [hash, date, ...rest] = l.split('|');
       facts.push(
         fact(
@@ -200,7 +212,7 @@ async function collectLogs(facts: EvidenceFact[], failures: string[]): Promise<v
     failures.push('no ~/logs directory');
     return;
   }
-  for (const f of fs.readdirSync(logDir).filter((n) => n.endsWith('.log'))) {
+  for (const f of fs.readdirSync(logDir).filter((n) => n.endsWith('.log') && !PRIVATE_LOG_FILE.test(n))) {
     const full = path.join(logDir, f);
     try {
       const st = fs.statSync(full);
@@ -210,6 +222,7 @@ async function collectLogs(facts: EvidenceFact[], failures: string[]): Promise<v
       const interesting = tail
         .split('\n')
         .filter((l) => /\b(PASS|FAIL|ok|error|staged|sent|skipped|0 rows|rows|published|verdict|healthy)\b/i.test(l))
+        .filter((l) => !PRIVATE_LINE.test(l))
         .slice(-3)
         .map(scrubPublic);
       if (!interesting.length) continue;
@@ -356,7 +369,7 @@ async function collectNowMd(facts: EvidenceFact[]): Promise<void> {
   const lines = raw
     .split('\n')
     .map((l) => l.replace(/^#+\s*/, '').trim())
-    .filter((l) => l.length > 24 && !l.startsWith('<!--') && !l.startsWith('---'))
+    .filter((l) => l.length > 24 && !l.startsWith('<!--') && !l.startsWith('---') && !PRIVATE_LINE.test(l))
     .slice(0, 8);
   if (!lines.length) return;
   facts.push(
@@ -416,7 +429,10 @@ export async function collectProductionEvidence(): Promise<EvidenceBundle> {
     ['pm2', () => collectPm2(facts, stack)],
     ['git', () => collectGit(facts)],
     ['logs', () => collectLogs(facts, failures)],
-    ['hubspot', () => collectHubSpot(facts, failures)],
+    // 4 Dec 2026: HubSpot holds the job search; its counts went public. Off unless explicitly turned on.
+    ...(process.env.BLOG_EVIDENCE_HUBSPOT === '1'
+      ? ([['hubspot', () => collectHubSpot(facts, failures)]] as Array<[string, () => Promise<void>]>)
+      : []),
     ['wiki', () => collectWikiIncidents(facts, failures)],
     ['now', () => collectNowMd(facts)],
     ['audit', () => collectAuditCatalog(facts)],
@@ -432,7 +448,8 @@ export async function collectProductionEvidence(): Promise<EvidenceBundle> {
 
   return {
     collectedAt: new Date().toISOString(),
-    facts,
+    // Last safety pass: nothing about the job search, clients or mailboxes reaches a public article.
+    facts: facts.filter((f) => !PRIVATE_LINE.test(`${f.label} ${f.value}`)),
     stack: [...new Set(stack.map((s) => s.toLowerCase()))],
     failures,
   };
@@ -610,10 +627,51 @@ function pickDistinctiveFact(bundle: EvidenceBundle): EvidenceFact | null {
  */
 export function composeEvidenceFallbackArticle(
   bundle: EvidenceBundle,
-  opts?: { keyword?: string },
+  opts?: { keyword?: string; story?: string | undefined },
 ): { title: string; markdown: string } {
   const distinctive = pickDistinctiveFact(bundle);
   const date = bundle.collectedAt.slice(0, 10);
+  // 4 Dec 2026 — EVIDENCE SUFFICIENCY. A one-line commit is a true headline with no detail; a model given only that
+  // invented the mechanism ("three structural code changes" that never happened). So a commit-only achievement is
+  // published as this deterministic note, led by the achievement, and no sentence is model-written.
+  if (opts?.story) {
+    const story = scrubPublic(opts.story).trim();
+    const src = bundle.facts.find((f) => f.key.startsWith('git.') && f.value.includes(opts.story!.slice(0, 40)));
+    const proof = src ? `${src.label}: \`${src.value.split(' ')[0]}\` (${src.source})` : 'the git log of the repository that shipped it';
+    const related = bundle.facts
+      .filter((f) => f !== src && !f.key.endsWith('.count'))
+      .slice(0, 12)
+      .map((f) => `- **${f.label}:** ${f.value} _(measured by ${f.source})_`);
+    const keywordLine = opts.keyword ? `\n\nSearch angle: ${stripUnverifiedNumbers(opts.keyword)}.` : '';
+    const markdown = `## What was achieved
+
+**Today:** ${story}.
+
+**Production proof:** ${proof}.
+
+## How this note was written
+
+This note is assembled directly from production logs. No sentence in it was written by a model, so it claims only what was recorded: what was done and the proof. How it was done is told in the AI Ops Wiki when the session earns a chapter.${keywordLine}
+
+## What else the running system reported today
+
+${related.join('\n') || '- Nothing else was measured this run.'}
+
+## Frequently Asked Questions
+
+**Q: What was achieved?**
+A: ${story}.
+
+**Q: How do I know it really happened?**
+A: ${proof}. Every other line above names the command or file that measured it.
+
+**Q: Why so short?**
+A: The source for today's work is a one-line commit. A longer story would need details that were not recorded, and this blog does not invent them.
+
+— Elena Revicheva · [AIdeazz](https://aideazz.xyz) · [Portfolio](https://aideazz.xyz/portfolio)
+`;
+    return { title: `${story.replace(/\s*\(.*$/, '').slice(0, 90)} — ${date}`, markdown };
+  }
   // 15 Oct 2026: the title was "Commit: <repo> — <date>", identical every day for a repo, so the duplicate gate
   // refused the safety net itself ("near-duplicate of commit-aideazz-2026-10-04"). Name what actually changed.
   const subject = distinctive && distinctive.key.startsWith('git.')

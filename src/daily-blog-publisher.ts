@@ -1016,7 +1016,7 @@ async function pickAchievementFirst(
   anthropic: Anthropic,
   evidence: EvidenceBundle,
   gscQueries: string[],
-): Promise<{ keyword: string; brief: string; story: string } | null> {
+): Promise<{ keyword: string; brief: string; story: string; kind: "wiki" | "commit" } | null> {
   const candidates = pickAchievementCandidates(evidence);
   const story = candidates[0];
   if (!story) {
@@ -1045,7 +1045,7 @@ async function pickAchievementFirst(
   }
   if (!keyword) keyword = (story.text.split(/[(;—]/)[0] ?? story.text).trim().slice(0, 80);
   console.log(`[daily-blog] Achievement first (${story.kind}): ${story.text.slice(0, 140)} → keyword "${keyword}" (${from || "achievement words"})`);
-  return { keyword, brief: story.text, story: story.text };
+  return { keyword, brief: story.text, story: story.text, kind: story.kind };
 }
 
 /** Returns set of topic indices already present in the cache (by keyword match on slug). */
@@ -1473,7 +1473,7 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
   const grounded = (process.env.DAILY_BLOG_GROUNDED ?? "true") === "true";
   let evidence: EvidenceBundle | null = null;
   let buyer: ReturnType<typeof pickBuyerQuestion> = null;
-  let achievement: { keyword: string; brief: string; story: string } | null = null;
+  let achievement: { keyword: string; brief: string; story: string; kind: "wiki" | "commit" } | null = null;
   let baseUserPrompt: string;
 
   if (grounded) {
@@ -1580,7 +1580,7 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
   let parsed: ReturnType<typeof parseArticle> | null = null;
   const adoptEvidenceFallback = (why: string): boolean => {
     if (!evidence) return false;
-    const fb = composeEvidenceFallbackArticle(evidence, { keyword });
+    const fb = composeEvidenceFallbackArticle(evidence, { keyword, story: achievement?.kind === "commit" ? achievement.story : undefined });
     const fv = validateArticle(fb.markdown);
     const fg = verifyArticleAgainstEvidence(fb.markdown, evidence);
     const fd = duplicateReason(fb.title);
@@ -1598,7 +1598,12 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
   let lastValidationError = "";
   const articleSystem = grounded ? ARTICLE_SYSTEM + GROUNDED_SYSTEM_ADDENDUM : ARTICLE_SYSTEM;
 
-  for (let attempt = 1; attempt <= MAX_GENERATION_ATTEMPTS; attempt++) {
+  // 4 Dec 2026 — evidence sufficiency: a commit-only achievement is told by the deterministic note, not a model.
+  // A wiki incident (verified symptom / cause / fix) is enough detail for the written article.
+  const commitOnlyNote =
+    achievement?.kind === "commit" && adoptEvidenceFallback("commit-only achievement — written story needs a wiki incident");
+
+  for (let attempt = 1; !commitOnlyNote && attempt <= MAX_GENERATION_ATTEMPTS; attempt++) {
     const forbiddenNote = !lastValidationError
       ? ""
       : lastValidationError.startsWith("near-duplicate")
