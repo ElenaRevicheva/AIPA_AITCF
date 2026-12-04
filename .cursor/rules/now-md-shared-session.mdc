@@ -54,6 +54,9 @@ currently running. Write it as a handover note to a colleague who starts blind.
       private repo `aideazz-private-docs`, folder `agent-memory/`, index `MEMORY.md`. On the laptop: `D:\aideazz\aideazz-private-docs\agent-memory`.
     - **What to do:** read the index before new work. If a file covers the task, reuse what it names instead of rebuilding.
     - **Do not edit the mirror:** Claude Code overwrites it. Put new lessons in your NOW.md handoff, with their source line.
+    - **Ask first, on the laptop (free, local):** before building anything new, run in a terminal
+      `node D:/aideazz/tools/weft/scripts/aideazz-ask.mjs "<what you are about to build>"`. It finds past lessons by meaning
+      and md docs in every repo by keyword. Reuse what it finds; build only the uncovered part. (Cursor Cloud cannot run it: read the index instead.)
 
 ## Why rule 3 is in capitals
 

@@ -63,6 +63,10 @@ currently running. Treat it as a handover note to a colleague who starts blind.
       (`node scripts/sync-agent-memory.cjs` in that repo).
     - **Cursor:** reads the index before new work and reuses what is there instead of rebuilding.
       It never edits the mirror, because the mirror is overwritten. New lessons go into the NOW.md handoff with their source line.
+    - **Ask first, on the laptop (free, local):** before building anything new, run
+      `node D:/aideazz/tools/weft/scripts/aideazz-ask.mjs "<what you are about to build>"`. It finds past lessons by meaning
+      (each with the chat messages it cites) and md docs in every repo by keyword. Reuse what it finds; build only the uncovered part.
+      Measured 4 Dec 2026: 5 of 6 past decisions found with it, 0 of 6 by keyword search alone. Setup: private repo `tools/ask-first/`.
 
 The same protocol is mirrored in `.cursor/rules/now-md-shared-session.mdc` for Cursor.
 **Change one, change both** — a rule only one side can read is the bug it exists to
