@@ -36,7 +36,7 @@ if (!baseVideoUrl || !prompt) {
       const r = await fetch(`${base}/video/quote`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, prompt, video_url: baseVideoUrl, duration, resolution }),
+        body: JSON.stringify({ model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution }), // spec enum; Venice reads the length from the clip
       });
       console.log(`QUOTE ${model} ${resolution}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
     }
