@@ -5977,8 +5977,10 @@ async function keepBaseSound(editedFile: string, baseFile: string | null): Promi
 
 /**
  * The base clip's length in seconds, measured with ffprobe (local shot file first, else the URL).
- * A guard only: Venice's video editors take duration "Auto" (its spec enum) and read the length from
- * the clip themselves, max 300 s. null = the clip cannot be read.
+ * Venice's video editors want it as TEXT holding the seconds, e.g. "10.03" (max 300). Proven free on
+ * 6 Dec 2026 with a deliberately broken order: "Auto" → 400 "duration must be a positive number";
+ * 10.03 as a number → 400 "Expected string"; "10.03" → duration accepted, by wan-2-7 and kling-v4.
+ * null = the clip cannot be read.
  */
 async function clipSeconds(videoUrl: string): Promise<number | null> {
   try {
@@ -5989,35 +5991,13 @@ async function clipSeconds(videoUrl: string): Promise<number | null> {
   } catch { return null; }
 }
 
-/**
- * Venice reads the clip's length from the file itself. Our shots keep the mp4 index (moov) at the END,
- * after 9+ MB of picture, so Venice found no length and answered 400 "duration must be a positive number"
- * (Elena's /dcut 100, 6 Dec 2026). Give it a faststart copy: same streams (copied, not re-encoded), index
- * first. Written once as a NEW file `<stem>.faststart.mp4` next to the shot; the original is never touched.
- */
-async function faststartUrl(videoUrl: string): Promise<string> {
-  const local = localShotFile(videoUrl);
-  if (!local || /\.faststart\.mp4$/.test(local)) return videoUrl;
-  const out = local.replace(/\.mp4$/, '.faststart.mp4');
-  try {
-    if (!fs.existsSync(out)) {
-      await execFileText('ffmpeg', ['-n', '-v', 'error', '-i', local, '-map', '0', '-c', 'copy', '-movflags', '+faststart', out], 120_000);
-      console.log(`🎞️ Director's Cut: faststart copy → ${path.basename(out)}`);
-    }
-    return videoUrl.replace(/[^/]+\.mp4$/, path.basename(out));
-  } catch (e: any) {
-    console.warn("Director's Cut: faststart copy failed, sending the original:", e?.message);
-    return videoUrl;
-  }
-}
-
 /** Venice's own price for one editor on this clip (free; no money moves). null = no answer. */
 async function veniceDcutQuote(editor: { model: string; resolution: string }, baseVideoUrl: string, prompt: string, seconds?: number | null): Promise<number | null> {
   const key = veniceKey();
   if (!key) return null;
   const known = seconds ?? await clipSeconds(baseVideoUrl);
   if (!known) return null;
-  const duration = 'Auto';
+  const duration = String(known);
   const base = (process.env.VENICE_API_BASE || 'https://api.venice.ai/api/v1').replace(/\/$/, '');
   try {
     const q = await fetch(`${base}/video/quote`, {
@@ -6061,13 +6041,11 @@ export async function directorsCutViaVenice(
     fetch(`${base}${p}`, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
   const prompt = dcutVenicePrompt(fashionPrompt);
   const notes: string[] = [];
-  // Same payload to the free quote and the paid queue: duration "Auto" (Venice's spec enum for these editors —
-  // a number is refused "Expected string") and a faststart copy of the clip, so Venice can read its length.
+  // Same payload to the free quote and the paid queue: the clip's seconds as text ("10.03").
   const seconds = await clipSeconds(baseVideoUrl);
   if (!seconds) return { success: false, error: 'could not read the base clip (ffprobe), so nothing was sent to Venice' };
   if (seconds > 300) return { success: false, error: `the base clip is ${Math.round(seconds)} s; Venice's editors take at most 300 s` };
-  const duration = 'Auto';
-  baseVideoUrl = await faststartUrl(baseVideoUrl);
+  const duration = String(seconds);
 
   for (const ed of DCUT_VENICE_EDITORS) {
     try {
