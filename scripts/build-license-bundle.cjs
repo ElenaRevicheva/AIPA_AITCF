@@ -568,7 +568,7 @@ function verify() {
  */
 const SESSIONS = arg('--sessions', null);
 const FAMILY_MARKER = '[family data withheld]';
-const sessionStats = { files: 0, rows: 0, unparsed: 0, screenshots: 0, binaries: 0, emails: 0, phones: 0, numbers: 0, names: 0, withheld: 0, withheldResults: 0, withheldLines: 0, ips: 0, ages: 0, erased: 0, testIds: 0, keysCleaned: 0 };
+const sessionStats = { files: 0, rows: 0, unparsed: 0, screenshots: 0, binaries: 0, emails: 0, phones: 0, numbers: 0, names: 0, withheld: 0, withheldResults: 0, withheldLines: 0, ips: 0, ages: 0, erased: 0, testIds: 0, keysCleaned: 0, sideFilesRemoved: 0 };
 const KEEP_EMAIL = /^(noreply@anthropic\.com|git@github\.com)$/i;
 const STRUCT_KEYS = new Set(['id', 'tool_use_id', 'uuid', 'parentUuid', 'logicalParentUuid', 'leafUuid', 'sessionId', 'requestId', 'messageId', 'toolUseID', 'parentToolUseID', 'sourceToolAssistantUUID', 'sourceToolUseID', 'promptId', 'agentId']);
 // An address whose ending was cut off ("name@gmai…" in an index line, "name@gmail" with no ".com")
@@ -743,7 +743,14 @@ function exportSessions() {
       if (e.isDirectory()) { walk(fp); continue; }
       const target = path.join(OUT, path.relative(SESSIONS, fp));
       fs.mkdirSync(path.dirname(target), { recursive: true });
-      const text = fs.readFileSync(fp, 'utf8');
+      const buf = fs.readFileSync(fp);
+      // A picture saved beside a session (a screenshot a tool wrote to a file) is the same case as a
+      // screenshot inside a row: no text gate can read it, so a marker stands in its place.
+      if (!/\.(jsonl?|txt|md|js|cjs|mjs|ts|py|sh|csv|tsv|html|log)$/i.test(e.name) && !isTextishBuffer(buf)) {
+        fs.writeFileSync(`${target}.removed.txt`, `[file removed: not text (${path.extname(e.name).slice(1) || 'no extension'}), ${buf.length} bytes]\n`, 'utf8');
+        sessionStats.sideFilesRemoved++; sessionStats.files++; continue;
+      }
+      const text = buf.toString('utf8');
       let cleaned;
       if (/\.jsonl$/i.test(e.name)) cleaned = cleanJsonl(text);
       else if (/\.json$/i.test(e.name)) { try { cleaned = JSON.stringify(walkValue(JSON.parse(text)), null, 2); } catch { cleaned = cleanString(text); } }
@@ -760,7 +767,7 @@ if (SESSIONS && !VERIFY_ONLY) {
   console.log(`Cleaning session records from ${SESSIONS} to ${OUT}\n`);
   exportSessions();
   fs.writeFileSync(path.join(OUT, '_SCRUB_MANIFEST.json'), JSON.stringify({ generated: new Date().toISOString(), mode: 'sessions', sessionStats, stats }, null, 2));
-  console.log(`SESSIONS files=${sessionStats.files} rows=${sessionStats.rows} unparsed=${sessionStats.unparsed} screenshots=${sessionStats.screenshots} binaries=${sessionStats.binaries}`);
+  console.log(`SESSIONS files=${sessionStats.files} rows=${sessionStats.rows} unparsed=${sessionStats.unparsed} screenshots=${sessionStats.screenshots} binaries=${sessionStats.binaries} pictureFilesRemoved=${sessionStats.sideFilesRemoved}`);
   console.log(`PII      emails=${sessionStats.emails} phones=${sessionStats.phones} numbers=${sessionStats.numbers} ips=${sessionStats.ips} names=${sessionStats.names} hubspotIds=${stats.hsids}`);
   console.log(`WITHHELD familyValues=${sessionStats.withheld} wholeResults=${sessionStats.withheldResults} shapedLines=${sessionStats.withheldLines} erasedSentences=${sessionStats.erased} agesToRanges=${sessionStats.ages} testIdsLabelled=${sessionStats.testIds} differentKeysCleaned=${sessionStats.keysCleaned}`);
   console.log(`SECRETS  urlCreds=${stats.urlCreds} privateKeys=${stats.pems} vendorKeys=${stats.vendorKeys} secretAssignments=${stats.assignments} bearerTokens=${stats.bearers} sqlPasswords=${stats.sqlPasswords} dbHosts=${stats.dbHosts}`);
