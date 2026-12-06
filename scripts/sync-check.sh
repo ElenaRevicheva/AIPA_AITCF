@@ -56,7 +56,7 @@ done
 
 echo "== ORACLE vs GitHub (running files, line endings ignored)"
 if scp -q "$HERE/sync-check-oracle.py" "$ORACLE:/tmp/sync-check-oracle.py" 2>/dev/null; then
-  out=$(ssh -o ConnectTimeout=20 "$ORACLE" 'cd ~ && timeout 900 python3 /tmp/sync-check-oracle.py ~/cto-aipa ~/VibeJobHunterAIPA_AIMCF ~/EspaLuzWhatsApp ~/EspaLuzFamilybot ~/EspaLuz_Influencer ~/dragontrade-agent ~/whitespace ~/whitespace/data ~/aideazz ~/aideazz-private-docs; rm -f /tmp/sync-check-oracle.py
+  out=$(ssh -o ConnectTimeout=20 "$ORACLE" 'cd ~ && timeout 900 python3 /tmp/sync-check-oracle.py ~/cto-aipa ~/VibeJobHunterAIPA_AIMCF ~/EspaLuzWhatsApp ~/EspaLuzFamilybot ~/EspaLuz_Influencer ~/dragontrade-agent ~/whitespace ~/whitespace/data ~/aideazz ~/aideazz-private-docs ~/openclaw-vibejob-shortlist; rm -f /tmp/sync-check-oracle.py
     echo "openclaw-workspace backup: $(tail -1 ~/logs/openclaw-backup.log 2>/dev/null || echo NEVER RAN)"')
   echo "$out"
   n=$(printf '%s\n' "$out" | grep -c 'ONE PLACE ONLY'); problems=$((problems+n))

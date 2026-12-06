@@ -29,7 +29,9 @@ for d in sys.argv[1:]:
     if not os.path.isdir(os.path.join(d, ".git")):
         continue
     subprocess.run(["git", "-C", d, "fetch", "-q", "origin"], capture_output=True, timeout=120)
-    ref = git(d, "symbolic-ref", "-q", "--short", "refs/remotes/origin/HEAD").decode().strip() or "origin/main"
+    # compare with the branch this checkout tracks (OpenClaw's repo runs on `docs`), else origin's default branch
+    ref = (git(d, "rev-parse", "--abbrev-ref", "@{u}").decode().strip()
+           or git(d, "symbolic-ref", "-q", "--short", "refs/remotes/origin/HEAD").decode().strip() or "origin/main")
     head = git(d, "rev-parse", "--short", "HEAD").decode().strip()
     ab = git(d, "rev-list", "--left-right", "--count", f"HEAD...{ref}").decode().split()
     tree = {}
