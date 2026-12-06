@@ -75,6 +75,17 @@ currently running. Treat it as a handover note to a colleague who starts blind.
       `node D:/aideazz/tools/weft/scripts/aideazz-ask.mjs "<what you are about to build>"`. It finds past lessons by meaning
       (each with the chat messages it cites) and md docs in every repo by keyword. Reuse what it finds; build only the uncovered part.
       Measured 4 Dec 2026: 5 of 6 past decisions found with it, 0 of 6 by keyword search alone. Setup: private repo `tools/ask-first/`.
+12. **Before the closing message, run `bash scripts/sync-check.sh` and act on it** (Elena, 6 Dec 2026: "I want my live
+    working products in their latest versions synced everywhere and each session to follow this iron-clad rule").
+    - **Why:** each session saved only the files it remembered; nothing looked for files nobody saved. The first full
+      check (6 Dec) found OpenClaw's brain only on Oracle, the EspaLuz Android app only on the laptop (no git) and 8
+      Atuona film scripts only on the laptop. Every running file was fine; the one-place work was not.
+    - **What it checks (read-only, ~2 min):** the 15 review-page repos on the laptop vs GitHub (unpushed, unfinished
+      merges, code never committed) and every Oracle checkout file by file vs GitHub, plus the daily OpenClaw backup.
+    - **What to do:** every "ONE PLACE ONLY" line is live-product work → save it to its repo (private repo when the
+      repo is public and the file is private). A one-off test is added to the script's KNOWN list with the reason and
+      date, never silently skipped. Put the RESULT line in the closing message. Cursor Cloud cannot reach the laptop
+      or Oracle: it says so in its NOW.md handoff instead.
 
 The same protocol is mirrored in `.cursor/rules/now-md-shared-session.mdc` for Cursor.
 **Change one, change both** — a rule only one side can read is the bug it exists to
@@ -363,3 +374,4 @@ preference. Never let a model re-tell an incident.
   the file, and a *result* line; hosted deploys (Lovable publish, Supabase function version) verified by a
   live call; creatives mirrored and `md5sum -c` clean; NOW.md, the private plan and memory updated. The
   closing message names each place and its proof. A change that lives in one place is a private note.
+  Proof of "everywhere" = the RESULT line of `bash scripts/sync-check.sh` (contract 12, 6 Dec 2026).
