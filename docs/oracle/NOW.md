@@ -637,7 +637,8 @@ git log keeps the record.
 ## 🤝 HANDOFF
 ### ⏸ 6 Dec ~12:40 UTC — Session-records licensing prep (Claude Code) · WAITING ON ELENA · nothing uploaded, no Oracle change
 - **DONE:** `scripts/build-license-bundle.cjs` has a `--sessions` mode on the laptop: it cleans COPIES of Claude Code session files (originals are only read). A five-session pilot and one test session were cleaned and checked on disk D. Full record: private repo `docs/07-planning-tracking/` (file dated 2026-12-05: STEP 2.3, STEP 3, NEXT).
-- **NEXT (Elena's move):** she reads one cleaned session and answers the two decisions listed in that record. Nothing continues before her go.
+- **+ evening (same day):** a second reviewer's five findings were answered on the copies (two real leftovers closed, two were ordinary words, one swapped), and Elena changed the redaction rule to "swap who, keep what, erase only the secret" (names, exact ages from lists; only a private sentence is erased). The tool gained `--erase`, `--test-ids`, age ranges and a cut-off e-mail rule; still uncommitted. Counts and open questions are in the private record (STEP 4).
+- **NEXT (Elena's move):** she reads one cleaned session and answers the open questions listed in that record. Nothing continues before her go.
 - **VERIFIED BY:** the script's own verify line; `pii-guard.cjs --all` on the pilot folder ("ALL REPOS CLEAN"); a row-by-row comparison with the raw copy (same rows, every action still paired with its result).
 - **RISK:** `scripts/build-license-bundle.cjs` is EDITED AND UNCOMMITTED on the laptop on purpose (it waits for her OK). Do not overwrite, reset or "clean up" that file. Its repo-export mode is unchanged.
 - **Lessons (verified this session):**
