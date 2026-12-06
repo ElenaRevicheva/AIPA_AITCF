@@ -9,7 +9,8 @@ import OpenAI from 'openai';
 import Replicate from 'replicate';
 import { getRelevantMemory, saveMemory } from './database';
 import { Octokit } from '@octokit/rest';
-import { persistShot, persistShotBytes, shotPublicUrl, buildFilm } from './atuona-film-compiler';
+import { persistShot, persistShotBytes, shotPublicUrl, buildFilm, shotsDir } from './atuona-film-compiler';
+import { execFile } from 'child_process';
 import { grokComplete, groqModel, deepseekComplete, deepseekConfigured, completeWithProfileDetailed, freeTier } from './llm-resilience';
 import {
   parseVideoProvider,
@@ -656,6 +657,8 @@ interface PageVisualization {
   videoUrlHorizontal?: string; // 16:9 for YouTube
   videoKeyframeUrl?: string;   // chiaroscuro-encoded still used when gallery frame fails video moderation
   directorsCutVideoUrl?: string; // Fashion/editorial modify pass
+  /** Luma's own wallet refused; the Replicate route waits for Elena's /dcut (paid, on demand only). */
+  directorsCutPending?: { baseVideoUrl: string; prompt: string; at: string };
   caption: string;
   hashtags: string[];
   createdAt: string;
@@ -5927,9 +5930,35 @@ async function deliverDirectorsCut(
   }
 }
 
+/** Replicate bills luma/modify-video by output pixels: $0.019 per million (read 6 Dec 2026). */
+const MODIFY_REPLICATE_USD_PER_MPX = 0.019;
+
+/**
+ * Price of one Replicate Director's Cut, measured from the real base clip when it is one of our
+ * persisted shots (width × height × frames). null = cannot measure (then the generic rate is shown).
+ */
+async function estimateReplicateModifyUsd(baseVideoUrl: string): Promise<number | null> {
+  const m = baseVideoUrl.match(/\/films\/shots\/([A-Za-z0-9._-]+\.mp4)/);
+  if (!m || !m[1]) return null;
+  const file = path.join(shotsDir(), decodeURIComponent(m[1]));
+  if (!fs.existsSync(file)) return null;
+  return new Promise(resolve => {
+    execFile('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets',
+      '-show_entries', 'stream=width,height,nb_read_packets', '-of', 'csv=p=0', file],
+      { timeout: 20_000 }, (err, stdout) => {
+        if (err) return resolve(null);
+        const [w = 0, h = 0, n = 0] = String(stdout).trim().split(',').map(Number);
+        if (!(w > 0 && h > 0 && n > 0)) return resolve(null);
+        resolve((w * h * n) / 1e6 * MODIFY_REPLICATE_USD_PER_MPX);
+      });
+  });
+}
+
 /**
  * Director's Cut through Replicate's `luma/modify-video` — the second route when Luma's own
  * platform refuses (402 no credits, outage, missing key). replicate.run waits for the result.
+ * PAID and ON DEMAND ONLY (Elena, 6 Dec 2026): ~$5 for a 10 s 720p clip, so it never runs
+ * automatically after /visualize — only from /dcut <page>.
  */
 export async function modifyVideoViaReplicate(
   baseVideoUrl: string,
@@ -6068,20 +6097,23 @@ async function startDirectorsCutPipeline(opts: {
       result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, MODIFY_SAFE_FALLBACK_PROMPT);
     }
 
-    // Luma's own platform refused (402 no credits, outage, no key) → same model through Replicate.
+    // Luma's own platform refused (402 no credits, outage, no key). The same model is on Replicate,
+    // but it is paid per pixel (~$5 per 10 s 720p clip), so it is OFFERED, never run automatically.
     if (!result.success && replicate) {
       const lumaWhy = String(result.error || 'unknown').slice(0, 120);
-      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — trying Replicate ${MODIFY_REPLICATE_MODEL}`);
+      const why = /\b402\b|credit/i.test(lumaWhy) ? 'no credits' : 'an error';
+      visualization.directorsCutPending = { baseVideoUrl, prompt: usedPrompt, at: new Date().toISOString() };
+      saveState();
+      const usd = await estimateReplicateModifyUsd(baseVideoUrl);
+      const price = usd != null ? `about $${usd.toFixed(2)} for this clip` : `$0.019 per million pixels (~$5 for 10 s 720p)`;
+      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — offered /dcut ${visualization.pageId} via Replicate (${price})`);
       await ctx.reply(
-        `🎬 Director's Cut: Luma's own wallet refused (${/\b402\b|credit/i.test(lumaWhy) ? 'no credits' : 'error'}) — running the same Luma model through Replicate… (1-4 minutes)`
+        `⚠️ Director's Cut: Luma's own wallet refused (${why}). Nothing was spent.\n\n` +
+        `To run the same Luma model through Replicate: /dcut ${visualization.pageId}\n` +
+        `Cost: ${price}, charged to Replicate.\n\n` +
+        `Base video was already delivered.`
       ).catch(() => undefined);
-      const viaRep = await modifyVideoViaReplicate(baseVideoUrl, usedPrompt);
-      if (viaRep.success && viaRep.videoUrl) {
-        console.log(`✅ Director's Cut ready via Replicate: ${viaRep.videoUrl}`);
-        await deliverDirectorsCut(viaRep.videoUrl, ctx, visualization, usedPrompt, 'Replicate');
-        return;
-      }
-      result = { success: false, error: `Luma: ${lumaWhy} · Replicate: ${String(viaRep.error || 'unknown').slice(0, 160)}` };
+      return;
     }
 
     if (result.success && result.generationId) {
@@ -6615,6 +6647,7 @@ ${imagineMenuLines('048')}
 /gallery - 🖼 All visualizations
 /film - 🎬 Film compilation status
 /videostatus - ⏳ Video progress
+/dcut 100 - 🎬✨ Director's Cut via Replicate (paid, only when Luma refused)
 
 ━━━━━━━━━━━━━━━━━━━━
 📱 *SOCIAL MEDIA*
@@ -11390,6 +11423,62 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
   });
 
   // /videostatus - Check Runway video status
+  // /dcut <page> — run the waiting Director's Cut through Replicate (paid; on demand only, 6 Dec 2026).
+  const dcutRunning = new Set<string>();
+  atuonaBot.command(['dcut', 'directorscut'], async (ctx) => {
+    const arg = String(ctx.match || '').trim().replace(/^#/, '');
+    if (!/^\d{1,4}$/.test(arg)) {
+      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. It runs a Director\'s Cut that is waiting because Luma\'s own wallet refused.');
+      return;
+    }
+    const pageId = arg.padStart(3, '0');
+    const viz = visualizations.find(v => v.pageId === pageId);
+    if (!viz) {
+      await ctx.reply(`#${pageId} has no visualization yet. Run /visualize ${pageId} first.`);
+      return;
+    }
+    let pending = viz.directorsCutPending;
+    if (!pending) {
+      // Pages refused before this command existed (e.g. 018, 100): use the saved base shot and
+      // write the fashion direction again from the page's own title + caption.
+      const shotFile = path.join(shotsDir(), `${pageId}.mp4`);
+      if (!fs.existsSync(shotFile)) {
+        await ctx.reply(`No saved base video for #${pageId}. Run /visualize ${pageId} first.`);
+        return;
+      }
+      const prompt = await buildFashionEditorialPrompt({
+        title: viz.pageTitle, theme: viz.caption, englishExcerpt: viz.caption, knowledgeKeys: [],
+      });
+      pending = { baseVideoUrl: shotPublicUrl(pageId), prompt, at: new Date().toISOString() };
+    }
+    if (!replicate) {
+      await ctx.reply('⚠️ No REPLICATE_API_TOKEN on the server, so this cannot run.');
+      return;
+    }
+    if (dcutRunning.has(pageId)) {
+      await ctx.reply(`⏳ Director's Cut for #${pageId} is already running. Nothing new was charged.`);
+      return;
+    }
+    dcutRunning.add(pageId);
+    try {
+      const usd = await estimateReplicateModifyUsd(pending.baseVideoUrl);
+      await ctx.reply(
+        `🎬✨ Director's Cut for #${pageId} via Replicate (${MODIFY_REPLICATE_MODEL}, ${MODIFY_VIDEO_MODE})` +
+        `${usd != null ? ` · about $${usd.toFixed(2)}` : ''} · 1-4 minutes…`
+      );
+      const r = await modifyVideoViaReplicate(pending.baseVideoUrl, pending.prompt);
+      if (r.success && r.videoUrl) {
+        console.log(`✅ Director's Cut ready via Replicate (#${pageId}): ${r.videoUrl}`);
+        delete viz.directorsCutPending;
+        await deliverDirectorsCut(r.videoUrl, ctx, viz, pending.prompt, 'Replicate');
+      } else {
+        await ctx.reply(`⚠️ Director's Cut via Replicate failed: ${String(r.error || 'unknown').slice(0, 300)}\n\nIt is still waiting: /dcut ${pageId}`);
+      }
+    } finally {
+      dcutRunning.delete(pageId);
+    }
+  });
+
   atuonaBot.command('videostatus', async (ctx) => {
     const taskId = ctx.message?.text?.replace('/videostatus', '').trim();
     
@@ -12202,6 +12291,7 @@ ${elenaLang === 'english'
           { command: 'gallery', description: '🖼 All visualizations' },
           { command: 'film', description: '🎞 Film compilation status' },
           { command: 'videostatus', description: '⏳ Video progress' },
+          { command: 'dcut', description: '🎬✨ Director\'s Cut via Replicate (paid, when Luma refused)' },
           { command: 'post', description: '📱 Post to Instagram / YouTube' },
           { command: 'spanish', description: '🇪🇸 Content in Spanish' },
           { command: 'imagine', description: imagineCommandDescription() },
