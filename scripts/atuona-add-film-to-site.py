@@ -54,7 +54,7 @@ def studio(d):
     if lst["numberOfItems"] != OLD_N: raise SystemExit(f"numberOfItems is {lst['numberOfItems']}, expected {OLD_N}")
     tmpl = lst["itemListElement"][0]["item"]
     item = dict(tmpl, name=title, uploadDate=date, contentUrl=url,
-                description=f"{title} — a short film from the ATUONA AI Film Studio by Elena Revicheva, released {date}.")
+                description=f"{title} — a short film from the ATUONA Arthouse Studio by Elena Revicheva, released {date}.")
     lst["itemListElement"].insert(0, {"@type": "ListItem", "position": 1, "item": item})
     for i, li in enumerate(lst["itemListElement"], 1):
         li["position"] = i; li["item"]["position"] = i
