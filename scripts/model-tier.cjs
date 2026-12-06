@@ -29,13 +29,16 @@ const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').sli
 
 const TIERS = {
   opus: { env: { MODEL_TIER: 'claude', STUDY_PACK_MODEL: 'claude-opus-5-5', FACTCHECK_MODEL: 'claude-opus-5-5' },
-    openclaw: { primary: 'anthropic/claude-opus-4-6', fallbacks: ['anthropic/claude-sonnet-4-5', 'google/gemini-flash-latest', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1'] } },
+    openclaw: { primary: 'anthropic/claude-opus-4-6', fallbacks: ['anthropic/claude-haiku-4-5', 'google/gemini-flash-latest', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1'] } },
   claude: { env: { MODEL_TIER: 'claude', STUDY_PACK_MODEL: 'claude-sonnet-5-5', FACTCHECK_MODEL: 'claude-sonnet-5-5' },
-    openclaw: { primary: 'anthropic/claude-sonnet-4-5', fallbacks: ['google/gemini-flash-latest', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1'] } },
+    // 6 Dec 2026 (Elena: "open claw should be a high profy … opus fits"): Opus, not claude-sonnet-4-5 — Anthropic retired
+    // that id on 30 Nov, so the 18 Nov–3 Dec grant never reached OpenClaw (its one answer then came from Gemini).
+    // opus-4-6 is the newest Claude in OpenClaw 2026.2.14's catalog and answered 96 times here before 18 Nov.
+    openclaw: { primary: 'anthropic/claude-opus-4-6', fallbacks: ['google/gemini-flash-latest', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1'] } },
   free: { env: { MODEL_TIER: 'free', STUDY_PACK_MODEL: 'claude-sonnet-5-5', FACTCHECK_MODEL: 'claude-sonnet-5-5' },
     // 25 Oct 22:05: with Claude second, its billing failure ended the turn ("No backup answered") — in free mode the
     // next model after Gemini must come from another company; Claude (no credit) last, still wired.
-    openclaw: { primary: 'google/gemini-flash-latest', fallbacks: ['google/gemini-2.5-flash', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1', 'anthropic/claude-sonnet-4-5'] } },
+    openclaw: { primary: 'google/gemini-flash-latest', fallbacks: ['google/gemini-2.5-flash', 'groq/openai/gpt-oss-120b', 'xai/grok-3', 'openai/gpt-4.1', 'anthropic/claude-opus-4-6'] } },
     // 25 Oct 23:40: gemini-flash-latest (served as gemini-3.8-flash, free) read slide 2 correctly where 2.5-flash
     // reversed its meaning; gemini-pro-latest is better still but not in OpenClaw 2026.2.14's model catalog.
 };
