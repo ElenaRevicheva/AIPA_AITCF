@@ -6766,20 +6766,20 @@ _Just click any command to see what it does!_
 ━━━━━━━━━━━━━━━━━━━━
 💾 *BACKUP*
 ━━━━━━━━━━━━━━━━━━━━
-/export - 📤 Download all content
-/import\\_backup - 📥 Restore backup
+/export - 📤 Download all content (JSON file)
+/import\\_backup - 📥 Restore backup · shows the steps only; /restore is not wired yet
 
 ━━━━━━━━━━━━━━━━━━━━
 🎬 *ARTHOUSE STUDIO*
 ━━━━━━━━━━━━━━━━━━━━
-/visualize 048 - 🎥 Image+video (default: Luma · its own wallet, then Luma on Replicate, then Runway)
+/visualize 048 - 🎥 Image+video (default: Luma · its own wallet → Luma on Replicate → Omni → Kling 2.6 → Seedance 2.5 → Veo 3.1 → Runway)
 ${truthLines(visualizeMenuLines('048'))}
 ${imagineDefaultLine('048')}
 ${truthLines(imagineMenuLines('048'))}
 /film build - 🎬✨ AUTO-ASSEMBLE shots → one film (VO+music)
-/gallery - 🖼 All visualizations
+/gallery - 🖼 All visualizations (latest 10 shown)
 /film - 🎬 Film compilation status
-/videostatus - ⏳ Video progress
+/videostatus - ⏳ Video progress (send the task id)
 /dcut 100 - 🎬✨ Director's Cut on Venice (uncensored editor, paid, only when you ask)
 
 ━━━━━━━━━━━━━━━━━━━━
@@ -6799,7 +6799,7 @@ ${truthLines(imagineMenuLines('048'))}
 ━━━━━━━━━━━━━━━━━━━━
 /status - 📈 Book & API status
 /style - 🎨 My writing style guide
-/fixgallery - 🔧 Fix gallery issues
+/fixgallery - 🔧 Fix gallery issues (adds missing page slots on atuona.xyz)
     `;
     await replyChunked(ctx, menuMessage, { parse_mode: 'Markdown' });
   });
@@ -12413,23 +12413,23 @@ ${elenaLang === 'english'
           { command: 'channel', description: '📢 Tap, then ONE voice/text → Atuona channel (✅ to post)' },
           { command: 'help', description: '📖 Vibe coder guide' },
           { command: 'ritual', description: '🔄 Begin daily writing flow' },
-          { command: 'create', description: '🎨 Next page — Claude (free writers while on the free tier)' },
+          { command: 'create', description: freeTier() ? '🎨 Next page — Claude when its tier is on; free tier now: DeepSeek Flash → Groq → Grok' : `🎨 Next page — Claude · ${AI_CONFIG.primaryModel}` },
           { command: 'deepseek', description: '✍️ Next page — DeepSeek Flash' },
           { command: 'publish', description: '🚀 Push page to atuona.xyz' },
           { command: 'visualize', description: visualizeCommandDescription() },
-          { command: 'gallery', description: '🖼 All visualizations' },
-          { command: 'film', description: '🎞 Film compilation status' },
-          { command: 'videostatus', description: '⏳ Video progress' },
+          { command: 'gallery', description: '🖼 All visualizations (latest 10 shown)' },
+          { command: 'film', description: '🎞 Film compilation status · /film build makes the film' },
+          { command: 'videostatus', description: '⏳ Video progress (send the task id)' },
           { command: 'dcut', description: '🎬✨ Director\'s Cut on Venice (uncensored editor, paid, on demand)' },
-          { command: 'post', description: '📱 Post to Instagram / YouTube' },
+          { command: 'post', description: '📱 Post to Instagram / YouTube' + (process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim() ? '' : ' · not connected yet, post by hand') },
           { command: 'spanish', description: '🇪🇸 Content in Spanish' },
           { command: 'imagine', description: imagineCommandDescription() },
-          { command: 'export', description: '📤 Download all content' },
-          { command: 'import_backup', description: '📥 Restore backup' },
+          { command: 'export', description: '📤 Download all content (JSON file)' },
+          { command: 'import_backup', description: '📥 Restore backup · shows the steps only; /restore is not wired yet' },
           { command: 'status', description: '📈 Book & API status' },
           { command: 'deepseekkey', description: '🔑 Wire DeepSeek API key (message is deleted)' },
           { command: 'style', description: '🎨 My writing style guide' },
-          { command: 'fixgallery', description: '🔧 Fix gallery issues' },
+          { command: 'fixgallery', description: '🔧 Fix gallery issues (adds missing page slots on atuona.xyz)' },
         ]);
       } catch (e) {
         console.warn('Atuona setMyCommands failed:', (e as Error).message);
