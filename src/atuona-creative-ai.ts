@@ -657,7 +657,7 @@ interface PageVisualization {
   videoUrlHorizontal?: string; // 16:9 for YouTube
   videoKeyframeUrl?: string;   // chiaroscuro-encoded still used when gallery frame fails video moderation
   directorsCutVideoUrl?: string; // Fashion/editorial modify pass
-  /** Luma's own wallet refused; the Replicate route waits for Elena's /dcut (paid, on demand only). */
+  /** Luma's own wallet refused; the Venice editor waits for Elena's /dcut (paid, on demand only). */
   directorsCutPending?: { baseVideoUrl: string; prompt: string; at: string };
   caption: string;
   hashtags: string[];
@@ -5795,12 +5795,18 @@ async function tryGrok(imageUrl: string, prompt: string, ctx: Context): Promise<
 
 const MODIFY_VIDEO_MODE = 'flex_1';
 /**
- * Same Luma Modify model, reached through Replicate (6 Dec 2026). Luma's own platform stays first;
- * this runs only when that call fails (e.g. 402 "Not enough credits" on the Luma wallet), so a
- * dry Luma wallet no longer skips the Director's Cut while Replicate is funded.
- * Input schema read from the live model 6 Dec: { video, prompt, mode } — mode uses the same enum.
+ * Director's Cut when Luma's own wallet refuses (6 Dec 2026, Elena: "adult arthouse" — open, sensual,
+ * realistic, never porn, never degrading). Venice video editors, in order, read live from Venice's catalog:
+ *   1. wan-2-7-video-to-video — "Wan 2.7 Edit", uncensored:true, edits a clip from text, up to 1080p
+ *   2. kling-v4-video-to-video — "Kling 4.0 Edit", higher fidelity but NOT uncensored (tried only if Wan fails)
+ * Not minimax-h3-max-recast: it REPLACES the people with people from reference photos (not a restyle).
+ * Replicate's luma/modify-video was discontinued by its provider (422 "Version disabled", 6 Dec).
+ * PAID and ON DEMAND ONLY: runs from /dcut <page>, never automatically after /visualize.
  */
-const MODIFY_REPLICATE_MODEL = (process.env.REPLICATE_MODIFY_MODEL || 'luma/modify-video').trim();
+const DCUT_VENICE_EDITORS: Array<{ model: string; resolution: string; name: string }> = [
+  { model: (process.env.DCUT_VENICE_MODEL || 'wan-2-7-video-to-video').trim(), resolution: '1080p', name: 'Wan 2.7 Edit · uncensored' },
+  { model: (process.env.DCUT_VENICE_BACKUP_MODEL || 'kling-v4-video-to-video').trim(), resolution: '1080p', name: 'Kling 4.0 Edit' },
+].filter(e => e.model);
 
 function escapeMd(s: string): string {
   return s.replace(/([_*\[\]()~`>#+\-=|{}.!])/g, '\\$1');
@@ -5910,19 +5916,19 @@ async function startModifyVideo(
   }
 }
 
-/** Save the finished Director's Cut on the page and send it to Telegram (same for Luma and Replicate). */
+/** Save the finished Director's Cut on the page and send it to Telegram (same for every route). */
 async function deliverDirectorsCut(
   dcUrl: string,
   ctx: Context,
   visualization: PageVisualization,
   fashionPrompt: string,
-  via: 'Luma' | 'Replicate'
+  via: string
 ): Promise<void> {
   visualization.directorsCutVideoUrl = dcUrl;
   saveState();
   // Plain caption only — CDN URLs contain "_" which breaks Telegram Markdown entities.
-  const viaLine = via === 'Replicate' ? ` · Luma via Replicate` : '';
-  const cap = `Director's Cut ready (${MODIFY_VIDEO_MODE}${viaLine})\n\n${fashionPrompt.substring(0, 200).trim()}${fashionPrompt.length > 200 ? '…' : ''}`;
+  const viaLine = via === 'Luma' ? ` · ${MODIFY_VIDEO_MODE}` : ` · ${via}`;
+  const cap = `Director's Cut ready${viaLine}\n\n${fashionPrompt.substring(0, 200).trim()}${fashionPrompt.length > 200 ? '…' : ''}`;
   try {
     await ctx.replyWithVideo(dcUrl, { caption: cap });
   } catch {
@@ -5930,53 +5936,154 @@ async function deliverDirectorsCut(
   }
 }
 
-/** Replicate bills luma/modify-video by output pixels: $0.019 per million (read 6 Dec 2026). */
-const MODIFY_REPLICATE_USD_PER_MPX = 0.019;
+const veniceKey = (): string => (process.env.VENICE_API_KEY || '').trim();
 
-/**
- * Price of one Replicate Director's Cut, measured from the real base clip when it is one of our
- * persisted shots (width × height × frames). null = cannot measure (then the generic rate is shown).
- */
-async function estimateReplicateModifyUsd(baseVideoUrl: string): Promise<number | null> {
-  const m = baseVideoUrl.match(/\/films\/shots\/([A-Za-z0-9._-]+\.mp4)/);
+/** Local file behind one of our /films/shots URLs, or null. */
+function localShotFile(url: string): string | null {
+  const m = url.match(/\/films\/shots\/([A-Za-z0-9._-]+\.mp4)/);
   if (!m || !m[1]) return null;
-  const file = path.join(shotsDir(), decodeURIComponent(m[1]));
-  if (!fs.existsSync(file)) return null;
-  return new Promise(resolve => {
-    execFile('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets',
-      '-show_entries', 'stream=width,height,nb_read_packets', '-of', 'csv=p=0', file],
-      { timeout: 20_000 }, (err, stdout) => {
-        if (err) return resolve(null);
-        const [w = 0, h = 0, n = 0] = String(stdout).trim().split(',').map(Number);
-        if (!(w > 0 && h > 0 && n > 0)) return resolve(null);
-        resolve((w * h * n) / 1e6 * MODIFY_REPLICATE_USD_PER_MPX);
-      });
-  });
+  const f = path.join(shotsDir(), decodeURIComponent(m[1]));
+  return fs.existsSync(f) ? f : null;
+}
+
+function execFileText(cmd: string, args: string[], ms: number): Promise<string> {
+  return new Promise((resolve, reject) =>
+    execFile(cmd, args, { timeout: ms, maxBuffer: 4 * 1024 * 1024 }, (err, stdout) => err ? reject(err) : resolve(String(stdout))));
+}
+
+async function hasAudio(file: string): Promise<boolean> {
+  try {
+    return (await execFileText('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', file], 20_000)).trim().length > 0;
+  } catch { return false; }
 }
 
 /**
- * Director's Cut through Replicate's `luma/modify-video` — the second route when Luma's own
- * platform refuses (402 no credits, outage, missing key). replicate.run waits for the result.
- * PAID and ON DEMAND ONLY (Elena, 6 Dec 2026): ~$5 for a 10 s 720p clip, so it never runs
- * automatically after /visualize — only from /dcut <page>.
+ * Wan 2.7 Edit writes picture only: put the base clip's own sound back (same length).
+ * Writes a NEW file `<stem>.sound.mp4` and returns its name; the silent edit stays as it is.
  */
-export async function modifyVideoViaReplicate(
-  baseVideoUrl: string,
-  fashionPrompt: string
-): Promise<{ success: boolean; videoUrl?: string; error?: string }> {
-  if (!replicate) return { success: false, error: 'No REPLICATE_API_TOKEN' };
-  console.log(`🎬✨ Director's Cut via Replicate ${MODIFY_REPLICATE_MODEL} (${MODIFY_VIDEO_MODE})...`);
+async function keepBaseSound(editedFile: string, baseFile: string | null): Promise<string | null> {
+  if (!baseFile || await hasAudio(editedFile) || !(await hasAudio(baseFile))) return null;
+  const out = editedFile.replace(/\.mp4$/, '.sound.mp4');
   try {
-    const out = await replicate.run(MODIFY_REPLICATE_MODEL as `${string}/${string}`, {
-      input: { video: baseVideoUrl, prompt: fashionPrompt, mode: MODIFY_VIDEO_MODE },
-    });
-    const videoUrl = replicateVideoUrl(out);
-    if (videoUrl) return { success: true, videoUrl };
-    return { success: false, error: `${MODIFY_REPLICATE_MODEL} returned no video URL` };
-  } catch (err: any) {
-    console.error('Director\'s Cut via Replicate error:', err.message);
-    return { success: false, error: String(err?.message || err) };
+    await execFileText('ffmpeg', ['-n', '-v', 'error', '-i', editedFile, '-i', baseFile,
+      '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], 120_000);
+    console.log(`🔊 Director's Cut: base sound kept → ${path.basename(out)}`);
+    return path.basename(out, '.mp4');
+  } catch (e: any) {
+    console.warn('Director\'s Cut: could not keep base sound:', e?.message);
+    return null;
   }
+}
+
+/** Venice's own price for one editor on this clip (free; no money moves). null = no answer. */
+async function veniceDcutQuote(editor: { model: string; resolution: string }, baseVideoUrl: string, prompt: string): Promise<number | null> {
+  const key = veniceKey();
+  if (!key) return null;
+  const base = (process.env.VENICE_API_BASE || 'https://api.venice.ai/api/v1').replace(/\/$/, '');
+  try {
+    const q = await fetch(`${base}/video/quote`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: editor.model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution: editor.resolution }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!q.ok) return null;
+    const qj: any = await q.json();
+    const usd = Number(typeof qj?.quote === 'number' ? qj.quote : qj?.quote?.usd);
+    return Number.isFinite(usd) ? usd : null;
+  } catch { return null; }
+}
+
+/** The register every Venice Director's Cut carries on top of the (Luma-safe) fashion direction. */
+function dcutVenicePrompt(fashionPrompt: string): string {
+  return ('Adult arthouse restyle of THIS exact clip, ATUONA underground aesthetic: sensual, implied erotic, ' +
+    'luxurious and dignified — never pornographic, never degrading. Keep the same people, faces, bodies, ' +
+    'motion, camera and timing; do not cover or censor what is already in frame. Photorealistic human skin, ' +
+    'real film grain. ' + fashionPrompt).replace(/\s{2,}/g, ' ').trim().slice(0, 1900);
+}
+
+/**
+ * Director's Cut on Venice: quote → queue → wait for the file, editor by editor (DCUT_VENICE_EDITORS).
+ * A refusal (422) or a failed render moves to the next editor; an empty wallet (402) stops.
+ * Saved as dcut-<page>-<time>.mp4 next to the shots — never over {page}.mp4.
+ */
+export async function directorsCutViaVenice(
+  baseVideoUrl: string,
+  fashionPrompt: string,
+  pageId: string,
+  onStatus?: (msg: string) => Promise<unknown>
+): Promise<{ success: boolean; videoUrl?: string; editor?: string; usd?: number; error?: string }> {
+  const key = veniceKey();
+  if (!key) return { success: false, error: 'No VENICE_API_KEY — paste it with /venicekey' };
+  const base = (process.env.VENICE_API_BASE || 'https://api.venice.ai/api/v1').replace(/\/$/, '');
+  const capUsd = Number(process.env.DCUT_VENICE_MAX_USD || 6);
+  const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+  const post = (p: string, body: unknown, ms = 120_000) =>
+    fetch(`${base}${p}`, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
+  const prompt = dcutVenicePrompt(fashionPrompt);
+  const notes: string[] = [];
+
+  for (const ed of DCUT_VENICE_EDITORS) {
+    try {
+      const body = { model: ed.model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution: ed.resolution };
+      const usd = await veniceDcutQuote(ed, baseVideoUrl, prompt);
+      if (usd != null && usd > capUsd) { notes.push(`${ed.name}: quoted $${usd.toFixed(2)}, over the $${capUsd} cap`); continue; }
+      if (onStatus) await onStatus(`🎬✨ ${ed.name} on Venice · ${ed.resolution}${usd != null ? ` · $${usd.toFixed(2)}` : ''} · 2–8 minutes…`).catch(() => undefined);
+
+      const qres = await post('/video/queue', body);
+      if (!qres.ok) {
+        const txt = (await qres.text()).slice(0, 200);
+        console.log(`Director's Cut: ${ed.model} queue ${qres.status}: ${txt}`);
+        if (qres.status === 402) return { success: false, error: 'Venice wallet is empty (402) — top up at venice.ai/settings/billing' };
+        notes.push(`${ed.name}: ${qres.status === 422 ? 'refused by its content policy (no charge)' : `HTTP ${qres.status}`}`);
+        continue;
+      }
+      const queued = (await qres.json()) as { queue_id?: string; download_url?: string };
+      if (!queued?.queue_id) { notes.push(`${ed.name}: queued nothing`); continue; }
+      console.log(`🎬✨ Director's Cut queued on Venice ${ed.model} → ${queued.queue_id}`);
+
+      const deadline = Date.now() + Number(process.env.VENICE_VIDEO_TIMEOUT_MS || 900_000);
+      let bytes: Buffer | null = null;
+      let failed = '';
+      while (Date.now() < deadline && !bytes && !failed) {
+        await new Promise((s) => setTimeout(s, 10_000));
+        const pr = await post('/video/retrieve', { model: ed.model, queue_id: queued.queue_id }, 180_000);
+        if (!pr.ok) {
+          if (pr.status >= 500 || pr.status === 429) continue;
+          failed = `retrieve ${pr.status}: ${(await pr.text()).slice(0, 160)}`;
+          break;
+        }
+        const ct = pr.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const st = (await pr.json()) as { status?: string; download_url?: string };
+          if (st?.download_url) {
+            const dl = await fetch(st.download_url, { signal: AbortSignal.timeout(180_000) });
+            if (dl.ok) bytes = Buffer.from(await dl.arrayBuffer());
+          } else if (/fail|error|cancel/i.test(String(st?.status || ''))) {
+            failed = `status ${st?.status}`;
+          }
+          continue;
+        }
+        bytes = Buffer.from(await pr.arrayBuffer());
+      }
+      if (!bytes && queued.download_url && !failed) {
+        const dl = await fetch(queued.download_url, { signal: AbortSignal.timeout(180_000) });
+        if (dl.ok) bytes = Buffer.from(await dl.arrayBuffer());
+      }
+      if (!bytes?.length) { notes.push(`${ed.name}: ${failed || 'no video in time'}`); continue; }
+
+      const stem = `dcut-${pageId}-${Date.now()}`;
+      if (!persistShotBytes(stem, bytes)) { notes.push(`${ed.name}: could not save the video`); continue; }
+      const withSound = await keepBaseSound(path.join(shotsDir(), `${stem}.mp4`), localShotFile(baseVideoUrl));
+      const finalStem = withSound || stem;
+      console.log(`✅ Director's Cut via Venice ${ed.model}: ${(bytes.length / 1e6).toFixed(2)}MB → ${finalStem}.mp4`);
+      return { success: true, videoUrl: shotPublicUrl(finalStem), editor: ed.name, ...(usd != null ? { usd } : {}) };
+    } catch (err: any) {
+      console.error(`Director's Cut via Venice ${ed.model} error:`, err?.message);
+      notes.push(`${ed.name}: ${String(err?.message || 'error').slice(0, 120)}`);
+    }
+  }
+  return { success: false, error: notes.join(' · ') || 'no Venice editor configured' };
 }
 
 /**
@@ -6068,7 +6175,7 @@ async function startDirectorsCutPipeline(opts: {
 }): Promise<void> {
   const { baseVideoUrl, firstFrameImageUrl, title, theme, englishExcerpt, knowledgeKeys, ctx, visualization } = opts;
 
-  if (!lumaApiKey && !replicate) return;
+  if (!lumaApiKey && !veniceKey()) return;
 
   try {
     await ctx.reply(
@@ -6097,20 +6204,21 @@ async function startDirectorsCutPipeline(opts: {
       result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, MODIFY_SAFE_FALLBACK_PROMPT);
     }
 
-    // Luma's own platform refused (402 no credits, outage, no key). The same model is on Replicate,
-    // but it is paid per pixel (~$5 per 10 s 720p clip), so it is OFFERED, never run automatically.
-    if (!result.success && replicate) {
+    // Luma's own platform refused (402 no credits, outage, no key). Venice's uncensored editor can do
+    // the pass, but it is paid, so it is OFFERED with Venice's own quote — never run automatically.
+    if (!result.success && veniceKey() && DCUT_VENICE_EDITORS.length) {
       const lumaWhy = String(result.error || 'unknown').slice(0, 120);
       const why = /\b402\b|credit/i.test(lumaWhy) ? 'no credits' : 'an error';
-      visualization.directorsCutPending = { baseVideoUrl, prompt: usedPrompt, at: new Date().toISOString() };
+      visualization.directorsCutPending = { baseVideoUrl, prompt: fashionPrompt, at: new Date().toISOString() };
       saveState();
-      const usd = await estimateReplicateModifyUsd(baseVideoUrl);
-      const price = usd != null ? `about $${usd.toFixed(2)} for this clip` : `$0.019 per million pixels (~$5 for 10 s 720p)`;
-      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — offered /dcut ${visualization.pageId} via Replicate (${price})`);
+      const ed = DCUT_VENICE_EDITORS[0]!;
+      const usd = await veniceDcutQuote(ed, baseVideoUrl, dcutVenicePrompt(fashionPrompt));
+      const price = usd != null ? `Venice quotes $${usd.toFixed(2)} for this clip` : `Venice will quote before it runs`;
+      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — offered /dcut ${visualization.pageId} via Venice ${ed.model} (${price})`);
       await ctx.reply(
         `⚠️ Director's Cut: Luma's own wallet refused (${why}). Nothing was spent.\n\n` +
-        `To run the same Luma model through Replicate: /dcut ${visualization.pageId}\n` +
-        `Cost: ${price}, charged to Replicate.\n\n` +
+        `To restyle it with ${ed.name} on Venice (${ed.resolution}): /dcut ${visualization.pageId}\n` +
+        `${price}, charged to Venice.\n\n` +
         `Base video was already delivered.`
       ).catch(() => undefined);
       return;
@@ -6647,7 +6755,7 @@ ${imagineMenuLines('048')}
 /gallery - 🖼 All visualizations
 /film - 🎬 Film compilation status
 /videostatus - ⏳ Video progress
-/dcut 100 - 🎬✨ Director's Cut via Replicate (paid, only when Luma refused)
+/dcut 100 - 🎬✨ Director's Cut on Venice (uncensored editor, paid, only when you ask)
 
 ━━━━━━━━━━━━━━━━━━━━
 📱 *SOCIAL MEDIA*
@@ -11423,7 +11531,7 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
   });
 
   // /videostatus - Check Runway video status
-  // /dcut <page> — run the waiting Director's Cut through Replicate (paid; on demand only, 6 Dec 2026).
+  // /dcut <page> — run the waiting Director's Cut on Venice's uncensored editor (paid; on demand only, 6 Dec 2026).
   const dcutRunning = new Set<string>();
   atuonaBot.command(['dcut', 'directorscut'], async (ctx) => {
     const arg = String(ctx.match || '').trim().replace(/^#/, '');
@@ -11451,8 +11559,8 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
       });
       pending = { baseVideoUrl: shotPublicUrl(pageId), prompt, at: new Date().toISOString() };
     }
-    if (!replicate) {
-      await ctx.reply('⚠️ No REPLICATE_API_TOKEN on the server, so this cannot run.');
+    if (!veniceKey()) {
+      await ctx.reply('⚠️ No VENICE_API_KEY on the server, so this cannot run. Paste it with /venicekey.');
       return;
     }
     if (dcutRunning.has(pageId)) {
@@ -11461,18 +11569,14 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
     }
     dcutRunning.add(pageId);
     try {
-      const usd = await estimateReplicateModifyUsd(pending.baseVideoUrl);
-      await ctx.reply(
-        `🎬✨ Director's Cut for #${pageId} via Replicate (${MODIFY_REPLICATE_MODEL}, ${MODIFY_VIDEO_MODE})` +
-        `${usd != null ? ` · about $${usd.toFixed(2)}` : ''} · 1-4 minutes…`
-      );
-      const r = await modifyVideoViaReplicate(pending.baseVideoUrl, pending.prompt);
+      const job = pending;
+      const r = await directorsCutViaVenice(job.baseVideoUrl, job.prompt, pageId, (msg) => ctx.reply(msg));
       if (r.success && r.videoUrl) {
-        console.log(`✅ Director's Cut ready via Replicate (#${pageId}): ${r.videoUrl}`);
+        console.log(`✅ Director's Cut ready via Venice ${r.editor} (#${pageId}): ${r.videoUrl}`);
         delete viz.directorsCutPending;
-        await deliverDirectorsCut(r.videoUrl, ctx, viz, pending.prompt, 'Replicate');
+        await deliverDirectorsCut(r.videoUrl, ctx, viz, job.prompt, `${r.editor} on Venice${r.usd != null ? ` · $${r.usd.toFixed(2)}` : ''}`);
       } else {
-        await ctx.reply(`⚠️ Director's Cut via Replicate failed: ${String(r.error || 'unknown').slice(0, 300)}\n\nIt is still waiting: /dcut ${pageId}`);
+        await ctx.reply(`⚠️ Director's Cut on Venice did not finish: ${String(r.error || 'unknown').slice(0, 400)}\n\nIt is still waiting: /dcut ${pageId}`);
       }
     } finally {
       dcutRunning.delete(pageId);
@@ -12291,7 +12395,7 @@ ${elenaLang === 'english'
           { command: 'gallery', description: '🖼 All visualizations' },
           { command: 'film', description: '🎞 Film compilation status' },
           { command: 'videostatus', description: '⏳ Video progress' },
-          { command: 'dcut', description: '🎬✨ Director\'s Cut via Replicate (paid, when Luma refused)' },
+          { command: 'dcut', description: '🎬✨ Director\'s Cut on Venice (uncensored editor, paid, on demand)' },
           { command: 'post', description: '📱 Post to Instagram / YouTube' },
           { command: 'spanish', description: '🇪🇸 Content in Spanish' },
           { command: 'imagine', description: imagineCommandDescription() },
