@@ -25,6 +25,14 @@
  * Usage:
  *   node scripts/build-license-bundle.cjs --out <dir> [--repos-root <dir>] [--verify-only]
  *                                         [--canaries <file>]
+ *
+ * Repo copies that go NEXT TO cleaned session records (6 Dec 2026) take four more options:
+ *   --repos <a,b,c>     copy these repos (paths under --repos-root) instead of the fixed list
+ *   --replace <tsv>     the SAME name list the sessions were cleaned with (see SESSIONS MODE);
+ *   --erase <tsv>       a session that says [person-0042] beside a repo copy that still shows
+ *                       the real name can be joined back together, so both read one list
+ *   --drop <tsv>        repo<TAB>path prefix per line: more paths to leave out of one repo
+ *   --no-media          leave out films, photos, sound, PDFs and archives
  */
 const fs = require('fs');
 const path = require('path');
@@ -375,9 +383,22 @@ function neutraliseShape(text, rel) {
 
 const scrub = (t, dataRepo, rel) => neutraliseShape(scrubSecrets(scrubPii(t, dataRepo)), rel);
 
-function keep(rel, repo) {
+const NO_MEDIA = argv.includes('--no-media');
+const MEDIA_RE = /\.(mp4|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|png|jpe?g|gif|webp|bmp|tiff?|heic|pdf|zip|gz|tgz|tar|7z|rar|psd|docx?|xlsx?|pptx?|apk|aab|ttf|otf|woff2?|ico)$/i;
+let extraDrops = null;   // --drop <tsv>, read once: repo -> [path prefix]
+function droppedByList(rel, repoPath) {
+  if (!extraDrops) {
+    extraDrops = new Map();
+    for (const l of readList(arg('--drop', null))) { const [r, pre] = l.split('\t'); if (r && pre) extraDrops.set(r.trim(), [...(extraDrops.get(r.trim()) || []), pre.trim()]); }
+  }
+  return (extraDrops.get(repoPath) || []).some((pre) => rel.startsWith(pre));
+}
+
+function keep(rel, repo, repoPath) {
   const p = rel; // git ls-files always emits forward slashes
   if (DROP_DIRS.some((d) => p.startsWith(d))) return false;
+  if (droppedByList(p, repoPath)) return false;
+  if (NO_MEDIA && MEDIA_RE.test(p)) return false;
   // In a data repo the log IS the product. Everywhere else it is runtime output that can
   // carry user messages and tokens from tracebacks.
   if (DATA_REPOS.has(repo) && /\.(log|jsonl|csv|tsv)$/i.test(p)) return true;
@@ -385,6 +406,8 @@ function keep(rel, repo) {
   return true;
 }
 
+const repoSources = {};
+let swapNames;
 function exportRepo(repo) {
   const src = path.join(REPOS_ROOT, repo);
   if (!fs.existsSync(path.join(src, '.git'))) return console.log(`  skip (no .git): ${repo}`);
@@ -397,21 +420,30 @@ function exportRepo(repo) {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: src, encoding: 'utf8', maxBuffer: 1 << 28 })
     .split('\0').filter(Boolean);
 
+  // Which state of the repo this copy is: the branch and commit the checkout stood on.
+  const git1 = (args) => { try { return execFileSync('git', args, { cwd: src, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
+  repoSources[repo] = { branch: git1(['rev-parse', '--abbrev-ref', 'HEAD']), commit: git1(['rev-parse', 'HEAD']), committed: git1(['show', '-s', '--format=%cI', 'HEAD']) };
+  // The same swap and erase lists as the session records, when given.
+  if (swapNames === undefined) swapNames = (arg('--replace', null) || arg('--erase', null)) ? buildSessionCleaner().swapNames : null;
+
   let kept = 0;
   for (const rel of files) {
-    if (!keep(rel, path.basename(repo))) { stats.dropped++; continue; }
+    if (!keep(rel, path.basename(repo), repo)) { stats.dropped++; continue; }
     let buf;
     // Read from the commit, not the working tree: uncommitted local edits never ship.
     try { buf = execFileSync('git', ['show', `HEAD:${rel}`], { cwd: src, maxBuffer: 1 << 28 }); }
     catch { continue; }
-    const target = path.join(dest, rel);
+    // a file or folder NAME can carry a listed name too
+    const target = path.join(dest, swapNames ? swapNames(rel) : rel);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     // Scrub anything the verify pass would inspect. TEXT_EXT alone kept coming up short —
     // `.diff`, `.jsonl`, `.log` were all unscrubbed because nobody had thought to list them.
     // Sniffing the bytes closes the loop: every extension added to the allowlist was a bug
     // report, so stop maintaining the list as the primary gate.
-    if (TEXT_EXT.test(rel) || isTextishBuffer(buf)) fs.writeFileSync(target, scrub(buf.toString('utf8'), DATA_REPOS.has(path.basename(repo)), rel), 'utf8');
-    else fs.writeFileSync(target, buf);
+    if (TEXT_EXT.test(rel) || isTextishBuffer(buf)) {
+      const scrubbed = scrub(buf.toString('utf8'), DATA_REPOS.has(path.basename(repo)), rel);
+      fs.writeFileSync(target, swapNames ? swapNames(scrubbed) : scrubbed, 'utf8');
+    } else fs.writeFileSync(target, buf);
     kept++; stats.files++;
   }
   console.log(`  ${repo}: ${kept} files kept`);
@@ -424,7 +456,11 @@ function exportRepo(repo) {
  * scrubber talked itself out of still trips the gate here.
  */
 const VERIFY_RULES = [
-  ['email', (t) => (t.match(EMAIL_RE) || []).filter((m) => !SAFE_EMAIL.test(m))],
+  // In a session file a newline is the two characters `\n`: a decorator on the next line (`\n` then
+  // an at-sign and `app.route`) must not read as an address that starts with the letter n.
+  ['email', (t) => ((SESSIONS ? t.replace(/\\[nrt"\\/]/g, ' ') : t).match(EMAIL_RE) || []).filter((m) => !SAFE_EMAIL.test(m) && !(SESSIONS && KEEP_EMAIL.test(m)))],
+  ['local-phone', (t) => (SESSIONS ? [...(t.replace(/\\[nrt"\\/]/g, ' ').match(LOCAL_MOBILE_RE) || []), ...(t.match(PREFIXED_BARE_RE) || [])] : [])],
+  ['cut-email', (t) => (SESSIONS && t.includes('@') ? (t.replace(/\\[nrt"\\/]/g, ' ').match(CUT_EMAIL_RE) || []) : [])],
   // The `(?!REDACTED@)` is load-bearing: without it this rule flags the scrubber's own
   // replacement and the gate can never go green, which reads exactly like a real failure.
   ['url-cred', (t) => (t.match(/\b[a-z][a-z0-9+.-]*:\/\/[A-Za-z0-9._%+-]{1,64}:(?!REDACTED@)[^@/\s"'`<>${}]{6,}@/g) || [])],
@@ -506,13 +542,237 @@ function verify() {
   return bad;
 }
 
-if (!VERIFY_ONLY) {
+/* ------------------------------------------------- SESSIONS MODE (5 Dec 2026) */
+
+/**
+ * `--sessions <dir>`: clean a FOLDER of agent session records (Claude Code `.jsonl` plus the
+ * helper-agent files beside them) instead of the fixed repo list. Same PII and secret passes as
+ * the repos; nothing here is a second scrubber.
+ *
+ * Three things differ from a repo, each for a measured reason:
+ *  1. The scrub runs on every STRING VALUE of each parsed row, never on the raw line. A regex
+ *     that eats one escaped quote turns a row into invalid JSON, and a session that no longer
+ *     parses is worth nothing. Rows are never dropped: the output has the same row count.
+ *  2. Screenshots (base64 image blocks) cannot be scanned by any text gate — "a format the
+ *     scrubber cannot open is not a clean file, it is an unmeasured one" — so each becomes a
+ *     text marker that says what was removed.
+ *  3. `--replace <tsv>` (literal<TAB>placeholder per line) swaps names of people and companies.
+ *     The list holds real names, so it lives OUTSIDE every git repo and is only pointed at.
+ * `--withhold <file>` (one literal per line) marks family data: a string value that contains
+ * a listed literal is replaced WHOLE by the marker, because a name in a line means the line
+ * is about that family. `--withhold-results <file>` (one regex per line) withholds the whole
+ * result of any tool call whose command matches — a query to the chat database returns family
+ * text whether or not a known name is in it. `--withhold-lines <file>` (regex<TAB>marker per
+ * line) is the same idea for other people's data that has a SHAPE rather than a name: every
+ * output line that matches becomes that marker (e.g. one line of a mailbox listing).
+ */
+const SESSIONS = arg('--sessions', null);
+const FAMILY_MARKER = '[family data withheld]';
+const sessionStats = { files: 0, rows: 0, unparsed: 0, screenshots: 0, binaries: 0, emails: 0, phones: 0, numbers: 0, names: 0, withheld: 0, withheldResults: 0, withheldLines: 0, ips: 0, ages: 0, erased: 0, testIds: 0, keysCleaned: 0 };
+const KEEP_EMAIL = /^(noreply@anthropic\.com|git@github\.com)$/i;
+const STRUCT_KEYS = new Set(['id', 'tool_use_id', 'uuid', 'parentUuid', 'logicalParentUuid', 'leafUuid', 'sessionId', 'requestId', 'messageId', 'toolUseID', 'parentToolUseID', 'sourceToolAssistantUUID', 'sourceToolUseID', 'promptId', 'agentId']);
+// An address whose ending was cut off ("name@gmai…" in an index line, "name@gmail" with no ".com")
+// is still an address, and the full-address rule cannot see it. Lengths are bounded so a long run
+// of letters (a signature, a screenshot) is not rescanned from every position.
+const CUT_EMAIL_RE = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{2,64}@(?:(?:gmail?|googlemail|yahoo|hotmail|outlook|icloud|protonmail|proton|yandex)(?![A-Za-z0-9-]|\.[A-Za-z])|(?!(?:latest|next|beta|alpha|canary|main|master|dev|rc)(?![A-Za-z]))[A-Za-z][A-Za-z0-9-]{0,30}(?:\.[A-Za-z0-9-]{1,30}){0,3}(?=…|\.\.\.))/gi;
+// Local numbers written without a country code are shorter than the general rule's 9 digits and slipped
+// through: an 8-digit mobile (6xxx-xxxx), a 7-digit landline. A mobile is taken by its shape unless a
+// line range stands there ("lines 6153-6163"); bare digits only right after the country code; a landline
+// only right after a phone sign or word, or after a number already replaced. An all-digit commit id stays.
+const LOCAL_MOBILE_RE = /(?<![\w.,:/+-])(?<!\b(?:lines?|l[ií]neas?|rows?|range|chars?)[ :#]{1,3})(?:\+?507[\s-]?)?6\d{3}[- ]\d{4}(?![\w-]|[.,:]\d)/giu;
+const PREFIXED_BARE_RE = /(\+?507["'\\\s+-]{0,8})6\d{7}(?!\d)/g;
+const LOCAL_LANDLINE_RE = /((?:📞|☎|📲|📱|tel[eé]fono|phone|tel\b\.?|whatsapp|llam[ae]|cel(?:ular)?\b\.?|\[phone-redacted\])[^\d\n]{0,18}?)(?<![\w-])\d{3}-\d{4}(?![\w-])/giu;
+// "Swap who, keep what": on a line that names a family member (by placeholder), an exact age becomes a
+// range. The lesson, the mistake and the correction stay; the detail that narrows down a child goes.
+const FAMILY_PH_RE = /\[(?:child|parent|family)-[\w-]+\]/;
+const AGE_RES = [
+  /(?<![\d.,:/-])(\d{1,2})(?=[- ]?(?:years?[- ]old|year[- ]olds?|y\/o|yo\b|años|anos|лет|года|годик))/giu,
+  /(?<=\b(?:age|aged|ages|edad|возраст)\\?["']?\s?[:=]?\s?\\?["']?)(\d{1,2})(?![\d.:/-])/giu,
+  /(?<=\[(?:child|parent|family)-[\w-]+\](?:'s)?,? ?(?:\(|is |was |turns |turned |just turned |is now |— |- ))(\d{1,2})(?=[),. ]|$)(?! ?(?:%|x\b|times|min|sec|hour|day|week|month|message|lesson|word|turn))/giu,
+];
+const AGE_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, uno: 1, un: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, 'четыре': 4, 'пять': 5, 'шесть': 6, 'семь': 7, 'восемь': 8, 'девять': 9, 'десять': 10 };
+const AGE_WORD_RE = new RegExp(`(?<![\\p{L}])(${Object.keys(AGE_WORDS).join('|')})(?=[- ](?:years?[- ]old|year[- ]olds?|años|anos|лет|года))`, 'giu');
+const ageRange = (n) => { n = AGE_WORDS[String(n).toLowerCase()] || +n; return n <= 2 ? '0-2' : n <= 5 ? '3-5' : n <= 8 ? '6-8' : n <= 12 ? '9-12' : n <= 17 ? '13-17' : n <= 29 ? '18-29' : n <= 44 ? '30-44' : n <= 64 ? '45-64' : '65+'; };
+const IPV4_RE = /(?<![\w.])(?!(?:10|127|0)\.)(?!192\.168\.)(?!172\.(?:1[6-9]|2\d|3[01])\.)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w.])/g;
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const readList = (f) => (f && fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split(/\r?\n/).filter((s) => s.trim() && !s.startsWith('#')) : []);
+
+function buildSessionCleaner() {
+  const pairs = readList(arg('--replace', null)).map((l) => l.split('\t')).filter((p) => p[0] && p[1]);
+  const byLiteral = new Map(pairs.map(([lit, ph]) => [lit.toLowerCase(), ph]));
+  // Longest first, so "Maria Lopez Clinic" wins over "Maria". Letter lookarounds, not \b:
+  // `_` and digits are word characters, and a name glued to them must still match.
+  const alt = (list) => list.sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+  // A third column `cs` marks a name that is also ordinary words ("Moss", "Scale", "Built In").
+  // It is replaced only when written AS a name: exactly as listed, or with every word
+  // capitalised (Moss, MOSS, DualEntry / Dualentry, Built In) — never "moss" or "built-in",
+  // or it eats the ordinary words everywhere.
+  // A name starts where no letter or digit stands before it (`_` and `-` may touch it: file names,
+  // slugs; a short name inside a random id like toolu_01…8Abc18… is not that name), or right
+  // after a web-address escape (%20Name) or a written-out line break (\nName).
+  const LEAD = '(?:(?<![\\p{L}\\d])|(?<=%[0-9A-Fa-f]{2})|(?<=\\\\[ntr]))';
+  const mk = (list) => (list.length ? new RegExp(`${LEAD}(?:${alt(list)})(?![\\p{L}])`, 'giu') : null);
+  const nameRe = mk(pairs.filter((p) => p[2] !== 'cs').map((p) => p[0]));
+  const csList = pairs.filter((p) => p[2] === 'cs').map((p) => p[0]);
+  const exactCs = new Set(csList);
+  const nameCsRe = mk(csList);
+  const hasLowerWord = /(?<![\p{L}])\p{Ll}/u;
+  const family = readList(arg('--withhold', null)).map((s) => s.trim());
+  const familyRe = family.length ? new RegExp(`${LEAD}(?:${alt(family)})(?![\\p{L}\\d])`, 'iu') : null;
+  const resultRes = readList(arg('--withhold-results', null)).map((s) => new RegExp(s.trim(), 'i'));
+  // `--test-ids <regex>`: account numbers of made-up test users (tested on the digits only).
+  const testIdRe = arg('--test-ids', null) ? new RegExp(arg('--test-ids', null)) : null;
+  // `--erase <file>`: one private sentence per line (as it reads AFTER the swaps, so the file itself
+  // holds no real name), optional <TAB>marker. Only that sentence goes; the conversation around it stays.
+  const erase = readList(arg('--erase', null)).map((l) => l.split('\t')).filter((p) => p[0] && p[0].trim().length >= 8)
+    .map(([lit, marker]) => [lit.trim(), marker || '[private sentence withheld]']).sort((a, b) => b[0].length - a[0].length);
+  const emailN = new Map();
+  const rules = [
+    ...(familyRe ? [{ re: familyRe, marker: FAMILY_MARKER, stat: 'withheld' }] : []),
+    ...readList(arg('--withhold-lines', null)).map((l) => l.split('\t')).filter((p) => p[0] && p[1])
+      .map(([re, marker]) => ({ re: new RegExp(re, 'iu'), marker, stat: 'withheldLines' })),
+  ];
+  const ruleFor = (s) => rules.find((r) => r.re.test(s));
+
+  /** Names, exact ages on family lines, private sentences: the part a repo copy shares with the sessions. */
+  function swapNames(out) {
+    if (nameRe) out = out.replace(nameRe, (m) => { sessionStats.names++; return byLiteral.get(m.toLowerCase()) || '[name-redacted]'; });
+    if (nameCsRe) out = out.replace(nameCsRe, (m) => {
+      if (!exactCs.has(m) && hasLowerWord.test(m)) return m;
+      sessionStats.names++; return byLiteral.get(m.toLowerCase()) || '[name-redacted]';
+    });
+    if (FAMILY_PH_RE.test(out)) {
+      // a line break is a real one in parsed text and the two characters `\n` in text quoted inside text
+      out = out.split(/(\n|\\n)/).map((ln) => (FAMILY_PH_RE.test(ln) ? [...AGE_RES, AGE_WORD_RE].reduce((t, re) => t.replace(re, (m) => { sessionStats.ages++; return ageRange(m); }), ln) : ln)).join('');
+    }
+    for (const [lit, marker] of erase) if (out.includes(lit)) { sessionStats.erased += out.split(lit).length - 1; out = out.split(lit).join(marker); }
+    return out;
+  }
+
+  function cleanString(s) {
+    const rule = rules.length ? ruleFor(s) : null;
+    if (rule) {
+      // Line by line when the value is multi-line output (a log, a query result): only the
+      // lines that carry the data go, the debugging around them stays readable.
+      if (s.includes('\n')) return s.split('\n').map((ln) => { const r = ruleFor(ln); return r ? (sessionStats[r.stat]++, r.marker) : cleanString(ln); }).join('\n');
+      sessionStats[rule.stat]++; return rule.marker;
+    }
+    if (s.length > 2000 && /^[A-Za-z0-9+/=\r\n]+$/.test(s)) { sessionStats.binaries++; return `[binary data removed: ${s.length} characters]`; }
+    let out = s.replace(EMAIL_RE, (m) => {
+      if (SAFE_EMAIL.test(m) || KEEP_EMAIL.test(m)) return m;
+      const k = m.toLowerCase(); if (!emailN.has(k)) emailN.set(k, emailN.size + 1);
+      sessionStats.emails++; return `[email-redacted-${String(emailN.get(k)).padStart(3, '0')}]`;
+    });
+    if (out.includes('@')) out = out.replace(CUT_EMAIL_RE, () => { sessionStats.emails++; return '[email-redacted]'; });
+    out = out.replace(HS_ID_RE, (m, p) => { stats.hsids++; return `${p}000000000`; });
+    out = out.replace(PHONE_RE, (m, plus) => {
+      const digits = m.replace(/[^0-9]/g, '');
+      if (digits.length < 9 || digits.length > 15 || DATEISH.test(digits)) return m;
+      // Made-up test accounts are not people: they stay tellable apart and are labelled as test data.
+      if (testIdRe && testIdRe.test(digits)) { sessionStats.testIds++; return `[test-id-${digits.slice(-4)}]`; }
+      // A 9–15 digit run with no `+` is far more often a record id than a phone. It still
+      // goes (record ids are not for sale either), but the marker must not call it a phone.
+      if (plus) { sessionStats.phones++; return '[phone-redacted]'; }
+      sessionStats.numbers++; return '[number-redacted]';
+    });
+    if (/\d{3}[- ]?\d{4}/.test(out)) {
+      const local = new Set();
+      out = out.replace(LOCAL_MOBILE_RE, (m) => { local.add(m.replace(/\D/g, '').slice(-8)); sessionStats.phones++; return '[phone-redacted]'; });
+      out = out.replace(PREFIXED_BARE_RE, (m, pre) => { local.add(m.slice(pre.length)); sessionStats.phones++; return `${pre}[phone-redacted]`; });
+      // the same number written without the dash elsewhere in the same text
+      for (const d of local) if (out.includes(d)) { sessionStats.phones += out.split(d).length - 1; out = out.split(d).join('[phone-redacted]'); }
+      out = out.replace(LOCAL_LANDLINE_RE, (m, pre) => { sessionStats.phones++; return `${pre}[phone-redacted]`; });
+    }
+    out = out.replace(IPV4_RE, () => { sessionStats.ips++; return '[ip-redacted]'; });
+    out = scrubSecrets(out);
+    return swapNames(out);
+  }
+
+  const keyCache = new Map();
+  function walkValue(v) {
+    if (typeof v === 'string') return cleanString(v);
+    if (Array.isArray(v)) return v.map(walkValue);
+    if (v && typeof v === 'object') {
+      if (v.type === 'image' && v.source) { sessionStats.screenshots++; return { type: 'text', text: `[screenshot removed: ${v.source.media_type || 'image'}, ${String(v.source.data || '').length} base64 characters]` }; }
+      // Ids that tie rows together (a call to its result, a row to its parent) are structure,
+      // not text: one changed character and the session no longer pairs up.
+      const o = {};
+      for (const k of Object.keys(v)) {
+        // a key can be a file path (file snapshots) or a name (a parsed result keyed by person), so every
+        // key is cleaned like any other text; the answer is remembered, the same keys repeat on every row
+        let ck = keyCache.get(k);
+        if (ck === undefined) { ck = STRUCT_KEYS.has(k) ? k : cleanString(k); keyCache.set(k, ck); if (ck !== k) sessionStats.keysCleaned++; }
+        while (ck !== k && ck in o) ck += '#';
+        o[ck] = (STRUCT_KEYS.has(k) && typeof v[k] === 'string' && /^[\w:.-]{6,80}$/.test(v[k])) ? v[k] : walkValue(v[k]);
+      }
+      return o;
+    }
+    return v;
+  }
+
+  /** Rows of one file, in order. Tool results whose CALL matched --withhold-results go whole. */
+  function cleanJsonl(text) {
+    const flagged = new Set();
+    const out = [];
+    for (const line of text.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      let row; try { row = JSON.parse(line); } catch { sessionStats.unparsed++; out.push(JSON.stringify({ type: 'unparsed-row', note: 'row was not valid JSON in the source; content removed' })); continue; }
+      sessionStats.rows++;
+      const blocks = Array.isArray(row.message && row.message.content) ? row.message.content : [];
+      if (resultRes.length) for (const b of blocks) {
+        // tools that only write a file return "file updated", never data: their result stays
+        if (b.type === 'tool_use' && !/^(Edit|Write|MultiEdit|NotebookEdit)$/.test(b.name) && resultRes.some((re) => re.test(JSON.stringify(b.input || {})))) flagged.add(b.id);
+      }
+      const hit = blocks.some((b) => b.type === 'tool_result' && flagged.has(b.tool_use_id));
+      if (hit) {
+        for (const b of blocks) if (b.type === 'tool_result' && flagged.has(b.tool_use_id)) { b.content = FAMILY_MARKER; sessionStats.withheldResults++; }
+        if (row.toolUseResult !== undefined) row.toolUseResult = FAMILY_MARKER;   // the same output, stored a second time
+      }
+      out.push(JSON.stringify(walkValue(row)));
+    }
+    return out.join('\n') + '\n';
+  }
+  return { cleanString, walkValue, cleanJsonl, swapNames };
+}
+
+function exportSessions() {
+  const { cleanString, walkValue, cleanJsonl } = buildSessionCleaner();
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fp = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(fp); continue; }
+      const target = path.join(OUT, path.relative(SESSIONS, fp));
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      const text = fs.readFileSync(fp, 'utf8');
+      let cleaned;
+      if (/\.jsonl$/i.test(e.name)) cleaned = cleanJsonl(text);
+      else if (/\.json$/i.test(e.name)) { try { cleaned = JSON.stringify(walkValue(JSON.parse(text)), null, 2); } catch { cleaned = cleanString(text); } }
+      else cleaned = cleanString(text);
+      fs.writeFileSync(target, cleaned, 'utf8');
+      sessionStats.files++;
+    }
+  })(SESSIONS);
+}
+
+if (SESSIONS && !VERIFY_ONLY) {
+  if (fs.existsSync(OUT)) { console.error(`refusing to overwrite existing ${OUT} — remove it first`); process.exit(1); }
+  fs.mkdirSync(OUT, { recursive: true });
+  console.log(`Cleaning session records from ${SESSIONS} to ${OUT}\n`);
+  exportSessions();
+  fs.writeFileSync(path.join(OUT, '_SCRUB_MANIFEST.json'), JSON.stringify({ generated: new Date().toISOString(), mode: 'sessions', sessionStats, stats }, null, 2));
+  console.log(`SESSIONS files=${sessionStats.files} rows=${sessionStats.rows} unparsed=${sessionStats.unparsed} screenshots=${sessionStats.screenshots} binaries=${sessionStats.binaries}`);
+  console.log(`PII      emails=${sessionStats.emails} phones=${sessionStats.phones} numbers=${sessionStats.numbers} ips=${sessionStats.ips} names=${sessionStats.names} hubspotIds=${stats.hsids}`);
+  console.log(`WITHHELD familyValues=${sessionStats.withheld} wholeResults=${sessionStats.withheldResults} shapedLines=${sessionStats.withheldLines} erasedSentences=${sessionStats.erased} agesToRanges=${sessionStats.ages} testIdsLabelled=${sessionStats.testIds} differentKeysCleaned=${sessionStats.keysCleaned}`);
+  console.log(`SECRETS  urlCreds=${stats.urlCreds} privateKeys=${stats.pems} vendorKeys=${stats.vendorKeys} secretAssignments=${stats.assignments} bearerTokens=${stats.bearers} sqlPasswords=${stats.sqlPasswords} dbHosts=${stats.dbHosts}`);
+} else if (!VERIFY_ONLY) {
   if (fs.existsSync(OUT)) { console.error(`refusing to overwrite existing ${OUT} — remove it first`); process.exit(1); }
   fs.mkdirSync(OUT, { recursive: true });
   console.log(`Exporting to ${OUT}\n`);
-  REPOS.forEach(exportRepo);
+  (arg('--repos', null) ? arg('--repos', null).split(',').map((r) => r.trim()).filter(Boolean) : REPOS).forEach(exportRepo);
   fs.writeFileSync(path.join(OUT, '_SCRUB_MANIFEST.json'),
-    JSON.stringify({ generated: new Date().toISOString(), stats, distinctEmailsReplaced: emailMap.size, droppedDirs: DROP_DIRS }, null, 2));
+    JSON.stringify({ generated: new Date().toISOString(), stats, distinctEmailsReplaced: emailMap.size, droppedDirs: DROP_DIRS, noMedia: NO_MEDIA, sources: repoSources,
+      sharedLists: swapNames ? { namesSwapped: sessionStats.names, agesToRanges: sessionStats.ages, sentencesErased: sessionStats.erased } : null }, null, 2));
+  if (swapNames) console.log(`SHARED LISTS namesSwapped=${sessionStats.names} agesToRanges=${sessionStats.ages} sentencesErased=${sessionStats.erased}`);
   console.log(`\nPII     files=${stats.files} dropped=${stats.dropped} emails=${stats.emails} phones=${stats.phones} hubspotIds=${stats.hsids}`);
   console.log(`SECRETS urlCreds=${stats.urlCreds} privateKeys=${stats.pems} vendorKeys=${stats.vendorKeys} secretAssignments=${stats.assignments} bearerTokens=${stats.bearers} sqlPasswords=${stats.sqlPasswords} dbHosts=${stats.dbHosts} shapesBroken=${stats.shapes}`);
 }
