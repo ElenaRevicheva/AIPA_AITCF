@@ -5975,16 +5975,32 @@ async function keepBaseSound(editedFile: string, baseFile: string | null): Promi
   }
 }
 
+/**
+ * The base clip's length in seconds, measured with ffprobe (local shot file first, else the URL).
+ * Venice's /video/queue needs it as a positive number — "Auto" passes /video/quote but the queue
+ * answers 400 "duration must be a positive number" (Elena's /dcut 100, 6 Dec 2026). null = unknown.
+ */
+async function clipSeconds(videoUrl: string): Promise<number | null> {
+  try {
+    const out = await execFileText('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+      localShotFile(videoUrl) || videoUrl], 30_000);
+    const sec = Number(out.trim());
+    return Number.isFinite(sec) && sec > 0 ? Math.round(sec * 100) / 100 : null;
+  } catch { return null; }
+}
+
 /** Venice's own price for one editor on this clip (free; no money moves). null = no answer. */
-async function veniceDcutQuote(editor: { model: string; resolution: string }, baseVideoUrl: string, prompt: string): Promise<number | null> {
+async function veniceDcutQuote(editor: { model: string; resolution: string }, baseVideoUrl: string, prompt: string, seconds?: number | null): Promise<number | null> {
   const key = veniceKey();
   if (!key) return null;
+  const duration = seconds ?? await clipSeconds(baseVideoUrl);
+  if (!duration) return null;
   const base = (process.env.VENICE_API_BASE || 'https://api.venice.ai/api/v1').replace(/\/$/, '');
   try {
     const q = await fetch(`${base}/video/quote`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: editor.model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution: editor.resolution }),
+      body: JSON.stringify({ model: editor.model, prompt, video_url: baseVideoUrl, duration, resolution: editor.resolution }),
       signal: AbortSignal.timeout(60_000),
     });
     if (!q.ok) return null;
@@ -6022,11 +6038,14 @@ export async function directorsCutViaVenice(
     fetch(`${base}${p}`, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) });
   const prompt = dcutVenicePrompt(fashionPrompt);
   const notes: string[] = [];
+  // The same length goes to the free quote and to the paid queue, so the quote proves what the queue gets.
+  const duration = await clipSeconds(baseVideoUrl);
+  if (!duration) return { success: false, error: 'could not measure the base clip length (ffprobe), so nothing was sent to Venice' };
 
   for (const ed of DCUT_VENICE_EDITORS) {
     try {
-      const body = { model: ed.model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution: ed.resolution };
-      const usd = await veniceDcutQuote(ed, baseVideoUrl, prompt);
+      const body = { model: ed.model, prompt, video_url: baseVideoUrl, duration, resolution: ed.resolution };
+      const usd = await veniceDcutQuote(ed, baseVideoUrl, prompt, duration);
       if (usd != null && usd > capUsd) { notes.push(`${ed.name}: quoted $${usd.toFixed(2)}, over the $${capUsd} cap`); continue; }
       if (onStatus) await onStatus(`🎬✨ ${ed.name} on Venice · ${ed.resolution}${usd != null ? ` · $${usd.toFixed(2)}` : ''} · 2–8 minutes…`).catch(() => undefined);
 

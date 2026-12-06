@@ -24,6 +24,11 @@ if (!baseVideoUrl || !prompt) {
   const key = (process.env.VENICE_API_KEY || '').trim();
   const base = (process.env.VENICE_API_BASE || 'https://api.venice.ai/api/v1').replace(/\/$/, '');
   if (quoteOnly) {
+    // Same payload as the paid queue: the clip's measured length in seconds ("Auto" passes the quote but the queue answers 400).
+    const { execFileSync } = require('child_process');
+    const duration = Math.round(Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', baseVideoUrl]).toString().trim()) * 100) / 100;
+    console.log(`DURATION ${duration}s`);
+    if (!(duration > 0)) { console.log('could not measure the clip'); process.exit(1); }
     for (const [model, resolution] of [
       [process.env.DCUT_VENICE_MODEL || 'wan-2-7-video-to-video', '1080p'],
       [process.env.DCUT_VENICE_BACKUP_MODEL || 'kling-v4-video-to-video', '1080p'],
@@ -31,7 +36,7 @@ if (!baseVideoUrl || !prompt) {
       const r = await fetch(`${base}/video/quote`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, prompt, video_url: baseVideoUrl, duration: 'Auto', resolution }),
+        body: JSON.stringify({ model, prompt, video_url: baseVideoUrl, duration, resolution }),
       });
       console.log(`QUOTE ${model} ${resolution}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
     }
