@@ -513,6 +513,7 @@ agents keep it honest.
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
+| Claude Code | 6 Dec ~17:30 | Atuona Director's Cut: Replicate `luma/modify-video` route when Luma's own wallet answers 402 (Elena's go) | `src/atuona-creative-ai.ts`; Oracle `dist/atuona-creative-ai.js` + `pm2 restart cto-aipa` | — |
 
 **Rules**
 - **Before editing shared code or restarting a service, add your row.** Commit and push
