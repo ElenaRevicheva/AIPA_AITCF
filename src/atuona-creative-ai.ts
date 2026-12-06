@@ -5791,6 +5791,13 @@ async function tryGrok(imageUrl: string, prompt: string, ctx: Context): Promise<
 // =============================================================================
 
 const MODIFY_VIDEO_MODE = 'flex_1';
+/**
+ * Same Luma Modify model, reached through Replicate (6 Dec 2026). Luma's own platform stays first;
+ * this runs only when that call fails (e.g. 402 "Not enough credits" on the Luma wallet), so a
+ * dry Luma wallet no longer skips the Director's Cut while Replicate is funded.
+ * Input schema read from the live model 6 Dec: { video, prompt, mode } — mode uses the same enum.
+ */
+const MODIFY_REPLICATE_MODEL = (process.env.REPLICATE_MODIFY_MODEL || 'luma/modify-video').trim();
 
 function escapeMd(s: string): string {
   return s.replace(/([_*\[\]()~`>#+\-=|{}.!])/g, '\\$1');
@@ -5900,6 +5907,49 @@ async function startModifyVideo(
   }
 }
 
+/** Save the finished Director's Cut on the page and send it to Telegram (same for Luma and Replicate). */
+async function deliverDirectorsCut(
+  dcUrl: string,
+  ctx: Context,
+  visualization: PageVisualization,
+  fashionPrompt: string,
+  via: 'Luma' | 'Replicate'
+): Promise<void> {
+  visualization.directorsCutVideoUrl = dcUrl;
+  saveState();
+  // Plain caption only — CDN URLs contain "_" which breaks Telegram Markdown entities.
+  const viaLine = via === 'Replicate' ? ` · Luma via Replicate` : '';
+  const cap = `Director's Cut ready (${MODIFY_VIDEO_MODE}${viaLine})\n\n${fashionPrompt.substring(0, 200).trim()}${fashionPrompt.length > 200 ? '…' : ''}`;
+  try {
+    await ctx.replyWithVideo(dcUrl, { caption: cap });
+  } catch {
+    await ctx.reply(`Director's Cut ready${viaLine} (open link):\n${dcUrl}`);
+  }
+}
+
+/**
+ * Director's Cut through Replicate's `luma/modify-video` — the second route when Luma's own
+ * platform refuses (402 no credits, outage, missing key). replicate.run waits for the result.
+ */
+export async function modifyVideoViaReplicate(
+  baseVideoUrl: string,
+  fashionPrompt: string
+): Promise<{ success: boolean; videoUrl?: string; error?: string }> {
+  if (!replicate) return { success: false, error: 'No REPLICATE_API_TOKEN' };
+  console.log(`🎬✨ Director's Cut via Replicate ${MODIFY_REPLICATE_MODEL} (${MODIFY_VIDEO_MODE})...`);
+  try {
+    const out = await replicate.run(MODIFY_REPLICATE_MODEL as `${string}/${string}`, {
+      input: { video: baseVideoUrl, prompt: fashionPrompt, mode: MODIFY_VIDEO_MODE },
+    });
+    const videoUrl = replicateVideoUrl(out);
+    if (videoUrl) return { success: true, videoUrl };
+    return { success: false, error: `${MODIFY_REPLICATE_MODEL} returned no video URL` };
+  } catch (err: any) {
+    console.error('Director\'s Cut via Replicate error:', err.message);
+    return { success: false, error: String(err?.message || err) };
+  }
+}
+
 /**
  * Poll a Luma generation until completed, then deliver the result to Telegram.
  * Used for the Modify Video "Director's Cut" pass.
@@ -5934,16 +5984,7 @@ function pollAndDeliverDirectorsCut(
 
       if (data.state === 'completed' && dcUrl) {
         console.log(`✅ Director's Cut ready: ${dcUrl}`);
-        visualization.directorsCutVideoUrl = dcUrl;
-        saveState();
-
-        // Plain caption only — Luma CDN URLs contain "_" which breaks Telegram Markdown entities.
-        const cap = `Director's Cut ready (${MODIFY_VIDEO_MODE})\n\n${fashionPrompt.substring(0, 200).trim()}${fashionPrompt.length > 200 ? '…' : ''}`;
-        try {
-          await ctx.replyWithVideo(dcUrl, { caption: cap });
-        } catch {
-          await ctx.reply(`Director's Cut ready (open link):\n${dcUrl}`);
-        }
+        await deliverDirectorsCut(dcUrl, ctx, visualization, fashionPrompt, 'Luma');
         return;
       }
 
@@ -5998,7 +6039,7 @@ async function startDirectorsCutPipeline(opts: {
 }): Promise<void> {
   const { baseVideoUrl, firstFrameImageUrl, title, theme, englishExcerpt, knowledgeKeys, ctx, visualization } = opts;
 
-  if (!lumaApiKey) return;
+  if (!lumaApiKey && !replicate) return;
 
   try {
     await ctx.reply(
@@ -6010,18 +6051,37 @@ async function startDirectorsCutPipeline(opts: {
     console.log('Fashion/editorial prompt:', fashionPrompt);
     const dirSnippet = fashionPrompt.substring(0, 280);
     try {
-      await ctx.reply(`🎬 *Fashion direction:*\n\n${escapeMd(dirSnippet)}`, { parse_mode: 'Markdown' });
+      // escapeMd escapes for MarkdownV2; under legacy 'Markdown' every \- \. showed as a backslash.
+      await ctx.reply(`🎬 *Fashion direction:*\n\n${escapeMd(dirSnippet)}`, { parse_mode: 'MarkdownV2' });
     } catch {
       await ctx.reply(`🎬 Fashion direction:\n\n${dirSnippet}`);
     }
 
+    let usedPrompt = fashionPrompt;
     let result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, fashionPrompt);
 
     // Retry with moderation-safe prompt if Luma Modify rejects body language
     if (!result.success && result.error && isVideoModerationError(result.error)) {
       console.log('Modify Video moderation — retrying with safe editorial prompt');
       await ctx.reply('🎬 _Director\'s Cut: re-encoding fashion direction for Modify API…_', { parse_mode: 'Markdown' }).catch(() => undefined);
+      usedPrompt = MODIFY_SAFE_FALLBACK_PROMPT;
       result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, MODIFY_SAFE_FALLBACK_PROMPT);
+    }
+
+    // Luma's own platform refused (402 no credits, outage, no key) → same model through Replicate.
+    if (!result.success && replicate) {
+      const lumaWhy = String(result.error || 'unknown').slice(0, 120);
+      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — trying Replicate ${MODIFY_REPLICATE_MODEL}`);
+      await ctx.reply(
+        `🎬 Director's Cut: Luma's own wallet refused (${/\b402\b|credit/i.test(lumaWhy) ? 'no credits' : 'error'}) — running the same Luma model through Replicate… (1-4 minutes)`
+      ).catch(() => undefined);
+      const viaRep = await modifyVideoViaReplicate(baseVideoUrl, usedPrompt);
+      if (viaRep.success && viaRep.videoUrl) {
+        console.log(`✅ Director's Cut ready via Replicate: ${viaRep.videoUrl}`);
+        await deliverDirectorsCut(viaRep.videoUrl, ctx, visualization, usedPrompt, 'Replicate');
+        return;
+      }
+      result = { success: false, error: `Luma: ${lumaWhy} · Replicate: ${String(viaRep.error || 'unknown').slice(0, 160)}` };
     }
 
     if (result.success && result.generationId) {
