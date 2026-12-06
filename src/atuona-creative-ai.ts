@@ -6651,6 +6651,30 @@ _"Paradise is not found. Paradise is deployed."_ 🌴
   
   // /menu - Show menu
   atuonaBot.command('menu', async (ctx) => {
+    // Menu TEXT only (Elena, 6 Dec 2026: "polish the text so the comment says truth; do not touch features").
+    // The engine lines come from the shared pin helpers (also used by /help and /status) — they are not edited;
+    // this adds, in the menu alone, which wallet a lane bills, so the line stays true after a top-up.
+    const menuNotes: Array<[string, string]> = [
+      ['/visualize luma ', ' · Luma\'s own wallet, then Luma on Replicate'],
+      ['/visualize omni ', ' · bills Google AI Studio prepaid credit'],
+      ['/visualize veo ', ' · bills Google AI Studio prepaid credit'],
+      ['/imagine luma ', ' · Luma\'s own wallet'],
+      ['/imagine omni ', ' · bills Google AI Studio prepaid credit'],
+    ];
+    const truthLines = (block: string): string => block.split('\n').map((line) => {
+      let out = line.replace('ADULT LANE (1080p/2K)', 'ADULT LANE (1080p)');
+      for (const [prefix, note] of menuNotes) if (out.startsWith(prefix)) out += note;
+      return out;
+    }).join('\n');
+    const writerLine = freeTier()
+      ? 'free tier now: DeepSeek → Groq → Grok write; Claude when its tier is on'
+      : `Claude · ${AI_CONFIG.primaryModel}`;
+    const igLine = process.env.INSTAGRAM_ACCESS_TOKEN?.trim()
+      ? '📸 Post to Instagram' : '📸 Instagram: not connected (no key on the server), post by hand';
+    const ytLine = process.env.YOUTUBE_REFRESH_TOKEN?.trim()
+      ? '📺 Upload to YouTube' : '📺 YouTube: not connected (no key on the server), upload by hand';
+    const allLine = process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim()
+      ? '🌐 Post everywhere that is connected' : '🌐 Nothing connected yet, so nothing is posted';
     const menuMessage = `
 🎭 *ATUONA Menu*
 
@@ -6702,7 +6726,7 @@ _Just click any command to see what it does!_
 /import - 📝 Russian text → English
 /translate - 🔄 Adjust translation
 /queue - 📋 Check import queue
-/create - 🎨 Next page (Claude Opus 5, default)
+/create - 🎨 Next page (${writerLine})
 /create deepseek - ✍️ Next page with DeepSeek Flash
 /deepseek - ✍️ Same — tap to write with DeepSeek
 /visualize deepseek 048 - 🎬 DeepSeek video for that page
@@ -6745,12 +6769,12 @@ _Just click any command to see what it does!_
 /import\\_backup - 📥 Restore backup
 
 ━━━━━━━━━━━━━━━━━━━━
-🎬 *AI FILM STUDIO*
+🎬 *ARTHOUSE STUDIO*
 ━━━━━━━━━━━━━━━━━━━━
-/visualize 048 - 🎥 Image+video (default: Luma)
-${visualizeMenuLines('048')}
+/visualize 048 - 🎥 Image+video (default chain: Luma's own wallet → Luma on Replicate → Runway)
+${truthLines(visualizeMenuLines('048'))}
 ${imagineDefaultLine('048')}
-${imagineMenuLines('048')}
+${truthLines(imagineMenuLines('048'))}
 /film build - 🎬✨ AUTO-ASSEMBLE shots → one film (VO+music)
 /gallery - 🖼 All visualizations
 /film - 🎬 Film compilation status
@@ -6760,9 +6784,9 @@ ${imagineMenuLines('048')}
 ━━━━━━━━━━━━━━━━━━━━
 📱 *SOCIAL MEDIA*
 ━━━━━━━━━━━━━━━━━━━━
-/post insta 048 - 📸 Post to Instagram
-/post youtube 048 - 📺 Upload to YouTube
-/post all 048 - 🌐 Post everywhere
+/post insta 048 - ${igLine}
+/post youtube 048 - ${ytLine}
+/post all 048 - ${allLine}
 
 ━━━━━━━━━━━━━━━━━━━━
 🌍 *CREATIVE TOOLS*
@@ -12388,7 +12412,7 @@ ${elenaLang === 'english'
           { command: 'channel', description: '📢 Tap, then ONE voice/text → Atuona channel (✅ to post)' },
           { command: 'help', description: '📖 Vibe coder guide' },
           { command: 'ritual', description: '🔄 Begin daily writing flow' },
-          { command: 'create', description: '🎨 Next page — Claude Opus 5' },
+          { command: 'create', description: '🎨 Next page — Claude, or free writers on the free tier' },
           { command: 'deepseek', description: '✍️ Next page — DeepSeek Flash' },
           { command: 'publish', description: '🚀 Push page to atuona.xyz' },
           { command: 'visualize', description: visualizeCommandDescription() },
