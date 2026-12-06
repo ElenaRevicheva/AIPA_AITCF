@@ -6669,12 +6669,13 @@ _"Paradise is not found. Paradise is deployed."_ 🌴
     const writerLine = freeTier()
       ? 'free tier now: DeepSeek → Groq → Grok write; Claude when its tier is on'
       : `Claude · ${AI_CONFIG.primaryModel}`;
-    const igLine = process.env.INSTAGRAM_ACCESS_TOKEN?.trim()
-      ? '📸 Post to Instagram' : '📸 Instagram: not connected (no key on the server), post by hand';
-    const ytLine = process.env.YOUTUBE_REFRESH_TOKEN?.trim()
-      ? '📺 Upload to YouTube' : '📺 YouTube: not connected (no key on the server), upload by hand';
-    const allLine = process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim()
-      ? '🌐 Post everywhere that is connected' : '🌐 Nothing connected yet, so nothing is posted';
+    // Elena's original descriptions stay word for word; the truth is added after them (6 Dec 2026).
+    const igLine = '📸 Post to Instagram' + (process.env.INSTAGRAM_ACCESS_TOKEN?.trim()
+      ? '' : ' · not connected yet (no key on the server), post by hand');
+    const ytLine = '📺 Upload to YouTube' + (process.env.YOUTUBE_REFRESH_TOKEN?.trim()
+      ? '' : ' · not connected yet (no key on the server), upload by hand');
+    const allLine = '🌐 Post everywhere' + (process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim()
+      ? ' that is connected' : ' · nothing connected yet, so nothing is posted');
     const menuMessage = `
 🎭 *ATUONA Menu*
 
@@ -6726,7 +6727,7 @@ _Just click any command to see what it does!_
 /import - 📝 Russian text → English
 /translate - 🔄 Adjust translation
 /queue - 📋 Check import queue
-/create - 🎨 Next page (${writerLine})
+/create - 🎨 Next page (default · ${writerLine})
 /create deepseek - ✍️ Next page with DeepSeek Flash
 /deepseek - ✍️ Same — tap to write with DeepSeek
 /visualize deepseek 048 - 🎬 DeepSeek video for that page
@@ -6771,7 +6772,7 @@ _Just click any command to see what it does!_
 ━━━━━━━━━━━━━━━━━━━━
 🎬 *ARTHOUSE STUDIO*
 ━━━━━━━━━━━━━━━━━━━━
-/visualize 048 - 🎥 Image+video (default chain: Luma's own wallet → Luma on Replicate → Runway)
+/visualize 048 - 🎥 Image+video (default: Luma · its own wallet, then Luma on Replicate, then Runway)
 ${truthLines(visualizeMenuLines('048'))}
 ${imagineDefaultLine('048')}
 ${truthLines(imagineMenuLines('048'))}
@@ -12412,7 +12413,7 @@ ${elenaLang === 'english'
           { command: 'channel', description: '📢 Tap, then ONE voice/text → Atuona channel (✅ to post)' },
           { command: 'help', description: '📖 Vibe coder guide' },
           { command: 'ritual', description: '🔄 Begin daily writing flow' },
-          { command: 'create', description: '🎨 Next page — Claude, or free writers on the free tier' },
+          { command: 'create', description: '🎨 Next page — Claude (free writers while on the free tier)' },
           { command: 'deepseek', description: '✍️ Next page — DeepSeek Flash' },
           { command: 'publish', description: '🚀 Push page to atuona.xyz' },
           { command: 'visualize', description: visualizeCommandDescription() },
