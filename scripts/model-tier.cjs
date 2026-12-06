@@ -224,7 +224,7 @@ function current() {
   if (!DRY) fs.writeFileSync(STATE, JSON.stringify({ tier, why, at: new Date().toISOString() }, null, 2));
   const say = {
     opus: 'Opus (strongest) for PrepClaw, its fact-checker and study packs.',
-    claude: 'Claude Sonnet for PrepClaw, its fact-checker and study packs — paid from your Max-plan credit, no top-up needed.',
+    claude: 'Claude first for all your bots: Opus for PrepClaw, Sonnet for its fact-checker and study packs — paid from your Max-plan credit, no top-up needed.',
     free: 'FREE mode: Gemini first for all your bots (PrepClaw, its fact-checker, study packs, CTO AIPA drafts); Claude only if Gemini fails and credit is left. Expect a few more 🔎 corrections.',
   }[tier];
   notify(`💳 Model mode: ${say}\nWhy: ${why}.`);
