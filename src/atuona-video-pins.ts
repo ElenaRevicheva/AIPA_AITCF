@@ -125,10 +125,10 @@ export const VIDEO_PINS: Record<VideoProvider, VideoPin> = {
   omni: {
     id: 'omni',
     aliases: ['omni', 'omniflash', 'gemini-omni', 'gemini', 'google'],
-    grade: 'Gemini Omni 1.1 Flash (native audio)',
+    grade: 'Gemini Omni 1.2 Flash (native audio)',
     emoji: '✨',
     env: 'GEMINI_OMNI_MODEL',
-    fallback: 'gemini-omni-1.1-flash',
+    fallback: 'gemini-omni-1.2-flash',
     kind: 'video',
   },
   runway: {
@@ -143,7 +143,7 @@ export const VIDEO_PINS: Record<VideoProvider, VideoPin> = {
   veo: {
     id: 'veo',
     aliases: ['veo', 'veo3', 'veo31', 'veo-3.1'],
-    grade: 'Google Veo 3.1 (native audio)',
+    grade: 'Google Veo 3.1 (shut down by Google 22 Oct 2026; runs the backup chain)',
     emoji: '🎬',
     env: 'VEO_MODEL',
     fallback: 'veo-3.1-generate-preview',
@@ -151,11 +151,11 @@ export const VIDEO_PINS: Record<VideoProvider, VideoPin> = {
   },
   kling: {
     id: 'kling',
-    aliases: ['kling', 'kling3', 'kling-v3', 'kuaishou', 'kwaivgi'],
-    grade: 'Kling 3.0 Omni (arthouse, reference images, native audio)',
+    aliases: ['kling', 'kling4', 'kling-v4', 'kling4.0', 'kling3', 'kling-v3', 'kuaishou', 'kwaivgi'],
+    grade: 'Kling 4.0 (arthouse, realistic people)',
     emoji: '🎬',
     env: 'KLING_REPLICATE_MODEL',
-    fallback: 'kwaivgi/kling-v3-omni-video',
+    fallback: 'kwaivgi/kling-v4.0',
     kind: 'video',
   },
   seedance: {
@@ -273,6 +273,29 @@ export function parseVideoProvider(token: string): VideoProvider | null {
 
 export function providerGrade(id: VideoProvider): string {
   return VIDEO_PINS[id].grade;
+}
+
+/**
+ * Which engine a plain `/visualize NNN` asks first. Elena, 7 Dec 2026: Kling first (best record on her people;
+ * docs/atuona/2026-12-07_DIRECTORS_CUT_DIVE.md section 8). `ATUONA_VIDEO_FIRST=luma` restores Luma first, no deploy needed.
+ */
+export function defaultVideoFirst(): 'kling' | 'luma' {
+  return envOr('ATUONA_VIDEO_FIRST', 'kling').toLowerCase() === 'luma' ? 'luma' : 'kling';
+}
+
+const shortGrade = (id: VideoProvider): string => VIDEO_PINS[id].grade.split(' (')[0] ?? VIDEO_PINS[id].grade;
+
+/**
+ * The default chain in words, built from the pins, so a label can never again name a model the bot does not run
+ * (7 Dec 2026: the menu said "Kling 2.6" and "Veo 3.1" while the pin was Kling 3.0 Omni and Veo was shut down).
+ * Every Telegram text that shows the default order reads this. Keep it in step with generateVideo().
+ */
+export function defaultVideoChainLabel(): string {
+  const luma = [shortGrade('luma'), 'Luma on Replicate'];
+  const head = defaultVideoFirst() === 'kling'
+    ? [shortGrade('kling'), ...luma, shortGrade('omni')]
+    : [...luma, shortGrade('omni'), shortGrade('kling')];
+  return [...head, shortGrade('seedance'), shortGrade('runway')].join(' → ');
 }
 
 /** `/visualize luma 048 - 🎬 Luma ray-3.2 …` — menu and help read this, not literals. */

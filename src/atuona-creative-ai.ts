@@ -15,6 +15,8 @@ import { grokComplete, groqModel, deepseekComplete, deepseekConfigured, complete
 import {
   parseVideoProvider,
   providerGrade,
+  defaultVideoFirst,
+  defaultVideoChainLabel,
   type VideoProvider,
   videoPinModel,
   visualizeCommandDescription,
@@ -155,7 +157,9 @@ const geminiApiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY |
 //   • grok     → xAI Grok Imagine Video 1.5 via Replicate (additive 22 Sep 2026; `/visualize grok NNN`) — cheapest realistic
 //   • deepseek → `/visualize deepseek NNN` — operator-facing DeepSeek film. Flash writes
 //     motion when keyed; Seedance (then the chain) shoots the clip. No DeepSeek pixel API.
-//   Default `/visualize NNN` chain: Luma Ray 3 Direct → Luma Replicate → Omni Flash → Kling v2.6 → Seedance 2.5 → Veo 3.1 → Runway.
+//   Default `/visualize NNN` chain (7 Dec 2026, Elena: Kling first): Kling 4.0 → Luma direct → Luma Replicate → Omni 1.2 Flash → Seedance 2.5 → Runway.
+//   The words shown in Telegram come from defaultVideoChainLabel() in atuona-video-pins.ts; `ATUONA_VIDEO_FIRST=luma` restores Luma first.
+//   Veo 3.1 preview was shut down by Google on 22 Oct 2026 and is out of both chains; `/visualize veo NNN` still exists and falls to the backup chain.
 //   On moderation failure, auto-retries once with a video-safe keyframe (editorial shadow/silhouette still).
 //   When a provider is named explicitly and fails, we fall back through the chain
 //   and label the delivered clip with the provider that actually produced it (honest labeling).
@@ -4885,10 +4889,8 @@ async function runAlternateVideoChain(
     if (omni.success) return omni;
   }
 
-  if (!exclude.has('veo') && geminiApiKey && !googleVideoOmniOnly()) {
-    const veo = await generateWithVeo(imageUrl, safeMotion, ctx);
-    if (veo.success) return veo;
-  }
+  // Veo step removed 7 Dec 2026 (Elena): Google shut veo-3.1-generate-preview down on 22 Oct 2026.
+  // Google's named replacement, Gemini Omni Flash, is the step above.
 
   if (!exclude.has('luma') && lumaApiKey && !skipLumaDirect) {
     try {
@@ -4994,7 +4996,7 @@ async function runExplicitProviderFallback(
   const errSnippet = options.sensual ? 'sensual scene — encoding keyframe' : 'trying alternate chain';
   const who = options.fallbackFrom || failedProvider;
   await ctx.reply(
-    `🔁 *${who} unavailable* — ${errSnippet}\n\n_Kling → Luma → Veo → Runway…_`,
+    `🔁 *${who} unavailable* — ${errSnippet}\n\n_Kling → Seedance → Luma → Omni → Runway…_`,
     { parse_mode: 'Markdown' }
   );
 
@@ -5109,7 +5111,18 @@ async function generateVideo(
   }
   // preferredProvider 'luma' or null → default chain below is already Luma-first.
 
-  // ========== 1. TRY LUMA DIRECT API FIRST (your Luma API key) ==========
+  // ========== 0b. KLING FIRST (Elena, 7 Dec 2026: "put kling first if it fits best my content") ==========
+  // Only for a plain `/visualize NNN`: `/visualize luma NNN` still starts with Luma. `ATUONA_VIDEO_FIRST=luma` restores the old order.
+  let klingTried = false;
+  if (!preferredProvider && replicate && defaultVideoFirst() === 'kling') {
+    klingTried = true;
+    const kling = await tryKling(imageUrl, safeMotion, ctx);
+    if (kling.success) return kling;
+    console.log('⚠️ Kling (asked first) failed, trying Luma...');
+    await ctx.reply(`⚠️ Kling unavailable${kling.error ? ` (${kling.error.substring(0, 80)})` : ''}, trying Luma...`);
+  }
+
+  // ========== 1. LUMA DIRECT API (your Luma API key) ==========
   if (lumaApiKey && !skipLumaDirect) {
     try {
       console.log('🎬 Trying Luma Dream Machine (Direct API)...');
@@ -5177,11 +5190,11 @@ async function generateVideo(
     const omni = await generateWithOmni(imageUrl, safeMotion, ctx, pageId, fastOmniPoll);
     if (omni.success) return omni;
     console.log('⚠️ Omni Flash failed, trying Kling...');
-    await ctx.reply(`⚠️ Omni Flash unavailable${omni.error ? ` (${omni.error.substring(0, 80)})` : ''}, trying Kling v2.6...`);
+    await ctx.reply(`⚠️ Omni Flash unavailable${omni.error ? ` (${omni.error.substring(0, 80)})` : ''}, trying ${klingTried ? 'Seedance 2.5' : 'Kling'}...`);
   }
 
-  // ========== 2c. KLING v2.6 (Replicate — native audio, often accepts editorial frames) ==========
-  if (replicate) {
+  // ========== 2c. KLING (Replicate) — only when it was not already asked first ==========
+  if (replicate && !klingTried) {
     const kling = await tryKling(imageUrl, safeMotion, ctx);
     if (kling.success) return kling;
     console.log('⚠️ Kling failed, trying Seedance 2.5...');
@@ -5192,17 +5205,12 @@ async function generateVideo(
   if (replicate) {
     const seedance = await trySeedance(imageUrl, safeMotion, ctx);
     if (seedance.success) return seedance;
-    console.log('⚠️ Seedance failed, trying Veo 3.1...');
-    await ctx.reply(`⚠️ Seedance unavailable${seedance.error ? ` (${seedance.error.substring(0, 80)})` : ''}, trying Google Veo 3.1...`);
+    console.log('⚠️ Seedance failed, trying Runway...');
+    await ctx.reply(`⚠️ Seedance unavailable${seedance.error ? ` (${seedance.error.substring(0, 80)})` : ''}, trying Runway Gen-4.5...`);
   }
 
-  // ========== 2e. GOOGLE VEO 3.1 ==========
-  if (geminiApiKey && !googleVideoOmniOnly()) {
-    const veo = await generateWithVeo(imageUrl, safeMotion, ctx);
-    if (veo.success) return veo;
-    console.log('⚠️ Veo failed, trying Runway...');
-    await ctx.reply(`⚠️ Veo unavailable${veo.error ? ` (${veo.error.substring(0, 80)})` : ''}, trying Runway Gen-4.5...`);
-  }
+  // Step 2e (Google Veo 3.1) removed 7 Dec 2026 (Elena): Google shut veo-3.1-generate-preview down on 22 Oct 2026
+  // and names Gemini Omni Flash (step 2b) as its replacement. generateWithVeo() and `/visualize veo NNN` are kept.
 
   // ========== 3. FALLBACK TO RUNWAY GEN-4.5 (image_to_video) ==========
   if (runwayApiKey) {
@@ -5498,10 +5506,12 @@ async function tryKling(
   }
   const safeMotion = sanitizeMotionForVideoProviders(prompt);
   try {
-    // Kling v2.6: native synchronized audio (dialogue/ambient/sfx generated with the video)
+    // Inputs differ by generation (schemas read from Replicate, 7 Dec 2026): v2.6 and v3 take `generate_audio`
+    // (v3 picks its size with `mode`); v4.0 has neither field and takes `resolution` (720p | 1080p, its default is 1080p).
     const klingHasNativeAudio = /v2\.6|v2-6|v3/i.test(VIDEO_MODELS.klingReplicate);
+    const klingIsV4 = /kling-v4/i.test(VIDEO_MODELS.klingReplicate);
     await ctx.reply(
-      `🎬 *Generating video with Kling...*\n\n_${VIDEO_MODELS.klingReplicate} · stylized/arthouse${klingHasNativeAudio ? ' · native audio' : ''} · takes 2–4 minutes..._`,
+      `🎬 *Generating video with Kling...*\n\n_${VIDEO_MODELS.klingReplicate} · stylized/arthouse${klingIsV4 ? ` · ${KLING_VIDEO_RESOLUTION}` : ''}${klingHasNativeAudio ? ' · native audio' : ''} · takes 2–4 minutes..._`,
       { parse_mode: 'Markdown' }
     );
     const klingInput: Record<string, unknown> = {
@@ -5511,6 +5521,7 @@ async function tryKling(
       aspect_ratio: '16:9',
     };
     if (klingHasNativeAudio) klingInput.generate_audio = true;
+    if (klingIsV4) klingInput.resolution = KLING_VIDEO_RESOLUTION;
     const out = await replicate.run(
       VIDEO_MODELS.klingReplicate as `${string}/${string}`,
       { input: klingInput }
@@ -5833,6 +5844,10 @@ async function tryGrok(imageUrl: string, prompt: string, ctx: Context): Promise<
 const MODIFY_VIDEO_MODE = 'flex_1';
 /** Luma edit output size. 720p is Luma's default and its cheaper tier; raise only on Elena's word. */
 const MODIFY_VIDEO_RESOLUTION = (process.env.MODIFY_VIDEO_RESOLUTION || '720p').trim();
+/** Kling 4.0 output size. 1080p is the model's own default and what the Kling step gave before; `KLING_VIDEO_RESOLUTION=720p` is the cheaper one. */
+const KLING_VIDEO_RESOLUTION = ['720p', '1080p'].includes((process.env.KLING_VIDEO_RESOLUTION || '').trim())
+  ? (process.env.KLING_VIDEO_RESOLUTION as string).trim()
+  : '1080p';
 /**
  * Director's Cut when Luma's own wallet refuses (6 Dec 2026, Elena: "adult arthouse" — open, sensual,
  * realistic, never porn, never degrading). Venice video editors, in order, read live from Venice's catalog:
@@ -6667,7 +6682,7 @@ ${visualizeHelpLines('052')}
 \`${imagineDefaultLine('052')}\`
 ${imagineHelpLines('052')}
 
-_Default chain when Luma is dry: Omni Flash → Runway._
+_Default chain: ${defaultVideoChainLabel()}_
 
 *What it creates:*
 🎨 ${FLUX2_NAME} image (16:9 YouTube) - newest, BEST quality!
@@ -6927,7 +6942,7 @@ _Just click any command to see what it does!_
 ━━━━━━━━━━━━━━━━━━━━
 🎬 *ARTHOUSE STUDIO*
 ━━━━━━━━━━━━━━━━━━━━
-/visualize 048 - 🎥 Image+video (default: Luma · its own wallet → Luma on Replicate → Omni → Kling 2.6 → Seedance 2.5 → Veo 3.1 → Runway)
+/visualize 048 - 🎥 Image+video (default: ${defaultVideoChainLabel()})
 ${truthLines(visualizeMenuLines('048'))}
 ${imagineDefaultLine('048')}
 ${truthLines(imagineMenuLines('048'))}
@@ -10633,7 +10648,7 @@ ${visualizeStatusLines({
 ✍️ DeepSeek Flash: ${deepseekConfigured() ? '✅ /deepseek' : '⚪ /deepseekkey then /deepseek'}
 🎬 Luma (Replicate): ${replicate ? '✅ Available' : '⚪ Set REPLICATE_API_TOKEN'}
 
-_Default chain: ${providerGrade('luma')} → Replicate → ${providerGrade('omni')} → ${providerGrade('kling')} → ${providerGrade('veo')} → ${providerGrade('runway')} (on moderation: chiaroscuro keyframe retry)_
+_Default chain: ${defaultVideoChainLabel()} (on moderation: chiaroscuro keyframe retry)_
 _Name a provider to pick it; it falls back through the chain if it fails._
 _Director's Cut: Modify Video (fashion/editorial) auto-runs after base video_ 🚀`, { parse_mode: 'Markdown' });
       return;
@@ -11337,7 +11352,7 @@ Use \`/gallery\` to see all visualizations!`, { parse_mode: 'Markdown' });
                 // Attempt 1: gallery still + oblique motion (underground erotic encoding)
                 if (await runChain(
                   visualization.videoKeyframeUrl || visualization.imageUrlHorizontal!,
-                  'Fallback chain: Replicate → Omni → Kling → Veo → Runway'
+                  'Backup chain: the other engines in turn (Kling, Luma on Replicate, Omni, Seedance, Runway)'
                 )) return;
 
                 // Attempt 2: chiaroscuro keyframe — same desire, circles around explicit
