@@ -64,5 +64,9 @@ if scp -q "$HERE/sync-check-oracle.py" "$ORACLE:/tmp/sync-check-oracle.py" 2>/de
 else
   echo "ORACLE UNREACHABLE: not checked"; problems=$((problems+1))
 fi
+# Atuona Director's Cuts live on drive D (Elena, 7 Dec 2026); the bot can only leave them on Oracle. Read-only here.
+echo "== ATUONA CUTS: Oracle vs drive D"
+cuts=$(bash "$HERE/atuona-pull-cuts.sh" --list 2>&1); echo "$cuts"
+n=$(printf '%s\n' "$cuts" | grep -cE 'ONE PLACE ONLY|MISMATCH|UNREACHABLE|folder missing'); problems=$((problems+n))
 echo "== RESULT: $problems thing(s) not in every place$([ $problems -eq 0 ] && echo ' — synced everywhere')"
 exit $([ $problems -eq 0 ] && echo 0 || echo 1)
