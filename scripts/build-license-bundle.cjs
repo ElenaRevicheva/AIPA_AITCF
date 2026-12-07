@@ -142,6 +142,13 @@ const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
  * the first run. Never match a run of digits that is glued to a word char or a hyphen.
  */
 const PHONE_RE = /(?<![\w+-])(\+?)\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}(?![\w-])/g;
+/**
+ * A "+" number in any other grouping (7 Dec 2026). PHONE_RE wants 3-4 digits in each of its last two
+ * groups, so a number written 3-3-2-3 ("+999 999 99 999") matched no phone rule and no phone check.
+ * Runs AFTER PHONE_RE, on what that left: "+", a country code, then 2-4 groups of 2-4 digits.
+ * The caller keeps the 9-15 digit test.
+ */
+const PHONE_PLUS_RE = /(?<![\w+-])\+\d{1,3}(?:[\s.-]?\(?\d{2,4}\)?){2,4}(?![\w-])/g;
 /** YYYYMMDD and YYYY-MM-DD read as 8-digit "phones". They are dates. */
 const DATEISH = /^(19|20)\d{6}$/;
 /** HubSpot record ids appear as /record/0-1/12345678901 — never publish these. */
@@ -276,6 +283,12 @@ function scrubPii(text, dataRepo) {
     // A buyer loses nothing: a fake number is no more useful to them than a marker, and
     // the marker is honest about what happened. Matches the `[contact-redacted]`
     // convention already used by the Atlas capture cron.
+    return '[phone-redacted]';
+  });
+  if (!dataRepo) out = out.replace(PHONE_PLUS_RE, (m) => {
+    const digits = m.replace(/[^0-9]/g, '');
+    if (digits.length < 9 || digits.length > 15) return m;
+    stats.phones++;
     return '[phone-redacted]';
   });
   return out;
@@ -621,7 +634,7 @@ function buildSessionCleaner() {
   const exactCs = new Set(pairs.filter((p) => p[2] === 'cs').map((p) => p[0]));
   const hasLowerWord = /(?<![\p{L}])\p{Ll}/u;
   const isName = (m) => anyCase.has(m.toLowerCase()) || exactCs.has(m) || !hasLowerWord.test(m);
-  // Two entries can overlap: "at Scale" ends where "Scale Army" begins. The search finds the earlier one first,
+  // Two entries can overlap: "at Acme" ends where "Acme Works" begins. The search finds the earlier one first,
   // so for each entry remember where, inside it, another entry can start and run past its end.
   const stickyRe = nameRe ? new RegExp(nameRe.source, 'iuy') : null;
   const starts = new Set(); for (const [lit] of pairs) { const l = lit.toLowerCase(); for (let n = 1; n < l.length; n++) starts.add(l.slice(0, n)); }
@@ -711,6 +724,13 @@ function buildSessionCleaner() {
       // goes (record ids are not for sale either), but the marker must not call it a phone.
       if (plus) { sessionStats.phones++; return '[phone-redacted]'; }
       sessionStats.numbers++; return '[number-redacted]';
+    });
+    // a "+" number in a grouping PHONE_RE does not know (3-3-2-3 and the like)
+    if (out.includes('+')) out = out.replace(PHONE_PLUS_RE, (m) => {
+      const digits = m.replace(/[^0-9]/g, '');
+      if (digits.length < 9 || digits.length > 15) return m;
+      if (testIdRe && testIdRe.test(digits)) { sessionStats.testIds++; return `[test-id-${digits.slice(-4)}]`; }
+      sessionStats.phones++; return '[phone-redacted]';
     });
     if (/\d{3}[- ]?\d{4}/.test(out)) {
       const local = new Set();
