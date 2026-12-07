@@ -89,6 +89,32 @@ ok('Kling 4.0 reads the whole movement direction (900 characters)', bot.includes
 // Elena, 7 Dec 2026, on the menu: "there is no additional commands with light". Every look word the command takes is listed.
 ok('the menu lists the three free looks and the paid edit', ['/dcut 100 surreal - ', '/dcut 100 light - ', '/dcut 100 fever - ', '/dcut ai 100 - '].every(l => bot.includes(l)));
 ok('every look word in the menu is a word /dcut understands', /\^\(surreal\|broken\|light\|fever\|colou\?r\)\$/.test(bot));
+// Elena, 7 Dec 2026: "point the hailuo word at MiniMax H3 and give Seedance the full movement direction too".
+// H3 is the newest Hailuo; Hailuo 2.3 is kept under its own word, never replaced.
+ok('hailuo pin is minimax/h3', pins.includes("fallback: 'minimax/h3'"));
+ok('Hailuo 2.3 is kept as the hailuo23 word', /hailuo23: \{[\s\S]{0,260}fallback: 'minimax\/hailuo-2\.3'/.test(pins) && pins.includes("'hailuo',\n  'hailuo23',".replace(/\n/g, pins.includes('\r\n') ? '\r\n' : '\n')));
+ok('Seedance 2.5 reads the whole movement direction (900 characters)', bot.includes("/seedance-2\\.5/i.test(VIDEO_MODELS.seedanceReplicate) ? 900 : 350") && bot.includes('safeMotion.substring(0, seedanceMotionMax)'));
+ok('the default chain and the backup chain hand Seedance the uncut direction', (bot.match(/trySeedance\(imageUrl, safeMotion, ctx\)/g) || []).length === 0 && (bot.match(/trySeedance\(imageUrl, prompt, ctx\)/g) || []).length >= 3);
+ok('the generic Replicate runner cuts by engine, not at a fixed 350', bot.includes('const motionMax = replicateVideoMotionMax(id);') && bot.includes('safeMotion.substring(0, motionMax)'));
+ok('status and help name both Hailuo words', bot.includes('hailuo23: Boolean(replicate),') && bot.includes('hailuo · hailuo23 ·'));
+try {
+  const vp = require(path.join(__dirname, '..', 'dist', 'atuona-video-pins.js'));
+  delete process.env.HAILUO_REPLICATE_MODEL; delete process.env.H3_VIDEO_SECONDS; delete process.env.H3_VIDEO_RESOLUTION;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  ok('H3 is sent the fields its own schema names', same(vp.replicateVideoInput('hailuo', 'IMG', 'P'), { prompt: 'P', first_frame_image: 'IMG', duration: 8, resolution: '2K', ratio: 'adaptive' }));
+  ok('Hailuo 2.3 is sent exactly what it was sent before', same(vp.replicateVideoInput('hailuo23', 'IMG', 'P'), { prompt: 'P', first_frame_image: 'IMG', duration: 6, resolution: '768p' }));
+  ok('the words hailuo, minimax and h3 run H3; hailuo23 runs 2.3', ['hailuo', 'minimax', 'h3'].every(w => vp.parseVideoProvider(w) === 'hailuo') && vp.parseVideoProvider('hailuo23') === 'hailuo23' && vp.videoPinModel('hailuo') === 'minimax/h3' && vp.videoPinModel('hailuo23') === 'minimax/hailuo-2.3');
+  ok('H3 reads 900 characters, the older engines keep 350', vp.replicateVideoMotionMax('hailuo') === 900 && vp.replicateVideoMotionMax('hailuo23') === 350 && vp.replicateVideoMotionMax('sora') === 350);
+  ok('every engine word is in the menu once', vp.VIDEO_PIN_ORDER.length === 16 && new Set(vp.VIDEO_PIN_ORDER).size === 16 && vp.VIDEO_PIN_ORDER.every(id => vp.visualizeMenuLines('100').includes(`/visualize ${id} 100 - `)));
+  process.env.H3_VIDEO_RESOLUTION = '768P'; process.env.H3_VIDEO_SECONDS = '40';
+  ok('H3 size and length are settings, held inside what H3 allows', same(vp.h3VideoSettings(), { duration: 15, resolution: '768P' }));
+  delete process.env.H3_VIDEO_RESOLUTION; delete process.env.H3_VIDEO_SECONDS;
+  process.env.HAILUO_REPLICATE_MODEL = 'minimax/hailuo-2.3';
+  ok('one setting points hailuo back at 2.3, with the old fields', same(vp.replicateVideoInput('hailuo', 'IMG', 'P'), { prompt: 'P', first_frame_image: 'IMG', duration: 6, resolution: '768p' }) && vp.replicateVideoMotionMax('hailuo') === 350);
+  delete process.env.HAILUO_REPLICATE_MODEL;
+} catch (e) {
+  ok('built video pins load (run npm run build first): ' + String(e && e.message).slice(0, 80), false);
+}
 // The built recipe itself: every look is a closed filter graph that ends in [v] and only grades.
 try {
   const fin = require(path.join(__dirname, '..', 'dist', 'atuona-dcut-finish.js'));

@@ -15,7 +15,7 @@ dotenv.config({ override: true });
 
 export type VideoProvider =
   | 'luma' | 'omni' | 'runway' | 'veo' | 'kling' | 'seedance' | 'wan' | 'grok'
-  | 'sora' | 'pixverse' | 'happyhorse' | 'hailuo'
+  | 'sora' | 'pixverse' | 'happyhorse' | 'hailuo' | 'hailuo23'
   | 'venice' | 'venice18'
   | 'deepseek';
 
@@ -61,18 +61,50 @@ export function veniceVideoSpec(id: VeniceVideoProvider): {
 }
 
 /** Generic Replicate image→video engines (22 Sep 2026): one runner, per-model input below. */
-export type ReplicateVideoProvider = 'sora' | 'pixverse' | 'happyhorse' | 'hailuo';
-export const REPLICATE_VIDEO_IDS: readonly ReplicateVideoProvider[] = ['sora', 'pixverse', 'happyhorse', 'hailuo'];
+export type ReplicateVideoProvider = 'sora' | 'pixverse' | 'happyhorse' | 'hailuo' | 'hailuo23';
+export const REPLICATE_VIDEO_IDS: readonly ReplicateVideoProvider[] = ['sora', 'pixverse', 'happyhorse', 'hailuo', 'hailuo23'];
 export function isReplicateVideoProvider(id: string | null | undefined): id is ReplicateVideoProvider {
   return !!id && (REPLICATE_VIDEO_IDS as readonly string[]).includes(id);
 }
-/** Input per model — prompt, start frame, length, size only (schemas read from Replicate 22 Sep 2026; no safety knobs). */
+/**
+ * MiniMax H3 length and size (schema and price read from Replicate 7 Dec 2026): 4 to 15 seconds;
+ * 768P $0.08 per second, 2K $0.13 per second. Default 8 s at 2K = $1.04 (Kling 4.0, 8 s at 1080p = $1.88).
+ * `H3_VIDEO_SECONDS` and `H3_VIDEO_RESOLUTION=768P` change it on Oracle with no deploy.
+ */
+export function h3VideoSettings(): { duration: number; resolution: '768P' | '2K' } {
+  const raw = parseInt(envOr('H3_VIDEO_SECONDS', '8'), 10);
+  const duration = Number.isFinite(raw) ? Math.min(15, Math.max(4, raw)) : 8;
+  const resolution = /^768p?$/i.test(envOr('H3_VIDEO_RESOLUTION', '2K')) ? '768P' : '2K';
+  return { duration, resolution };
+}
+
+/** True while the `hailuo` word runs MiniMax H3 (it does unless HAILUO_REPLICATE_MODEL names an older Hailuo). */
+export function hailuoIsH3(): boolean {
+  return /\/h3\b/i.test(videoPinModel('hailuo'));
+}
+
+/**
+ * How much of the written movement direction an engine is sent. The first-league engines read all of it
+ * (900 characters, the same as Kling 4.0); the older ones keep the short line they were tested with.
+ */
+export function replicateVideoMotionMax(id: ReplicateVideoProvider): number {
+  return id === 'hailuo' && hailuoIsH3() ? 900 : 350;
+}
+
+/** Input per model — prompt, start frame, length, size only (schemas read from Replicate 22 Sep 2026, H3 on 7 Dec 2026; no safety knobs). */
 export function replicateVideoInput(id: ReplicateVideoProvider, imageUrl: string, prompt: string): Record<string, unknown> {
   switch (id) {
     case 'sora': return { prompt, input_reference: imageUrl, seconds: 8, resolution: 'standard', aspect_ratio: 'landscape' };
     case 'pixverse': return { prompt, image: imageUrl, duration: 8, quality: '720p' };
     case 'happyhorse': return { prompt, image: imageUrl, duration: 8, resolution: '720p' };
-    case 'hailuo': return { prompt, first_frame_image: imageUrl, duration: 6, resolution: '768p' };
+    case 'hailuo': {
+      // 7 Dec 2026 (Elena: "point the hailuo word at MiniMax H3"). H3 names its fields differently: `ratio`, capital-P sizes.
+      if (!hailuoIsH3()) return { prompt, first_frame_image: imageUrl, duration: 6, resolution: '768p' };
+      const h3 = h3VideoSettings();
+      return { prompt, first_frame_image: imageUrl, duration: h3.duration, resolution: h3.resolution, ratio: 'adaptive' };
+    }
+    // Hailuo 2.3, exactly as it ran before 7 Dec 2026. Kept, not replaced.
+    case 'hailuo23': return { prompt, first_frame_image: imageUrl, duration: 6, resolution: '768p' };
   }
 }
 
@@ -107,6 +139,7 @@ export const VIDEO_PIN_ORDER: readonly VideoProvider[] = [
   'pixverse',
   'happyhorse',
   'hailuo',
+  'hailuo23',
   'venice',
   'venice18',
   'deepseek',
@@ -188,7 +221,7 @@ export const VIDEO_PINS: Record<VideoProvider, VideoPin> = {
     kind: 'video',
   },
   // Replicate prices 22 Sep 2026: Sora 2 Pro $0.30–0.50/s (8 s ≈ $2.40+), PixVerse v6 $0.05–0.23/s,
-  // HappyHorse $0.14/s @720p, Hailuo 2.3 $0.28–0.56 per clip.
+  // HappyHorse $0.14/s @720p, Hailuo 2.3 $0.28–0.56 per clip. 7 Dec 2026: MiniMax H3 $0.08/s (768P), $0.13/s (2K).
   sora: {
     id: 'sora',
     aliases: ['sora', 'sora2', 'sora-2', 'sora2pro', 'openai'],
@@ -216,12 +249,24 @@ export const VIDEO_PINS: Record<VideoProvider, VideoPin> = {
     fallback: 'alibaba/happyhorse-1.0',
     kind: 'video',
   },
+  // 7 Dec 2026: MiniMax H3 is the newest Hailuo and one of the four first-league image-to-video engines
+  // (docs/atuona/2026-12-07_DIRECTORS_CUT_DIVE.md sections 15 and 16). The `hailuo` word now runs it.
+  // Hailuo 2.3 was not removed: it is the `hailuo23` word below.
   hailuo: {
     id: 'hailuo',
-    aliases: ['hailuo', 'minimax', 'hailuo23'],
-    grade: 'Hailuo 2.3 (realistic human motion)',
+    aliases: ['hailuo', 'minimax', 'h3', 'minimax-h3', 'minimaxh3', 'hailuo3'],
+    grade: 'MiniMax H3 (newest Hailuo, realistic human motion, 2K)',
     emoji: '🎬',
     env: 'HAILUO_REPLICATE_MODEL',
+    fallback: 'minimax/h3',
+    kind: 'video',
+  },
+  hailuo23: {
+    id: 'hailuo23',
+    aliases: ['hailuo23', 'hailuo2', 'hailuo-2.3', 'hailuo2.3'],
+    grade: 'Hailuo 2.3 (the earlier Hailuo, cheapest, 6 s)',
+    emoji: '🎬',
+    env: 'HAILUO23_REPLICATE_MODEL',
     fallback: 'minimax/hailuo-2.3',
     kind: 'video',
   },

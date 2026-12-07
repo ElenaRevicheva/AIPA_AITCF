@@ -25,6 +25,7 @@ import {
   visualizeStatusLines,
   isReplicateVideoProvider,
   replicateVideoInput,
+  replicateVideoMotionMax,
   type ReplicateVideoProvider,
   isVeniceVideoProvider,
   veniceVideoSpec,
@@ -4796,7 +4797,7 @@ interface VideoGenerationResult {
   videoUrl?: string;
   taskId?: string;
   provider: 'luma-direct' | 'luma-replicate' | 'runway' | 'veo' | 'omni' | 'kling' | 'seedance' | 'wan' | 'grok'
-    | 'sora' | 'pixverse' | 'happyhorse' | 'hailuo' | 'venice' | 'venice18' | 'none';
+    | 'sora' | 'pixverse' | 'happyhorse' | 'hailuo' | 'hailuo23' | 'venice' | 'venice18' | 'none';
   error?: string;
   needsPolling?: boolean;
 }
@@ -4915,12 +4916,12 @@ async function runAlternateVideoChain(
   const safeMotion = sanitizeMotionForVideoProviders(prompt);
 
   if (!exclude.has('kling') && replicate) {
-    const kling = await tryKling(imageUrl, safeMotion, ctx);
+    const kling = await tryKling(imageUrl, prompt, ctx); // tryKling and trySeedance cut the direction themselves
     if (kling.success) return kling;
   }
 
   if (!exclude.has('seedance') && replicate) {
-    const seedance = await trySeedance(imageUrl, safeMotion, ctx);
+    const seedance = await trySeedance(imageUrl, prompt, ctx);
     if (seedance.success) return seedance;
   }
 
@@ -5240,7 +5241,7 @@ async function generateVideo(
 
   // ========== 2c. KLING (Replicate) — only when it was not already asked first ==========
   if (replicate && !klingTried) {
-    const kling = await tryKling(imageUrl, safeMotion, ctx);
+    const kling = await tryKling(imageUrl, prompt, ctx);
     if (kling.success) return kling;
     console.log('⚠️ Kling failed, trying Seedance 2.5...');
     await ctx.reply(`⚠️ Kling unavailable${kling.error ? ` (${kling.error.substring(0, 80)})` : ''}, trying Seedance 2.5...`);
@@ -5248,7 +5249,7 @@ async function generateVideo(
 
   // ========== 2d. SEEDANCE 2.5 (additive — after the engines that already work) ==========
   if (replicate) {
-    const seedance = await trySeedance(imageUrl, safeMotion, ctx);
+    const seedance = await trySeedance(imageUrl, prompt, ctx); // trySeedance cuts the direction to what 2.5 reads
     if (seedance.success) return seedance;
     console.log('⚠️ Seedance failed, trying Runway...');
     await ctx.reply(`⚠️ Seedance unavailable${seedance.error ? ` (${seedance.error.substring(0, 80)})` : ''}, trying Runway Gen-4.5...`);
@@ -5604,7 +5605,10 @@ async function trySeedance(
   if (!replicate) {
     return { success: false, provider: 'seedance', error: 'Seedance needs REPLICATE_API_TOKEN' };
   }
-  const safeMotion = sanitizeMotionForVideoProviders(prompt);
+  // 7 Dec 2026 (Elena: "give Seedance the full movement direction too"). Seedance 2.5 asks for detailed directions
+  // (its own Replicate page), and it was being sent the first 350 characters of a 900-character one.
+  const seedanceMotionMax = /seedance-2\.5/i.test(VIDEO_MODELS.seedanceReplicate) ? 900 : 350;
+  const safeMotion = sanitizeMotionForVideoProviders(prompt, Math.max(380, seedanceMotionMax));
   const rawDur = parseInt(process.env.SEEDANCE_DURATION || '10', 10);
   const duration = Number.isFinite(rawDur) ? Math.min(30, Math.max(4, rawDur)) : 10;
   const resolution = process.env.SEEDANCE_RESOLUTION === '480p' ? '480p' : '720p';
@@ -5618,7 +5622,7 @@ async function trySeedance(
       VIDEO_MODELS.seedanceReplicate as `${string}/${string}`,
       {
         input: {
-          prompt: `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
+          prompt: `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, seedanceMotionMax)}`,
           image: imageUrl,
           duration,
           resolution,
@@ -5657,7 +5661,7 @@ function replicateVideoUrl(out: unknown): string | null {
   return null;
 }
 
-/** Sora 2 Pro / PixVerse v6 / HappyHorse 1.0 / Hailuo 2.3 image→video via REPLICATE_API_TOKEN (additive, 22 Sep 2026). */
+/** Sora 2 Pro / PixVerse v6 / HappyHorse 1.0 / MiniMax H3 / Hailuo 2.3 image→video via REPLICATE_API_TOKEN (additive, 22 Sep 2026; H3 7 Dec 2026). */
 async function tryReplicateVideo(
   id: ReplicateVideoProvider,
   imageUrl: string,
@@ -5665,12 +5669,13 @@ async function tryReplicateVideo(
   ctx: Context
 ): Promise<VideoGenerationResult> {
   if (!replicate) return { success: false, provider: id, error: `${providerGrade(id)} needs REPLICATE_API_TOKEN` };
-  const safeMotion = sanitizeMotionForVideoProviders(prompt);
+  const motionMax = replicateVideoMotionMax(id); // 900 for MiniMax H3, 350 for the engines tested with the short line
+  const safeMotion = sanitizeMotionForVideoProviders(prompt, Math.max(380, motionMax));
   const model = videoPinModel(id);
   try {
     await ctx.reply(`🎬 *Generating video with ${providerGrade(id).split(' (')[0]}...*\n\n_${model} · takes 2–6 minutes..._`, { parse_mode: 'Markdown' });
     const out = await replicate.run(model as `${string}/${string}`, {
-      input: replicateVideoInput(id, imageUrl, `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`),
+      input: replicateVideoInput(id, imageUrl, `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, motionMax)}`),
     });
     const videoUrl = replicateVideoUrl(out);
     if (videoUrl) {
@@ -7027,7 +7032,7 @@ See: github.com/ElenaRevicheva/AIPA_AITCF/blob/main/ATUONA-BOOK-ROADMAP.md
 *Publish:* /preview, /publish, /setpage
 *Drafts:* /draft, /read
 *Proactive:* /proactive, /dailyinspire, /history
-*Film:* /visualize (luma · omni · veo · runway · kling · seedance · wan · grok · sora · pixverse · happyhorse · hailuo · deepseek), /gallery, /film, /videostatus
+*Film:* /visualize (luma · omni · veo · runway · kling · seedance · wan · grok · sora · pixverse · happyhorse · hailuo · hailuo23 · venice · venice18 · deepseek), /gallery, /film, /videostatus
 *Social:* /post
 *Export:* /export, /import_backup
 *Tools:* /spanish, /imagine
@@ -10911,6 +10916,7 @@ ${visualizeStatusLines({
         pixverse: Boolean(replicate),
         happyhorse: Boolean(replicate),
         hailuo: Boolean(replicate),
+        hailuo23: Boolean(replicate),
         venice: Boolean(process.env.VENICE_API_KEY?.trim()),
         venice18: Boolean(process.env.VENICE_API_KEY?.trim()),
         deepseek: Boolean(replicate),
