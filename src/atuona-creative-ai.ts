@@ -7217,6 +7217,9 @@ ${truthLines(imagineMenuLines('048'))}
 /film - 🎬 Film compilation status
 /videostatus - ⏳ Video progress (send the task id)
 /dcut 100 - 🎬✨ Director's Cut: free finishing pass (true black, glow, afterimage; nobody is redrawn)
+/dcut 100 surreal - 🎬✨ free cut, SURREAL look (a cold second self half a second behind, long afterimage)
+/dcut 100 light - 🎬✨ free cut, BROKEN LIGHT look (wide warm bloom, the light splitting into colour, a shimmer)
+/dcut 100 fever - 🎬✨ free cut, FEVER COLOUR look (crimson light rising from the floor, a heartbeat pulse)
 /dcut ai 100 - 🎬✨ paid AI edit of the video (Kling 4.0, then Luma, then Venice)
 
 ━━━━━━━━━━━━━━━━━━━━

@@ -86,6 +86,9 @@ ok('the still and the movement grow from the poem itself', /THIS poem's own verb
 ok('/visualize writes the still and the motion under one register and stores it', bot.includes('const stillEffect = nextEffectRegister();') && bot.includes('liveStillDirective(stillEffect)') && bot.includes('liveMotionBrief(stillEffect)') && bot.includes('effectRegister: stillEffect.name'));
 ok('the canon asks for a photographed body, not a painted one', bot.includes('photographic reverence') && !bot.includes('painterly reverence'));
 ok('Kling 4.0 reads the whole movement direction (900 characters)', bot.includes("? 900 : 350") && bot.includes('safeMotion.substring(0, klingMotionMax)') && bot.includes('tryKling(imageUrl, prompt, ctx); // tryKling cuts'));
+// Elena, 7 Dec 2026, on the menu: "there is no additional commands with light". Every look word the command takes is listed.
+ok('the menu lists the three free looks and the paid edit', ['/dcut 100 surreal - ', '/dcut 100 light - ', '/dcut 100 fever - ', '/dcut ai 100 - '].every(l => bot.includes(l)));
+ok('every look word in the menu is a word /dcut understands', /\^\(surreal\|broken\|light\|fever\|colou\?r\)\$/.test(bot));
 // The built recipe itself: every look is a closed filter graph that ends in [v] and only grades.
 try {
   const fin = require(path.join(__dirname, '..', 'dist', 'atuona-dcut-finish.js'));
