@@ -7191,6 +7191,7 @@ _Just click any command to see what it does!_
 /read 048 - 📖 Read published page
 /setpage - 🔢 Fix page numbering
 /cto - 📧 Message tech support
+/announce - 📢 Send one real achievement to CTO → CMO (queued for LinkedIn/Instagram)
 
 ━━━━━━━━━━━━━━━━━━━━
 🔮 *PROACTIVE SOUL*

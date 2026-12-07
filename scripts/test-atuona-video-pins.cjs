@@ -115,6 +115,21 @@ try {
 } catch (e) {
   ok('built video pins load (run npm run build first): ' + String(e && e.message).slice(0, 80), false);
 }
+// Elena, 7 Dec 2026: "make sure menu of the bot contain all commands, all actual, nothing wiped". Every registered
+// command is in the menu, except the menu itself (/start, /menu) and /directorscut, the second name of /dcut.
+{
+  const a = bot.indexOf('const menuMessage = `');
+  const menuText = bot.slice(a, bot.indexOf('`;', a));
+  const inMenu = new Set();
+  for (const l of menuText.split(/\r?\n|\\n/)) { const m = l.match(/^\/([a-z0-9_\\]+)/i); if (m) inMenu.add(m[1].replace(/\\/g, '').toLowerCase()); }
+  if (/imagineMenuLines|imagineDefaultLine/.test(menuText)) inMenu.add('imagine');
+  const channel = fs.readFileSync(path.join(__dirname, '..', 'src', 'atuona-channel.ts'), 'utf8');
+  const reg = new Set();
+  for (const src of [bot, channel]) for (const m of src.matchAll(/\.command\(\s*(\[[^\]]+\]|'[^']+')/g)) for (const n of m[1].matchAll(/'([a-z0-9_]+)'/gi)) reg.add(n[1].toLowerCase());
+  const hidden = [...reg].filter(c => !inMenu.has(c)).sort().join(',');
+  ok(`every working command is in the menu (not shown: ${hidden})`, hidden === 'directorscut,menu,start');
+  ok('every command in the menu has a handler', [...inMenu].every(c => reg.has(c)) && inMenu.size >= 55);
+}
 // The built recipe itself: every look is a closed filter graph that ends in [v] and only grades.
 try {
   const fin = require(path.join(__dirname, '..', 'dist', 'atuona-dcut-finish.js'));
