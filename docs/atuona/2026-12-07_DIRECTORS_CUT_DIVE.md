@@ -275,3 +275,53 @@ smooth cannot make the cut more real.
 Open, Elena's call (nothing built): make the Director's Cut the free finishing pass over the Kling base (the Arearea recipe),
 and move the effect registers (SURREAL / BROKEN LIGHT / FEVER COLOUR) into the still and the movement direction, where Arearea had them.
 
+## 13. The Arearea way, built into /visualize (live 18:33 UTC, `9c53fa0d` + `b5e1b1d7`)
+
+Elena: "Yes ... adapt the maximum of those brilliant accomplishments that were in Arearea ... do not erase, wipe, or destroy
+what we have already done those 2 days ... golden middle ... maximum human, realistic, moving videos, not just sitting, not
+just walking, but movement, live movement, juicy videos with surrealistic, impressionistic effects ... bonded to my true poetry."
+
+**Why the clips sat still.** The motion anchor sent to every engine asked for "stillness" and "Subtle motion only", and the
+motion writer was told "Describe ONLY subtle motion: moonlight drift, linen breathing". Arearea's shots were directed the
+other way ("the bodies always moving").
+
+**What changed (words and one free step; no model, order or request shape of the video waterfall was touched):**
+
+1. **Director's Cut = free finishing pass, asked first.** New file `src/atuona-dcut-finish.ts`: ffmpeg on Oracle grades the
+   base video with the Arearea recipe (`ghost.sh`, `grade_24b.sh`): true black, colour in the shadows, glowing highlights,
+   an afterimage on what moves, grain. No model runs, so the face, dress and room stay as filmed. Three looks named like the
+   effect registers: SURREAL (a cold second self 0.42 s behind, long afterimage), BROKEN LIGHT (wide warm bloom, colour split
+   on edges, shimmer), FEVER COLOUR (crimson light rising from the floor, heartbeat pulse). Saved as `dcut-<page>-finish-<time>.mp4`.
+2. **The paid edits are unchanged behind it.** After `/visualize` they run only if the finishing pass fails. On command:
+   `/dcut ai 100` (Kling 4.0, then Luma, then Venice). `/dcut 100` is the free pass; `/dcut 100 surreal|light|fever` picks the look.
+   A failed free pass on `/dcut` stops and spends nothing.
+3. **One effect register per page**, chosen in turn at `/visualize` and stored on the page (`effectRegister`): the still,
+   the movement and the cut all work under it.
+4. **The still** is written "the Arearea way": a photograph of real people (pores, sweat, grain, true black), the body
+   caught mid-movement in an action taken from the poem's own verbs and images, the effect physically in front of the
+   camera, one or two burning colours against black, full body or medium-wide, no black bars, no artist names.
+   The softened video keyframe is told to keep all of that.
+5. **The movement** direction: one continuous action, the face alive, a handheld camera moving with the body, the effect
+   moving across skin and floor; the writer now sees the still it must move. The anchor says "the body is alive and always
+   moving". Kling 4.0 receives up to 900 characters of it (was 350).
+6. One word in the old canon: "rendered with painterly reverence" became "photographic reverence".
+
+**Switches (Oracle `.env`, no deploy):** `DCUT_FINISH=off` puts the paid edits back as the automatic cut;
+`ATUONA_MOTION=subtle` brings back the quiet anchor and brief, kept word for word in the code.
+
+**Proof (all free):**
+- `node scripts/test-atuona-video-pins.cjs`: 46 checks pass.
+- The three looks ran on Oracle's own ffmpeg on the saved page-100 base (1924x1076, 8.04 s): 27 to 29 s each, about 13.4 MB each.
+- Face crop, base against SURREAL and FEVER COLOUR: the same face, dress and hand, only graded.
+- Text preview on page 100 ("Blanc cassé"): the woman is now caught mid-turn standing with the paper held by its corner,
+  real pores and sweat, the broken-white light on her; the movement has her rising, turning, crossing to the lens, the camera orbiting.
+- Oracle: `dist/atuona-creative-ai.js` md5 `2592b9cf74429f96e60a406cc7991ea6`, `dist/atuona-dcut-finish.js` md5
+  `b85888b26f5c655c535f4ad5de6c298c`, both equal to the laptop build; start 18:33:07 UTC after file 18:33:04; restarts 21.
+  Backup of the file before this change: `dist/atuona-creative-ai.js.bak-20261207-arearea-way`.
+
+**Not proven:** a finished video made with the new words. It is paid and hers to order (`/visualize 100`: new still, 8 s
+Kling base about $1.88, then the free cut).
+
+**Found on the way:** the page-100 base has a black band along its top edge (about 7 % of the height, brightness 16); it
+came with the base, the Kling edit had filled it in. New stills are told to fill the frame. `scripts/test-atuona-image-pins.cjs`
+fails 5 checks; it failed the same 5 on the code before this change (`2b2136d8`), so it is an older stale test, not touched.
