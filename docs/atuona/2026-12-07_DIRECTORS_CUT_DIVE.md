@@ -232,3 +232,46 @@ Changed, words only:
 
 Order agreed with Elena if words are not enough: (2) give Kling the clip's first frame as a reference picture;
 (3) Luma with face and pose controls for such pages. Not proven: a finished cut with the new words (`/dcut 100`, about $1.13).
+
+## 12. The new cut, and how Arearea was really made (evaluation only, 18:08 UTC, no code changed)
+
+Elena: "sent /dcut 100 - evaluate the new cut", then "deeply evaluate Arerea last film - how it was made - this is more or
+less what i want - compare this dcut shot with it".
+
+**The new cut** (`dcut-100-kling-1796666476848.mp4`, Kling 4.0 edit, 8.04 s, 1924x1076; on Oracle and on drive D, fingerprint checked):
+
+- The paint is gone: walls, floor and door are photographed surfaces again. The words-only fix of section 11 worked for the room.
+- The woman is still not a photographed person up close: smooth airbrushed skin, a heavy pink blush drawn on the cheek, hair as
+  drawn strands. **The base clip already has that smooth skin** (same crop, same second); the cut inherited it and added the blush.
+- The cut changed what it was told to keep: the slip dress became an off-shoulder satin shirt, a glass appeared on the rail,
+  cracks appeared on the wall.
+- The effect is weak: the corridor swells from dark green to a white wall and back, like a lamp turned up.
+
+**How Arearea was made** (final = v17, 12 Oct, 2:49, 1920x1080; sources: `film9_stanza_work/arearea/arearea_plan_v1..v4*.py`,
+`ghost.sh`, `grade_24b.sh`, `arearea_v2_render.sh`, `cut_v17_2026-10-12.json`, `AREAREA_NIIO_YOUTUBE_INSTAGRAM_KIT_2026-10-12.md`):
+
+1. Research first (`AREAREA_RESEARCH_2026-10-11.md`): the painting's facts and her fragment #087.
+2. **A photoreal still per shot, before any video.** Seedream v5 Pro (also GPT Image, Nano Banana) with the cast's reference
+   portraits. The whole look is written into the still: black space, one or two burning colours as LIGHT on wet skin and a wet
+   floor, the wardrobe, the pose, "real skin, sweat and water; heavy film grain; crushed blacks".
+3. **Image-to-video once**, Kling O3 Pro, 10 s, with a movement direction (bodies always moving, handheld camera circling).
+4. **Finishing on the laptop with ffmpeg, $0, no AI**: deeper blacks, crimson in the shadows, halation (highlights bloom),
+   afterimage, grain, vignette, the glitch, the typed stanza, the narrator, the music.
+5. Four rounds in one day on her notes (gallery wall "ugly" -> living night -> "more seductive, more movement" -> the dance).
+
+**The difference.** Arearea never re-filmed a finished clip with a second model. The Director's Cut does exactly that
+(video-to-video): the model redraws every pixel, the face included, so each pass moves the woman further from a photograph.
+Measured on single frames (0-255): Arearea is dark with true black (mean brightness 32-49, darkest tone 5-6, colour strength up
+to 19); the new cut is a bright even green (mean 61-109, darkest tone 27-41, colour strength 10-15).
+
+**Free proof made the same hour** (laptop ffmpeg, the `grade_24b.sh` / `ghost.sh` recipe applied to the 8 s Kling base, no model):
+mean brightness 29-44, true black, her face exactly as Kling filmed it. It gives Arearea's depth, not Arearea's staging: the
+colour, wardrobe and movement of Arearea were decided in the still, so they cannot be added after the clip exists.
+
+corrects: "step 2: give Kling the clip's first frame as a reference picture" (section 11) - was the next step, now not
+recommended, because the first frame already carries the smooth skin (face crop of the base, 7 Dec); a reference that is itself
+smooth cannot make the cut more real.
+
+Open, Elena's call (nothing built): make the Director's Cut the free finishing pass over the Kling base (the Arearea recipe),
+and move the effect registers (SURREAL / BROKEN LIGHT / FEVER COLOUR) into the still and the movement direction, where Arearea had them.
+
