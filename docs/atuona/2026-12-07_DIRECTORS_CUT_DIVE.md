@@ -208,3 +208,27 @@ special effects ... surrealistic, impressionism"):
   green particles; the off-white wall dissolves into brushstrokes; the corridor burns in one hue.
 
 Not proven: a finished 8 s video and a finished Kling cut. Both need one paid `/visualize`.
+
+## 11. The painted woman, and effects as light (live 17:29 UTC, `01eb7e5f`)
+
+First Kling 4.0 cut of an 8 s Kling video (page 100, 16:33-16:44 UTC). Elena: "the concept is good but the woman looks
+painted like from a cartoon - the video should be realistic human".
+
+What Kling did well: same framing, same pose, same woman, all 8 seconds, in 3 minutes.
+What went wrong: that cut drew the IMPRESSIONIST register, written as "the air itself turns to paint: broken strokes of
+colour". A video editor applies a style to every pixel. It cannot paint the room and photograph the person, whatever
+the next sentence says. The bot also turned a painter's name into the word "painterly".
+
+How Luma handled it in April (two results on drive D): both kept people real. Their directions were camera words:
+"drain saturation", "cyan-green undertones", "16mm film grain", "halation", "lens breathing". The effect was light and
+colour moving over a real scene: a blue night room turning to warm cream light, a glowing sea behind two real faces.
+
+Changed, words only:
+- Registers: SURREAL (an impossible event, filmed), BROKEN LIGHT (dappled, trembling light and reflections, heat haze,
+  rippled glass), FEVER COLOUR (coloured light as from gels, neon or fire).
+- The writer must describe something a camera could record on set and may not use painting or drawing words.
+- `stripPaintWords()` removes such words from every direction whatever the writer wrote.
+- Kling is told "Relight and grade ... live-action ... real skin", stated positively.
+
+Order agreed with Elena if words are not enough: (2) give Kling the clip's first frame as a reference picture;
+(3) Luma with face and pose controls for such pages. Not proven: a finished cut with the new words (`/dcut 100`, about $1.13).
