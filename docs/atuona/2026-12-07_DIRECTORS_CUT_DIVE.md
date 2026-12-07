@@ -163,3 +163,24 @@ still, judged by her on full-size face crops. About $3 in total at the quotes ab
 Sources: arena.ai/leaderboard/image-to-video, arena.ai/leaderboard/text-to-video,
 artificialanalysis.ai/video/leaderboard/image-to-video, api.venice.ai/api/v1/models?type=video (catalog and
 quotes), docs.agents.lumalabs.ai/guides/videos/editing.
+
+## 9. The chain after Elena's word (live 15:05 UTC, `c3371c09`)
+
+Elena: "Kling to 4.0, Omni to 1.2 - update, the dead Veo step removed", then "put kling first if it fits best my content".
+
+A plain `/visualize NNN` now asks: **Kling 4.0 → Luma ray-3.2 → Luma on Replicate → Gemini Omni 1.2 Flash → Seedance 2.5 → Runway Gen-4.5.**
+`/visualize luma NNN` still starts with Luma. The Director's Cut (a Luma edit) runs after whichever engine made the base video.
+
+Why Kling first, among the engines already in the chain: second of all engines in the Arena picture-to-video vote (1498, section 8),
+and its previous generation held her heroine's face best in her own film #9 test. Not proven: Kling 4.0 itself on her footage.
+Kling is not marked uncensored, so an implied-erotic still can be refused; the run then goes on to Luma, as before.
+
+What Google offers instead of Veo 3.1 preview (shut down 22 Oct 2026): Gemini Omni Flash, which the chain already has (now 1.2).
+Veo 3.1 as a finished product exists only on Google Cloud's Gemini Enterprise Agent Platform (`veo-3.1-generate-001`, 4/6/8 s, up to 4K),
+a separate Google Cloud account; her current key answers "not found" for every Veo id. Nothing was opened there.
+
+Price per 5-second base video: Kling 4.0 on Replicate about $1.18 at 1080p ($0.79 at 720p); Luma about $0.30 at 720p.
+Two settings change this without a deploy: `KLING_VIDEO_RESOLUTION=720p`, `ATUONA_VIDEO_FIRST=luma`.
+
+Found on the way: Google's prepaid balance is empty today (the bot's log: Gemini 402, "prepayment credits are depleted"),
+so the Omni step fails until it is topped up; on Oracle the Veo step had already been skipped by an older setting.
