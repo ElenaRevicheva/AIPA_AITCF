@@ -184,3 +184,27 @@ Two settings change this without a deploy: `KLING_VIDEO_RESOLUTION=720p`, `ATUON
 
 Found on the way: Google's prepaid balance is empty today (the bot's log: Gemini 402, "prepayment credits are depleted"),
 so the Omni step fails until it is topped up; on Oracle the Veo step had already been skipped by an older setting.
+
+## 10. First Kling 4.0 run, and the cut moved to Kling (live 15:53 UTC, `34e4d328`)
+
+Page 100, 15:24-15:34 UTC. Elena: "video is better than director's cut - woman is more beautiful".
+The base video was Kling 4.0 (1924x1076, 5.04 s, with sound). The cut was Luma `video_edit`, 360 credits.
+
+Why the cut was worse (frames at start, middle, end of both files): Kling filmed the softened video keyframe, a close
+shot. The Luma cut was anchored on the gallery still, a wide shot with a glass of water. It opened on the gallery still
+and turned into Kling's framing with a different face. Kling held one woman through all five seconds.
+
+Changed after her words ("maybe 8 sec is better? ... rotate kling and luma with their places, putting kling first ...
+special effects ... surrealistic, impressionism"):
+
+- **Length:** Kling base video 8 s (`KLING_VIDEO_SECONDS`, 3-30). About $1.88 at 1080p.
+- **Cut order:** Kling 4.0 edit (same model, `base_video`, Replicate) -> Luma -> Venice. About $1.13 for an 8 s clip at 1080p.
+  Venice quoted $1.78 for the same edit of a 5 s clip. `DCUT_KLING=off` puts Luma back first.
+- **Luma's anchor:** the clip's own first frame, never a different picture.
+- **Effects:** the writer now leads each cut with one named effect, turning between three registers:
+  SURREAL (one impossible thing happens to the place, light or an object already there; the person stays real),
+  IMPRESSIONIST (the air turns to paint, the person stays photoreal), FEVER COLOUR (flat hot colour, deep shadow, wet light).
+  The effect is built from the poem's own images. Free preview for page 100: the printed numbers lift off the paper as
+  green particles; the off-white wall dissolves into brushstrokes; the corridor burns in one hue.
+
+Not proven: a finished 8 s video and a finished Kling cut. Both need one paid `/visualize`.
