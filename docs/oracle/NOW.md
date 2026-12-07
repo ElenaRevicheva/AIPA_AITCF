@@ -532,6 +532,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec 17:20 UTC | Atuona Director's Cut WORDS only: effects written as things a camera can film, paint words banned and scrubbed (Elena: "the woman looks painted like from a cartoon - the video should be realistic human", "let us try this") | `src/atuona-creative-ai.ts` (DCUT_TREATMENTS, cut writer prompt, sanitizeModifyPrompt, dcutKlingPrompt), pm2 `cto-aipa` restart | 204055bb |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
