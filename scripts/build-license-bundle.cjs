@@ -612,11 +612,52 @@ function buildSessionCleaner() {
   // after a web-address escape (%20Name) or a written-out line break (\nName).
   const LEAD = '(?:(?<![\\p{L}\\d])|(?<=%[0-9A-Fa-f]{2})|(?<=\\\\[ntr]))';
   const mk = (list) => (list.length ? new RegExp(`${LEAD}(?:${alt(list)})(?![\\p{L}])`, 'giu') : null);
-  const nameRe = mk(pairs.filter((p) => p[2] !== 'cs').map((p) => p[0]));
-  const csList = pairs.filter((p) => p[2] === 'cs').map((p) => p[0]);
-  const exactCs = new Set(csList);
-  const nameCsRe = mk(csList);
+  // ONE search over every entry, longest first (7 Dec 2026). Two searches (any-case entries, then `cs`
+  // entries) left a several-word `cs` name half-swapped when one of its words was listed alone
+  // ("Aaa Bbb Ccc" -> "Aaa [placeholder] Ccc"), and a `cs` match that was left as ordinary words hid a
+  // name overlapping it ("at Acme" left, so "Acme44" never tried).
+  const nameRe = mk(pairs.map((p) => p[0]));
+  const anyCase = new Set(pairs.filter((p) => p[2] !== 'cs').map((p) => p[0].toLowerCase()));
+  const exactCs = new Set(pairs.filter((p) => p[2] === 'cs').map((p) => p[0]));
   const hasLowerWord = /(?<![\p{L}])\p{Ll}/u;
+  const isName = (m) => anyCase.has(m.toLowerCase()) || exactCs.has(m) || !hasLowerWord.test(m);
+  // Two entries can overlap: "at Scale" ends where "Scale Army" begins. The search finds the earlier one first,
+  // so for each entry remember where, inside it, another entry can start and run past its end.
+  const stickyRe = nameRe ? new RegExp(nameRe.source, 'iuy') : null;
+  const starts = new Set(); for (const [lit] of pairs) { const l = lit.toLowerCase(); for (let n = 1; n < l.length; n++) starts.add(l.slice(0, n)); }
+  const overlaps = new Map();
+  for (const [lit] of pairs) {
+    const l = lit.toLowerCase(), offs = [];
+    for (let o = 1; o < l.length; o++) if (!/[\p{L}\d]/u.test(l[o - 1]) && /[\p{L}\d]/u.test(l[o]) && starts.has(l.slice(o))) offs.push(o);
+    if (offs.length) overlaps.set(l, offs);
+  }
+  function swapListed(out) {
+    let res = '', last = 0, m; nameRe.lastIndex = 0;
+    while ((m = nameRe.exec(out))) {
+      let hit = m[0];
+      if (!isName(hit)) {
+        // Left as ordinary words. A shorter listed name can start at the same place ("Moss" in "Moss adams");
+        // otherwise go on from the NEXT character, not from the end of this match.
+        hit = null;
+        for (let e = m[0].length - 1; e > 0 && !hit; e--) {
+          if (/[\p{L}]/u.test(m[0][e])) continue;
+          const p = m[0].slice(0, e); if (byLiteral.has(p.toLowerCase()) && isName(p)) hit = p;
+        }
+        if (!hit) { nameRe.lastIndex = m.index + (m[0].codePointAt(0) > 0xFFFF ? 2 : 1); continue; }
+        nameRe.lastIndex = m.index + hit.length;
+      }
+      // An overlapping name that runs past this one wins when it is longer, or when it is an any-case
+      // entry and this one is not (the order the two-search version had).
+      const offs = overlaps.get(hit.toLowerCase()); let later = null;
+      if (offs) for (const o of offs) {
+        stickyRe.lastIndex = m.index + o; const n = stickyRe.exec(out);
+        if (n && o + n[0].length > hit.length && isName(n[0]) && (n[0].length > hit.length || (anyCase.has(n[0].toLowerCase()) && !anyCase.has(hit.toLowerCase())))) { later = m.index + o; break; }
+      }
+      if (later !== null) { nameRe.lastIndex = later; continue; }
+      res +=out.slice(last, m.index) + (byLiteral.get(hit.toLowerCase()) || '[name-redacted]'); last = m.index + hit.length; sessionStats.names++;
+    }
+    return res + out.slice(last);
+  }
   const family = readList(arg('--withhold', null)).map((s) => s.trim());
   const familyRe = family.length ? new RegExp(`${LEAD}(?:${alt(family)})(?![\\p{L}\\d])`, 'iu') : null;
   const resultRes = readList(arg('--withhold-results', null)).map((s) => new RegExp(s.trim(), 'i'));
@@ -636,11 +677,7 @@ function buildSessionCleaner() {
 
   /** Names, exact ages on family lines, private sentences: the part a repo copy shares with the sessions. */
   function swapNames(out) {
-    if (nameRe) out = out.replace(nameRe, (m) => { sessionStats.names++; return byLiteral.get(m.toLowerCase()) || '[name-redacted]'; });
-    if (nameCsRe) out = out.replace(nameCsRe, (m) => {
-      if (!exactCs.has(m) && hasLowerWord.test(m)) return m;
-      sessionStats.names++; return byLiteral.get(m.toLowerCase()) || '[name-redacted]';
-    });
+    if (nameRe) out = swapListed(out);
     if (FAMILY_PH_RE.test(out)) {
       // a line break is a real one in parsed text and the two characters `\n` in text quoted inside text
       out = out.split(/(\n|\\n)/).map((ln) => (FAMILY_PH_RE.test(ln) ? [...AGE_RES, AGE_WORD_RE].reduce((t, re) => t.replace(re, (m) => { sessionStats.ages++; return ageRange(m); }), ln) : ln)).join('');
