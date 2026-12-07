@@ -5966,7 +5966,8 @@ THE AREAREA WAY (this frame is filmed afterwards, so everything the film needs m
 - ONE EFFECT IN FRONT OF THE CAMERA, register ${effect.name}: ${effect.how} Invent the actual effect from THIS poem's central image and write it as light, colour of light, water, glass, mist, smoke or weather that is physically in the scene and falls on the skin, the floor and the air.
 - ONE OR TWO BURNING COLOURS as light against deep black, never an evenly lit room.
 - Full body or medium-wide when a person is in the frame, so there is room to move.
-- The picture fills the whole frame edge to edge: no letterbox bars, no black borders.`;
+- The picture fills the whole frame edge to edge: no letterbox bars, no black borders.
+- Name no artist and no art movement in the prompt: describe what the camera sees.`;
 }
 
 /** THE AREAREA WAY, for the movement direction: "the bodies always moving", the face alive, the camera with them. */
@@ -11085,11 +11086,13 @@ Rules:
       
       const caption = await createContent(captionPrompt, 100, true, dsPrefer);
       
+      // The movement writer sees the still it must move (Arearea's motion was written knowing its still).
+      const stillForMotion = (imagePrompt.split('\n\n')[0] || imagePrompt).slice(0, 1200);
       const motionPromptInput = `TITLE: "${title}"
 THEME: ${theme}
 ATMOSPHERE (encode obliquely — do NOT quote explicit body actions from source):
 ${englishExcerpt.slice(0, liveMotion() ? 700 : 400)}
-
+${liveMotion() ? `\nTHE STILL (already generated; move what is in it, add nothing):\n${stillForMotion}\n` : ''}
 You are directing motion for ATUONA underground poetry film. The still is already generated; your words control how it *breathes* for ~9 seconds.
 
 ${UNDERGROUND_EROTIC_VIDEO_ENCODING}
