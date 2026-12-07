@@ -534,6 +534,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec 18:20 UTC | Atuona: the Arearea way inside /visualize - Director's Cut becomes a free ffmpeg finishing pass over the base video (paid Kling/Luma/Venice edits stay on demand), the effect and LIVE movement go into the still and the motion direction (Elena: "Yes ... golden middle ... maximum human, realistic, moving videos ... bonded to my true poetry") | `src/atuona-creative-ai.ts` (still writer, motion writer + anchor, tryKling prompt length, Director's Cut pipeline, /dcut), new `src/atuona-dcut-finish.ts`, `scripts/test-atuona-video-pins.cjs`, pm2 `cto-aipa` restart | 01298ece |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
