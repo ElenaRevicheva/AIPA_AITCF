@@ -530,6 +530,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec ~16:40 | Atuona /visualize pins: Kling 3.0 Omni -> 4.0, Gemini Omni 1.1 -> 1.2, dead Veo 3.1 step out of the chain, menu labels true (Elena: "Kling to 4.0, Omni to 1.2 - update, the dead Veo step removed") | `src/atuona-video-pins.ts`, `src/atuona-creative-ai.ts` (chain order + menu text only), pm2 `cto-aipa` restart | bb0d742d |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
