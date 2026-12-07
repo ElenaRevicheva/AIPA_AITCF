@@ -86,3 +86,78 @@ Nothing was removed from Oracle. The bot runs on Oracle and cannot write to the 
 in one hour, so a cut has to rest on Oracle until the laptop pulls it (existing method:
 `scripts/oracle-resilience/archive-to-laptop.sh`, then `safe-remove.sh`). Size: a Luma cut is 1.5 MB, a Venice
 cut 6-10 MB; Oracle has 16 GB free (66% used).
+
+## 7. What was built the same day (after Elena's "Yes, build it")
+
+**Bigger cause found while building.** The request the bot sent Luma was not an edit at all. Luma ignores the
+`mode` and `media` fields: a probe with `mode:"nonsense_9"` and `media.url:12345` was refused only for its empty
+prompt. So every "Director's Cut" was a NEW video made from the fashion words alone. Luma's own record for
+page 100: `type:"video"`, 100 credits, 720p, 5.04 s. Side by side, the keyframe the bot sent (Kira on the blue
+chair with the login slip), the first frame of the base video (hands holding a paper, a linen shirt) and the cut
+(a dress in a corridor) share nothing. The base-video call of `/visualize` has the same fault (it asks for 1080p
+and 9 s with `keyframes.frame0`, and gets 720p, 5 s and a picture unrelated to the keyframe). That call was NOT
+changed: it belongs to the `/visualize` chain and waits for Elena's word.
+
+**Live since 14:05 UTC (`da8694b8`), Director's Cut functions only:**
+- Luma request = `type:"video_edit"`, `source{url, media_type:"video/mp4"}`, `video.edit.strength` (flex_1),
+  `video.start_frame` = the page's own still, sent as bytes (Luma answered 404 on an expired Replicate link).
+  If Luma refuses the frame, one retry without it. The moderation-safe retry sends text only.
+- Writer receives the page's still prompt; the fixed phrase list is gone; text ends at a sentence within 900
+  characters (was 320, mid-word).
+- A finished Luma cut is saved as `dcut-<page>-luma-<time>.mp4` (its link lives one hour).
+- `scripts/atuona-pull-cuts.sh` copies cuts to drive D with md5 proof and never deletes; `scripts/sync-check.sh`
+  reports a cut that is on Oracle only.
+
+**Proven free** (credits 3143 before and after): field shapes, by probes whose source file answers 404 so no
+edit could start. **Not proven yet:** a finished real edit. It needs one paid `/dcut` (price list: 360 credits
+per 5 s at 720p, about $1.08).
+
+## 8. Which model fits Elena's content (arthouse adult, underground, realistic people)
+
+Her pages (read from the saved state, 7 Dec): interiors, clinics, night rooms, one or two people, faces and skin
+close to the lens, slow breath, implied desire, illness, exile. Two things decide the engine: how real a person
+looks when a still starts to move, and whether the engine refuses an implied-erotic frame.
+
+**Realism, by public blind vote, image-to-video:**
+
+| Arena, 1 Dec 2026, 2.7M votes | Artificial Analysis (no date shown) |
+|---|---|
+| 1 Gemini Omni 1.2 Flash 1510 | 1 Seedance 2.5 1163 |
+| 2 Kling 4.0 1498 | 2 MAGI-2 1162 |
+| 3 MiniMax H3 1495 | 3 Utopai X 1151 (no API) |
+| 4 Seedance 2.5 1495 | 4 Boreal-H3 1144 |
+| 5 Gemini Omni 1.1 Flash 1488 | 5 Seedance 2.0 1141 |
+| 6 Wan 3.0 1483 | 6 Kling 4.0 1140 |
+| 11 Grok Imagine Video 1.5 1453 | 7 MiniMax H3 1136 |
+
+Luma ray-3.2, the first engine in the `/visualize` chain, is not in the top 15 of either board. Neither board
+ranks "people" separately, and the top six sit within 30 points of each other: the boards say which engines are
+in the first league, not which one wins on her footage.
+
+**Adult tolerance** (Venice's own `uncensored` flag, catalog read 7 Dec): marked uncensored = Wan 3.0 family
+(up to 4K, 30 s), MiniMax H3 family (H3 Max to 1080p), Wan 2.x, Longcat, Ovi. Not marked = Kling 4.0, Seedance 2.5,
+Gemini Omni, Veo 3.1, Grok Imagine. Her own record agrees: 20 Sep, Seedance 2.5 flagged 1 of 3 and Flux 2 of 6;
+6 Oct (film #9), Venice passed sensual-but-clothed frames that Replicate's Veo, Wan and Sora refused.
+
+**Face held to the last frame** (her film #9 test, 6 Oct): Kling O3 4K and O3 Pro held it best; Veo 3.1 and
+Wan 3.0 changed the woman. Kling 4.0 is the next generation of the winner. MiniMax H3 has not been tested on her
+faces.
+
+**Free Venice quotes, 5 s at 1080p, 7 Dec:** MiniMax H3 Max $0.62 · Wan 3.0 $0.85 · Gemini Omni Flash 1.1 $1.05
+(6 s) · Kling 4.0 $1.47 · Seedance 2.5 $2.31 · Wan 3.0 Prime Pro $2.37.
+
+**Verdict (evidence, not yet a test on her footage):**
+- Implied-erotic pages: **MiniMax H3 Max** or **Wan 3.0** on Venice. They are the only first-league engines
+  marked uncensored, so her real still can be the start frame and the softened keyframe is not needed.
+  Watch Wan for face drift.
+- Every other page with a person: **Kling 4.0** on Venice, the best record for keeping her heroine's face.
+- Gemini Omni 1.2 Flash leads both vote boards for general quality and is the cheapest of the leaders, but it
+  is Google's policy and the bot has 1.1; good for object, city and landscape pages.
+- All of them are reachable with the Venice key already on the server. No new account is needed.
+
+**Honest next step:** one page, her hardest shot, through MiniMax H3 Max, Wan 3.0 and Kling 4.0 from the same
+still, judged by her on full-size face crops. About $3 in total at the quotes above.
+
+Sources: arena.ai/leaderboard/image-to-video, arena.ai/leaderboard/text-to-video,
+artificialanalysis.ai/video/leaderboard/image-to-video, api.venice.ai/api/v1/models?type=video (catalog and
+quotes), docs.agents.lumalabs.ai/guides/videos/editing.
