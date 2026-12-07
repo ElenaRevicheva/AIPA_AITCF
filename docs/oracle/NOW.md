@@ -531,6 +531,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec 15:50 UTC | Atuona Director's Cut: Kling 4.0 edit asked first, Luma second (Elena: "rotate kling and luma with their places, putting kling first"); Kling base video 5 s -> 8 s; cut writer gets one bold treatment per page (surreal / impressionist, from the poem) | `src/atuona-creative-ai.ts` (Director's Cut functions, tryKling, /dcut), pm2 `cto-aipa` restart | a5005096 |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
