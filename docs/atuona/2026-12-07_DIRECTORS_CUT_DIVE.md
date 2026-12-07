@@ -343,3 +343,16 @@ Elena, with the menu pasted: "check that this menu contain all actual valid work
   `✅ Director's Cut ready via finishing pass (FEVER COLOUR, free)`, file `dcut-100-finish-1796669443737.mp4`, 13.4 MB.
 - Oracle: `dist/atuona-creative-ai.js` md5 `d580d0b88b572ee9663573d6ab9f9438` = laptop build; start 18:53:22 UTC after file 18:53:19;
   restarts 22; backup `.bak-20261207-menu-looks`. The deploy gate this time exits by itself when a job runs or a fingerprint differs.
+
+## 15. "Are they the best existing now? What about Seedance?" (answer only, 19:05 UTC, no code changed)
+
+- Luma, Google, Runway, Venice, DeepSeek and Replicate are the SHOPS (where the keys are). The models are what matters.
+- **Seedance is already in the bot**: `/visualize seedance NNN` and step 5 of the default chain, pinned `bytedance/seedance-2.5`.
+  2.5 is the newest: Replicate answers 404 for seedance-3, -3.0, -3-pro, -2.5-pro (read 7 Dec); a web search the same hour found no later release.
+- Newest of each pinned leader, read on Replicate 7 Dec: Kling 4.0 (no 4.5, no 5), Gemini Omni 1.2 Flash, Seedance 2.5, Luma ray-3.2 (no ray-4).
+- **One gap:** MiniMax H3 (first league on both vote boards, section 8; marked uncensored on Venice) exists on Replicate as
+  `minimax/h3` (134,717 runs) but the bot's `hailuo` word still points to the older Hailuo 2.3. Not changed: its input shape has not been read.
+- Seedance for her pages: first on Artificial Analysis image-to-video, fourth on the Arena (section 8); native sound, takes up to 30 s.
+  Against it, from her own record: it flagged 1 of 3 sensual frames on 20 Sep, it was the dearest of the leaders on Venice's quote
+  ($2.31 against Kling's $1.47 for 5 s), and it has never been tested on her heroines' faces. Since 18:33 UTC it receives the
+  live-movement anchor like every engine, but only 350 characters of the direction (Kling 4.0 gets 900).
