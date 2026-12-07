@@ -2851,10 +2851,28 @@ function isLikelySensualVisual(...texts: (string | undefined)[]): boolean {
 const MODIFY_SAFE_FALLBACK_PROMPT =
   'Underground editorial grade: sculpted low-key light, subtle specular on shadowed skin, luxurious fabric drape, deep chiaroscuro, muted filmic color separation, haute-couture stillness. Preserve motion and composition; no new elements.';
 
+/**
+ * A cut is live-action. One painting word in the direction and a video editor repaints every pixel, people
+ * included (7 Dec 2026, page 100). The writers are free models and do not always obey the rule, so the words are
+ * taken out here whatever the writer wrote. Paint as a wall's material ("chipped paint") becomes "plaster".
+ */
+function stripPaintWords(text: string): string {
+  return text
+    .replace(/\b(?:oil[- ]paint(?:ing|ed)?|watercolou?rs?|brush[- ]?strokes?|brushwork|brush[- ]?like)\b/gi, 'rippling light')
+    .replace(/\b(?:post-)?(?:impressionis|expressionis)(?:t|tic|m)\b/gi, 'shimmering')
+    .replace(/\bpainterly\b/gi, 'luminous')
+    .replace(/\b(?:air|light|world|room|wall|corridor|sky)[- ]paint\b/gi, 'coloured light')
+    .replace(/\bturn(?:s|ing|ed)? (?:in)?to paint\b/gi, 'dissolves into coloured light')
+    .replace(/\b(?:dry |broken |loose |thick |visible )?strokes?(?= of\b|[,.;]|\s+(?:and|that|which)\b)/gi, 'flecks')
+    .replace(/\b(?:a |an )?(?:painting|canvas|illustration)s?\b/gi, 'the frame')
+    .replace(/\bpaint\b/gi, 'plaster') // what is left is the wall's own paint: same wall, no painting word
+    .replace(/\s{2,}/g, ' ');
+}
+
 function sanitizeModifyPrompt(prompt: string): string {
-  let s = prompt
+  let s = stripPaintWords(prompt)
     .replace(/\*\*[^*\n]{0,60}\*\*\s*/g, '') // a writer's markdown heading is not part of the direction
-    .replace(/\b(Gauguin|Van Gogh|Monet|Renoir|Degas|C[ée]zanne|Dal[ií]|Magritte)(?:['’]s)?\b/gi, 'painterly')
+    .replace(/\b(Gauguin|Van Gogh|Monet|Renoir|Degas|C[ée]zanne|Dal[ií]|Magritte)(?:['’]s)?\s*/gi, '') // a painter's name asks for a painting
     .replace(/\b(Kira|Ule|Elena|Gauguin)\b/gi, 'figure')
     .replace(/\b(traces|tracing|presses|pressed|dig(?:s|ging)? into|on (?:her|his) (?:stomach|chest|thigh|back|shoulder))\b/gi, 'shadow sculpts')
     .replace(/\b(muscular undertones|bare|naked|nude)\b/gi, 'shadowed');
@@ -5885,14 +5903,20 @@ interface ModifyVideoResult {
 }
 
 /**
- * The registers a Director's Cut can lead with (Elena, 7 Dec 2026). Described as techniques, never by a painter's
- * name: sanitizeModifyPrompt strips names, and video engines read technique words better. The writer invents the
- * actual effect from the poem; these lines only say what kind of effect it is.
+ * The registers a Director's Cut can lead with (Elena, 7 Dec 2026). The writer invents the actual effect from the
+ * poem; these lines only say what kind of effect it is.
+ *
+ * EVERY REGISTER IS SOMETHING A CAMERA CAN FILM — light, colour of light, water, glass, weather — never a way of
+ * painting. Earned the same day: the register was called IMPRESSIONIST and said "the air itself turns to paint:
+ * broken strokes of colour"; Kling's edit repainted the whole frame and the woman came out as an oil painting
+ * (Elena: "the woman looks painted like from a cartoon - the video should be realistic human"). A video editor
+ * cannot paint the room and photograph the person. Her April Luma cuts kept people real because their directions
+ * were grading and lighting words. Do not put a painting word back here; stripPaintWords() is the net behind it.
  */
 const DCUT_TREATMENTS: ReadonlyArray<{ name: string; how: string }> = [
-  { name: 'SURREAL', how: 'one impossible thing happens to the place, the light or an object that is already in the picture, while the person stays real and untouched by it.' },
-  { name: 'IMPRESSIONIST', how: 'the air itself turns to paint: broken strokes of colour, light dissolving the edges of walls and objects, colour stronger than reality, the person still photoreal inside it.' },
-  { name: 'FEVER COLOUR', how: 'flat planes of hot saturated colour and deep shadow with one burning hue, wet reflections, heat you can see on skin and walls.' },
+  { name: 'SURREAL', how: 'one impossible thing happens to the place, the light or an object that is already in the picture, filmed as if it truly happened in front of the camera (water, light, glass, mist, smoke, weather, gravity), while the person stays real and untouched by it.' },
+  { name: 'BROKEN LIGHT', how: 'the light itself breaks into small trembling patches of colour: dappled, shimmering reflections on floor, glass and walls, colours vibrating against each other, edges softened by heat haze, mist or rippled glass. All of it photographed on set, the way a camera sees sun through leaves or a street through rain.' },
+  { name: 'FEVER COLOUR', how: 'the room is relit in hot saturated coloured light and deep shadow with one burning hue, as from gels, neon or fire: wet reflections, heat you can see on skin and walls, on a real photographed scene.' },
 ];
 let dcutTreatmentTurn = Math.floor(Date.now() / 86_400_000); // starts on a different register each day, then turns per cut
 
@@ -5926,14 +5950,15 @@ ${scene || '(no description saved — work from the title and the lines below)'}
 
 Write the direction in this order (60–110 words, plain sentences):
 1. KEEP — say who is in frame as they appear (hair, face visible, what they wear), the place, and the one or two objects that carry the poem. The same real person, the same face, stays in frame from first second to last.
-2. CHANGE — ONE bold authored effect, named in its first words, that a viewer could not miss. Lead register for this cut: ${lead.name} — ${lead.how} Use another register only if this poem plainly demands it. Build the effect from THIS poem's own images (its light, weather, colour, objects, numbers, words), and say concretely what the viewer sees change, where the light comes from and which colours burn.
+2. CHANGE — ONE bold authored effect, named in its first words, that a viewer could not miss. Lead register for this cut: ${lead.name} — ${lead.how} Use another register only if this poem plainly demands it. Build the effect from THIS poem's own images (its light, weather, colour, objects, numbers, words), and say concretely what the viewer sees change, where the light comes from and which colours burn. The effect must be something a film camera could record on set: light, coloured light, shadow, reflection, water, glass, mist, smoke, weather, particles of light, lens and focus.
 3. One sentence of feeling, adult and warm-blooded: desire carried by light, heat, skin tone, breath and colour — never by acts.
 
 RULES:
 - Every page gets its own look. Do not use set phrases such as "sculpt silhouette", "moonlit specular", "couture", "fabric drape", "chiaroscuro grade" or "Wong Kar-wai" unless the poem itself calls for them.
 - Never turn the person into a faceless figure, a silhouette or a mannequin. Never swap their clothes for a dress or their place for a corridor unless that is in the picture above.
 - Never name characters (write "the woman", "the man"). Never describe body actions or touching.
-- Never add people or animals. Nothing new enters the frame except what the one effect itself needs. Never cartoon, 3D, Pixar, toy or mascot language: the person stays photoreal even when the world around them turns to paint or dream.
+- Never add people or animals. Nothing new enters the frame except what the one effect itself needs. Never cartoon, 3D, Pixar, toy or mascot language.
+- This is live-action film from first frame to last: a real photographed person with real skin, real fabric, real walls. NEVER use a painting or drawing word: paint (as a technique), painted look, painterly, brush, brushstroke, stroke, canvas, oil, watercolour, pigment, sketch, illustration, drawing, animation, impressionist, expressionist. Say what the LIGHT does instead.
 - Never name a painter or a film director; describe the technique instead.
 - Plain running sentences only: no headings, no labels such as KEEP or CHANGE, no markdown, no asterisks.
 ${VIDEO_PROVIDER_HARD_BANS}
@@ -6090,8 +6115,11 @@ async function videoFirstFrame(videoUrl: string): Promise<Buffer | null> {
 
 /** What a Kling edit is told on top of the page's own direction. The clip is @video_1 in Kling's prompt language. */
 function dcutKlingPrompt(fashionPrompt: string): string {
-  return ('Restyle @video_1 as adult arthouse cinema. Keep the same people, the same faces and bodies, the same motion, ' +
-    'camera and timing. Photorealistic skin, real film grain. ' + fashionPrompt).replace(/\s{2,}/g, ' ').trim().slice(0, 2400);
+  // "Restyle" was read as "repaint" (7 Dec 2026, page 100). The clip is live-action and must stay so.
+  return ('Relight and grade @video_1 as adult arthouse cinema. It is live-action film footage and must stay live-action: ' +
+    'real photographed people with real skin texture and pores, real fabric, real walls, a real lens. ' + // said positively: naming what it must not be primes it
+    'Keep the same people, the same faces and bodies, the same motion, camera and timing. Change only the light, ' +
+    'the colour, the atmosphere and the one effect described here: ' + stripPaintWords(fashionPrompt)).replace(/\s{2,}/g, ' ').trim().slice(0, 2600);
 }
 
 /**

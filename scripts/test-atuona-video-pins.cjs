@@ -51,6 +51,21 @@ ok('a softened-keyframe page never gets the gallery still as anchor', bot.includ
 ok('Kling base video length is a setting, 8 s by default', /KLING_VIDEO_SECONDS[\s\S]{0,260}: 8;/.test(bot) && bot.includes('duration: klingIsV4 ? KLING_VIDEO_SECONDS : 5'));
 ok('cut writer leads with a turning treatment', bot.includes('DCUT_TREATMENTS[dcutTreatmentTurn++ % DCUT_TREATMENTS.length]'));
 
+// 7 Dec 2026, page 100: the register said "the air itself turns to paint" and Kling returned the woman as an oil
+// painting. Every register must be something a camera can film; painting words are stripped from every direction.
+const regs = bot.slice(bot.indexOf('const DCUT_TREATMENTS: ReadonlyArray'), bot.indexOf('let dcutTreatmentTurn'));
+ok('no register is a painting technique', !/paint|brush|stroke|canvas|impressionis|planes of/i.test(regs) && /BROKEN LIGHT/.test(regs));
+ok('Kling is told the clip stays live-action', bot.includes('It is live-action film footage and must stay live-action') && !bot.includes("'Restyle @video_1"));
+ok('a painter name is removed, not turned into "painterly"', !bot.includes("'painterly')"));
+// The stripper itself, run on the words that produced the painted woman.
+const src = bot.slice(bot.indexOf('function stripPaintWords'), bot.indexOf('function sanitizeModifyPrompt'));
+const body = src.slice(src.indexOf('return text') + 'return text'.length, src.lastIndexOf(';'));
+const strip = new Function('text', 'return text' + body + ';');
+const was = 'Impressionist air-paint takes over: the corridor\u2019s broken white breaks into dry strokes, like an oil painting, painterly brushstrokes on a canvas. Chipped paint on the wall stays.';
+const now = strip(was);
+ok('stripper removes painting words', !/impressionis|air-paint|strokes|oil paint|painterly|brushstroke|canvas|painting/i.test(now));
+ok('the wall keeps its surface, as plaster', /Chipped plaster on the wall stays\./.test(now) && !/paint/i.test(now));
+
 if (fails.length) {
   console.error(`\nFAILED ${fails.length}:\n- ${fails.join('\n- ')}`);
   process.exit(1);
