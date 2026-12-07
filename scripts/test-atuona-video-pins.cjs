@@ -39,6 +39,18 @@ ok('Veo is out of the backup chain', !bot.includes("exclude.has('veo')"));
 ok('Kling 4.0 is sent its own size field', bot.includes('klingInput.resolution = KLING_VIDEO_RESOLUTION'));
 ok('Kling is not asked twice in one run', bot.includes('if (replicate && !klingTried)'));
 
+// 7 Dec 2026, evening: Elena found the Kling video better than Luma's cut. The cut asks Kling first, and a Luma cut
+// may only be anchored on the clip's own first frame (page 100 opened on one picture and turned into another woman).
+const pipeline = bot.slice(bot.indexOf('async function startDirectorsCutPipeline'), bot.indexOf('// NFT METADATA CREATOR'));
+ok('automatic cut asks Kling before Luma', pipeline.indexOf('directorsCutViaKling(') > 0 && pipeline.indexOf('directorsCutViaKling(') < pipeline.indexOf('startModifyVideo('));
+const dcut = bot.slice(bot.indexOf("atuonaBot.command(['dcut', 'directorscut']"), bot.indexOf("atuonaBot.command('videostatus'"));
+ok('/dcut asks Kling, then Luma, then Venice', dcut.indexOf('directorsCutViaKling(') > 0 && dcut.indexOf('directorsCutViaKling(') < dcut.indexOf('startModifyVideo(') && dcut.indexOf('startModifyVideo(') < dcut.indexOf('directorsCutViaVenice('));
+ok('Kling edit sends the clip as base_video', bot.includes('base_video: baseVideoUrl'));
+ok("Luma's anchor is the clip's own first frame", bot.includes("from: \"the video's own first frame\""));
+ok('a softened-keyframe page never gets the gallery still as anchor', bot.includes('const stillIsTheSource = !page.videoKeyframeUrl;'));
+ok('Kling base video length is a setting, 8 s by default', /KLING_VIDEO_SECONDS[\s\S]{0,260}: 8;/.test(bot) && bot.includes('duration: klingIsV4 ? KLING_VIDEO_SECONDS : 5'));
+ok('cut writer leads with a turning treatment', bot.includes('DCUT_TREATMENTS[dcutTreatmentTurn++ % DCUT_TREATMENTS.length]'));
+
 if (fails.length) {
   console.error(`\nFAILED ${fails.length}:\n- ${fails.join('\n- ')}`);
   process.exit(1);

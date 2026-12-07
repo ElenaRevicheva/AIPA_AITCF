@@ -54,6 +54,7 @@ export { insertPoemIntoVault, replacePoemCard, findCardBounds } from './atuona-v
 import { initFactPool, drawFacts, factsPromptBlock, factsFooter, FactLedger } from './atuona-fact-engine';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as os from 'os';
 import { notifyTechMilestone } from './cto-aipa';
 import sharp from 'sharp';
 import { findNegativeParallelism, NEGATIVE_PARALLELISM_MAX, NEGATIVE_PARALLELISM_RULE, buildNegParRewritePrompt } from './negative-parallelism';
@@ -2852,6 +2853,8 @@ const MODIFY_SAFE_FALLBACK_PROMPT =
 
 function sanitizeModifyPrompt(prompt: string): string {
   let s = prompt
+    .replace(/\*\*[^*\n]{0,60}\*\*\s*/g, '') // a writer's markdown heading is not part of the direction
+    .replace(/\b(Gauguin|Van Gogh|Monet|Renoir|Degas|C[ée]zanne|Dal[ií]|Magritte)(?:['’]s)?\b/gi, 'painterly')
     .replace(/\b(Kira|Ule|Elena|Gauguin)\b/gi, 'figure')
     .replace(/\b(traces|tracing|presses|pressed|dig(?:s|ging)? into|on (?:her|his) (?:stomach|chest|thigh|back|shoulder))\b/gi, 'shadow sculpts')
     .replace(/\b(muscular undertones|bare|naked|nude)\b/gi, 'shadowed');
@@ -2860,7 +2863,7 @@ function sanitizeModifyPrompt(prompt: string): string {
 }
 
 /** Luma's edit takes up to 6,000 characters. The old 320 cut kept the generic opening and lost the page (7 Dec 2026). */
-const MODIFY_PROMPT_MAX_CHARS = 900;
+const MODIFY_PROMPT_MAX_CHARS = 1400; // 7 Dec 2026: a direction with a named effect runs 1,000–1,200 chars; 900 cut its last sentence (Luma takes 6,000, Kling 26,000)
 
 /** Shorten at the last full sentence (or word) that fits — never mid-word. */
 function clipAtSentence(text: string, max: number): string {
@@ -5511,13 +5514,13 @@ async function tryKling(
     const klingHasNativeAudio = /v2\.6|v2-6|v3/i.test(VIDEO_MODELS.klingReplicate);
     const klingIsV4 = /kling-v4/i.test(VIDEO_MODELS.klingReplicate);
     await ctx.reply(
-      `🎬 *Generating video with Kling...*\n\n_${VIDEO_MODELS.klingReplicate} · stylized/arthouse${klingIsV4 ? ` · ${KLING_VIDEO_RESOLUTION}` : ''}${klingHasNativeAudio ? ' · native audio' : ''} · takes 2–4 minutes..._`,
+      `🎬 *Generating video with Kling...*\n\n_${VIDEO_MODELS.klingReplicate} · stylized/arthouse${klingIsV4 ? ` · ${KLING_VIDEO_RESOLUTION} · ${KLING_VIDEO_SECONDS} s` : ''}${klingHasNativeAudio ? ' · native audio' : ''} · takes ${klingIsV4 ? '6 minutes or more' : '2–4 minutes'}..._`,
       { parse_mode: 'Markdown' }
     );
     const klingInput: Record<string, unknown> = {
             prompt: `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
       start_image: imageUrl,
-      duration: 5,
+      duration: klingIsV4 ? KLING_VIDEO_SECONDS : 5,
       aspect_ratio: '16:9',
     };
     if (klingHasNativeAudio) klingInput.generate_audio = true;
@@ -5849,6 +5852,14 @@ const KLING_VIDEO_RESOLUTION = ['720p', '1080p'].includes((process.env.KLING_VID
   ? (process.env.KLING_VIDEO_RESOLUTION as string).trim()
   : '1080p';
 /**
+ * Kling 4.0 base video length. Elena, 7 Dec 2026: 8 s ("maybe 8 sec is better?") — longer than the 5 s she found short,
+ * short enough that one take does not drift (film #8: a take wandered off at 8.5 s). `KLING_VIDEO_SECONDS` overrides, 3–30.
+ */
+const KLING_VIDEO_SECONDS = ((): number => {
+  const n = Math.round(Number(process.env.KLING_VIDEO_SECONDS));
+  return Number.isFinite(n) && n >= 3 && n <= 30 ? n : 8;
+})();
+/**
  * Director's Cut when Luma's own wallet refuses (6 Dec 2026, Elena: "adult arthouse" — open, sensual,
  * realistic, never porn, never degrading). Venice video editors, in order, read live from Venice's catalog:
  *   1. wan-2-7-video-to-video — "Wan 2.7 Edit", uncensored:true, edits a clip from text, up to 1080p
@@ -5874,6 +5885,18 @@ interface ModifyVideoResult {
 }
 
 /**
+ * The registers a Director's Cut can lead with (Elena, 7 Dec 2026). Described as techniques, never by a painter's
+ * name: sanitizeModifyPrompt strips names, and video engines read technique words better. The writer invents the
+ * actual effect from the poem; these lines only say what kind of effect it is.
+ */
+const DCUT_TREATMENTS: ReadonlyArray<{ name: string; how: string }> = [
+  { name: 'SURREAL', how: 'one impossible thing happens to the place, the light or an object that is already in the picture, while the person stays real and untouched by it.' },
+  { name: 'IMPRESSIONIST', how: 'the air itself turns to paint: broken strokes of colour, light dissolving the edges of walls and objects, colour stronger than reality, the person still photoreal inside it.' },
+  { name: 'FEVER COLOUR', how: 'flat planes of hot saturated colour and deep shadow with one burning hue, wet reflections, heat you can see on skin and walls.' },
+];
+let dcutTreatmentTurn = Math.floor(Date.now() / 86_400_000); // starts on a different register each day, then turns per cut
+
+/**
  * Build a fashion/editorial modify prompt driven by the poem's content.
  * The LLM reads the poem and decides *what kind* of beauty/fashion treatment
  * fits — not a generic "make it pretty" blanket.
@@ -5888,6 +5911,9 @@ async function buildFashionEditorialPrompt(opts: {
 }): Promise<string> {
   const { title, theme, englishExcerpt, knowledgeKeys } = opts;
   const scene = String(opts.scene || '').split('MANDATORY EXCLUSIONS')[0]!.replace(/\s+/g, ' ').trim().slice(0, 800);
+  // Elena, 7 Dec 2026: "special effects, super cool arthouse artistic, adult, juicy, hot, surrealistic, impressionism".
+  // The lead register turns with every cut, so two pages in a row do not get the same effect; the poem may overrule it.
+  const lead = DCUT_TREATMENTS[dcutTreatmentTurn++ % DCUT_TREATMENTS.length]!;
 
   // 7 Dec 2026 (Elena: "it should not be stale… I have my true content"). The old text forbade describing
   // the scene and handed over a phrase list, so 25 of 32 logged cuts said "fabric" and Luma framed a dress.
@@ -5899,15 +5925,17 @@ THE PAGE'S OWN PICTURE (this is the content — it must stay recognisable):
 ${scene || '(no description saved — work from the title and the lines below)'}
 
 Write the direction in this order (60–110 words, plain sentences):
-1. KEEP — say who is in frame as they appear (hair, face visible, what they wear), the place, and the one or two objects that carry the poem. The face stays in frame.
-2. CHANGE — one authored look that grows from THIS poem's own lines: its light source, time of day, colour, texture, weather, lens feeling. Take the images from the poem, not from a stock list.
-3. One sentence of feeling: what the viewer should sense.
+1. KEEP — say who is in frame as they appear (hair, face visible, what they wear), the place, and the one or two objects that carry the poem. The same real person, the same face, stays in frame from first second to last.
+2. CHANGE — ONE bold authored effect, named in its first words, that a viewer could not miss. Lead register for this cut: ${lead.name} — ${lead.how} Use another register only if this poem plainly demands it. Build the effect from THIS poem's own images (its light, weather, colour, objects, numbers, words), and say concretely what the viewer sees change, where the light comes from and which colours burn.
+3. One sentence of feeling, adult and warm-blooded: desire carried by light, heat, skin tone, breath and colour — never by acts.
 
 RULES:
 - Every page gets its own look. Do not use set phrases such as "sculpt silhouette", "moonlit specular", "couture", "fabric drape", "chiaroscuro grade" or "Wong Kar-wai" unless the poem itself calls for them.
 - Never turn the person into a faceless figure, a silhouette or a mannequin. Never swap their clothes for a dress or their place for a corridor unless that is in the picture above.
 - Never name characters (write "the woman", "the man"). Never describe body actions or touching.
-- Never add people, animals or new objects. Never cartoon, 3D, Pixar, toy or mascot language.
+- Never add people or animals. Nothing new enters the frame except what the one effect itself needs. Never cartoon, 3D, Pixar, toy or mascot language: the person stays photoreal even when the world around them turns to paint or dream.
+- Never name a painter or a film director; describe the technique instead.
+- Plain running sentences only: no headings, no labels such as KEEP or CHANGE, no markdown, no asterisks.
 ${VIDEO_PROVIDER_HARD_BANS}
 - Return ONLY the direction. No quotes, no preamble.`;
 
@@ -5919,7 +5947,7 @@ KNOWLEDGE MODULES ACTIVE: ${knowledgeKeys.join(', ')}
 Write the Director's Cut direction for this page.`;
 
   try {
-    const result = await createContent(`${systemPrompt}\n\n---\n\n${userMsg}`, 260, true);
+    const result = await createContent(`${systemPrompt}\n\n---\n\n${userMsg}`, 300, true);
     return sanitizeModifyPrompt(result.trim());
   } catch (err) {
     return MODIFY_SAFE_FALLBACK_PROMPT;
@@ -5949,7 +5977,7 @@ async function startModifyVideo(
   // type:"video", 100 credits, 720p, 5 s and showed a dress in a corridor instead of the base clip.
   // Field shapes proven free, with a source that 404s so nothing could start: start_frame accepts
   // {data: <base64>, media_type} and {url}; a missing source.media_type is a 400.
-  const frame = page ? await directorsCutStartFrame(page, firstFrameImageUrl) : null;
+  const frame = page ? await directorsCutStartFrame(page, firstFrameImageUrl, baseVideoUrl) : null;
   const send = async (withFrame: boolean): Promise<ModifyVideoResult> => {
     const body = {
       model: VIDEO_MODELS.lumaDirect, // ray-3.2
@@ -6007,17 +6035,23 @@ async function startModifyVideo(
  */
 async function directorsCutStartFrame(
   page: PageVisualization,
-  firstFrameImageUrl: string
+  firstFrameImageUrl: string,
+  baseVideoUrl?: string
 ): Promise<{ data: string; mediaType: string; from: string; kb: number } | null> {
   if (/^(0|off|false|no)$/i.test(String(process.env.DCUT_START_FRAME || '').trim())) return null;
   const tries: Array<{ from: string; load: () => Promise<Buffer | null> }> = [];
+  // 7 Dec 2026, page 100: the base video was made from the softened video keyframe (a close shot) and the cut was
+  // anchored on the gallery still (a wide shot). The cut opened on one picture and turned into the other, and the
+  // woman's face changed on the way. The anchor must be the clip's OWN first frame.
+  if (baseVideoUrl) tries.push({ from: "the video's own first frame", load: () => videoFirstFrame(baseVideoUrl) });
+  // A page with a softened keyframe was NOT filmed from its gallery still: for it, no other picture may stand in.
+  const stillIsTheSource = !page.videoKeyframeUrl;
   const local = path.join(shotsDir(), `${page.pageId}-still.jpg`);
-  tries.push({ from: 'saved still', load: async () => (fs.existsSync(local) ? fs.readFileSync(local) : null) });
+  if (stillIsTheSource) tries.push({ from: 'saved still', load: async () => (fs.existsSync(local) ? fs.readFileSync(local) : null) });
   const seen = new Set<string>();
-  for (const [from, url] of [
-    ['gallery still', firstFrameImageUrl], ['gallery still', page.imageUrlHorizontal],
-    ['video keyframe', page.videoKeyframeUrl], ['gallery still', page.imageUrl],
-  ] as Array<[string, string | undefined]>) {
+  for (const [from, url] of (stillIsTheSource ? [
+    ['gallery still', firstFrameImageUrl], ['gallery still', page.imageUrlHorizontal], ['gallery still', page.imageUrl],
+  ] : []) as Array<[string, string | undefined]>) {
     if (!url || !/^https?:\/\//i.test(url) || seen.has(url)) continue;
     seen.add(url);
     tries.push({
@@ -6039,6 +6073,73 @@ async function directorsCutStartFrame(
   }
   console.log(`Director's Cut #${page.pageId}: no still could be loaded — cut runs without a start frame`);
   return null;
+}
+
+/** First frame of a clip as JPEG bytes (ffmpeg; the saved shot file when we have it, else the link). null = unreadable. */
+async function videoFirstFrame(videoUrl: string): Promise<Buffer | null> {
+  const out = path.join(os.tmpdir(), `dcut-frame-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`);
+  try {
+    await execFileText('ffmpeg', ['-v', 'error', '-y', '-i', localShotFile(videoUrl) || videoUrl, '-frames:v', '1', '-q:v', '2', out], 60_000);
+    return fs.existsSync(out) ? fs.readFileSync(out) : null;
+  } catch {
+    return null;
+  } finally {
+    try { fs.unlinkSync(out); } catch { /* nothing was written */ }
+  }
+}
+
+/** What a Kling edit is told on top of the page's own direction. The clip is @video_1 in Kling's prompt language. */
+function dcutKlingPrompt(fashionPrompt: string): string {
+  return ('Restyle @video_1 as adult arthouse cinema. Keep the same people, the same faces and bodies, the same motion, ' +
+    'camera and timing. Photorealistic skin, real film grain. ' + fashionPrompt).replace(/\s{2,}/g, ' ').trim().slice(0, 2400);
+}
+
+/**
+ * Director's Cut on Kling 4.0, asked FIRST (Elena, 7 Dec 2026: "rotate kling and luma with their places, putting kling
+ * first" — she found the Kling base video better than Luma's cut). Same model and wallet as the base video (Replicate):
+ * `base_video` + a prompt. Schema read 7 Dec 2026: the output keeps the clip's length and aspect ratio; the clip must
+ * be 3–30 s and 700–4553 px per side. Price page the same day: $0.094/s at 720p, $0.141/s at 1080p for a video input
+ * (Venice quoted $1.78 for the same 5 s edit). Saved as dcut-<page>-kling-<time>.mp4, like every other cut.
+ * `DCUT_KLING=off` puts Luma back first. A failure here costs nothing and the caller goes on to Luma.
+ */
+async function directorsCutViaKling(
+  baseVideoUrl: string,
+  fashionPrompt: string,
+  pageId: string
+): Promise<{ success: boolean; videoUrl?: string; error?: string }> {
+  if (/^(0|off|false|no)$/i.test(String(process.env.DCUT_KLING || '').trim())) return { success: false, error: 'switched off (DCUT_KLING)' };
+  if (!replicate) return { success: false, error: 'Kling needs REPLICATE_API_TOKEN' };
+  if (!/kling-v4/i.test(VIDEO_MODELS.klingReplicate)) return { success: false, error: `${VIDEO_MODELS.klingReplicate} cannot edit a video` };
+  try {
+    const input = { prompt: dcutKlingPrompt(fashionPrompt), base_video: baseVideoUrl, resolution: KLING_VIDEO_RESOLUTION };
+    console.log(`🎬✨ Starting Director's Cut edit on Kling (${VIDEO_MODELS.klingReplicate}, ${KLING_VIDEO_RESOLUTION})...`);
+    console.log('Kling edit request:', JSON.stringify(input, null, 2));
+    const out = await replicate.run(VIDEO_MODELS.klingReplicate as `${string}/${string}`, { input });
+    let url: string | null = null;
+    if (out != null) {
+      const first = Array.isArray(out) ? String(out[0]) : String(out);
+      if (first.startsWith('http')) url = first;
+      if (!url && typeof out === 'object') {
+        const o = out as { url?: () => URL };
+        if (typeof o.url === 'function') { try { url = o.url().href; } catch { /* not a file output */ } }
+      }
+    }
+    if (!url) return { success: false, error: 'Kling returned no video' };
+    // Replicate's link is short-lived: keep the file next to the shots until the laptop pulls it to drive D.
+    let kept = url;
+    try {
+      const dl = await fetch(url, { signal: AbortSignal.timeout(180_000) });
+      const stem = `dcut-${pageId}-kling-${Date.now()}`;
+      if (dl.ok && persistShotBytes(stem, Buffer.from(await dl.arrayBuffer()))) kept = shotPublicUrl(stem);
+    } catch (e: any) {
+      console.warn(`Director's Cut #${pageId}: could not keep the Kling file (${e?.message}) — its link is short-lived`);
+    }
+    console.log(`✅ Director's Cut ready via Kling: ${kept}`);
+    return { success: true, videoUrl: kept };
+  } catch (e: any) {
+    console.error("Director's Cut Kling edit error:", e?.message);
+    return { success: false, error: String(e?.message || e) };
+  }
 }
 
 /** Save the finished Director's Cut on the page and send it to Telegram (same for every route). */
@@ -6349,7 +6450,7 @@ async function startDirectorsCutPipeline(opts: {
 
   try {
     await ctx.reply(
-      `🎬✨ *Film Director Agent:* starting fashion/editorial pass on the base video...\nMode: \`${MODIFY_VIDEO_MODE}\` — _this takes 1-3 minutes_`,
+      `🎬✨ *Film Director Agent:* starting the Director's Cut on the base video...\nKling 4.0 first, Luma if Kling cannot — _this takes several minutes_`,
       { parse_mode: 'Markdown' }
     );
 
@@ -6361,6 +6462,17 @@ async function startDirectorsCutPipeline(opts: {
       await ctx.reply(`🎬 *Fashion direction:*\n\n${escapeMd(dirSnippet)}`, { parse_mode: 'MarkdownV2' });
     } catch {
       await ctx.reply(`🎬 Fashion direction:\n\n${dirSnippet}`);
+    }
+
+    // Kling 4.0 first (Elena, 7 Dec 2026), Luma second. A Kling failure costs nothing.
+    const klingCut = await directorsCutViaKling(baseVideoUrl, fashionPrompt, visualization.pageId);
+    if (klingCut.success && klingCut.videoUrl) {
+      await deliverDirectorsCut(klingCut.videoUrl, ctx, visualization, fashionPrompt, 'Kling 4.0');
+      return;
+    }
+    console.log(`Director's Cut #${visualization.pageId}: Kling did not make the cut (${String(klingCut.error).slice(0, 160)}) — going to Luma`);
+    if (!/switched off/.test(String(klingCut.error))) {
+      await ctx.reply(`↪️ Kling could not make the Director's Cut (${String(klingCut.error).slice(0, 100)}). Trying Luma…`).catch(() => undefined);
     }
 
     let usedPrompt = fashionPrompt;
@@ -11731,7 +11843,7 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
   atuonaBot.command(['dcut', 'directorscut'], async (ctx) => {
     const arg = String(ctx.match || '').trim().replace(/^#/, '');
     if (!/^\d{1,4}$/.test(arg)) {
-      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. Director\'s Cut: Luma first (its own wallet), then Venice (Wan 2.7, then Kling 4) if Luma refuses.');
+      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. Director\'s Cut: Kling 4.0 first (Replicate), then Luma, then Venice (Wan 2.7, then Kling 4) if both refuse.');
       return;
     }
     const pageId = arg.padStart(3, '0');
@@ -11772,11 +11884,19 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
     try {
       const job = pending;
 
-      // Director's Cut waterfall (Elena, 7 Dec 2026): Luma's Modify FIRST (its own wallet, flex_1 — the
-      // editorial look), then Venice. Same start + moderation retry as the automatic pass; Luma polls
-      // and delivers by itself. Any Luma refusal (402 no credits, error, no key) falls through to Venice.
+      // Director's Cut waterfall (Elena, 7 Dec 2026, evening: "putting kling first"): Kling 4.0 edit on Replicate,
+      // then Luma's edit (its own wallet, flex_1), then Venice. Same start + moderation retry as the automatic pass;
+      // Luma polls and delivers by itself. A refusal at one step falls through to the next and costs nothing.
+      await ctx.reply(`🎬✨ Director's Cut #${pageId}: trying Kling 4.0 first (${KLING_VIDEO_RESOLUTION}, Replicate)… this takes several minutes.`).catch(() => undefined);
+      const klingCut = await directorsCutViaKling(job.baseVideoUrl, job.prompt, pageId);
+      if (klingCut.success && klingCut.videoUrl) {
+        delete viz.directorsCutPending;
+        await deliverDirectorsCut(klingCut.videoUrl, ctx, viz, job.prompt, 'Kling 4.0');
+        return;
+      }
+      console.log(`/dcut ${pageId}: Kling did not make the cut (${String(klingCut.error).slice(0, 160)}) — falling to Luma`);
       if (lumaApiKey) {
-        await ctx.reply(`🎬✨ Director's Cut #${pageId}: trying Luma first (${MODIFY_VIDEO_MODE}, Luma's own wallet)…`).catch(() => undefined);
+        await ctx.reply(`↪️ Kling could not make it (${String(klingCut.error).slice(0, 100)}). Trying Luma (${MODIFY_VIDEO_MODE}, Luma's own wallet)…`).catch(() => undefined);
         let luma = await startModifyVideo(job.baseVideoUrl, '', job.prompt, viz);
         let lumaPrompt = job.prompt;
         if (!luma.success && luma.error && isVideoModerationError(luma.error)) {
@@ -12629,7 +12749,7 @@ ${elenaLang === 'english'
           { command: 'gallery', description: '🖼 All visualizations (latest 10 shown)' },
           { command: 'film', description: '🎞 Film compilation status · /film build makes the film' },
           { command: 'videostatus', description: '⏳ Video progress (send the task id)' },
-          { command: 'dcut', description: '🎬✨ Director\'s Cut on Venice (uncensored editor, paid, on demand)' },
+          { command: 'dcut', description: '🎬✨ Director\'s Cut again for a page (Kling 4.0, then Luma, then Venice; paid)' },
           { command: 'post', description: '📱 Post to Instagram / YouTube' + (process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim() ? '' : ' · not connected yet, post by hand') },
           { command: 'spanish', description: '🇪🇸 Content in Spanish' },
           { command: 'imagine', description: imagineCommandDescription() },
