@@ -98,6 +98,8 @@ chair with the login slip), the first frame of the base video (hands holding a p
 and 9 s with `keyframes.frame0`, and gets 720p, 5 s and a picture unrelated to the keyframe). That call was NOT
 changed: it belongs to the `/visualize` chain and waits for Elena's word.
 
+**Update, same day (Elena: "Yes, fix it"), live 14:40 UTC, `bb0d742d`:** the base-video call now uses Luma's documented shape: `type:"video"`, `aspect_ratio`, `video{resolution, duration:"5s", loop, start_frame}`, the still sent as bytes. Free probes: `9s` is not a valid duration (only 5s and 10s) and 10s is refused together with a start frame, so a picture-to-video clip on Luma is 5 seconds. Price list for this request: 720p 100 credits per 5 s (what was billed all along), 1080p 400 credits. The default stays 720p; 1080p is one setting, on Elena's word. Not proven yet: a finished video whose first frame matches the still.
+
 **Live since 14:05 UTC (`da8694b8`), Director's Cut functions only:**
 - Luma request = `type:"video_edit"`, `source{url, media_type:"video/mp4"}`, `video.edit.strength` (flex_1),
   `video.start_frame` = the page's own still, sent as bytes (Luma answered 404 on an expired Replicate link).
