@@ -526,6 +526,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec ~14:20 | Atuona Director's Cut: writer gets the page's own scene, Luma start frame = gallery still, Luma cut saved to disk; laptop pull of cuts | `src/atuona-creative-ai.ts` (Director's Cut functions only), `scripts/sync-check.sh`, new `scripts/atuona-pull-cuts.sh`, pm2 `cto-aipa` restart | f(NOW fix) |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
