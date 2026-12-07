@@ -191,3 +191,30 @@ Venice's own quotes, 23 Sep, free (quote only, nothing queued):
 refused before any money moves. Telegram is not the limit: uploads ≤49 MB go as a file, and 30s@1080p ≈ 42 MB (from the
 measured 1.39 MB/s). The default was changed **in code** (`veniceVideoSpec`), not as an Oracle-only `.env` line, so git,
 laptop and box carry one value. Verified on Oracle with its real env: both specs report `"duration":"10s"`.
+
+## 8. Wallets and top-up links, read 7 Dec 2026 19:57 UTC (corrects section 2 and the 28 Oct table in NOW.md)
+
+Elena: "provide me the links for topping up credits for all engines wired into our machinery so that when i click this or that
+command - i am sure credits are in". Balances were read from each vendor's own API on Oracle, read-only; nothing was generated.
+
+| Wallet | Commands it pays for | Balance 7 Dec 19:57 UTC | Top up here |
+|---|---|---|---|
+| **Replicate** | `/visualize` kling (step 1), seedance (step 5), wan, grok, sora, pixverse, happyhorse, hailuo (MiniMax H3), hailuo23, deepseek; Luma on Replicate (step 3); `/dcut ai` (Kling edit); every `/imagine` word except luma, omni, runway, venice, venice18 | Its API gives no balance. Last paid success today 18:01 UTC (Kling cut). Under $5 it slows to 6 starts a minute | https://replicate.com/account/billing |
+| **Luma** | `/visualize luma` (step 2), `/dcut ai` second try, `/imagine luma` | **2,423 credits** (was 350 on 28 Oct) | https://platform.lumalabs.ai (Billing) |
+| **Google** | `/visualize omni` (step 4), `/visualize veo` (Veo is shut down, runs the backup chain), `/imagine omni`; first free writer | **EMPTY.** Google answers 402 "Your prepayment credits are depleted" (corrects: 28 Oct said "postpay to the Cloud card"; it is prepaid now) | https://ai.studio/projects (the page Google's own refusal names) |
+| **Runway** | `/visualize runway` (step 6), `/imagine runway` | **289 credits**, about $2.89 (was 1,229 on 28 Oct) | https://dev.runwayml.com (Billing) |
+| **Venice** | `/visualize venice`, `/visualize venice18`, `/imagine venice`, `/imagine venice18`, third offer of `/dcut ai` | **$0.40**, access permitted (was $0.05 and blocked on 28 Oct). One 10 s 720p video is $1.04, so this is below one video | https://venice.ai/settings/api |
+| **DeepSeek** | `/create deepseek`, `/deepseek`, the writer behind `/visualize deepseek` (text only) | **$11.58** | https://platform.deepseek.com/top_up |
+
+Writers (text only; the poem, the still prompt, the movement direction). `MODEL_TIER=free`, so the free ones are asked first and
+Claude last. Keys for all are on the server; their balances were not read (no balance call, or not probed):
+Groq https://console.groq.com/settings/billing · xAI https://console.x.ai · OpenAI https://platform.openai.com/settings/organization/billing/overview ·
+Anthropic https://platform.claude.com/settings/billing.
+
+Free, no wallet: `/dcut NNN`, `/dcut NNN surreal`, `/dcut NNN light`, `/dcut NNN fever` (ffmpeg on Oracle).
+
+Prices on Replicate, read from its pages 7 Dec: Kling 4.0 $0.235 a second at 1080p (8 s = $1.88) · MiniMax H3 $0.13 a second at 2K
+(8 s = $1.04), $0.08 at 768P · Seedance 2.5 $0.2312 a second at 720p (10 s = $2.31) · Hailuo 2.3 $0.28 for 6 s at 768p.
+
+How each link was checked: opened without a sign-in; it answered with the page or its sign-in page. The DeepSeek and xAI links
+answered 403 to a script (they block scripts); they are the addresses already recorded in section 2.

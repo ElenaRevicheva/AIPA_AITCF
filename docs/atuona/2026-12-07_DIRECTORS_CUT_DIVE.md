@@ -356,3 +356,30 @@ Elena, with the menu pasted: "check that this menu contain all actual valid work
   Against it, from her own record: it flagged 1 of 3 sensual frames on 20 Sep, it was the dearest of the leaders on Venice's quote
   ($2.31 against Kling's $1.47 for 5 s), and it has never been tested on her heroines' faces. Since 18:33 UTC it receives the
   live-movement anchor like every engine, but only 350 characters of the direction (Kling 4.0 gets 900).
+
+## 16. `hailuo` runs MiniMax H3; Seedance reads the whole direction; menu and wallets checked (live 20:00 UTC)
+
+Elena: "point the hailuo word at MiniMax H3 and give Seedance the full movement direction too - sure, do that. then provide me the
+links for topping up credits ... then make sure menu of the bot contain all commands, all actual, nothing wiped".
+
+- **`/visualize hailuo NNN` now runs `minimax/h3`** (`39cf2a92`). Its input format was read from Replicate first: it calls the
+  start picture `first_frame_image` like Hailuo 2.3, but the shape of the frame is `ratio` (sent as `adaptive`) and the sizes are
+  written `768P` and `2K`. Sent: 8 seconds at 2K, about $1.04 a video. `H3_VIDEO_SECONDS` (4 to 15) and `H3_VIDEO_RESOLUTION=768P`
+  change that on Oracle with no deploy. The words `minimax` and `h3` run it too.
+- **Hailuo 2.3 was kept**: it is the new word `/visualize hailuo23 NNN`, sent exactly what it was sent before (6 s, 768p, $0.28).
+  `HAILUO_REPLICATE_MODEL=minimax/hailuo-2.3` also points the `hailuo` word back, with the old fields.
+- **Seedance 2.5 reads 900 characters of the movement direction** instead of 350. The default chain and the backup chain were cutting
+  the direction to 380 characters before Seedance ever saw it, so both now hand over the uncut text and Seedance cuts it itself.
+  The same in the backup chain for Kling. H3 reads 900 too; Sora, PixVerse, HappyHorse and Hailuo 2.3 keep the 350 they were tested with.
+- **Menu** (`857fad08`): `/announce` (a working command since `870d7ae5`) was not listed; it is now. Every registered command is in the
+  menu except `/start`, `/menu` (the menu itself) and `/directorscut` (second name of `/dcut`). Against the menu as it was before
+  these two days (`7d892f63`, 26 Nov): 0 commands missing, 0 menu lines missing; added: five `/dcut` lines, `/visualize hailuo23`, `/announce`.
+  A test now fails if a working command is left out of the menu.
+- **Wallets and top-up links**: `docs/atuona/2026-09-22_MODEL_AUDIT_AND_TOPUPS.md` section 8.
+- **Not proven:** a paid H3 video and a paid Seedance video. Nothing paid was fired. Seedance has no success line in the current log;
+  it sends `aspect_ratio: '16:9'` with a start picture, which its page allows for a single start picture (only first-and-last-frame
+  needs `adaptive`), but no run of ours confirms it.
+- Proof: `node scripts/test-atuona-video-pins.cjs` 63 pass. Oracle `dist/atuona-creative-ai.js` md5 `3fee348c14b1d18d485630ea357d86d6`,
+  `dist/atuona-video-pins.js` md5 `58466acdb11d5e0184e4f8531c702e06`, both = laptop build; start 20:00:15 UTC after file 20:00:08;
+  restarts 24; backups `.bak-20261207-h3` (the files before this change) and `.bak-20261207-menu-announce`. Result line: Telegram's own
+  answer to getMyCommands lists `...|happyhorse|hailuo|hailuo23|venice|venice18|deepseek` under `/visualize`, 21 commands.
