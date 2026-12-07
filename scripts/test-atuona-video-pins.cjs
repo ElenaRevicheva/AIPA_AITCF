@@ -66,6 +66,38 @@ const now = strip(was);
 ok('stripper removes painting words', !/impressionis|air-paint|strokes|oil paint|painterly|brushstroke|canvas|painting/i.test(now));
 ok('the wall keeps its surface, as plaster', /Chipped plaster on the wall stays\./.test(now) && !/paint/i.test(now));
 
+// 7 Dec 2026 evening, "the Arearea way" (Elena: "Yes ... golden middle ... maximum human, realistic, moving videos ...
+// bonded to my true poetry"). Arearea's look was in the still, filmed once, finished with ffmpeg; it never re-filmed a clip.
+const finishSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'atuona-dcut-finish.ts'), 'utf8');
+ok('finishing pass has three looks named like the effect registers', /DCUT_FINISH_LOOKS = \['SURREAL', 'BROKEN LIGHT', 'FEVER COLOUR'\]/.test(finishSrc));
+ok('finishing pass runs no model and no network', !/replicate|fetch\(|https?:\/\/|api[_-]?key/i.test(finishSrc));
+ok('finishing pass keeps the sound and stays under the Telegram link limit', finishSrc.includes("'-map', '0:a?'") && finishSrc.includes("'-maxrate', '12M'"));
+ok('automatic cut tries the free finishing pass before any paid edit', pipeline.indexOf('directorsCutViaFinish(') > 0 && pipeline.indexOf('directorsCutViaFinish(') < pipeline.indexOf('directorsCutViaKling('));
+ok('/dcut is the free finishing pass; /dcut ai is the paid chain', dcut.indexOf('directorsCutViaFinish(') > 0 && dcut.indexOf('directorsCutViaFinish(') < dcut.indexOf('directorsCutViaKling(') && dcut.includes('wantsAiEdit'));
+const freeBranch = dcut.slice(dcut.indexOf('if (!wantsAiEdit && dcutFinishEnabled())'), dcut.indexOf('let pending = viz.directorsCutPending'));
+ok('a failed free pass on /dcut never spends: it stops and names /dcut ai', freeBranch.length > 200 && !/directorsCutViaKling|startModifyVideo|directorsCutViaVenice/.test(freeBranch) && freeBranch.includes('Nothing was spent'));
+ok('one switch removes the finishing pass (DCUT_FINISH)', finishSrc.includes('process.env.DCUT_FINISH'));
+ok('the old quiet anchor is kept and one switch brings it back (ATUONA_MOTION)', bot.includes('const VIDEO_MOTION_ANCHOR_SUBTLE =') && bot.includes('Subtle motion only') && bot.includes('process.env.ATUONA_MOTION'));
+ok('the live anchor asks for a body that is always moving', /VIDEO_MOTION_ANCHOR_LIVE =\s*'[^']*always moving[^']*real skin texture|VIDEO_MOTION_ANCHOR_LIVE =\s*'[^']*real skin texture[^']*always moving/.test(bot));
+const stillDir = bot.slice(bot.indexOf('function liveStillDirective'), bot.indexOf('function liveMotionBrief'));
+ok('the still is a photograph caught mid-movement, with the effect in front of the camera', /pores/.test(stillDir) && /CAUGHT MID-MOVEMENT/.test(stillDir) && /register \$\{effect\.name\}/.test(stillDir) && /True black/.test(stillDir));
+ok('the still directive names no painting technique', !/paint|brush|stroke|canvas|impressionis/i.test(stillDir));
+ok('the still and the movement grow from the poem itself', /THIS poem's own verbs and images/.test(stillDir) && /THIS poem's own verbs and images/.test(bot.slice(bot.indexOf('function liveMotionBrief'))));
+ok('/visualize writes the still and the motion under one register and stores it', bot.includes('const stillEffect = nextEffectRegister();') && bot.includes('liveStillDirective(stillEffect)') && bot.includes('liveMotionBrief(stillEffect)') && bot.includes('effectRegister: stillEffect.name'));
+ok('the canon asks for a photographed body, not a painted one', bot.includes('photographic reverence') && !bot.includes('painterly reverence'));
+ok('Kling 4.0 reads the whole movement direction (900 characters)', bot.includes("? 900 : 350") && bot.includes('safeMotion.substring(0, klingMotionMax)') && bot.includes('tryKling(imageUrl, prompt, ctx); // tryKling cuts'));
+// The built recipe itself: every look is a closed filter graph that ends in [v] and only grades.
+try {
+  const fin = require(path.join(__dirname, '..', 'dist', 'atuona-dcut-finish.js'));
+  for (const look of fin.DCUT_FINISH_LOOKS) {
+    const f = fin.dcutFinishFilter(look, 1924, 1076, 8.04);
+    ok(`finish ${look}: grades and ends in [v]`, f.endsWith('[v]') && /curves=all/.test(f) && /lagfun/.test(f) && /noise=alls/.test(f) && !/undefined|NaN/.test(f));
+  }
+  ok('a page finished under its own register', fin.dcutFinishLook('FEVER COLOUR', 0) === 'FEVER COLOUR' && fin.dcutFinishLook('light', 0) === 'BROKEN LIGHT' && fin.dcutFinishLook(undefined, 4) === 'BROKEN LIGHT');
+} catch (e) {
+  ok('built finishing recipe loads (run npm run build first)', false);
+}
+
 if (fails.length) {
   console.error(`\nFAILED ${fails.length}:\n- ${fails.join('\n- ')}`);
   process.exit(1);

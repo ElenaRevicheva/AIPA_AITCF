@@ -30,6 +30,7 @@ import {
   veniceVideoSpec,
   type VeniceVideoProvider,
 } from './atuona-video-pins';
+import { dcutFinishArgs, dcutFinishEnabled, dcutFinishLine, dcutFinishLook, type DcutFinishLook } from './atuona-dcut-finish';
 import {
   imageHelpLine,
   imagePinGrade,
@@ -664,6 +665,8 @@ interface PageVisualization {
   videoUrlHorizontal?: string; // 16:9 for YouTube
   videoKeyframeUrl?: string;   // chiaroscuro-encoded still used when gallery frame fails video moderation
   directorsCutVideoUrl?: string; // Fashion/editorial modify pass
+  /** The effect register this page's still and motion were written under (7 Dec 2026); its Director's Cut is finished in the same one. */
+  effectRegister?: string;
   /** Luma's own wallet refused; the Venice editor waits for Elena's /dcut (paid, on demand only). */
   directorsCutPending?: { baseVideoUrl: string; prompt: string; at: string };
   caption: string;
@@ -2812,15 +2815,34 @@ Style: photorealistic cinematic still, 35mm or large-format photograph, natural 
  */
 const ATUONA_AESTHETIC_DIRECTIVE = `
 AESTHETIC CANON (ATUONA — non-negotiable when a human figure fits the poem):
-- Physical beauty is central to ATUONA's art: the human body rendered with painterly reverence — collarbone, spine, bare shoulder, the weight of a hip, damp hair against skin.
+- Physical beauty is central to ATUONA's art: the human body rendered with photographic reverence — collarbone, spine, bare shoulder, the weight of a hip, damp hair against skin.
 - Sensual, arthouse-erotic tone in the lineage of Gauguin's nudes, Helmut Newton's editorial noir, Paolo Roversi's intimacy: skin and fabric, light falling on the body, tension and desire — implied, never pornographic.
 - Fabric interacts with the body: silk clinging, a strap slipped from a shoulder, sheer material against light, the line where clothing ends.
 - Faces and bodies are beautiful, adult, alive — never mannequin-stiff, never censored into shapeless modesty. Sweat, flush, goosebumps welcome.
 - If the poem is about objects/landscape, keep the frame sensual through texture and light instead of forcing a figure.`;
 
 /** Luma/Runway/Kling/Omni — style anchor sent to video APIs (moderation-safe wording). */
-const VIDEO_MOTION_ANCHOR =
+const VIDEO_MOTION_ANCHOR_SUBTLE =
   'ATUONA underground poetry film: premium arthouse look, live-action, natural film grain, intimate lensing, rich chiaroscuro, slow prestige pacing. Editorial beauty through light, shadow, and fabric — emotional weight, tactile atmosphere — not stock footage or ad polish. Implied intimacy via breath, stillness, and light on skin — never explicit. Subtle motion only; do not invent new objects, people, or animals. No cartoon, 3D, Pixar, or toy mascots.';
+
+/**
+ * The same anchor for LIVE movement (Elena, 7 Dec 2026: "maximum human, realistic, moving videos, not just sitting, not
+ * just walking, but movement, live movement, juicy"). The old anchor asked every engine for "stillness" and "subtle motion
+ * only", which is why the clips sat still. Arearea's shots were directed the other way: "the bodies always moving".
+ */
+const VIDEO_MOTION_ANCHOR_LIVE =
+  'ATUONA underground poetry film: live-action 35mm, real photographed people with real skin texture, natural film grain, intimate handheld lensing, rich chiaroscuro and true black. The body is alive and always moving: continuous, fluid, sensual live movement through the whole clip, the camera moving with it. Editorial beauty through light, shadow, fabric and skin; implied intimacy, never explicit. Do not invent new people or animals. No cartoon, 3D, Pixar, illustration or toy mascots.';
+
+/** `ATUONA_MOTION=subtle` in .env brings back the quiet breathing clips of before 7 Dec 2026 (still, motion and anchor). */
+const VIDEO_MOTION_ANCHOR = /^(subtle|still|quiet|off)$/i.test(String(process.env.ATUONA_MOTION || '').trim())
+  ? VIDEO_MOTION_ANCHOR_SUBTLE
+  : VIDEO_MOTION_ANCHOR_LIVE;
+const liveMotion = (): boolean => VIDEO_MOTION_ANCHOR === VIDEO_MOTION_ANCHOR_LIVE;
+
+/** The motion brief of before 7 Dec 2026, word for word; used when ATUONA_MOTION=subtle. */
+const SUBTLE_MOTION_BRIEF = `Write a TIGHT motion direction (2–4 sentences, max 85 words). Literary, sensual, art-film — erotic through light, fabric, breath, shadow — never pornographic literal.
+
+Describe ONLY subtle motion: moonlight drift, linen breathing, slow lens push, shadow on collarbone, eyelid, hand on fabric, steam — whatever the MOOD implies (not explicit acts from the text).`;
 
 /** Rules for VIDEO motion prompts — underground erotic through implication ("circles around" explicit). */
 const UNDERGROUND_EROTIC_VIDEO_ENCODING = `
@@ -2943,6 +2965,8 @@ SAME scene, same characters, same emotional heat — encoded through editorial n
 - Chiaroscuro: bare shoulder, spine, collarbone in moonlight; bodies partly in shadow; silk/linen as second skin
 - Implied intimacy like Roversi, Newton, Gauguin — desire visible in light and fabric, not pornographic literal nudity
 - Photoreal cinematic still, 35mm grain, adult arthouse
+- Keep the body exactly as it is caught mid-movement, keep the light effect that is in the scene, keep real skin (pores, sweat, water) and the true black shadows
+- The picture fills the whole frame edge to edge: no letterbox bars, no black borders
 
 ${VIDEO_PROVIDER_HARD_BANS}
 
@@ -5137,7 +5161,7 @@ async function generateVideo(
   let klingTried = false;
   if (!preferredProvider && replicate && defaultVideoFirst() === 'kling') {
     klingTried = true;
-    const kling = await tryKling(imageUrl, safeMotion, ctx);
+    const kling = await tryKling(imageUrl, prompt, ctx); // tryKling cuts and cleans it itself
     if (kling.success) return kling;
     console.log('⚠️ Kling (asked first) failed, trying Luma...');
     await ctx.reply(`⚠️ Kling unavailable${kling.error ? ` (${kling.error.substring(0, 80)})` : ''}, trying Luma...`);
@@ -5525,7 +5549,9 @@ async function tryKling(
   if (!replicate) {
     return { success: false, provider: 'kling', error: 'Kling needs REPLICATE_API_TOKEN' };
   }
-  const safeMotion = sanitizeMotionForVideoProviders(prompt);
+  // Kling 4.0 reads a long direction (Arearea's was about 120 words); older Kling models keep the short cut.
+  const klingMotionMax = /kling-v4/i.test(VIDEO_MODELS.klingReplicate) ? 900 : 350;
+  const safeMotion = sanitizeMotionForVideoProviders(prompt, Math.max(380, klingMotionMax));
   try {
     // Inputs differ by generation (schemas read from Replicate, 7 Dec 2026): v2.6 and v3 take `generate_audio`
     // (v3 picks its size with `mode`); v4.0 has neither field and takes `resolution` (720p | 1080p, its default is 1080p).
@@ -5536,7 +5562,7 @@ async function tryKling(
       { parse_mode: 'Markdown' }
     );
     const klingInput: Record<string, unknown> = {
-            prompt: `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
+            prompt: `Cinematic fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, klingMotionMax)}`,
       start_image: imageUrl,
       duration: klingIsV4 ? KLING_VIDEO_SECONDS : 5,
       aspect_ratio: '16:9',
@@ -5920,6 +5946,40 @@ const DCUT_TREATMENTS: ReadonlyArray<{ name: string; how: string }> = [
 ];
 let dcutTreatmentTurn = Math.floor(Date.now() / 86_400_000); // starts on a different register each day, then turns per cut
 
+/** The next effect register, in turn: the same wheel for the still, the motion and the cut. */
+function nextEffectRegister(): { name: string; how: string } {
+  return DCUT_TREATMENTS[dcutTreatmentTurn++ % DCUT_TREATMENTS.length]!;
+}
+
+/**
+ * THE AREAREA WAY, for the still (Elena, 7 Dec 2026: "adapt the maximum of those brilliant accomplishments that were in
+ * Arearea ... maximum human, realistic, moving ... surrealistic, impressionistic effects ... bonded to my true poetry").
+ * Arearea's look was written into the still before any video was made (film9_stanza_work/arearea/arearea_plan_v4_dance.py):
+ * real skin, the body caught mid-movement, the colour as light on skin and floor, true black. A video engine can only
+ * film what the still already holds, and a later edit redraws the face, so all of it goes here.
+ */
+function liveStillDirective(effect: { name: string; how: string }): string {
+  return `
+THE AREAREA WAY (this frame is filmed afterwards, so everything the film needs must already be in it):
+- A PHOTOGRAPH OF REAL PEOPLE: real skin with pores, fine hairs and uneven tone, sweat or water on it; no retouching, no smooth doll skin, no illustration. Heavy 35mm film grain. True black in the shadows.
+- CAUGHT MID-MOVEMENT: the body is in the middle of an action that comes from THIS poem's own verbs and images (turning, rising, crossing into the light, reaching, falling back, dancing, hair or fabric swinging). Motion blur on hair, hands or fabric, the face sharp. Never posed, never just sitting or standing, unless the poem itself is about stillness.
+- ONE EFFECT IN FRONT OF THE CAMERA, register ${effect.name}: ${effect.how} Invent the actual effect from THIS poem's central image and write it as light, colour of light, water, glass, mist, smoke or weather that is physically in the scene and falls on the skin, the floor and the air.
+- ONE OR TWO BURNING COLOURS as light against deep black, never an evenly lit room.
+- Full body or medium-wide when a person is in the frame, so there is room to move.
+- The picture fills the whole frame edge to edge: no letterbox bars, no black borders.`;
+}
+
+/** THE AREAREA WAY, for the movement direction: "the bodies always moving", the face alive, the camera with them. */
+function liveMotionBrief(effect: { name: string; how: string }): string {
+  return `Write the movement direction for the ${KLING_VIDEO_SECONDS} seconds that follow the still (3–5 sentences, max 120 words). Literary, sensual, art-film: erotic through movement, light, fabric, breath and skin, never pornographic literal.
+
+LIVE MOVEMENT (not sitting, not just walking):
+- The body never stops: one continuous action with a beginning, a turn and an end, grown from THIS poem's own verbs and images (rising, turning, crossing the room, reaching, falling back, dancing, hair and fabric swinging, a hand sliding from hair to neck).
+- The face is alive: breath, parted lips, a slow blink, the eyes finding the lens.
+- The camera moves with the body: handheld, circling slowly or pushing in.
+- The effect that is in the still keeps happening and moves (register ${effect.name}): say what the light, colour, water, glass, mist or smoke does across skin, floor and air while the body moves.`;
+}
+
 /**
  * Build a fashion/editorial modify prompt driven by the poem's content.
  * The LLM reads the poem and decides *what kind* of beauty/fashion treatment
@@ -6110,6 +6170,54 @@ async function videoFirstFrame(videoUrl: string): Promise<Buffer | null> {
     return null;
   } finally {
     try { fs.unlinkSync(out); } catch { /* nothing was written */ }
+  }
+}
+
+/** Width, height and length of a clip (ffprobe; a saved shot file or a link). null = unreadable. */
+async function probeClip(file: string): Promise<{ w: number; h: number; seconds: number } | null> {
+  try {
+    const out = await execFileText('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
+      '-show_entries', 'stream=width,height:format=duration', '-of', 'json', file], 45_000);
+    const j = JSON.parse(out) as { streams?: Array<{ width?: number; height?: number }>; format?: { duration?: string } };
+    const w = Number(j.streams?.[0]?.width), h = Number(j.streams?.[0]?.height), seconds = Number(j.format?.duration);
+    return w > 0 && h > 0 && seconds > 0 ? { w, h, seconds } : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Director's Cut as the FREE FINISHING PASS, asked first (Elena, 7 Dec 2026: "Yes ... golden middle").
+ * ffmpeg on this server grades the base video the way Arearea was finished (src/atuona-dcut-finish.ts): true black,
+ * colour in the shadows, glowing highlights, an afterimage on what moves, grain. No model runs, so the face, the dress
+ * and the room stay exactly as the base video filmed them, and it costs nothing. Saved as dcut-<page>-finish-<time>.mp4.
+ * The paid edits (Kling, Luma, Venice) are unchanged behind it: automatically if this fails, or on `/dcut ai <page>`.
+ * `DCUT_FINISH=off` in .env removes this step.
+ */
+async function directorsCutViaFinish(
+  baseVideoUrl: string,
+  pageId: string,
+  register?: string
+): Promise<{ success: boolean; videoUrl?: string; look?: DcutFinishLook; error?: string }> {
+  if (!dcutFinishEnabled()) return { success: false, error: 'switched off (DCUT_FINISH)' };
+  const src = localShotFile(baseVideoUrl) || baseVideoUrl;
+  const clip = await probeClip(src);
+  if (!clip) return { success: false, error: 'could not read the base video' };
+  const look = dcutFinishLook(register, dcutTreatmentTurn++);
+  const stem = `dcut-${pageId}-finish-${Date.now()}`;
+  const out = path.join(shotsDir(), `${stem}.mp4`);
+  try {
+    fs.mkdirSync(shotsDir(), { recursive: true });
+    console.log(`🎬✨ Director's Cut #${pageId}: finishing pass (${look}, ffmpeg, free) on ${clip.w}x${clip.h}, ${clip.seconds.toFixed(2)} s...`);
+    // `nice`: the grade must never starve the bots that share this two-core server.
+    await execFileText('nice', ['-n', '10', 'ffmpeg', ...dcutFinishArgs(src, out, look, clip.w, clip.h, clip.seconds)], 480_000);
+    if (!fs.existsSync(out) || fs.statSync(out).size < 50_000) throw new Error('ffmpeg wrote no file');
+    console.log(`✅ Director's Cut ready via finishing pass (${look}, free): ${shotPublicUrl(stem)}`);
+    return { success: true, videoUrl: shotPublicUrl(stem), look };
+  } catch (e: any) {
+    try { if (fs.existsSync(out)) fs.unlinkSync(out); } catch { /* a half-written file of this call only */ }
+    console.error("Director's Cut finishing pass error:", String(e?.message || e).slice(0, 400));
+    return { success: false, error: String(e?.message || e).slice(0, 200) };
   }
 }
 
@@ -6474,6 +6582,23 @@ async function startDirectorsCutPipeline(opts: {
 }): Promise<void> {
   const { baseVideoUrl, firstFrameImageUrl, title, theme, englishExcerpt, knowledgeKeys, ctx, visualization } = opts;
 
+  // 0. FREE FINISHING PASS (Elena, 7 Dec 2026). No model touches the people again. Only if it fails does the cut go
+  // on to the paid edits below, exactly as before.
+  if (dcutFinishEnabled()) {
+    try {
+      await ctx.reply(`🎬✨ *Film Director Agent:* finishing the base video (free, no AI: nobody's face is redrawn)… about two minutes`, { parse_mode: 'Markdown' }).catch(() => undefined);
+      const fin = await directorsCutViaFinish(baseVideoUrl, visualization.pageId, visualization.effectRegister);
+      if (fin.success && fin.videoUrl && fin.look) {
+        await deliverDirectorsCut(fin.videoUrl, ctx, visualization, dcutFinishLine(fin.look), 'finishing pass, free');
+        await ctx.reply(`Other looks: /dcut ${visualization.pageId} surreal · /dcut ${visualization.pageId} light · /dcut ${visualization.pageId} fever (free)\nPaid AI edit, which redraws the frame: /dcut ai ${visualization.pageId}`).catch(() => undefined);
+        return;
+      }
+      console.log(`Director's Cut #${visualization.pageId}: the finishing pass did not make the cut (${String(fin.error).slice(0, 160)}) — going to the paid edits`);
+    } catch (e: any) {
+      console.error("Director's Cut finishing pass (pipeline):", e?.message);
+    }
+  }
+
   if (!lumaApiKey && !veniceKey()) return;
 
   try {
@@ -6524,10 +6649,10 @@ async function startDirectorsCutPipeline(opts: {
       const ed = DCUT_VENICE_EDITORS[0]!;
       const usd = await veniceDcutQuote(ed, baseVideoUrl, dcutVenicePrompt(fashionPrompt));
       const price = usd != null ? `Venice quotes $${usd.toFixed(2)} for this clip` : `Venice will quote before it runs`;
-      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — offered /dcut ${visualization.pageId} via Venice ${ed.model} (${price})`);
+      console.log(`Director's Cut: Luma direct failed (${lumaWhy}) — offered /dcut ai ${visualization.pageId} via Venice ${ed.model} (${price})`);
       await ctx.reply(
         `⚠️ Director's Cut: Luma's own wallet refused (${why}). Nothing was spent.\n\n` +
-        `To restyle it with ${ed.name} on Venice (${ed.resolution}): /dcut ${visualization.pageId}\n` +
+        `To restyle it with ${ed.name} on Venice (${ed.resolution}): /dcut ai ${visualization.pageId}\n` +
         `${price}, charged to Venice.\n\n` +
         `Base video was already delivered.`
       ).catch(() => undefined);
@@ -7090,7 +7215,8 @@ ${truthLines(imagineMenuLines('048'))}
 /gallery - 🖼 All visualizations (latest 10 shown)
 /film - 🎬 Film compilation status
 /videostatus - ⏳ Video progress (send the task id)
-/dcut 100 - 🎬✨ Director's Cut on Venice (uncensored editor, paid, only when you ask)
+/dcut 100 - 🎬✨ Director's Cut: free finishing pass (true black, glow, afterimage; nobody is redrawn)
+/dcut ai 100 - 🎬✨ paid AI edit of the video (Kling 4.0, then Luma, then Venice)
 
 ━━━━━━━━━━━━━━━━━━━━
 📱 *SOCIAL MEDIA*
@@ -10897,10 +11023,13 @@ _Director's Cut: Modify Video (fashion/editorial) auto-runs after base video_ �
         ? `PLOT THREADS: ${creativeSession.plotThreads.slice(0, 5).join('; ')}`
         : '';
 
+      // One effect register per page: the still, the motion and the Director's Cut all work under it.
+      const stillEffect = nextEffectRegister();
       const cinematicPrompt = `You write ONE image-generation prompt for ATUONA (underground poetry NFT / film stills).
 
 CURRENT CREATIVE MOOD: ${emotionalState.currentMood} — let it color the light, the body language, the tension of the frame.
 ${ATUONA_AESTHETIC_DIRECTIVE}
+${liveMotion() ? liveStillDirective(stillEffect) : ''}
 
 PRIMARY SOURCE (read all of this — visuals MUST follow the poem's specific images, metaphors, and emotional weight, not a generic "tropical tech" mood):
 TITLE: "${title}"
@@ -10959,16 +11088,14 @@ Rules:
       const motionPromptInput = `TITLE: "${title}"
 THEME: ${theme}
 ATMOSPHERE (encode obliquely — do NOT quote explicit body actions from source):
-${englishExcerpt.slice(0, 400)}
+${englishExcerpt.slice(0, liveMotion() ? 700 : 400)}
 
 You are directing motion for ATUONA underground poetry film. The still is already generated; your words control how it *breathes* for ~9 seconds.
 
 ${UNDERGROUND_EROTIC_VIDEO_ENCODING}
 ${VIDEO_PROVIDER_HARD_BANS}
 
-Write a TIGHT motion direction (2–4 sentences, max 85 words). Literary, sensual, art-film — erotic through light, fabric, breath, shadow — never pornographic literal.
-
-Describe ONLY subtle motion: moonlight drift, linen breathing, slow lens push, shadow on collarbone, eyelid, hand on fabric, steam — whatever the MOOD implies (not explicit acts from the text).
+${liveMotion() ? liveMotionBrief(stillEffect) : SUBTLE_MOTION_BRIEF}
 
 Hard rules:
 - Do NOT introduce new characters, animals, or props not in the still.
@@ -10976,7 +11103,8 @@ Hard rules:
 
 Return ONLY the motion direction. No preamble.`;
       let motionPrompt = sanitizeMotionForVideoProviders(
-        await createContent(motionPromptInput, 200, true, dsPrefer),
+        await createContent(motionPromptInput, liveMotion() ? 300 : 200, true, dsPrefer),
+        liveMotion() ? 900 : 380, // Kling 4.0 reads the whole direction; every other engine cuts it to its own length
       );
       
       // Generate hashtags
@@ -10990,7 +11118,8 @@ Return ONLY the motion direction. No preamble.`;
         caption,
         hashtags,
         createdAt: new Date().toISOString(),
-        status: 'pending'
+        status: 'pending',
+        effectRegister: stillEffect.name,
       };
       
       // Generate image with Flux Pro via Replicate (with retry for rate limits)
@@ -11869,15 +11998,46 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
   // /dcut <page> — run the waiting Director's Cut on Venice's uncensored editor (paid; on demand only, 6 Dec 2026).
   const dcutRunning = new Set<string>();
   atuonaBot.command(['dcut', 'directorscut'], async (ctx) => {
-    const arg = String(ctx.match || '').trim().replace(/^#/, '');
-    if (!/^\d{1,4}$/.test(arg)) {
-      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. Director\'s Cut: Kling 4.0 first (Replicate), then Luma, then Venice (Wan 2.7, then Kling 4) if both refuse.');
+    // `/dcut 100` = the free finishing pass. `/dcut 100 surreal|light|fever` picks its look. `/dcut ai 100` = the paid
+    // AI edit chain of before (Kling, then Luma, then Venice), word for word.
+    const words = String(ctx.match || '').trim().toLowerCase().split(/\s+/).map(w => w.replace(/^#/, '')).filter(Boolean);
+    const arg = words.find(w => /^\d{1,4}$/.test(w)) || '';
+    const wantsAiEdit = words.some(w => /^(ai|edit|paid|kling|luma|venice)$/.test(w));
+    const lookWord = words.find(w => /^(surreal|broken|light|fever|colou?r)$/.test(w));
+    if (!arg) {
+      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100 = free finishing pass (true black, glow, afterimage; nobody is redrawn). Looks: /dcut 100 surreal, /dcut 100 light, /dcut 100 fever. Paid AI edit: /dcut ai 100 (Kling 4.0, then Luma, then Venice).');
       return;
     }
     const pageId = arg.padStart(3, '0');
     const viz = visualizations.find(v => v.pageId === pageId);
     if (!viz) {
       await ctx.reply(`#${pageId} has no visualization yet. Run /visualize ${pageId} first.`);
+      return;
+    }
+    if (!wantsAiEdit && dcutFinishEnabled()) {
+      const savedShot = path.join(shotsDir(), `${pageId}.mp4`);
+      const base = fs.existsSync(savedShot) ? shotPublicUrl(pageId) : (viz.videoUrlHorizontal || viz.videoUrl || '');
+      if (!base) {
+        await ctx.reply(`No saved base video for #${pageId}. Run /visualize ${pageId} first.`);
+        return;
+      }
+      if (dcutRunning.has(pageId)) {
+        await ctx.reply(`⏳ Director's Cut for #${pageId} is already running.`);
+        return;
+      }
+      dcutRunning.add(pageId);
+      try {
+        await ctx.reply(`🎬✨ Director's Cut #${pageId}: finishing the base video (free, no AI, about two minutes)…`).catch(() => undefined);
+        const fin = await directorsCutViaFinish(base, pageId, lookWord || viz.effectRegister);
+        if (fin.success && fin.videoUrl && fin.look) {
+          await deliverDirectorsCut(fin.videoUrl, ctx, viz, dcutFinishLine(fin.look), 'finishing pass, free');
+          await ctx.reply(`Other looks: /dcut ${pageId} surreal · /dcut ${pageId} light · /dcut ${pageId} fever (free)\nPaid AI edit, which redraws the frame: /dcut ai ${pageId}`).catch(() => undefined);
+        } else {
+          await ctx.reply(`⚠️ The free finishing pass failed (${String(fin.error || 'unknown').slice(0, 200)}). Nothing was spent.\n\nPaid AI edit instead: /dcut ai ${pageId}`).catch(() => undefined);
+        }
+      } finally {
+        dcutRunning.delete(pageId);
+      }
       return;
     }
     let pending = viz.directorsCutPending;
@@ -11957,8 +12117,8 @@ Checking in ~50 seconds…`).catch(() => undefined);
         const rendering = /still rendering on Venice/.test(String(r.error || ''));
         await ctx.reply(rendering
           // Paid and still rendering: another /dcut would order (and pay) again.
-          ? `⏳ ${String(r.error).slice(0, 400)}\n\nDo not send /dcut ${pageId} again for this one: it would order and pay a second time. Ask Claude Code to collect the finished file.`
-          : `⚠️ Director's Cut on Venice did not finish: ${String(r.error || 'unknown').slice(0, 400)}\n\nIt is still waiting: /dcut ${pageId}`);
+          ? `⏳ ${String(r.error).slice(0, 400)}\n\nDo not send /dcut ai ${pageId} again for this one: it would order and pay a second time. Ask Claude Code to collect the finished file.`
+          : `⚠️ Director's Cut on Venice did not finish: ${String(r.error || 'unknown').slice(0, 400)}\n\nIt is still waiting: /dcut ai ${pageId}`);
       }
     } finally {
       dcutRunning.delete(pageId);
@@ -12777,7 +12937,7 @@ ${elenaLang === 'english'
           { command: 'gallery', description: '🖼 All visualizations (latest 10 shown)' },
           { command: 'film', description: '🎞 Film compilation status · /film build makes the film' },
           { command: 'videostatus', description: '⏳ Video progress (send the task id)' },
-          { command: 'dcut', description: '🎬✨ Director\'s Cut again for a page (Kling 4.0, then Luma, then Venice; paid)' },
+          { command: 'dcut', description: '🎬✨ Director\'s Cut for a page: free finishing pass · /dcut ai NNN = paid AI edit' },
           { command: 'post', description: '📱 Post to Instagram / YouTube' + (process.env.INSTAGRAM_ACCESS_TOKEN?.trim() || process.env.YOUTUBE_REFRESH_TOKEN?.trim() ? '' : ' · not connected yet, post by hand') },
           { command: 'spanish', description: '🇪🇸 Content in Spanish' },
           { command: 'imagine', description: imagineCommandDescription() },
