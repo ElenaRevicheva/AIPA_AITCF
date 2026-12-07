@@ -180,7 +180,9 @@ const FLUX2_NAME = /flux-2-max/.test(IMAGE_MODELS.flux2Pro) ? 'Flux 2 Max'
 const VIDEO_MODELS = {
   /** Ids come from src/atuona-video-pins.ts — bump the pin, not these call sites. */
   lumaDirect: videoPinModel('luma'),
-  lumaResolution: '1080p' as const,
+  // 720p is what Luma really delivered (and billed, 100 credits) while the old request's `resolution` was ignored.
+  // 1080p costs 400 credits per 5 s by Luma's price list: set LUMA_VIDEO_RESOLUTION=1080p in .env on Elena's word.
+  lumaResolution: '720p' as const,
   lumaReplicate: (process.env.REPLICATE_LUMA_MODEL || 'luma/ray-3.2').trim(),
   runwayImageToVideo: videoPinModel('runway'),
   veoModel: videoPinModel('veo'),
@@ -4891,25 +4893,14 @@ async function runAlternateVideoChain(
   if (!exclude.has('luma') && lumaApiKey && !skipLumaDirect) {
     try {
       console.log('🎬 Trying Luma Dream Machine (Direct API)...');
-      const allowedLumaRes = ['540p', '720p', '1080p', '4k'] as const;
-      const lumaResolution =
-        (allowedLumaRes as readonly string[]).includes(process.env.LUMA_VIDEO_RESOLUTION || '')
-          ? (process.env.LUMA_VIDEO_RESOLUTION as (typeof allowedLumaRes)[number])
-          : VIDEO_MODELS.lumaResolution;
+      const lumaReq = await lumaBaseVideoRequest(imageUrl, safeMotion);
+      const lumaResolution = lumaReq.resolution;
       await ctx.reply(
         `🎬 *Generating video with Luma Dream Machine...*\n\n_${VIDEO_MODELS.lumaDirect} · ${lumaResolution} · Direct API — takes 1–3 minutes..._`,
         { parse_mode: 'Markdown' }
       );
-      const lumaBody = {
-        model: VIDEO_MODELS.lumaDirect,
-        type: 'video',
-        resolution: lumaResolution,
-        prompt: `9-second fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
-        keyframes: { frame0: { type: 'image', url: imageUrl } },
-        aspect_ratio: '16:9',
-        duration: '9s',
-        loop: false,
-      };
+      const lumaBody = lumaReq.body;
+      console.log('Luma request:', lumaReq.logLine);
       const lumaResponse = await fetch(`${LUMA_API_URL}/generations`, {
         method: 'POST',
         headers: {
@@ -4937,6 +4928,58 @@ async function runAlternateVideoChain(
   }
 
   return { success: false, provider: 'none', error: 'All alternate video providers exhausted' };
+}
+
+/** JPEG / PNG / WEBP by its first bytes; '' for anything else (an expired link answers with JSON, not a picture). */
+function imageMediaType(buf: Buffer): string {
+  return buf[0] === 0xff && buf[1] === 0xd8 ? 'image/jpeg'
+    : buf.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'image/png'
+    : buf.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp' : '';
+}
+
+/**
+ * Luma's base video for a page: the page's own still starts to move (image-to-video), in the shape Luma
+ * documents (docs.agents.lumalabs.ai/guides/videos/generation, read 7 Dec 2026):
+ *   type:"video" + aspect_ratio + video{ resolution, duration, loop, start_frame }.
+ * corrects: the shape sent until 7 Dec (top-level `resolution`, `duration:"9s"`, `keyframes.frame0`) — was believed
+ * to animate the still at 1080p for 9 s, now proven ignored: Luma made a text-only video, 720p, 5.04 s, 100 credits,
+ * and page 100's first frame (hands, a paper, a linen shirt) shared nothing with the keyframe (Kira on the blue chair).
+ * Proven free, with a still that answers 404 so nothing could start: `video.start_frame` is read; duration must be
+ * "5s" or "10s"; "10s" is refused together with a start frame, so a picture-to-video clip is 5 s.
+ * The still goes as bytes when it can be loaded (Luma answered 404 on an expired Replicate link), else as its link.
+ */
+async function lumaBaseVideoRequest(
+  imageUrl: string,
+  safeMotion: string
+): Promise<{ body: Record<string, unknown>; resolution: string; logLine: string }> {
+  const allowed = ['360p', '540p', '720p', '1080p'];
+  const wanted = (process.env.LUMA_VIDEO_RESOLUTION || '').trim();
+  const resolution = allowed.includes(wanted) ? wanted : VIDEO_MODELS.lumaResolution;
+  let startFrame: Record<string, string> = { url: imageUrl };
+  let frameNote = 'link';
+  try {
+    const r = await fetch(imageUrl, { signal: AbortSignal.timeout(30_000) });
+    if (r.ok) {
+      const buf = Buffer.from(await r.arrayBuffer());
+      const mediaType = imageMediaType(buf);
+      if (mediaType && buf.length >= 2_000 && buf.length <= 12_000_000) {
+        startFrame = { data: buf.toString('base64'), media_type: mediaType };
+        frameNote = `${Math.round(buf.length / 1024)} KB ${mediaType}`;
+      }
+    }
+  } catch { /* keep the link */ }
+  const head = {
+    model: VIDEO_MODELS.lumaDirect,
+    type: 'video',
+    prompt: `5-second fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
+    aspect_ratio: '16:9',
+  };
+  const video = { resolution, duration: '5s', loop: false };
+  return {
+    body: { ...head, video: { ...video, start_frame: startFrame } },
+    resolution,
+    logLine: JSON.stringify({ ...head, video: { ...video, start_frame: `<the page's still, ${frameNote}>` } }, null, 2),
+  };
 }
 
 /** Keyframe retry + alternate chain after explicit provider failure. */
@@ -5070,34 +5113,15 @@ async function generateVideo(
   if (lumaApiKey && !skipLumaDirect) {
     try {
       console.log('🎬 Trying Luma Dream Machine (Direct API)...');
-      const allowedLumaRes = ['540p', '720p', '1080p', '4k'] as const;
-      const lumaResolution =
-        (allowedLumaRes as readonly string[]).includes(process.env.LUMA_VIDEO_RESOLUTION || '')
-          ? (process.env.LUMA_VIDEO_RESOLUTION as (typeof allowedLumaRes)[number])
-          : VIDEO_MODELS.lumaResolution;
+      const lumaReq = await lumaBaseVideoRequest(imageUrl, safeMotion);
+      const lumaResolution = lumaReq.resolution;
       await ctx.reply(
         `🎬 *Generating video with Luma Dream Machine...*\n\n_${VIDEO_MODELS.lumaDirect} · ${lumaResolution} · Direct API — takes 1–3 minutes..._`,
         { parse_mode: 'Markdown' }
       );
-      
-      // Ray-2 = full-quality model (ray-flash-2 = faster). Default 1080p (was implicit 720p). Override: LUMA_VIDEO_RESOLUTION=4k|1080p|720p|540p
-      const lumaBody = {
-        model: VIDEO_MODELS.lumaDirect,
-        type: 'video', // REQUIRED by agents.lumalabs.ai/v1 for ray-3.2 (verified June 13 2026)
-        resolution: lumaResolution,
-        prompt: `9-second fragment. ${VIDEO_MOTION_ANCHOR} ${safeMotion.substring(0, 350)}`,
-        keyframes: {
-          frame0: {
-            type: 'image',
-            url: imageUrl
-          }
-        },
-        aspect_ratio: '16:9',
-        duration: '9s',
-        loop: false
-      };
-      
-      console.log('Luma request:', JSON.stringify(lumaBody, null, 2));
+
+      const lumaBody = lumaReq.body;
+      console.log('Luma request:', lumaReq.logLine);
       
       const lumaResponse = await fetch(`${LUMA_API_URL}/generations`, {
         method: 'POST',
@@ -5993,9 +6017,7 @@ async function directorsCutStartFrame(
     try {
       const buf = await t.load();
       if (!buf || buf.length < 2_000 || buf.length > 12_000_000) continue;
-      const mediaType = buf[0] === 0xff && buf[1] === 0xd8 ? 'image/jpeg'
-        : buf.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'image/png'
-        : buf.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp' : '';
+      const mediaType = imageMediaType(buf);
       if (!mediaType) continue; // an expired link answers with JSON, not a picture
       return { data: buf.toString('base64'), mediaType, from: t.from, kb: Math.round(buf.length / 1024) };
     } catch { /* next source */ }
