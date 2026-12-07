@@ -518,6 +518,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec ~00:23 | Atuona /dcut: wait for Venice's own render time (Wan 2.7 avg ~36 min), never order the backup while the first job renders | `src/atuona-creative-ai.ts` (/dcut Venice loop only), pm2 `cto-aipa` restart; collector `/tmp/collect-wan-100.sh` on Oracle | bb5fd11e |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
