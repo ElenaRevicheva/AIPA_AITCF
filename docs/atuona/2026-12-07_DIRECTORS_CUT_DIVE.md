@@ -325,3 +325,21 @@ Kling base about $1.88, then the free cut).
 **Found on the way:** the page-100 base has a black band along its top edge (about 7 % of the height, brightness 16); it
 came with the base, the Kling edit had filled it in. New stills are told to fill the frame. `scripts/test-atuona-image-pins.cjs`
 fails 5 checks; it failed the same 5 on the code before this change (`2b2136d8`), so it is an older stale test, not touched.
+
+## 14. Menu audit, and the three looks listed (live 18:53 UTC, `714910e7`)
+
+Elena, with the menu pasted: "check that this menu contain all actual valid working commands ... there is no additional commands with light".
+
+- **Added to the menu:** `/dcut 100 surreal`, `/dcut 100 light`, `/dcut 100 fever` (the command already understood them; the menu did not show them).
+- **Commands:** all 55 commands in the menu have a handler in the code (54 in `src/atuona-creative-ai.ts`, `/channel` in `src/atuona-channel.ts`).
+  Handlers not in the menu, on purpose: `/start`, `/menu` (the menu itself), `/directorscut` (second name of `/dcut`), `/announce`.
+- **Engine words:** all 15 `/visualize` words and all 15 `/imagine` words resolve to a pinned model. Read-only check on Oracle the same
+  minute: every Replicate model (18) answers that it exists; the 4 Venice words point to 3 models that are in Venice's own list; the keys for Luma, Google,
+  Runway, Venice, DeepSeek and Replicate are on the server.
+- **What "exists" does not prove:** that a paid run succeeds. Nothing paid was fired. Known from today's log and already said by the menu:
+  Google's prepaid wallet answered 402 (so `/visualize omni`, `/visualize veo`, `/imagine omni` wait for a top-up; Veo itself was shut
+  down by Google), `/post` has no Instagram or YouTube key, `/import_backup` only shows the steps.
+- **First real use of the free cut:** Elena's `/dcut 100` at 18:51 UTC, log line
+  `✅ Director's Cut ready via finishing pass (FEVER COLOUR, free)`, file `dcut-100-finish-1796669443737.mp4`, 13.4 MB.
+- Oracle: `dist/atuona-creative-ai.js` md5 `d580d0b88b572ee9663573d6ab9f9438` = laptop build; start 18:53:22 UTC after file 18:53:19;
+  restarts 22; backup `.bak-20261207-menu-looks`. The deploy gate this time exits by itself when a job runs or a fingerprint differs.
