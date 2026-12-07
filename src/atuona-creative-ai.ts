@@ -11596,7 +11596,7 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
   atuonaBot.command(['dcut', 'directorscut'], async (ctx) => {
     const arg = String(ctx.match || '').trim().replace(/^#/, '');
     if (!/^\d{1,4}$/.test(arg)) {
-      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. It runs a Director\'s Cut that is waiting because Luma\'s own wallet refused.');
+      await ctx.reply('Usage: /dcut <page>, e.g. /dcut 100. Director\'s Cut: Luma first (its own wallet), then Venice (Wan 2.7, then Kling 4) if Luma refuses.');
       return;
     }
     const pageId = arg.padStart(3, '0');
@@ -11619,8 +11619,8 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
       });
       pending = { baseVideoUrl: shotPublicUrl(pageId), prompt, at: new Date().toISOString() };
     }
-    if (!veniceKey()) {
-      await ctx.reply('⚠️ No VENICE_API_KEY on the server, so this cannot run. Paste it with /venicekey.');
+    if (!lumaApiKey && !veniceKey()) {
+      await ctx.reply('⚠️ No LUMA_API_KEY and no VENICE_API_KEY on the server, so this cannot run.');
       return;
     }
     if (dcutRunning.has(pageId)) {
@@ -11630,6 +11630,35 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
     dcutRunning.add(pageId);
     try {
       const job = pending;
+
+      // Director's Cut waterfall (Elena, 7 Dec 2026): Luma's Modify FIRST (its own wallet, flex_1 — the
+      // editorial look), then Venice. Same start + moderation retry as the automatic pass; Luma polls
+      // and delivers by itself. Any Luma refusal (402 no credits, error, no key) falls through to Venice.
+      if (lumaApiKey) {
+        await ctx.reply(`🎬✨ Director's Cut #${pageId}: trying Luma first (${MODIFY_VIDEO_MODE}, Luma's own wallet)…`).catch(() => undefined);
+        let luma = await startModifyVideo(job.baseVideoUrl, '', job.prompt);
+        let lumaPrompt = job.prompt;
+        if (!luma.success && luma.error && isVideoModerationError(luma.error)) {
+          lumaPrompt = MODIFY_SAFE_FALLBACK_PROMPT;
+          luma = await startModifyVideo(job.baseVideoUrl, '', MODIFY_SAFE_FALLBACK_PROMPT);
+        }
+        if (luma.success && luma.generationId) {
+          console.log(`🎬✨ /dcut ${pageId}: Luma Modify accepted → ${luma.generationId}`);
+          await ctx.reply(`🎬 Director's Cut started on Luma (${MODIFY_VIDEO_MODE}). ID: ${luma.generationId}
+Checking in ~50 seconds…`).catch(() => undefined);
+          pollAndDeliverDirectorsCut(luma.generationId, ctx, viz, lumaPrompt);
+          return;
+        }
+        const lumaWhy = String(luma.error || 'unknown').slice(0, 160);
+        const why = /\b402\b|credit/i.test(lumaWhy) ? 'no credits' : 'an error';
+        console.log(`/dcut ${pageId}: Luma refused (${lumaWhy}) — falling to Venice`);
+        if (!veniceKey()) {
+          await ctx.reply(`⚠️ Luma refused (${why}) and there is no VENICE_API_KEY on the server, so the Director's Cut cannot run. Nothing was spent.`);
+          return;
+        }
+        await ctx.reply(`↪️ Luma refused (${why}), nothing spent on Luma. Going to Venice…`).catch(() => undefined);
+      }
+
       const r = await directorsCutViaVenice(job.baseVideoUrl, job.prompt, pageId, (msg) => ctx.reply(msg));
       if (r.success && r.videoUrl) {
         console.log(`✅ Director's Cut ready via Venice ${r.editor} (#${pageId}): ${r.videoUrl}`);
