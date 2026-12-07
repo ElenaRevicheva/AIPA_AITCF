@@ -147,8 +147,11 @@ const PHONE_RE = /(?<![\w+-])(\+?)\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-
  * groups, so a number written 3-3-2-3 ("+999 999 99 999") matched no phone rule and no phone check.
  * Runs AFTER PHONE_RE, on what that left: "+", a country code, then 2-4 groups of 2-4 digits.
  * The caller keeps the 9-15 digit test.
+ * In text quoted inside text a line break is the two characters `\n`, so the letter n stands right
+ * before the "+": the second lookbehind accepts a number that starts a quoted line (the same rule
+ * the name swap uses). Without it a signature block inside a quoted letter kept its number.
  */
-const PHONE_PLUS_RE = /(?<![\w+-])\+\d{1,3}(?:[\s.-]?\(?\d{2,4}\)?){2,4}(?![\w-])/g;
+const PHONE_PLUS_RE = /(?:(?<![\w+-])|(?<=\\[ntr]))\+\d{1,3}(?:[\s.-]?\(?\d{2,4}\)?){2,4}(?![\w-])/g;
 /** YYYYMMDD and YYYY-MM-DD read as 8-digit "phones". They are dates. */
 const DATEISH = /^(19|20)\d{6}$/;
 /** HubSpot record ids appear as /record/0-1/12345678901 — never publish these. */
