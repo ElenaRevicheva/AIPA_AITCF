@@ -6052,7 +6052,7 @@ export async function directorsCutViaVenice(
       const body = { model: ed.model, prompt, video_url: baseVideoUrl, duration, resolution: ed.resolution };
       const usd = await veniceDcutQuote(ed, baseVideoUrl, prompt, seconds);
       if (usd != null && usd > capUsd) { notes.push(`${ed.name}: quoted $${usd.toFixed(2)}, over the $${capUsd} cap`); continue; }
-      if (onStatus) await onStatus(`🎬✨ ${ed.name} on Venice · ${ed.resolution}${usd != null ? ` · $${usd.toFixed(2)}` : ''} · 2–8 minutes…`).catch(() => undefined);
+      if (onStatus) await onStatus(`🎬✨ ${ed.name} on Venice · ${ed.resolution}${usd != null ? ` · $${usd.toFixed(2)}` : ''} · can take up to an hour (Wan 2.7 averages ~36 min) — no backup is ordered while it renders…`).catch(() => undefined);
 
       const qres = await post('/video/queue', body);
       if (!qres.ok) {
@@ -6066,7 +6066,11 @@ export async function directorsCutViaVenice(
       if (!queued?.queue_id) { notes.push(`${ed.name}: queued nothing`); continue; }
       console.log(`🎬✨ Director's Cut queued on Venice ${ed.model} → ${queued.queue_id}`);
 
-      const deadline = Date.now() + Number(process.env.VENICE_VIDEO_TIMEOUT_MS || 900_000);
+      // Wait as long as Venice says this editor needs: its retrieve answer carries average_execution_time
+      // (Wan 2.7 Edit about 36 min on 6 Dec 2026). The old fixed 15 min gave up on a job that was still
+      // rendering and ordered the backup too, so Elena paid twice for /dcut 100. Capped at 60 min.
+      const startedAt = Date.now();
+      let deadline = startedAt + Number(process.env.VENICE_VIDEO_TIMEOUT_MS || 900_000);
       let bytes: Buffer | null = null;
       let failed = '';
       while (Date.now() < deadline && !bytes && !failed) {
@@ -6079,7 +6083,9 @@ export async function directorsCutViaVenice(
         }
         const ct = pr.headers.get('content-type') || '';
         if (ct.includes('application/json')) {
-          const st = (await pr.json()) as { status?: string; download_url?: string };
+          const st = (await pr.json()) as { status?: string; download_url?: string; average_execution_time?: number };
+          const avgMs = Number(st?.average_execution_time);
+          if (Number.isFinite(avgMs) && avgMs > 0) deadline = Math.max(deadline, startedAt + Math.min(avgMs * 1.5, 3_600_000));
           if (st?.download_url) {
             const dl = await fetch(st.download_url, { signal: AbortSignal.timeout(180_000) });
             if (dl.ok) bytes = Buffer.from(await dl.arrayBuffer());
@@ -6094,7 +6100,12 @@ export async function directorsCutViaVenice(
         const dl = await fetch(queued.download_url, { signal: AbortSignal.timeout(180_000) });
         if (dl.ok) bytes = Buffer.from(await dl.arrayBuffer());
       }
-      if (!bytes?.length) { notes.push(`${ed.name}: ${failed || 'no video in time'}`); continue; }
+      if (!bytes?.length && !failed) {
+        // Still rendering = already paid. Never order the backup on top of it.
+        console.log(`Director's Cut: ${ed.model} still rendering after ${Math.round((Date.now() - startedAt) / 60000)} min (${queued.queue_id}) — backup NOT ordered`);
+        return { success: false, error: `${ed.name} is still rendering on Venice (job ${queued.queue_id}). The backup was not ordered, so you do not pay twice.` };
+      }
+      if (!bytes?.length) { notes.push(`${ed.name}: ${failed}`); continue; }
 
       const stem = `dcut-${pageId}-${Date.now()}`;
       if (!persistShotBytes(stem, bytes)) { notes.push(`${ed.name}: could not save the video`); continue; }
@@ -11625,7 +11636,11 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
         delete viz.directorsCutPending;
         await deliverDirectorsCut(r.videoUrl, ctx, viz, job.prompt, `${r.editor} on Venice${r.usd != null ? ` · $${r.usd.toFixed(2)}` : ''}`);
       } else {
-        await ctx.reply(`⚠️ Director's Cut on Venice did not finish: ${String(r.error || 'unknown').slice(0, 400)}\n\nIt is still waiting: /dcut ${pageId}`);
+        const rendering = /still rendering on Venice/.test(String(r.error || ''));
+        await ctx.reply(rendering
+          // Paid and still rendering: another /dcut would order (and pay) again.
+          ? `⏳ ${String(r.error).slice(0, 400)}\n\nDo not send /dcut ${pageId} again for this one: it would order and pay a second time. Ask Claude Code to collect the finished file.`
+          : `⚠️ Director's Cut on Venice did not finish: ${String(r.error || 'unknown').slice(0, 400)}\n\nIt is still waiting: /dcut ${pageId}`);
       }
     } finally {
       dcutRunning.delete(pageId);
