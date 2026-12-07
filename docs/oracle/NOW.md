@@ -535,6 +535,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec 18:52 UTC | Atuona menu: show the three free Director's Cut looks (`/dcut NNN surreal|light|fever`); menu audit, words only (Elena: "where is dcut command, there is no additional commands with light") | `src/atuona-creative-ai.ts` (menu text), `scripts/test-atuona-video-pins.cjs`, pm2 `cto-aipa` restart ONLY when no video job runs | 8babbbd6 |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
