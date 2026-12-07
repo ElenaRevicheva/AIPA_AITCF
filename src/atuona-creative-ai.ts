@@ -2848,10 +2848,23 @@ function sanitizeModifyPrompt(prompt: string): string {
   let s = prompt
     .replace(/\b(Kira|Ule|Elena|Gauguin)\b/gi, 'figure')
     .replace(/\b(traces|tracing|presses|pressed|dig(?:s|ging)? into|on (?:her|his) (?:stomach|chest|thigh|back|shoulder))\b/gi, 'shadow sculpts')
-    .replace(/\b(muscular undertones|bare|naked|nude)\b/gi, 'silhouette');
-  s = sanitizeMotionForVideoProviders(s);
-  if (s.length > 320) s = s.slice(0, 320);
-  return s;
+    .replace(/\b(muscular undertones|bare|naked|nude)\b/gi, 'shadowed');
+  s = sanitizeMotionForVideoProviders(s, MODIFY_PROMPT_MAX_CHARS + 200);
+  return clipAtSentence(s, MODIFY_PROMPT_MAX_CHARS);
+}
+
+/** Luma's edit takes up to 6,000 characters. The old 320 cut kept the generic opening and lost the page (7 Dec 2026). */
+const MODIFY_PROMPT_MAX_CHARS = 900;
+
+/** Shorten at the last full sentence (or word) that fits — never mid-word. */
+function clipAtSentence(text: string, max: number): string {
+  const t = text.replace(/\s{2,}/g, ' ').trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max);
+  const stop = Math.max(head.lastIndexOf('. '), head.lastIndexOf('; '));
+  if (stop > max * 0.5) return head.slice(0, stop + 1).trim();
+  const space = head.lastIndexOf(' ');
+  return (space > 0 ? head.slice(0, space) : head).trim();
 }
 
 const GEMINI_HTTP_TIMEOUT_MS = 45_000;
@@ -2860,12 +2873,12 @@ function geminiFetchSignal(): AbortSignal {
 }
 
 /** Strip only hard-ban vocabulary from motion text — keeps erotic atmosphere words (desire, breath, skin, silk). */
-function sanitizeMotionForVideoProviders(motion: string): string {
+function sanitizeMotionForVideoProviders(motion: string, maxLen = 380): string {
   let s = motion
     .replace(/\b(genital|oral sex|orgasm|penetration|between her legs|between his legs|nipple|bare genitals|undress(?:ing)?|tongue on (?:her|his)|lips on (?:her|his) (?:thigh|genital))\b/gi, 'shadow')
     .replace(/\s{2,}/g, ' ')
     .trim();
-  if (s.length > 380) s = s.slice(0, 380);
+  if (s.length > maxLen) s = s.slice(0, maxLen);
   return s;
 }
 
@@ -5794,6 +5807,8 @@ async function tryGrok(imageUrl: string, prompt: string, ctx: Context): Promise<
 // =============================================================================
 
 const MODIFY_VIDEO_MODE = 'flex_1';
+/** Luma edit output size. 720p is Luma's default and its cheaper tier; raise only on Elena's word. */
+const MODIFY_VIDEO_RESOLUTION = (process.env.MODIFY_VIDEO_RESOLUTION || '720p').trim();
 /**
  * Director's Cut when Luma's own wallet refuses (6 Dec 2026, Elena: "adult arthouse" — open, sensual,
  * realistic, never porn, never degrading). Venice video editors, in order, read live from Venice's catalog:
@@ -5829,32 +5844,43 @@ async function buildFashionEditorialPrompt(opts: {
   theme: string;
   englishExcerpt: string;
   knowledgeKeys: string[];
+  /** The page's own picture in words (its still prompt). Without it every cut got the same fabric words. */
+  scene?: string;
 }): Promise<string> {
   const { title, theme, englishExcerpt, knowledgeKeys } = opts;
+  const scene = String(opts.scene || '').split('MANDATORY EXCLUSIONS')[0]!.replace(/\s+/g, ' ').trim().slice(0, 800);
 
-  const systemPrompt = `You are a fashion-film director for ATUONA — underground poetry as luxury arthouse cinema (not Instagram beauty, not stock glamour).
+  // 7 Dec 2026 (Elena: "it should not be stale… I have my true content"). The old text forbade describing
+  // the scene and handed over a phrase list, so 25 of 32 logged cuts said "fabric" and Luma framed a dress.
+  const systemPrompt = `You are the film director of ATUONA — underground poetry as arthouse cinema for adults (not Instagram beauty, not stock glamour).
 
-You receive a poem's title, theme, excerpt, and knowledge modules. Write a SHORT Modify Video prompt (45–90 words) that adds an editorial / haute layer to an EXISTING cinematic video.
+You direct a second pass over ONE existing clip of this page: its Director's Cut. Your text tells a video-editing model what to KEEP and what to CHANGE.
+
+THE PAGE'S OWN PICTURE (this is the content — it must stay recognisable):
+${scene || '(no description saved — work from the title and the lines below)'}
+
+Write the direction in this order (60–110 words, plain sentences):
+1. KEEP — say who is in frame as they appear (hair, face visible, what they wear), the place, and the one or two objects that carry the poem. The face stays in frame.
+2. CHANGE — one authored look that grows from THIS poem's own lines: its light source, time of day, colour, texture, weather, lens feeling. Take the images from the poem, not from a stock list.
+3. One sentence of feeling: what the viewer should sense.
 
 RULES:
-- You are NOT re-describing the scene. The clip exists. You direct a RESTYLE pass only.
-- Aim for: underground elegance — beauty with literary weight, tactile light, couture-adjacent texture, color grade that feels *authored* (Wong Kar-wai intimacy, arthouse melancholy, fashion campaign stillness) — never generic "pretty" or influencer sheen.
-- Skin luminosity, fabric drape, silhouette, shadow sculpting, subtle speculars, filmic contrast — rooted in the poem's mood (e.g. cold Moscow sharpness vs warm exile vs digital alienation).
-- Never name characters or describe body actions (no tracing stomach, chest lines, hand on body). Use abstract editorial language: "shadow sculpts silhouette", "moonlit specular on fabric", "chiaroscuro grade".
-- Never add characters, animals, new objects, or locations.
-- Never cartoon, 3D, Pixar, toy, or mascot language.
+- Every page gets its own look. Do not use set phrases such as "sculpt silhouette", "moonlit specular", "couture", "fabric drape", "chiaroscuro grade" or "Wong Kar-wai" unless the poem itself calls for them.
+- Never turn the person into a faceless figure, a silhouette or a mannequin. Never swap their clothes for a dress or their place for a corridor unless that is in the picture above.
+- Never name characters (write "the woman", "the man"). Never describe body actions or touching.
+- Never add people, animals or new objects. Never cartoon, 3D, Pixar, toy or mascot language.
 ${VIDEO_PROVIDER_HARD_BANS}
-- Return ONLY the modify prompt. No quotes, no preamble.`;
+- Return ONLY the direction. No quotes, no preamble.`;
 
   const userMsg = `TITLE: "${title}"
 THEME: ${theme}
 POEM EXCERPT: ${englishExcerpt.substring(0, 800)}
 KNOWLEDGE MODULES ACTIVE: ${knowledgeKeys.join(', ')}
 
-Write the fashion/editorial modify-video prompt.`;
+Write the Director's Cut direction for this page.`;
 
   try {
-    const result = await createContent(`${systemPrompt}\n\n---\n\n${userMsg}`, 120, true);
+    const result = await createContent(`${systemPrompt}\n\n---\n\n${userMsg}`, 260, true);
     return sanitizeModifyPrompt(result.trim());
   } catch (err) {
     return MODIFY_SAFE_FALLBACK_PROMPT;
@@ -5868,52 +5894,114 @@ Write the fashion/editorial modify-video prompt.`;
 async function startModifyVideo(
   baseVideoUrl: string,
   firstFrameImageUrl: string,
-  fashionPrompt: string
+  fashionPrompt: string,
+  /** The page whose own still anchors the cut. Leave out for the moderation-safe retry (text only). */
+  page?: PageVisualization
 ): Promise<ModifyVideoResult> {
   if (!lumaApiKey) {
     return { success: false, error: 'No LUMA_API_KEY — modify pass skipped' };
   }
 
-  // New Luma API (agents.lumalabs.ai/v1): Modify = POST /generations with type:"video" +
-  // mode (flex/adhere/reimagine) + media.url (source video). Verified live June 13 2026 — a
-  // ray-3.2 modify completed in ~25s. firstFrameImageUrl is unused on the new API (kept in the
-  // signature for the legacy path / future keyframe anchoring).
-  void firstFrameImageUrl;
-  const body = {
-    model: VIDEO_MODELS.lumaDirect, // ray-3.2
-    type: 'video',
-    mode: MODIFY_VIDEO_MODE,        // flex_1 (Modify Video V2 mode enum)
-    prompt: fashionPrompt,
-    media: { url: baseVideoUrl },
+  // Luma's documented edit (docs.agents.lumalabs.ai/guides/videos/editing, read 7 Dec 2026):
+  //   type:"video_edit" + source{url,media_type} + video.edit.strength + video.start_frame.
+  // corrects: the shape sent until 7 Dec (type:"video" + mode + media.url) — was believed to be a Modify,
+  // now proven NOT to be one: Luma ignores `mode` and `media` (a probe with mode:"nonsense" and media.url:12345
+  // was refused only for its empty prompt) and makes a NEW text-only video. Page 100's "cut" was billed
+  // type:"video", 100 credits, 720p, 5 s and showed a dress in a corridor instead of the base clip.
+  // Field shapes proven free, with a source that 404s so nothing could start: start_frame accepts
+  // {data: <base64>, media_type} and {url}; a missing source.media_type is a 400.
+  const frame = page ? await directorsCutStartFrame(page, firstFrameImageUrl) : null;
+  const send = async (withFrame: boolean): Promise<ModifyVideoResult> => {
+    const body = {
+      model: VIDEO_MODELS.lumaDirect, // ray-3.2
+      type: 'video_edit',
+      prompt: fashionPrompt,
+      source: { url: baseVideoUrl, media_type: 'video/mp4' },
+      video: {
+        resolution: MODIFY_VIDEO_RESOLUTION,
+        edit: { strength: MODIFY_VIDEO_MODE },
+        ...(withFrame && frame ? { start_frame: { data: frame.data, media_type: frame.mediaType } } : {}),
+      },
+    };
+    console.log(`🎬✨ Starting Director's Cut edit on Luma (${MODIFY_VIDEO_MODE}, ${MODIFY_VIDEO_RESOLUTION}, start frame: ${withFrame && frame ? frame.from : 'none'})...`);
+    console.log('Modify request:', JSON.stringify({
+      ...body,
+      video: { ...body.video, ...(withFrame && frame ? { start_frame: `<${frame.from}, ${frame.kb} KB>` } : {}) },
+    }, null, 2));
+    try {
+      const resp = await fetch(`${LUMA_API_URL}/generations`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${lumaApiKey}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(body),
+        signal: lumaCreateSignal()
+      });
+      const text = await resp.text();
+      console.log('Modify response:', resp.status, text.substring(0, 600));
+      if (resp.ok) {
+        const data = JSON.parse(text);
+        return { success: true, generationId: data.id };
+      }
+      return { success: false, error: `Luma Modify API ${resp.status}: ${text.substring(0, 200)}` };
+    } catch (err: any) {
+      console.error('Modify Video network error:', err.message);
+      return { success: false, error: err.message };
+    }
   };
 
-  console.log('🎬✨ Starting Modify Video (fashion/editorial pass)...');
-  console.log('Modify request:', JSON.stringify(body, null, 2));
-
-  try {
-    const resp = await fetch(`${LUMA_API_URL}/generations`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${lumaApiKey}`,
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(body),
-      signal: lumaCreateSignal()
-    });
-
-    const text = await resp.text();
-    console.log('Modify response:', resp.status, text);
-
-    if (resp.ok) {
-      const data = JSON.parse(text);
-      return { success: true, generationId: data.id };
-    }
-    return { success: false, error: `Luma Modify API ${resp.status}: ${text.substring(0, 200)}` };
-  } catch (err: any) {
-    console.error('Modify Video network error:', err.message);
-    return { success: false, error: err.message };
+  let result = await send(true);
+  // A still Luma cannot use must never cost the cut: try once more on the clip and the text alone.
+  if (!result.success && frame && /start_frame/i.test(String(result.error))) {
+    console.log("Director's Cut: Luma refused the start frame — retrying without it");
+    result = await send(false);
   }
+  return result;
+}
+
+/**
+ * The page's own still for the cut's first frame, as bytes (Luma answered 404 fetching an expired Replicate
+ * link, so links are not passed on). First that loads wins: the saved shots/<page>-still.jpg, the gallery
+ * still, the video keyframe. None loads → null, and the cut runs on the clip and the text alone.
+ */
+async function directorsCutStartFrame(
+  page: PageVisualization,
+  firstFrameImageUrl: string
+): Promise<{ data: string; mediaType: string; from: string; kb: number } | null> {
+  if (/^(0|off|false|no)$/i.test(String(process.env.DCUT_START_FRAME || '').trim())) return null;
+  const tries: Array<{ from: string; load: () => Promise<Buffer | null> }> = [];
+  const local = path.join(shotsDir(), `${page.pageId}-still.jpg`);
+  tries.push({ from: 'saved still', load: async () => (fs.existsSync(local) ? fs.readFileSync(local) : null) });
+  const seen = new Set<string>();
+  for (const [from, url] of [
+    ['gallery still', firstFrameImageUrl], ['gallery still', page.imageUrlHorizontal],
+    ['video keyframe', page.videoKeyframeUrl], ['gallery still', page.imageUrl],
+  ] as Array<[string, string | undefined]>) {
+    if (!url || !/^https?:\/\//i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    tries.push({
+      from,
+      load: async () => {
+        const r = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+        return r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+      },
+    });
+  }
+  for (const t of tries) {
+    try {
+      const buf = await t.load();
+      if (!buf || buf.length < 2_000 || buf.length > 12_000_000) continue;
+      const mediaType = buf[0] === 0xff && buf[1] === 0xd8 ? 'image/jpeg'
+        : buf.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'image/png'
+        : buf.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp' : '';
+      if (!mediaType) continue; // an expired link answers with JSON, not a picture
+      return { data: buf.toString('base64'), mediaType, from: t.from, kb: Math.round(buf.length / 1024) };
+    } catch { /* next source */ }
+  }
+  console.log(`Director's Cut #${page.pageId}: no still could be loaded — cut runs without a start frame`);
+  return null;
 }
 
 /** Save the finished Director's Cut on the page and send it to Telegram (same for every route). */
@@ -6131,7 +6219,7 @@ function pollAndDeliverDirectorsCut(
   visualization: PageVisualization,
   fashionPrompt: string
 ): void {
-  const maxAttempts = 12;
+  const maxAttempts = 30; // a real edit renders longer than the text-only video the old request produced
   const intervalMs = 30_000;
 
   const poll = async (attempt: number) => {
@@ -6155,7 +6243,17 @@ function pollAndDeliverDirectorsCut(
 
       if (data.state === 'completed' && dcUrl) {
         console.log(`✅ Director's Cut ready: ${dcUrl}`);
-        await deliverDirectorsCut(dcUrl, ctx, visualization, fashionPrompt, 'Luma');
+        // Luma's link lives one hour. Keep the file next to the shots (as Venice cuts are kept) until the
+        // laptop pulls it to drive D (scripts/atuona-pull-cuts.sh).
+        let keptUrl = dcUrl;
+        try {
+          const dl = await fetch(dcUrl, { signal: AbortSignal.timeout(180_000) });
+          const stem = `dcut-${visualization.pageId}-luma-${Date.now()}`;
+          if (dl.ok && persistShotBytes(stem, Buffer.from(await dl.arrayBuffer()))) keptUrl = shotPublicUrl(stem);
+        } catch (e: any) {
+          console.warn(`Director's Cut #${visualization.pageId}: could not keep the Luma file (${e?.message}) — its link expires in 1 h`);
+        }
+        await deliverDirectorsCut(keptUrl, ctx, visualization, fashionPrompt, 'Luma');
         return;
       }
 
@@ -6218,7 +6316,7 @@ async function startDirectorsCutPipeline(opts: {
       { parse_mode: 'Markdown' }
     );
 
-    const fashionPrompt = await buildFashionEditorialPrompt({ title, theme, englishExcerpt, knowledgeKeys });
+    const fashionPrompt = await buildFashionEditorialPrompt({ title, theme, englishExcerpt, knowledgeKeys, scene: visualization.imagePrompt });
     console.log('Fashion/editorial prompt:', fashionPrompt);
     const dirSnippet = fashionPrompt.substring(0, 280);
     try {
@@ -6229,7 +6327,7 @@ async function startDirectorsCutPipeline(opts: {
     }
 
     let usedPrompt = fashionPrompt;
-    let result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, fashionPrompt);
+    let result = await startModifyVideo(baseVideoUrl, firstFrameImageUrl, fashionPrompt, visualization);
 
     // Retry with moderation-safe prompt if Luma Modify rejects body language
     if (!result.success && result.error && isVideoModerationError(result.error)) {
@@ -11615,9 +11713,15 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
         return;
       }
       const prompt = await buildFashionEditorialPrompt({
-        title: viz.pageTitle, theme: viz.caption, englishExcerpt: viz.caption, knowledgeKeys: [],
+        title: viz.pageTitle, theme: viz.caption, englishExcerpt: viz.caption, knowledgeKeys: [], scene: viz.imagePrompt,
       });
       pending = { baseVideoUrl: shotPublicUrl(pageId), prompt, at: new Date().toISOString() };
+    } else if (viz.imagePrompt) {
+      // A direction saved before 7 Dec 2026 was written without the page's picture: write it again.
+      const prompt = await buildFashionEditorialPrompt({
+        title: viz.pageTitle, theme: viz.caption, englishExcerpt: viz.caption, knowledgeKeys: [], scene: viz.imagePrompt,
+      });
+      pending = { ...pending, prompt };
     }
     if (!lumaApiKey && !veniceKey()) {
       await ctx.reply('⚠️ No LUMA_API_KEY and no VENICE_API_KEY on the server, so this cannot run.');
@@ -11636,7 +11740,7 @@ _Music: drop tracks in data/atuona/films/music/ (or set SUNO_API_KEY)_`, { parse
       // and delivers by itself. Any Luma refusal (402 no credits, error, no key) falls through to Venice.
       if (lumaApiKey) {
         await ctx.reply(`🎬✨ Director's Cut #${pageId}: trying Luma first (${MODIFY_VIDEO_MODE}, Luma's own wallet)…`).catch(() => undefined);
-        let luma = await startModifyVideo(job.baseVideoUrl, '', job.prompt);
+        let luma = await startModifyVideo(job.baseVideoUrl, '', job.prompt, viz);
         let lumaPrompt = job.prompt;
         if (!luma.success && luma.error && isVideoModerationError(luma.error)) {
           lumaPrompt = MODIFY_SAFE_FALLBACK_PROMPT;
