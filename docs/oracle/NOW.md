@@ -528,6 +528,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 7 Dec ~15:10 | Atuona /visualize: Luma BASE video request to Luma's documented fields (start frame, resolution, duration) so it animates the page's own still (Elena: "Yes, fix it") | `src/atuona-creative-ai.ts` (Luma direct base-video request only), pm2 `cto-aipa` restart | da8694b8 |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
