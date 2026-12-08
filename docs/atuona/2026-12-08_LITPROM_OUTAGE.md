@@ -63,11 +63,12 @@ Two emails (Рыжков, Alef) sit as drafts in Elena's Gmail. The Facebook mes
 
 **To Лев Рыжков and, shortened, to Евгений Морызев:**
 
-> Здравствуйте. Пишу вам как автор Литпрома: я публикуюсь там с 2019 года под именем Атуона (profil69387).
+> Здравствуйте. Пишу вам как автор Литпрома: я публикуюсь там с 2019 года под именем Атуона (profil69387). С 2022 года я живу
+> в Панаме, но продолжаю публиковаться на Литпроме: эта площадка мне очень дорога.
 > Сайт litprom.ru перестал открываться. Домен зарегистрирован и оплачен до ноября 2027 года, но хостинг REG.RU, на который
 > он указывает, на запросы не отвечает. Последняя живая копия в веб-архиве сделана 31 августа 2026 года.
 > Вы знаете, что случилось? 1. Сайт вернётся? 2. Тексты и архив сохранены? 3. Кто сейчас отвечает за домен и хостинг?
 > Если для возвращения сайта нужна помощь, напишите, подумаю, чем могу быть полезна. Спасибо, что столько лет вели Литпром.
 
-**To the studio:** the same facts, and three questions: do they still maintain the site, do they know what happened and
+**To the studio:** the same facts (the Panama sentence too, added on Elena's word 8 Dec), and three questions: do they still maintain the site, do they know what happened and
 whether it returns, is the database of authors' texts kept. It asks them to pass the letter to the owner, not for his contacts.
