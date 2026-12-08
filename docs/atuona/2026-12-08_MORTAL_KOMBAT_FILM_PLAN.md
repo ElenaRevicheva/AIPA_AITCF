@@ -435,3 +435,20 @@ portrait (very pale, high forehead, small smile: it reads as her); her hair is l
 slicked back and tied. On Oracle and on drive D, md5 the same. Sent to her.
 
 Jean-Marc is not made yet. Spent $33.73; about $0.36 left on Venice.
+
+### 10.11 Mila approved, step 4 = Jean-Marc (8 Dec, about 19:30 UTC)
+
+Elena on `mk8b2`: "Yes, Jean-Marc next". So Mila's gold "liquid metal" dress is her approved look.
+
+**Step 4: Jean-Marc, one still (`mk14b3`, $0.11)**, inside stanza 14 ("для других фанатичных любителей Хива-Оа"). Text:
+`docs/atuona/film10_mortal_kombat/mk_plan_v7_jean_still.py`. Framed from the waist up this time (learned from Mila's
+still), so his face is large. In the picture: first light after the rain on the wet stone steps of Panama's old quarter,
+a peeling wall with bougainvillea, royal palms, the towers of Panama City across the bay; Jean-Marc pushing his wet locs
+back, smiling into the lens, in a bottle-green silk satin suit on bare skin, a gold chain, a gold ring, a gold hoop; one
+amber street lamp lighting the steam that rises off the steps. The face is his portrait's face.
+Said plainly: I asked for him coming DOWN the steps to the water; in the picture he climbs UP toward the camera with the
+bay behind him. The jacket is single-breasted, not double, and the trousers are looser than "slim". On Oracle and on
+drive D, md5 the same. Sent to her.
+
+All four heroes now have one still each in the new look: `mk1a2` Kira, `mk12b3` Ule with the Evija, `mk8b2` Mila,
+`mk14b3` Jean-Marc. Spent $33.84; about $0.25 left on Venice (two stills, not one filmed shot at $1.54).
