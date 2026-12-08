@@ -1,6 +1,8 @@
 """8 Dec 2026, film #10 MORTAL KOMBAT (fragment #101): writes the cut file for scripts/atuona-film9.mjs (the film #9 / AREAREA
 compiler, unchanged). Run from the repo root on the LAPTOP:  python docs/atuona/film10_mortal_kombat/build_cut.py act1|full
 One shot of the NEW look, to show Elena a single piece with every effect on it:  ... build_cut.py shot:2
+The same without the two glitch effects (Elena, 8 Dec 20:27 UTC: "crimson glitch flash and flowing glitch bursts - they are
+too much - show me without them"):  ... build_cut.py shot:2:noglitch   (the look, slow motion and typed stanza stay)
 
 Text = stanzas_v1.json (her Russian beside my English; the English is typed and spoken). Typed-text design = the AREAREA
 master's own block, read from cut_v17_2026-10-12.json (one source). Clip per shot = CLIP below: the take that passed the
@@ -28,7 +30,8 @@ NEW_STILL = {'2': 'mk2v5.jpg'}
 QC = {}
 
 def main(which):
-    one = which.split(':', 1)[1] if which.startswith('shot:') else None
+    one = which.split(':')[1] if which.startswith('shot:') else None
+    noglitch = 'noglitch' in which.split(':')[2:]
     order = [one] if one else (ACT1 if which == 'act1' else ACT1 + ACT2)
     st = {x['shot']: x for x in json.load(open(os.path.join(HERE, 'stanzas_v1.json'), encoding='utf-8'))}
     v17 = json.load(open(os.path.join(HERE, '..', 'film9_stanza_work', 'cut_v17_2026-10-12.json'), encoding='utf-8'))
@@ -45,7 +48,8 @@ def main(which):
               # shot length = the pause before the line + the line at the narrator's measured pace (2.67 words a second,
               # pace_check.py) + the tail; with a recorded voice the compiler stretches to the real file anyway
               'edit': round(0.7 + len(' '.join(st[k]['en']).split()) / 2.67 + 1.9, 2), 'slow': 1.2, 'glitchy': 'flow'}
-        if one: it['glitch_before'] = NEW_STILL[k]
+        if one and noglitch: it.pop('glitchy')
+        elif one: it['glitch_before'] = NEW_STILL[k]
         else: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
         items.append(it)
     cut = {'title': 'MORTAL KOMBAT', 'cover': order[0], 'music': 'music/film9_v2_noir.mp3',

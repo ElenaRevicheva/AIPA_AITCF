@@ -649,3 +649,16 @@ logs. Scanned for keys before copying: none.
 | `vmk2v5` | stanza 2 filmed on Kling, + its compile with effects | sent, waiting for her word |
 
 Spent this session $35.95; wallet about $23.15.
+
+### 10.18 Her note on the effects: the two glitch effects are too much (8 Dec, about 20:27 UTC)
+
+Elena on the finished shot 2: "crimson glitch flash and flowing glitch bursts - they are too much - show me without them".
+
+Compiled again without those two, everything else the same: `film10_mortal_kombat/cut_shot_2_noglitch.json`, written by
+`build_cut.py shot:2:noglitch` (a flag on the same mode: no `glitch_before`, no `glitchy`). On it now: the Director's Cut
+look SURREAL, slow motion x1.2, the typed stanza, the cards, the music. 25.5 s, EXIT 0
+(`render_newlook_shot2_noglitch/build.log`), checked on a frame sheet: no colour-split frames, no flash. Phone copy sent:
+`00_PLAN/MORTAL_KOMBAT_shot2_newlook_NO_GLITCH_phone.mp4` (3.9 MB). The glitch version is kept beside it.
+
+Not decided yet: whether the whole film goes without the two glitch effects. `build_cut.py act1|full` still writes
+`glitchy: 'flow'` for every shot (as AREAREA had); that changes only on her word. No money spent on this step.

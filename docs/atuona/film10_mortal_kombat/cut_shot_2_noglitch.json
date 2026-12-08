@@ -1,0 +1,64 @@
+{
+ "title": "MORTAL KOMBAT",
+ "cover": "2",
+ "music": "music/film9_v2_noir.mp3",
+ "moments": "08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA",
+ "poems_atuona": "#101",
+ "poems_litprom": "",
+ "items": [
+  {
+   "sid": "2",
+   "stanza": "You want to drown your birthday,\nand forget it, and switch it off.\nRains, rains... In Panama you swim.\nWhisky, coffee. And you will live.",
+   "stanza_ru": "Ты ДР свой хочешь залить, / И забыть, и отключить. / Ливни, ливни...В Панаме - плыть. / Виски - кофе. И будешь жить.",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "2.mp4",
+   "take": "vmk2v5",
+   "engine": "kling-o3-pro",
+   "look": "S",
+   "edit": 11.96,
+   "slow": 1.2
+  }
+ ],
+ "_note": "shot:2:noglitch: film #10 from fragment #101, whole fragment in English; see docs/atuona/2026-12-08_MORTAL_KOMBAT_FILM_PLAN.md",
+ "poem_links": [
+  {
+   "num": "101",
+   "title": "Mortal Kombat"
+  }
+ ],
+ "poem_card_dur": 5.0,
+ "text_style": "flow",
+ "text_design": {
+  "mode": "terminal",
+  "font": "JetBrains Mono",
+  "size": 46,
+  "cols": 50,
+  "x": 110,
+  "y": 1012,
+  "colour": "&H00E6E6E6",
+  "outColour": "&HE6E6E6&",
+  "promptColour": "&H8A8A8A&",
+  "cmdColour": "&H4A3AD8&",
+  "cursorColour": "&H2F14C0&",
+  "cursorChar": "█",
+  "shade": {
+   "blur": 8,
+   "bord": 4
+  },
+  "shadeAlpha": "&H60&",
+  "cardHeaderFont": "JetBrainsMono-400.ttf",
+  "cmdDir": "fragments"
+ },
+ "poem_card_title": "the fragment in this film",
+ "outro": {
+  "title": "MORTAL KOMBAT",
+  "dur": 8,
+  "sign": "atuona.xyz // Paradise.js · by Kira Velerevich",
+  "note": [
+   "fragment #101",
+   "shot 2 alone · private preview"
+  ]
+ }
+}
