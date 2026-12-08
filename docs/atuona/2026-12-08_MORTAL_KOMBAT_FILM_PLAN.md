@@ -662,3 +662,29 @@ look SURREAL, slow motion x1.2, the typed stanza, the cards, the music. 25.5 s, 
 
 Not decided yet: whether the whole film goes without the two glitch effects. `build_cut.py act1|full` still writes
 `glitchy: 'flow'` for every shot (as AREAREA had); that changes only on her word. No money spent on this step.
+
+### 10.19 No glitch approved for the film; the shot made slower (8 Dec, about 20:33-20:40 UTC)
+
+Elena on the no-glitch shot 2: "yes, it is good now but the flow is too rapid, not natural - can we make it little bit
+slower?"
+
+corrects: 10.18 "not decided yet: whether the whole film goes without the two glitch effects" - now decided: no glitch
+flash and no flowing glitch anywhere in this film, because of her words. `build_cut.py` writes no `glitchy` for act1,
+full or one shot; `shot:<id>:glitch` brings both back for one shot if she ever asks.
+
+**Two causes of "too rapid, not natural", and what was changed:**
+
+| Cause | Verified how | Change |
+|---|---|---|
+| Five actions in ten filmed seconds (toast, drink, glass down, candle, coffee), stretched only x1.2 | the second-by-second strip `00_PLAN/qc/shot2_vmk2v5_strip.jpg` | slow motion x1.5: the same 9.97 s of film now run 14.95 s (`build_cut.py shot:2:slow1.5`, `cut_shot_2_slow1.5.json`) |
+| The two versions she saw were fast previews: in that mode the compiler makes slow motion by REPEATING frames, which stutters | `scripts/atuona-film9.mjs` line 39 and 464 ("PREVIEW=1 ... no motion interpolation (frames repeat in slow-mo)") | compiled in the compiler's full-quality mode, which builds real in-between frames; writes `work/final.mp4`, publishes nothing |
+
+Result: `render_newlook_shot2_slow15/work/final.mp4`, 28.5 s, 1 shot, 0 voice lines, EXIT 0. Checked on a run of frames
+around the glass and the candle (`chk_motion_candle.jpg`): the hand moves evenly, no doubled or torn frames seen at that
+size. Phone copy sent: `00_PLAN/MORTAL_KOMBAT_shot2_newlook_NO_GLITCH_SLOWER_phone.mp4` (3.9 MB). The two earlier
+versions are kept beside it. No money spent.
+
+Lesson (verified, source: the compiler lines above and her message): a slow-motion shot is never shown to her from the
+fast preview mode; one shot compiles at full quality in about three minutes on the laptop.
+If x1.5 is still too quick, the next step is not more slow motion (past about x1.7 the in-between frames start to smear)
+but fewer actions per filmed shot: one or two verbs in ten seconds.
