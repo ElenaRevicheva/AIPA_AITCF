@@ -500,3 +500,30 @@ the picture the candle still burns and the smoke rises from the whisky glass ins
 waist up" (her knee is in it), her face is clear. On Oracle and on drive D, md5 the same. Sent to her.
 
 Spent $34.07; about $0.03 left on Venice: no more stills and no filming until a top-up.
+
+### 10.14 Stanza 2 approved; the wallet is empty; the next piece is ready as text (8 Dec, about 20:00 UTC)
+
+Elena on `mk2v2`: "Yes, stanza 2 fits". Approved stills in the poem's order so far: 1a = `mk1a2`, 2 = `mk2v2`.
+
+**Venice wallet, read live at 19:58 UTC: $0.027, access not permitted.** Nothing can be generated: a still is $0.11, a
+filmed shot on Kling O3 Pro is $1.54. Spent this session: $34.07.
+
+**Prepared for free (text only): the filming text of shots 1a and 2**,
+`docs/atuona/film10_mortal_kombat/mk_plan_v11_film_1a_2.py`, ids `vmk1a2` (from `mk1a2`) and `vmk2v2` (from `mk2v2`).
+corrects: the first filmed takes (`vmk1a`: she kicked the water and spun; `vmk2`: she floated on her back) - now the
+movement is the poem's own verb, because of her words "It is a scenario inside the poem":
+
+- 1a "Ты гуляешь под ливнем": she strolls toward the camera, unhurried, then opens her arms to the rain once.
+- 2 "ДР свой хочешь залить, и забыть, и отключить ... Виски - кофе. И будешь жить": she drinks the whisky down, pinches
+  out the candle (in the still it still burns, so she puts it out on camera), lifts the coffee, looks back, alive.
+
+**What a top-up buys** (her decision; one piece at a time, each shown before the next):
+
+| Top-up | What it covers |
+|---|---|
+| about $5 | shots 1a and 2 filmed on Kling ($3.08) and about 15 more stills |
+| about $45 | the whole film in the new look: the remaining stills (about $3) and all 26 shots on Kling (about $40) |
+
+**Open, hers to decide:** shot 1b ("на ручки к маме"), whose still the provider refused (10.13). Not re-worded. Either a
+different picture of the same line by her direction, or the line is spoken over the end of the walk with no picture of
+its own.
