@@ -289,3 +289,104 @@ compared file by file with md5, 0 different. Stills and clips are not in this pu
 3. A Venice top-up of about $11 for the seven shots left ($1.54 each on Kling, $1.30 on Wan), more if she wants re-takes
    of 7b and 8b.
 4. Music by her ear, master compile on the laptop, and publishing only on her explicit word.
+
+## 10. Elena's new direction after the preview (8 Dec, about 17:20 UTC), and step 1
+
+Her words:
+- "this poem is fulfilled of scenes. It is not just a poem about feelings ... It is a scenario inside the poem. Try to stick
+  to it"; "the content is full of details and facts".
+- "let us go step by step. So you generate something, you show to me here, I'm on cell ... Then I approve, we move on. Do not
+  generate a bunch of several stuff".
+- "I do not really like this key still. We should make another version more looking like Kira. She's magnificent. She's sexy
+  ... look at her temperament ... And it should be rain in Panama".
+- "we need to change the clothes of Kira and Mila. They are just too simple ... extraordinary, sexy, hot ... truly luxurious
+  looking and astonishing"; "Ule and Jean should wear something truly upgraded ... firstly dig for latest trends of fashion
+  in 2026".
+- "we have yesterday's director's cut super cool approach. We should use techniques of director's cut".
+- "Make sure you're saving everything you do so that nothing is lost".
+
+### 10.1 How we work from here
+
+One piece at a time: one still (about $0.11) or one filmed shot ($1.54), sent to her phone, and nothing more until she
+answers. Every piece is saved in three places the same minute: Oracle, drive D, and its text in this repo.
+
+### 10.2 Her question: two directions, one with Kling and one with Wan?
+
+Answer from the test already made (section 9): no, not two whole films. From the same still Kling kept Kira's face for all
+10 seconds; Wan had a different woman by about second 3. A second film on Wan would cost about as much again and would not
+look like Kira. One film: Kling films every shot it accepts, Wan films only a shot Kling's provider refuses, and only its
+first clean seconds are used. The 10-second side-by-side of that test is on drive D (`00_PLAN`), ready to send on her word.
+
+### 10.3 The poem as a scenario: the facts each stanza puts on screen
+
+| Stanza | Facts in her lines | Must be seen |
+|---|---|---|
+| 1 | Panama, a downpour, she strolls; she wants freedom; she wants to be held by her mother; a lost girl, 41 | Panama that can only be Panama; a walk, not a run; her age; a mother's lap |
+| 2 | her birthday, to drown it, forget, switch off; rains; in Panama one swims; whisky, coffee | the birthday (her dress, a glass); whisky and coffee on one table; streets you swim through |
+| 3 | rain hits backhand, from nowhere, into the mire; she was beaten like that many times, "as one of their own" | the rain as a blow; she takes it standing |
+| 4 | inside out, wide open; she strides, swimming, wading; again to the port, again on board | open clothes; water to the waist; the port, a gangway, a ship |
+| 5 | she struts and it is funny; humour heals; the sailor's striped shirt is no longer her size | the striped shirt, far too big; a comic strut |
+| 6 | "I will make my flight", a little rest; how long to wait; to spin the top with all her strength | an airport or a boarding pass; a spinning top |
+| 7 | for her mother's smile she will cross the pass where others are dust; the song "Karma" worn to holes in her ears; "fashionable pop", her irony | a mountain pass; earphones in her ears |
+| 8 | she breaks the skeletons in the closet, again and again; her strength is going; bones driven like pikes into the meat of memory | a closet; bones; her exhaustion |
+| 9 | a closed door, a game of silence with it; a machine that spits a ticket; up early again; she follows etiquette | the door; the ticket machine; the ticket |
+| 10 | towards morning she switches off the hissing receiver of thoughts that run through her like current; an old favourite lover whose one uneven look breaks bone | a radio receiver, dawn; the lover's look |
+| 11 | "we are funny antagonisms", fossils on the run; they look into their own eyes, the cream long gone sour; a sledgehammer | two people running and turning to stone; a mirror or glass |
+| 12 | his Lotus has collected every bridge on the embankment; he comes down the oncoming lane, drunk and devout | the Lotus; the embankment of Panama City; the wrong lane; a cross on his chest |
+| 13 | "our last reverse, baby"; circling slower, down into a discount service; a conveyor of pit stops; "so deadly alive that we died long ago" | the car in reverse, slow circles; a cheap service bay; two people spent |
+| 14 | silence when you are ready to leave; no more voices; she stands up without a word to free her place for other lovers of Hiva Oa | she stands up and leaves; others take her place |
+
+Seen in the filmed shots and said plainly: the street of the first key still could be any old town; the bridge in 12a is a
+stone arch with European lamps, not Panama's embankment; the riverside in 11a is not tropical. Before any shot is made again
+it is held against this table.
+
+### 10.4 Wardrobe, from the 2026 runways (proposal; only Kira's is made so far)
+
+What the 2026 seasons showed (sources below): liquid satin and "liquid metal" column dresses, boudoir slips and high-slit
+satin skirts, sheer and translucent layers, dark gothic romance; for men a slim-cut revival, classic tailoring worn
+"lived in", ties everywhere, velvet and leather, deep colours (bottle green, deep red, purple).
+
+| Hero | Was | Proposed |
+|---|---|---|
+| Kira | a striped cotton shirt over a short black slip | her birthday dress: a floor-length liquid black satin gown, slit to the hip; over it the poem's sailor shirt, now sheer silk mesh in black and ivory stripes, far too big, sliding off a shoulder; gold chain, gold body chain, gold hoops; barefoot, gold stiletto sandals in her hand |
+| Mila | an ivory satin slip | a "liquid metal" champagne-gold column dress, backless, wet hair slicked back, one long gold earring |
+| Ule | a white shirt, a loosened black tie | a midnight-blue velvet dinner jacket over an open ivory silk shirt, a loosened black silk tie, slim black trousers, a small gold cross on his chest (the poem: "drunk and devout") |
+| Jean-Marc | an open dark linen shirt | a bottle-green silk suit worn on bare skin, cut slim, a fine gold chain, rings |
+
+Sources (read 8 Dec 2026): [W, spring 2026 runway trends](https://www.wmagazine.com/fashion/spring-2026-runway-style-trends-photos) ·
+[W, fall 2026 trends](https://wmagazine.com/fashion/fall-2026-fashion-trends) ·
+[Net-a-Porter, FW26 trends](https://www.net-a-porter.com/en-us/porter/article-c99dca08ba956cfc/fashion/art-of-style/fw26-fashion) ·
+[The Star, Paris fashion week: sheer, fringe, tailoring](https://www.thestar.com.my/lifestyle/style/2026/03/09/sheer-fringe-tailoring-top-trends-from-the-paris-fashion-week-runways) ·
+[The Impression, fall 2026 emerging trends](https://theimpression.com/small-details-big-direction-fall-2026s-emerging-trends/) ·
+[The Impression, fall 2026 men's forecast](https://theimpression.com/the-fall-2026-mens-collections-trend-forecast/) ·
+[Flannels, AW26 men's trend report](https://www.flannels.com/stylenews/fashion/aw26-mens-trend-report) ·
+[Marie Claire, fall 2026 trends](https://www.marieclaire.com/fashion/fall-fashion/fall-2026-fashion-trends/).
+These are trend summaries, some from shops; they agree on the main lines and differ on the mood.
+
+### 10.5 Yesterday's Director's Cut techniques, and where each one sits in this film
+
+From `docs/atuona/2026-12-07_DIRECTORS_CUT_DIVE.md` sections 11 and 13 and the bot's own rule for a still
+(`liveStillDirective` in `src/atuona-creative-ai.ts`, read only):
+
+1. **The still carries the film**: a photograph of real people, the body caught in the poem's own verb, ONE effect in
+   front of the camera written as light, water or weather, two burning colours against true black, no artist and no art
+   movement named. The first 30 stills named three photographers in their look line, against that rule. The new key still
+   follows it.
+2. **Movement**: one continuous action, the body always moving, the camera moving with it. Already the rule of every
+   filmed shot here.
+3. **The free finishing cut** (SURREAL, BROKEN LIGHT, FEVER COLOUR): the bot's own filter, run on the laptop, one look per
+   shot. Already on every shot of the act-one preview. Nobody is redrawn by it.
+
+### 10.6 Step 1, made and sent to her: the key still again (`mk1a2`, $0.11)
+
+Text of the scene: `docs/atuona/film10_mortal_kombat/mk_plan_v3_key_still.py`. Against the first take: her face is large
+and looks into the lens; she strolls; the sea wall of Casco Viejo, palms and the towers of Panama City across the bay; the
+new dress. On Oracle (`~/atuona-film9/img/mk1a2.jpg`) and on drive D (`01_STILLS`), md5 the same. The first take is kept.
+
+Waiting for her yes or her notes on this one still. Nothing else is made until then.
+
+### 10.7 What the new look costs, said before she decides
+
+The 19 filmed shots show the old clothes and a street that is not clearly Panama. If the new look is approved, they become
+drafts, and the film is made again shot by shot: 26 stills about $3 and 26 shots about $40 on Kling, at her pace, each
+shot approved before the next. Spent so far $33.40; about $0.69 is left on Venice by the ledger.
