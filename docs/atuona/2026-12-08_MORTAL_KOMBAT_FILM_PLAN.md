@@ -390,3 +390,18 @@ Waiting for her yes or her notes on this one still. Nothing else is made until t
 The 19 filmed shots show the old clothes and a street that is not clearly Panama. If the new look is approved, they become
 drafts, and the film is made again shot by shot: 26 stills about $3 and 26 shots about $40 on Kling, at her pace, each
 shot approved before the next. Spent so far $33.40; about $0.69 is left on Venice by the ledger.
+
+### 10.8 Step 1 approved, step 2 made and sent (8 Dec, about 17:50 UTC)
+
+Elena on the new key still: "this style of Kira is much better. And what about Ule and Mila and John? They should be
+staffed with stylish clothes as well. Best possible sexy, best possible trendy, stylish, super juicy, fitting my underground
+aesthetic, luxurious art house adult style."
+
+**Step 2: Ule, one still (`mk12b2`, $0.11)**, inside his own line (12b: the oncoming lane, "drunk and devout"). Text:
+`docs/atuona/film10_mortal_kombat/mk_plan_v4_ule_still.py`. In the picture: the seaside avenue of Panama City with palms and
+towers, the black Lotus slewed across the wrong lane, an oncoming car, and Ule walking at the camera in a midnight-blue
+velvet dinner jacket over a soaked open ivory silk shirt, a loose black silk tie, a gold signet ring, kissing a small gold
+cross. His face matches his portrait (ash-blond hair pushed back, pale blue eyes, golden stubble).
+Flaw seen and said: there are two crosses, one at his lips and one on his chest. On Oracle and on drive D, md5 the same.
+
+Mila and Jean-Marc are not made yet: one at a time, each after her answer. Spent $33.51; about $0.58 left on Venice.
