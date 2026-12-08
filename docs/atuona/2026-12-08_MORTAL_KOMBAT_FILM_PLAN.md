@@ -895,3 +895,31 @@ sent to her 22:32 UTC. The version without the stills is kept (`render_newlook_s
 
 Still true and told to her: in the filmed middle the rain is gone after the first second, so rain is seen only in the two
 stills; a white lamp appears in the clip that the stills do not have; the order of the two stills is my choice.
+
+### 10.27 The pipe still filmed as a little video and put in front of the whole earlier shot (8 Dec, 22:35-22:43 UTC)
+
+Elena, about 22:34 UTC: "Do you understand that it should be a combination with what you achieved before?" and, about
+22:35 UTC: "Yeah good but this was integrated as a photo but I want to make a little video out of this where her face will
+change and water will exploit out of the pipe and then what you previously achieved will be added in combination, without
+shorting or wiping anything".
+
+Read as: the pipe picture must move as a filmed video; the water bursts out of the pipe and her expression changes; then
+the shot of 10.26 follows it whole, nothing cut shorter, nothing removed. ("her face will change" taken as her expression;
+my reading.)
+
+| Step | Id | Result | Cost |
+|---|---|---|---|
+| Filmed, Kling O3 Pro, 5 s, from the pipe still `mk3a2` | `vmk3a2p` (`mk_plan_v18_shot3a_pipe_video.py`) | accepted at the first try. The jet swells and explodes into a white fan (second 1 to 2), it hits her and her head turns with it (2 to 2.5), she comes back to the lens through her wet hair with a half-smile (3 to 5) | $0.77 |
+| The shot | `render_newlook_shot3a_pipevideo\work\final.mp4` (35.9 s with the cards; cut `cut_shot_3a_slow1.5_use7.3_stills_prevideo.json`, from `build_cut.py shot:3a:slow1.5:use7.3:stills:prevideo`) | the little video, whole, at x1.5 (7.4 s) -> her still `mk3a3` (3.2 s) -> the filmed blow and rise (11 s) -> the pipe photo (4.6 s): the three parts of 10.26 exactly as they were; phone copy `00_PLAN\MORTAL_KOMBAT_shot3a_newlook_PIPE_VIDEO_plus_all_phone.mp4` sent to her 22:43 UTC | $0 |
+
+Her face in the little video, held against her portrait (`00_PLAN\qc\shot3a_vmk3a2p_portrait_LEFT_then_seconds_0_1_2_4_5.jpg`):
+hers for the first second and a half; turned away for about half a second at the blow; after that close to hers, the same
+eyes and mouth, a little softer and younger, in a half-smile with the lips closed. The best a filmed clip has held her so
+far. Two things helped, both from the lesson of 10.25: five seconds, not ten, and a text that keeps her face to the lens.
+
+Not as asked or to be said: the pipe is seen twice in the shot (as the video that opens it and as the photo that closes
+it), because nothing was to be removed; the typed stanza still starts with the filmed blow, nine seconds in; the shot is
+now 24 s on screen for a stanza of three lines.
+
+Saved: clip on Oracle and on drive D, the same by md5 (bb1c5d45...); records refreshed; the two earlier versions of the
+shot are kept. Money: ledger $152.76, so $40.13 this session; Venice wallet about $18.97.

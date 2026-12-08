@@ -34,6 +34,11 @@ NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg', '3a': 'mk3a3.jpg'}
 # glitch). Elena on mk3a3, 8 Dec 22:23 UTC: "shot is good but I like this to be integrated there with a pipe as well".
 # before/after = (still-motion take in 04_STILL_MOTION, seconds on screen); the compiler dissolves between them (1.3 s).
 STILL_MOTION = {'3a': {'before': ('sm_mk3a3', 3.2), 'after': ('sm_mk3a2', 4.6)}}
+# 'prevideo': a second filmed take that opens the shot, whole, before everything else of it. Elena, 8 Dec 22:35 UTC: the
+# pipe still "was integrated as a photo but I want to make a little video out of this where her face will change and
+# water will exploit out of the pipe and then what you previously achieved will be added in combination, without shorting
+# or wiping anything". (take, seconds of the clip used = all of it)
+PRE_VIDEO = {'3a': ('vmk3a2p', 4.95)}
 # per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
 QC = {}
 
@@ -70,6 +75,9 @@ def main(which):
         sm = STILL_MOTION.get(k, {}) if 'stills' in flags else {}
         still = lambda tag, take, d: {'sid': f'{k}_{tag}', 'poem': '#101', 'lang': 'en', 'clip': f'{k}_{tag}.mp4', 'take': take,
                                       'engine': 'still-motion', 'look': LOOK[k], 'edit': d, 'slow': 1.0}
+        if 'prevideo' in flags and k in PRE_VIDEO:
+            items.append({'sid': f'{k}_pre', 'poem': '#101', 'lang': 'en', 'clip': f'{k}_pre.mp4', 'take': PRE_VIDEO[k][0],
+                          'engine': 'kling-o3-pro', 'look': LOOK[k], 'edit': round(PRE_VIDEO[k][1] * slow, 2), 'slow': slow})
         if 'before' in sm: items.append(still('in', *sm['before']))
         items.append(it)
         if 'after' in sm: items.append(still('out', *sm['after']))
