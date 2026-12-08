@@ -470,3 +470,33 @@ artist). Still true from `mk14b3`: he climbs up the steps toward the camera. On 
 Sent to her.
 
 Spent $33.95; about $0.14 left on Venice (one still).
+
+### 10.13 All four looks approved; the film begins in the poem's order (8 Dec, about 19:47 UTC)
+
+Elena on `mk14b4`: "super now - approved". The four approved looks:
+
+| Hero | Approved still | The look |
+|---|---|---|
+| Kira | `mk1a2` | floor-length liquid black satin gown, slit to the hip; over it a sheer silk sailor's striped top; gold chain, body chain, hoops; barefoot, gold sandals in her hand |
+| Ule | `mk12b3` | midnight-blue silk-velvet dinner jacket, ivory silk shirt open, black tie pulled loose; gold cross, signet ring; his Lotus is the present-day Evija, black with gold |
+| Mila | `mk8b2` | floor-length champagne-gold "liquid metal" dress, open back, thigh slit; gold chains on her back, one drop earring, a cuff; barefoot |
+| Jean-Marc | `mk14b4` | sheer, half-torn antique-ivory silk blouse with black lace; bottle-green silk trousers; gold chain, ring, hoop |
+
+**Step 5, shot 1b (`mk1b3`): REFUSED by the picture provider, 19:48 UTC.** HTTP 422, "Your prompt violates the content
+policy of Venice.ai or the model provider", credits refunded, $0.00. No picture exists. Text and record:
+`docs/atuona/film10_mortal_kombat/mk_plan_v9_shot1b_still.py`. A refusal is final: the text is not re-worded to pass a
+filter. My guess at the cause, not verified: the words for a child (the poem's "на ручки к маме", "Потеряшка") stood in the
+same text as the sheer dress and the adult look line. What 1b becomes is her decision (the mother stays symbolic).
+
+**Step 5 goes on, shot 2 (`mk2v2`, $0.114)**, the next piece in the poem's order. Text:
+`docs/atuona/film10_mortal_kombat/mk_plan_v10_shot2_still.py`. corrects: the first still of shot 2 (`mk2`, she floats on
+her back in black water, no birthday, no whisky, no coffee, no Panama) - now the stanza's own facts are in the frame,
+because of her words "stick to the poem content". In the picture: a flooded square in the old quarter, cafe chairs
+floating, royal palms, the two white bell towers of the cathedral and the towers of the city; Kira in her approved look
+sits on a marble cafe table above the water and raises a crystal glass of whisky to the lens, the rain overflowing it down
+her wrist; beside her a cup of black coffee, a small birthday cake with one candle, her gold sandals; amber from the bar
+lamp, turquoise from the city. Said plainly: I asked for the candle just put out by the rain with a thread of smoke; in
+the picture the candle still burns and the smoke rises from the whisky glass instead. The frame is wider than "from the
+waist up" (her knee is in it), her face is clear. On Oracle and on drive D, md5 the same. Sent to her.
+
+Spent $34.07; about $0.03 left on Venice: no more stills and no filming until a top-up.
