@@ -28,8 +28,8 @@ ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
 # THE NEW LOOK (8 Dec from 17:20 UTC, her direction: one piece at a time, each approved before the next). Only shots she
 # has approved are here: the filmed take and its still. `shot:<id>` builds a one-shot cut from these; the still is also the
 # Crimson glitch flash that opens the shot (the compiler's `glitch_before`, AREAREA's own effect).
-NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5'}
-NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg'}
+NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5', '3a': 'vmk3a3'}
+NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg', '3a': 'mk3a3.jpg'}
 # per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
 QC = {}
 
@@ -57,6 +57,10 @@ def main(which):
         # 'whole': the shot shows the whole ten-second clip, not only the seconds the stanza needs
         # (Elena on the strip of vmk1a3, walk then open arms, 8 Dec 21:05 UTC: "i like this approach - make this one")
         if 'whole' in flags: it['edit'] = round(9.9 * slow, 2)
+        # 'use7.3': the shot shows only the first 7.3 seconds of the clip (vmk3a3: at 7.75 s her face comes back from
+        # under her hair as another woman's face, so the shot ends before it; plan doc 10.25)
+        use = next((float(f[3:]) for f in flags if f.startswith('use')), None)
+        if use: it['edit'] = round(use * slow, 2)
         if glitch: it.update(glitchy='flow', glitch_before=NEW_STILL[k])
         if not one: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
         items.append(it)

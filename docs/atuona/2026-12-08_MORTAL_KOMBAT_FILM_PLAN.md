@@ -831,3 +831,39 @@ its action in words, before it is filmed):
 | 14 | she stands up without a word and frees her place for the next lovers |
 
 Money: ledger $150.45, so $37.82 this session; Venice wallet about $21.28.
+
+### 10.25 Stanza 3a filmed; the still approved; the face lost when her hair covered it (8 Dec, 22:11-22:18 UTC)
+
+Elena, 22:10 UTC, on the three-beat action of 10.24: "Yeah, go ahead". At 22:17 UTC, with a screenshot of `mk3a3`:
+"And I like this as well". So the still `mk3a3` is approved.
+
+| Step | Id | Result | Cost |
+|---|---|---|---|
+| Filmed, Kling O3 Pro, 10 s | `vmk3a3` | accepted at the first try. The event is there: the blow lands and the heel leaves her hand (second 1), she goes down on one knee with a hand in the mud (2-5), she gets up (6-7), she lifts her face (8-10) | $1.54 |
+| Finished | `render_newlook_shot3a_use73\work\final.mp4` (24.5 s with the cards; cut `cut_shot_3a_slow1.5_use7.3.json`, made by `build_cut.py shot:3a:slow1.5:use7.3`) | SURREAL look, slow x1.5, typed stanza, no glitch; **only the first 7.3 seconds of the clip**; phone copy `00_PLAN\MORTAL_KOMBAT_shot3a_newlook_first_7s_phone.mp4` sent to her 22:18 UTC | $0 |
+
+What is wrong with it, said to her plainly:
+
+1. **Another woman's face at the end.** While she is down, her hair covers her face (seconds 2 to 7.5). When she lifts it,
+   at 7.75 s, it is a different woman: darker skin, dark eyes, a narrow face. That is why the shot ends at 7.3 s, before the
+   face comes back. So the third beat (her face turned back into the rain) is NOT in the shot: it ends as she rises, her
+   hair over her face. Strips: `00_PLAN\qc\shot3a_vmk3a3_portrait_LEFT_then_seconds_0_8_9_10.jpg`,
+   `shot3a_vmk3a3_seconds_6_to_8.5_every_quarter.jpg`.
+2. **The rain stops after the first second.** The stanza is the downpour; for six seconds there is none, the sky is clear
+   and dry. The filming text asked for rain the whole time.
+3. A second, white lamp appears on the sea wall from second 2; the heel is not seen falling.
+
+Not filmed again without her word ($1.54). If she wants one more take, same still, new id, the text changes in two places:
+her face is never covered (the hair is thrown back, not over the face; she goes down facing the lens), and the rain is
+written into each beat, not once at the end.
+
+Lesson (verified on this clip, one case): the video model keeps a face only while it can see it. Once hair or a turn hides
+the face for a few seconds, the face that comes back is a new one. Write the action so the face stays in view, or end the
+shot before it returns. source: `02_CLIPS\vmk3a3__venice-kling-o3-pro.mp4`, the quarter-second strip above, against
+`00_PLAN\cast\kira.jpg`.
+corrects: section 10.21 lesson, "a ten-second walk toward the camera with a tilt of the head up is where the video model
+lets the face go" - narrower than the truth; the cause seen twice now (vmk1a3 head tipped up and away, vmk3a3 hair over the
+face) is the face leaving the camera's view, not the walk.
+
+Saved: clip on Oracle and on drive D, the same by md5 (5be95c2a...); ledger and log refreshed. Money: ledger $151.99, so
+$39.36 this session; Venice wallet about $19.74.
