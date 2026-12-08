@@ -706,3 +706,38 @@ wire them, also this image is worth wiring somewhere - but only after we compile
 Nothing is wired now. Order she set: compile the whole film first, then she says where each pick goes.
 `03_TO_WIRE_LATER\READ_ME.md` on the drive carries this table and her three screenshots. Both pages show other women than
 this film's Kira (the bot casts a new face on every run): how they enter the film is hers to say.
+
+### 10.21 Shot 1a filmed again in the new look, with the new heels (8 Dec, 20:50-21:02 UTC)
+
+Elena, 20:50 UTC, on the slower shot 2: "yes, it is good now - motion slow enough, no glitch. move forward".
+So the approved finish for this film is: the look of the shot, slow motion x1.5, the typed stanza, full-quality
+compile, no glitch. `build_cut.py` now uses x1.5 by default for a single new-look shot.
+
+The next piece in the poem's order is 1a ("You're out walking in a Panama downpour. / Obviously, it's freedom you're after.").
+
+| Step | Id | Result | Cost |
+|---|---|---|---|
+| Key still, only the shoes changed | `mk1a3` (reference: `mk1a2` alone; `mk_plan_v15_shot1a_heels.py`) | clean: the face, dress, sea wall and towers are those of her approved `mk1a2`; in her hand now the black patent stilettos with a gold lining and a string of crystals on the heel, the same pair as on the table in stanza 2 | $0.11 |
+| Filmed, Kling O3 Pro, 10 s, 1920x1080 | `vmk1a3` | accepted by the provider at the first try; she strolls toward the camera, heels swinging, then opens her arms into the rain | $1.54 |
+| Finished | `render_newlook_shot1a_slow15\work\final.mp4` (22.4 s with cards; cut `cut_shot_1a_slow1.5.json`) | BROKEN LIGHT look, slow x1.5, typed stanza, music, no glitch; phone copy `00_PLAN\MORTAL_KOMBAT_shot1a_newlook_NO_GLITCH_SLOW_phone.mp4` sent to her 21:02 UTC | $0 |
+
+What is wrong with it, said to her plainly:
+
+1. **Her face gets younger.** Frame one is the approved still. From about second 3 of the filmed clip the face is narrower,
+   softer and younger than her portrait, and in the last seconds she laughs with her teeth, which her portrait never does
+   (strips: `00_PLAN\qc\shot1a_vmk1a3_faces_0_4_7_10s.jpg`, `shot1a_finished_portrait_LEFT_then_film.jpg`).
+2. **The film uses only the first 5.9 seconds of the clip** (8.87 s on screen at x1.5), so the open arms of seconds 7-9
+   are not in it. This also keeps the worst of the face out.
+3. **The water is gone after the first second**: she walks on wet brick, not through ankle-deep water, and the rain is
+   thinner than in the still.
+
+Not filmed again without her word (a second take is $1.54). If she wants one: the walk only, face held, no laugh, in the
+motion text; this is a new take with a new id, the same still.
+
+Lesson (verified on this clip, one case): the still fixed the shoes without touching the face, as the rule of 10.16 says
+(a frame keeps its face, objects can be changed); but a ten-second walk toward the camera with a tilt of the head up is
+where the video model lets the face go. source: `02_CLIPS\vmk1a3__venice-kling-o3-pro.mp4` against `00_PLAN\cast\kira.jpg`.
+
+Saved: still and clip on Oracle and on drive D, the same by md5 (`mk1a3.jpg` f45a88b2..., `vmk1a3` clip 6eee1a7e...);
+records in `00_PLAN\oracle_records\` refreshed (plan.json, ledger, the backup `plan.json.bak-pre-mk-1a3-20261208-205217`,
+the log). Money: generator ledger $150.23, so $37.60 this session; Venice wallet read 21:02 UTC: $21.50.

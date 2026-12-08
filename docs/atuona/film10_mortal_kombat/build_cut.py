@@ -28,8 +28,8 @@ ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
 # THE NEW LOOK (8 Dec from 17:20 UTC, her direction: one piece at a time, each approved before the next). Only shots she
 # has approved are here: the filmed take and its still. `shot:<id>` builds a one-shot cut from these; the still is also the
 # Crimson glitch flash that opens the shot (the compiler's `glitch_before`, AREAREA's own effect).
-NEW_TAKE = {'2': 'vmk2v5'}
-NEW_STILL = {'2': 'mk2v5.jpg'}
+NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5'}
+NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg'}
 # per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
 QC = {}
 
@@ -37,7 +37,7 @@ def main(which):
     one = which.split(':')[1] if which.startswith('shot:') else None
     flags = which.split(':')[2:] if one else []
     glitch = 'glitch' in flags
-    slow = next((float(f[4:]) for f in flags if f.startswith('slow')), 1.2)
+    slow = next((float(f[4:]) for f in flags if f.startswith('slow')), 1.5 if one else 1.2)  # 1.5 = her approved pace for the new look (8 Dec 20:50 UTC)
     order = [one] if one else (ACT1 if which == 'act1' else ACT1 + ACT2)
     st = {x['shot']: x for x in json.load(open(os.path.join(HERE, 'stanzas_v1.json'), encoding='utf-8'))}
     v17 = json.load(open(os.path.join(HERE, '..', 'film9_stanza_work', 'cut_v17_2026-10-12.json'), encoding='utf-8'))
