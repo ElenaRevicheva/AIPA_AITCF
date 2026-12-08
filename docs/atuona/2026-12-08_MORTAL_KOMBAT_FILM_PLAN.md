@@ -452,3 +452,21 @@ drive D, md5 the same. Sent to her.
 
 All four heroes now have one still each in the new look: `mk1a2` Kira, `mk12b3` Ule with the Evija, `mk8b2` Mila,
 `mk14b3` Jean-Marc. Spent $33.84; about $0.25 left on Venice (two stills, not one filmed shot at $1.54).
+
+### 10.12 Jean-Marc: the jacket becomes a sheer torn blouse (8 Dec, about 19:45 UTC)
+
+Elena on `mk14b3`: "instead of this jacket he should wear semi transparent semi torn blouse latest luxurious trend
+Galliano style".
+
+corrects: section 10.4 and `mk_plan_v7_jean_still.py` (a bottle-green silk suit jacket on bare skin, my choice) - now a
+sheer, half-torn couture blouse, because of her words. The green silk trousers and the gold stay.
+
+**Made again as `mk14b4` ($0.114)**, text `docs/atuona/film10_mortal_kombat/mk_plan_v8_jean_blouse.py`. The approved-so-far
+frame `mk14b3` was image 1, so the man, the steps, the bay and the light stayed and only the top changed. In the picture:
+an antique-ivory silk chiffon poet's blouse, semi-transparent, open to the waist, one shoulder torn away, a strip of black
+lace across the chest, a slashed sleeve with a trailing cuff, raw frayed edges; the street lamp shines through it.
+Her "Galliano style" is written in the prompt as the cut itself, not as the name (the 7 Dec rule for stills: name no
+artist). Still true from `mk14b3`: he climbs up the steps toward the camera. On Oracle and on drive D, md5 the same.
+Sent to her.
+
+Spent $33.95; about $0.14 left on Venice (one still).
