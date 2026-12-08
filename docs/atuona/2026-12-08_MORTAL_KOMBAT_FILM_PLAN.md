@@ -1,143 +1,219 @@
-# MORTAL KOMBAT: film #10, from fragment #101. The plan (8 Dec 2026)
+# MORTAL KOMBAT: film #10, from fragment #101. The plan, version 3 (8 Dec 2026)
 
 Status: **plan only. Nothing paid was fired, nothing was published.** Waiting for Elena's yes on the stills (gate 1).
 
-Elena, 8 Dec: "dive into practice of Arearea creation and we should move to MORTAL KOMBAT movie creation based on 101 poem on
-atuona.xyz - using my existing machinery wired", then: "if i need to top up credits - i will - but firstly - show me the plan -
-i want the best quality fitting my adult arthouse underground aesthetic poetry content with all wired surrealism and
-impressionism effects and other super cool artistic cinematic stuff with maximum human realism".
+Elena, 8 Dec:
+- "dive into practice of Arearea creation and we should move to MORTAL KOMBAT movie creation based on 101 poem on atuona.xyz -
+  using my existing machinery wired"
+- "i want the best quality fitting my adult arthouse underground aesthetic poetry content with all wired surrealism and
+  impressionism effects and other super cool artistic cinematic stuff with maximum human realism"
+- "the film should be about 4 min, right? make sure it is not just about Kira - it has sure other heroes and full bodies,
+  movements, scenes - not just moving kira's face everywhere"
+- "the film should be based on the full content of 101 poem translated into english in a super cool way, stanzas in english"
 
-## 1. What was found first (all read-only, 8 Dec 15:00-15:10 UTC)
+- "should it be 4 minutes or shorter is better or maybe longer? dive into 101 poem first"
 
-1. **The Venice video you liked on fragment 018 was made by the plain `venice` word**, not `venice18`. The log:
-   `Venice SD3.5 (safe mode on) still` then `Venice queued wan-3-0-image-to-video`, file `venice-018-1796741332343.mp4`,
-   1280x720, 10 s, with sound. So the engine you liked is **Wan 3.0 at 720p**.
-2. **`/visualize venice18` would refuse today.** Venice's free quote for Wan 3.0 Pro, 1080p, 10 s is now **$3.38** (it was
-   $2.37 in September). The bot stops any Venice video above $3 (`VENICE_VIDEO_MAX_USD`, default 3), so it would answer
-   "Nothing was queued". The plain `venice` word is $1.30 (was $1.04).
-3. **Page 101 already has four finished clips from today**, each with its free finishing look, on Oracle and on drive D
-   (the hand-over said three; there are four):
+corrects: version 1 of this plan (commit `a54885df`) was seven shots, seven chosen stanzas, about 2 minutes, Kira alone in
+every shot. It is now the WHOLE fragment in English, 26 shots, about four and a half minutes, with Ule, Mila, Jean-Marc, her
+mother's hands and street people, because of her messages above and the measurement in section 0.
 
-   | Clip on drive D | Engine | Length, size | Look | What is in it |
-   |---|---|---|---|---|
-   | `dcut-101-finish-1796730702846.mp4` | Luma ray-3.2 | 5 s, 1280x720 | BROKEN LIGHT | Woman in a striped top laughing in the rain. From the middle, a stranger's hand with a camera and an orange door appear: only the first 2.5 s are usable |
-   | `dcut-101-finish-1796732944689.mp4` | Runway Gen-4.5 | 10 s, 1280x720 | SURREAL | Woman in a striped shirt wading a night street, amber and teal light, face up to the rain |
-   | `dcut-101-finish-1796735282449.mp4` | Kling 4.0 | 8 s, 1924x1076 | FEVER COLOUR | Woman in a striped top walking at the lens, crimson light |
-   | `dcut-101-finish-1796737586653.mp4` | Seedance 2.5 | 10 s, 1284x716 | BROKEN LIGHT | Woman in a striped robe, close on a wet face; black bars top and bottom |
+## 0. The fragment read closely, and what it says about the length
 
+Measured by `docs/atuona/film10_mortal_kombat/pace_check.py` (free, local; her Russian from `metadata/101.json`):
+
+- **Size:** 14 stanzas, 375 Russian words, 513 words in English.
+- **Four voices, in this order.** Stanzas 1-5 say **"ты"**: she watches herself from outside, walking, teasing ("Потеряшка").
+  Stanzas 6-10 say **"я"**: the voice moves inside (the flight, mama, the skeletons, the door, the receiver).
+  Stanzas 11-13 say **"мы"**: two people, the Boy and the Lotus, the Last Reverse. Stanza 14 returns to **"ты"** and lets go.
+  These are the film's four parts: the street and the water; rooms and thresholds; the road and the man; silence.
+- **The lines grow as she loses her breath.** In stanzas 1-6 a line is about 5 Russian words, a song. From stanza 7 lines
+  run to 8-10 words. It happens right after "Мне чуть-чуть надо передохнуть". The film's shots must lengthen there too.
+- **Three families of verbs carry it, and one verb ends it.** Water (гуляешь под ливнем, плыть, вплавь, вброд); breaking
+  (били, ломаю five times, ломает кость, кувалда); turning that slows (волчок, кружимся, реверс). The last verb is
+  **встаешь**. So the bodies in this film wade, strike, spin down, and at the end simply rise.
+- **The fragment is already a film of scenes with other people in it.** Places it names: the street in Panama, the port and
+  the ship, the flight, the mountain pass, the closet, the closed door and the ticket machine, the receiver, the embankment
+  and its bridges, the oncoming lane, the pit stops, Hiva Oa. People it names: mama (twice), the bastards, the strangers, the
+  lover, the Boy, "we", the other lovers of Hiva Oa. Her instruction (other heroes, full bodies, scenes) is in her own text.
+- **The title is never said inside the text.** The kombat is with herself, with memory and with one man.
+- **Hiva Oa is the last word.** It is the island of Atuona, so the fragment ends where her gallery begins.
+
+**The length the fragment asks for.** The AREAREA narrator (onyx, speed 0.9) speaks **2.67 words a second**: measured on 23 of
+his lines, 250 words in 93.7 s. At that pace the whole English is **3:24 of voice alone**. With the pause she asked for before
+every line (the v12 rule), the dissolves and the three cards, the film is **4:19 to 4:38**: call it four and a half minutes.
+
+- **Shorter than about 4:15 is not possible** with the whole fragment spoken, except by cutting her lines or making the
+  narrator hurry.
+- **Longer adds only wordless shots.** In October the 5:24 preview of film #9 was cut by her own hand to 2:16 and published at
+  2:49; thirteen paid shots were removed. Nothing here argues for padding.
+- **So: four and a half minutes, 26 shots.** A 10-second clip slowed by 20-30 % carries about 10 seconds of voice. Five long
+  stanzas (6, 8, 9, 11, 12) therefore take two shots each, split where her own sentence turns. Three shots (4, 12b, 13b)
+  still carry 11-12 s of voice and will be slowed a little more than the rest.
+
+## 1. What was found first (all read-only, 8 Dec 15:00-15:30 UTC)
+
+1. **The Venice video she liked on fragment 018 was made by the plain `venice` word**, not `venice18`: log
+   `Venice SD3.5 (safe mode on) still`, then `Venice queued wan-3-0-image-to-video`; 1280x720, 10 s, with sound.
+2. **`/visualize venice18` would refuse today.** Venice's free quote for Wan 3.0 Pro, 1080p, 10 s is **$3.38** (was $2.37 in
+   September); the bot stops any Venice video above $3 (`VENICE_VIDEO_MAX_USD`). The plain `venice` word is $1.30 (was $1.04).
+3. **Page 101 already has four finished clips from today** with free finishing looks, on Oracle and on drive D:
+   Luma (5 s; a stranger's hand with a camera appears after 2.5 s), Runway (10 s), Kling 4.0 (8 s), Seedance (10 s, black bars).
    Frame sheet: `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\00_PLAN\page101_four_clips_and_018_2026-12-08.jpg`.
-4. **Why the bot alone cannot make this film.** `/visualize` reads the whole fragment and films its opening image. Four runs
-   out of four gave the same scene (a woman in a striped top walking in the rain), and **four different women**. The bot has no
-   way to aim at one stanza or to keep one face. Seven more runs would be seven more versions of shot 1.
-   The bot is the machine for one page video. The film machine also exists and is the one that made AREAREA.
+4. **Why the bot alone cannot make this film.** `/visualize` reads the whole fragment and films its opening image: four runs
+   out of four gave a woman in a striped top walking in the rain, and four different women. It cannot aim at a stanza, hold a
+   face, or put two cast members in one frame. The film machine that made AREAREA can.
 
 ## 2. The machinery (all of it exists; nothing new is built)
 
-This is exactly how AREAREA was made (`2026-12-07_DIRECTORS_CUT_DIVE.md` section 12, `FILM9_HANDOVER_2026-10-08.md` section 4):
-
 | Step | Existing tool | Where |
 |---|---|---|
-| A photoreal still per shot, with the heroine's approved portrait as the reference, the whole look written into it | `node gen.mjs image <id>`, Venice `seedream-v5-pro-edit`, ref `kira.jpg` | Oracle `~/atuona-film9/` |
-| One image-to-video per still, with a written movement direction | `node gen.mjs video <id> venice` with `VENICE_VIDEO_MODEL=...` | Oracle `~/atuona-film9/` |
-| Free finishing: true black, colour in the shadows, glowing highlights, afterimage, grain | the three looks of `/dcut` (`src/atuona-dcut-finish.ts`: SURREAL, BROKEN LIGHT, FEVER COLOUR) = `arearea/grade_24b.sh` + `ghost.sh` | laptop ffmpeg, $0 |
+| A photoreal still per shot, with the cast's approved portraits as references, the whole look written into it | `node gen.mjs image <id>`, Venice `seedream-v5-pro-edit`, refs `kira.jpg` `ule.jpg` `mila.jpg` `jean.jpg` | Oracle `~/atuona-film9/` |
+| One image-to-video per still, with a written movement direction ("the bodies always moving") | `node gen.mjs video <id> venice` with `VENICE_VIDEO_MODEL=...` | Oracle `~/atuona-film9/` |
+| Free finishing: true black, colour in the shadows, glowing highlights, afterimage, grain | the three looks of `/dcut` (`src/atuona-dcut-finish.ts`) = `arearea/grade_24b.sh` + `ghost.sh` | laptop ffmpeg, $0 |
 | Narrator | onyx, OpenAI `tts-1`, speed 0.9 (the AREAREA voice), `scripts/atuona-film9-vo.py` | laptop |
 | Music | our own ElevenLabs deep-house track, `node gen.mjs music <id>` | Oracle |
-| Compile: 1920x1080, shots slowed about 20 % with motion interpolation, flowing glitch on every shot, 1.3 s dissolves, the stanza typed as `Get-Content .\fragments\101.txt`, mono cards | `scripts/atuona-film9.mjs` with a new cut file | **laptop only** |
-| Publish: gallery file, film page, site lists | `--publish` copy to `data/atuona/films/out/`, `scripts/atuona-add-film-to-site.py`, film sheet in the atuona repo | Oracle + atuona repo |
+| Compile: 1920x1080, shots slowed about 20 %, flowing glitch, 1.3 s dissolves, a pause before every line, the stanza typed as `Get-Content .\fragments\101.txt`, mono cards | `scripts/atuona-film9.mjs` with a new cut file | **laptop only** |
+| Publish: gallery file, film page, site lists | `--publish` copy to `data/atuona/films/out/`, `scripts/atuona-add-film-to-site.py` | Oracle + atuona repo |
 
 Every new file gets a new name. Nothing of film #9 is renamed, overwritten or removed (`plan.json` is backed up before each edit).
 
 ## 3. The film
 
 - **Title:** MORTAL KOMBAT (the fragment's own title). Card: `08.12.2026 · atuona.xyz Gallery · Fragments` / `fragment #101 · ATUONA`.
-- **Length:** about 1:45 to 2:00. Seven shots of 10 s, each slowed about 20 %.
-- **Heroine:** Kira, from her approved portrait (`kira.jpg`): true black long wavy hair, grey-green eyes, the faint healed scar
-  through the left eyebrow. One woman in every shot. The fragment says 41; the portrait reads mid-thirties. Say if she should be older.
-- **Nobody else is filmed.** The "guy on the oncoming lane" is only his headlights. No kiss, no partner (Kira's canon).
-- **Register:** luxury underground, adult, implied: wet silk, a bare back, water, crimson light, raw face. Never explicit.
-- **Objects:** only what the fragment names and only on her body or inside the scene: the sailor-striped shirt (too big for
-  her now), the closed door, the wardrobe. No glass, no phone, no watch. The whisky stays in the stanza.
-- **The game is never drawn.** The words of the title are not written into any prompt (a model would paint the video game).
-  The kombat is hers: with the rain, with the wardrobe, with a door, with a glance.
-- **Effects are light, never a painting style** (rule of 7 Dec): each shot has one register, physically in front of the camera
-  in the still, then deepened by the free finishing look of the same name.
-- **Colour road:** amber and teal street -> white rain on black -> crimson room -> one blade of light -> white-gold headlights
-  -> grey-blue dawn. True black in every shot.
+- **Text:** the whole fragment, in order, in English, typed and spoken. 14 stanzas over 26 shots.
+- **Length:** 4:19 to 4:38 (section 0).
+- **Four parts, after her four voices:** YOU (shots 1a-5), I (6a-10b), WE (11a-13b), SILENCE (14a-14b).
+- **No shot is only a face.** Every still is full-body or medium-wide, the body caught mid-movement; every movement direction
+  is one continuous action with the camera moving too.
+- **The game is never drawn.** The title's words are in no prompt (a model would paint the video game). The kombat is hers:
+  with the rain, the wardrobe, a door, a glance, a man in the oncoming lane.
+- **Effects are light, never a painting style** (rule of 7 Dec): one register per shot, physically in front of the camera in the
+  still, then deepened by the free finishing look of the same name. BL = BROKEN LIGHT, S = SURREAL, F = FEVER COLOUR.
+- **Objects:** only what the fragment names: the sailor-striped shirt, the port, the spinning top, the wardrobe, the closed
+  door, the ticket machine, the receiver, the Lotus (a low dark sports car, no badge), the bridges. No glass, phone or watch.
 
-### The seven shots
+### The heroes
 
-Her Russian is verbatim from `metadata/101.json` (atuona repo, commit `9508d2c07`). The English is line for line, her images
-kept, nothing added; it is shown on screen and spoken. Corrections against the bot's English of 7 Dec are listed under the table.
+| Who | From | In the film |
+|---|---|---|
+| **Kira** | approved portrait `kira.jpg` | The lost one. In 25 of 26 shots, alone in 10 |
+| **Ule** | approved portrait `ule.jpg` | The "Boy" from the oncoming lane, "drunk and devout". 6 shots |
+| **Mila** | approved portrait `mila.jpg` | The uneven glance; the dance; one of "the others" at the end. 3 shots |
+| **Jean-Marc** | approved portrait `jean.jpg` | One of "the other fanatical lovers of Hiva Oa". 1 shot |
+| **Her mother** | no portrait | Hands and lap only, her face is never shown. 1 shot |
+| Street people | no portraits | Strangers under an arcade, dock men, sleepers in a terminal, two old men at a bar, a queue at dawn, dancers: background figures |
 
-| # | Her stanza (Russian) | On screen and spoken (English) | The photograph (still) | The movement (10 s) | Register and free look |
+**Two decisions that are Elena's** (the plan follows the film #9 canon until she says otherwise):
+1. In film #9 Kira is a lesbian and Ule is never her lover. The fragment says "baby" and "lover". Here Kira and Ule are filmed
+   as **two antagonists**: circling, mirroring, back to back, never kissing. Say if this film should let them be lovers.
+2. The mother is hands and a lap. If she should have a face, that is one cast portrait to approve first ($0.12).
+
+### The 26 shots: her Russian, the English, the scene
+
+Her Russian is verbatim from `metadata/101.json` (atuona repo, commit `9508d2c07`). The English is mine, written for the voice:
+her images kept, nothing added, the wordplay carried where English can carry it. **She approves the English before the narrator
+is recorded.**
+
+| # | Her Russian | English (on screen and spoken) | Who and where (the still) | The movement (10 s) | Look |
 |---|---|---|---|---|---|
-| 1 | Ты гуляешь под ливнем в Панаме. / Очевидно - ты хочешь свободы. | You walk under the downpour in Panama. / Obviously, you want freedom. | Night street of the old quarter, flooded to the ankles. Kira barefoot, mid-stride, in a soaked sailor-striped shirt too big for her over a black silk slip, head thrown back, laughing into the rain. Amber and teal light broken into trembling reflections on the water | She wades, kicks the water, turns a full circle with open arms. The camera walks backward in front of her | BROKEN LIGHT |
-| 2 | Ливень наотмашь, из ниоткуда, / Хлещет в самую топь, / Не стесняясь. | The downpour, a backhand out of nowhere, / lashes into the very swamp, / unashamed. | A wall of rain hits her from the side like a blow. Caught mid-recoil, the shirt thrown open over the wet slip, rain white against black. For one beat the drops around her hang in the air | She takes the hit, staggers, squares her shoulders like a fighter and walks into it. The hanging drops slowly rise | SURREAL (a cold second self half a second behind her) |
-| 3 | Я ломаю скелеты в шкафу, / Достаю их и снова ломаю, / Ломаю, ломаю. | I break the skeletons in the closet, / take them out and break them again, / break, break. | A bare dark room, an open wardrobe like a black mouth with crimson light inside. Kira in the black slip, wet, mid-strike at the empty air, hair whipping. Her shadow on the wall is larger than she is and out of step. No bones are shown | A fight that becomes a dance: she strikes, turns, drops to her knees, rises. The camera circles her. The crimson light pulses | FEVER COLOUR |
-| 4 | Я стою у закрытой двери, играю с нею в молчанку. | I stand at a closed door, playing the silent game with it. | Her bare wet back, forehead and palms on a tall closed door. One blade of light under the door lies on the wet floor. Rain shadows run down the wood | Her palm slides down the door. She turns, leans her back on it and sinks slowly, head back, eyes finding the lens | BROKEN LIGHT |
-| 5 | Это как старый добрый излюбленный мною любовник, / Одним взглядом неровным / Ломает под кожей кость. | Like a good old lover, my favourite one, / who with a single uneven glance / breaks the bone under the skin. | Very close: face, throat, collarbone. Real pores, water on the skin. One hard line of light crosses the collarbone like a fracture | She turns her head to the lens. A drop runs down her throat. Her hand comes to the collarbone, the line of light shifts under her fingers, her lips part | SURREAL |
-| 6 | Мы так намертво живы с тобою, что сдохли давно как будто. | We are so dead-set alive, you and I, / that it is as if we died long ago. | The embankment road at night. Headlights from the oncoming lane burn white-gold behind her; the car is never seen. Kira mid-spin in the middle of the road, the shirt flying, red glow on the wet asphalt | She spins slower and slower, like a top running down, and stops facing the lens as the headlights sweep past | FEVER COLOUR |
-| 7 | Тишина наступает, когда ты готов уходить. / Больше нет голосов, и нет никаких апноэ. / Ты встаешь, просто молча встаешь, чтобы место освободить / Для других фанатичных любителей Хива-Оа. | Silence comes when you are ready to leave. / No more voices, and no apnoeas. / You rise, just silently rise, to free the place / for other fanatical lovers of Hiva Oa. | The rain has stopped. First grey-blue light, steam off the street. She sits on wet stone steps by the water, the striped shirt over one shoulder | She rises without hurry and walks out of the frame. The camera stays on the empty wet steps | BROKEN LIGHT, soft |
+| 1a | Ты гуляешь под ливнем в Панаме. / Очевидно - ты хочешь свободы. | You're out walking in a Panama downpour. / Obviously, it's freedom you're after. | **Kira.** Night street of the old quarter, flooded to the ankles. Barefoot, mid-stride, a soaked sailor-striped shirt too big for her over a black silk slip, head back, laughing into the rain | She wades, kicks the water, turns a full circle with open arms. The camera walks backward before her | BL |
+| 1b | И так хочешь на ручки к маме, / Потеряшке - 41 от роду. | And how you want to be up in your mama's arms, / little lost one, forty-one years on this earth. | **Kira and her mother's hands.** A doorstep out of the rain. Kira curled up wet, her whole body folded into an older woman's lap; the mother's hands in her hair; warm lamp behind, blue rain in front | Kira folds in, the hands gather her and stroke the wet hair, her body lets go | BL, warm |
+| 2 | Ты ДР свой хочешь залить, / И забыть, и отключить. / Ливни, ливни...В Панаме - плыть. / Виски - кофе. И будешь жить. | You want to drown your birthday, / and forget it, and switch it off. / Rains, rains... In Panama you swim. / Whisky, coffee. And you will live. | **Kira.** On her back in dark water under the rain, the striped shirt open and drifting around her. Whisky-amber and coffee-black light on the water | She floats and slowly turns, arms open, goes under, comes up breathing. For one beat the rain around her rises | S |
+| 3a | Ливень наотмашь, из ниоткуда, / Хлещет в самую топь, / Не стесняясь. | The downpour, a backhand out of nowhere, / whips into the very swamp, / unashamed. | **Kira.** A wall of rain hits her from the side like a blow. Mid-recoil, the shirt thrown open, rain white on black | She takes the hit, staggers, squares her shoulders like a fighter and walks into it | S |
+| 3b | Много раз вот так били паскуды - / Как свою, аж чужие боялись. | Many a time the bastards hit just like this, / the way you beat your own, till even strangers were afraid. | **Kira and strangers.** She stands in the open rain, chin up. Under an arcade a row of men and women, lit amber from behind, have stepped back from her. Nobody strikes anybody | She walks the length of the arcade; one after another the strangers draw back as she passes | F |
+| 4 | Вся навыворот, нараспашку, / Ты шагаешь то вплавь, то вброд, / И не лень тебе, что не лень тебе / Снова в порт, и снова на борт? | All inside out, wide open, / you stride, now swimming, now wading. / And doesn't it weary you that nothing wearies you: / back to the port, and back on board? | **Kira and two dock men.** A night port: a wet pier, a ship's lit gangway, two men hauling a rope. Kira from the side, striding, the shirt flying open | She strides the pier, wades a flooded stretch, puts a hand on the gangway rail and looks back at the lens | BL |
+| 5 | Ты вышагиваешь, Потеряшка, / Так смешно, юмор лечит нервы - / Очевидно, морская тельняжка, / Тебе стала не по размеру. | You strut along, little lost one, / so funny; humour heals the nerves. / Obviously, the sailor's striped shirt / no longer comes in your size. | **Kira.** The street again, crimson neon in the puddles. Strutting, laughing, the huge shirt halfway over her head | She pulls the shirt off mid-stride and whirls it above her like a flag, laughing, the slip dark with rain | F |
+| 6a | Я успею на рейс, вот только / Мне чуть-чуть надо передохнуть. | I'll make the flight, it's only / that I need to catch my breath a little. | **Kira and sleepers.** An empty night terminal, the wet floor full of the departure board's light (no letters). Travellers asleep on far benches. Kira, whole figure, soaked, coming to a stop by a pillar | She walks in fast, slows, slides down the pillar to the floor, head back, chest heaving | BL |
+| 6b | Сколько ждать еще, сколько, сколько? / Чтоб волчок со всех сил крутануть? | How long to wait still, how long, how long, / to spin the top with all my strength? | **Kira.** The same floor. She lies on her side, a small spinning top by her hand, the board's light in the wet tiles | She flicks the top hard; it runs across the wet floor. She rolls onto her back, watching it wobble | S |
+| 7a | Ради твоей улыбки и доброго слова, мама, / Я пройду перевал, где другие - давно уже прах и пыль. | For your smile and one kind word, mama, / I will cross the pass where the others are long since ash and dust. | **Kira.** A mountain pass road at first light, inside the rain cloud, the switchbacks far below. Barefoot on the wet road, the shirt knotted at her waist | She climbs into the wind, slips, catches herself, keeps climbing. The cloud tears and one blade of sun crosses her | BL |
+| 7b | И заслушан в ушах, до дыр, этот Артик и Асти с "Кармой". / "Модный поп", всё это - моя ирония, Бабья Быль. | And worn to holes in my ears, that Artik and Asti with their "Karma". / "Trendy pop": all of it my irony, a Woman's True Tale. | **Kira and two old men.** An empty neon cantina (no readable signs). She dances alone, mocking, an earphone cable swinging. Two old men at the bar watch without a smile | A pop dance done as a joke: hips, shoulders, one spin, laughing at herself. The neon breaks in the wet window | BL |
+| 8a | Я ломаю скелеты в шкафу, / Достаю их и снова ломаю, / Ломаю, ломаю. | I break the skeletons in the closet, / drag them out and break them again, / break them, break them. | **Kira.** A bare dark room, an open wardrobe like a black mouth with crimson light inside. Mid-strike at the empty air. Her shadow on the wall is larger than she is and out of step. No bones are shown | She strikes, turns, drops to her knees, rises, strikes. The camera circles her | F |
+| 8b | Только силы мои на исходе уже / В этом безбашенном ривью. | Only my strength is already running out / in this unhinged review. | **Kira, Mila and dancers.** An underground basement, bodies dancing in crimson and black. Kira and Mila dance against each other like two fighters sparring, wet hair, bare shoulders | The bodies always moving: they close, break, turn around each other; the dancers surge behind. Handheld camera circling | F |
+| 8c | Они пиками кости вонзают в Мясо богатой памяти, / Чтобы медом мне не казалось моё безобидное дежавю. | They drive their bones like pikes into the Meat of a rich memory, / so my harmless déjà vu won't taste like honey. | **Kira among the dancers.** The same basement from above her shoulder line: raised arms and elbows close around her like pikes. She is in the middle, head back, honey-gold light pouring down her throat and shoulders | The arms rise and fall around her on the beat; she turns slowly at the centre; the gold light pours and breaks | S |
+| 9a | Я стою у закрытой двери, играю с нею в молчанку. / Жду, когда автомат в меня нехотя плюнет билетом. | I stand at a closed door and play the silence game with it. / I wait for the machine to spit a ticket at me, unwilling. | **Kira.** Her whole figure from behind, bare wet back, forehead and palms on a tall closed door. Beside it the slot of a ticket machine is the only light | Her palm slides down the door. She turns, leans her back on it and sinks. A ticket slides from the slot and falls to the wet floor | BL |
+| 9b | И плевать, что с утра мне снова вставать позаранку. / Я стою и Стоически следую Этикету. | And spit on it that I'm up again before first light. / I stand, and Stoically I follow Etiquette. | **Kira and a queue.** Before dawn, rain. A line of back-lit people standing straight and silent at the same door. Kira among them, barefoot, soaked, in the slip and the striped shirt, the most upright of all | The queue shuffles one step. She takes her step with ceremony, chin up, and gives the door a small ironic bow | BL, cold |
+| 10a | Выключаю под утро шипящий этот приемник / Мыслей, что током пронзают Нутро насквозь. | Towards morning I switch off this hissing receiver / of thoughts that run their current straight through my Gut. | **Kira.** On the floor of a bare room, an old receiver with a glowing dial beside her. Blue-white light runs across her whole body like current | She arches as the light runs through her, reaches, turns the dial. Dark, then grey dawn | S |
+| 10b | Это как старый добрый излюбленный мною любовник, / Одним взглядом неровным / Ломает под кожей кость. | It is like a good old lover, my favourite one, / who with a single uneven glance / breaks the bone beneath the skin. | **Kira and Mila.** Mila full-length in a doorway, a long open coat, looking. Kira in the foreground mid-step, her back to us. One hard line of light lies across Kira's shoulder like a fracture | Mila's eyes travel over her. Kira stops as if struck, a hand to her collarbone, her knees give a little, her head turns to profile | S |
+| 11a | Мы такие забавные антагонизмы, / окаменелости на бегу. | We are such funny antagonisms, / fossils on the run. | **Kira and Ule.** The embankment in the rain. Two full figures running toward each other from opposite ends of the frame | They run, pass shoulder to shoulder without stopping, both look back. For one beat both hang still mid-stride while the rain keeps falling | S |
+| 11b | В глаза себе смотримся, там сливки давно прокисли, / И вся эта дрянь вновь кувалдой гуляет в больном мозгу. | We look into our own eyes: the cream in there soured long ago, / and all this filth goes walking again, a sledgehammer through the sick brain. | **Kira and Ule.** Two full figures either side of a rain-streaked glass wall. Each one's reflection lies over the other's body | They mirror each other like fighters before a round: a step, a palm to the glass. A passing car's light swings through the glass like a blow and both flinch | BL |
+| 12a | Два непротиворечия: / Твоим Лотусом собраны все сегодня мосты на набережной. | Two non-contradictions: / tonight your Lotus has collected every bridge on the embankment. | **Ule, driving.** A low dark sports car (no badge) at speed along the night embankment in the rain. The bridges' lights streak across its wet body and windscreen; Ule seen through the glass | The car sweeps under bridge after bridge, bands of light running over it. The camera tracks alongside | BL |
+| 12b | И суть не в том, насколько ты, Парень, не безупречен. / А откуда на встречке ты весь такой взялся, пьяный и набожный? | And the point is not how far from flawless you are, Boy. / It's where you came from, in the oncoming lane, all of you like that, drunk and devout. | **Ule (Kira far behind).** The car stopped across the oncoming lane, door open, headlights blazing. Ule in a soaked dress shirt, tie loose, arms open to the rain | He steps out, sways, drops to one knee in the headlights, crosses himself slowly, laughs up at the sky | F |
+| 13a | Это наш детка с тобою Последний реверс. / Мы все медленней кружимся, / Плавно спускаясь в дискаунт-сервис. | This, baby, is our Last Reverse, yours and mine. / We circle slower and slower, / gliding down into discount service. | **Kira and Ule.** In the headlights, full bodies, circling each other like two fighters at the end of the last round | They circle slower and slower, the camera circling the other way. They stop, foreheads almost touching, not touching | S |
+| 13b | Конвейер пит стопов... Не чужды их серые будни. / Мы так намертво живы с тобою, что сдохли давно как будто. | A conveyor of pit stops... their grey weekdays are no strangers to us. / We are so dead-set alive, you and I, that it's as if we croaked long ago. | **Kira and Ule.** Sitting back to back on the wet asphalt in the headlights, steam rising, a grey row of service bays behind | Both breathing hard. Her head tips back onto his shoulder, his hand opens on the asphalt, the rain thins | F, low |
+| 14a | Тишина наступает, когда ты готов уходить. / Больше нет голосов, и нет никаких апноэ. | Silence comes when you are ready to go. / No more voices, and no apnoeas at all. | **Kira.** The rain has stopped. First grey-blue light, steam off the street. She sits on wet stone steps by the water, the striped shirt over one shoulder | She listens. The last drops fall. Her shoulders come down; she breathes out | BL, soft |
+| 14b | Ты встаешь, просто молча встаешь, чтобы место освободить / Для других фанатичных любителей Хива-Оа. | You rise, you simply, silently rise, to free the place / for other fanatical lovers of Hiva Oa. | **Kira, Mila and Jean-Marc.** The same steps. Kira rising; Mila and Jean-Marc coming down them, wet, laughing, hand in hand | Kira passes them without a word and leaves the frame. The two take her place on the step. The camera stays with them | BL, soft |
 
-Not used as spoken stanzas, kept for a later cut if you want a longer film: "Вся навыворот, нараспашку", the ticket machine,
-the hissing receiver, "окаменелости на бегу", the Lotus and the bridges, "Последний реверс".
+**Where the English leaves the word-for-word line, and why:** "И не лень тебе, что не лень тебе" (a pun on laziness) = "doesn't it
+weary you that nothing wearies you"; "плюнет билетом ... И плевать" (spit / don't care, one root) = "spit a ticket at me ... And
+spit on it"; "безбашенном" = "unhinged"; "Бабья Быль" = "a Woman's True Tale" (быль is a true story; the bot's 7 Dec English said
+"an old wives' tale", the opposite); "сдохли" = "croaked" (her rough word, kept rough); "не по размеру" = "no longer comes in
+your size".
 
-**Flashes (free, your call after you see them):** your taste is one-second glitch inserts between shots. The four clips page 101
-already has can give them (a frame each, RGB split, hard cut). They show other women, so in a flash they read as other
-selves; if you do not want that, the flashes come from the seven new stills instead.
+**Flashes (free, her call after she sees them):** one-second glitch inserts between shots, from the new stills, or from the four
+clips page 101 already has (other women in the same rain: they read as other lost ones).
 
-**English corrected against the bot's 7 Dec translation** (kept only where a stanza is used; the rest is for the record):
-"Не стесняясь" = "unashamed" (was "Without shame"); "намертво живы" = "dead-set alive" (was "dead-alive");
-"Бабья Быль" is a woman's TRUE story, the bot wrote "an old wives' tale", the opposite; "безбашенном ривью" is a reckless
-review, the bot wrote "crazy revue".
+## 4. Which engine films the stills (the one open technical choice)
 
-## 4. Which engine films the stills (the one open choice)
-
-| Engine on Venice | Free quote today, 10 s | Size | What is known on YOUR footage |
+| Engine on Venice | Free quote today, 10 s | Size | What is known on HER footage |
 |---|---|---|---|
-| **Kling O3 Pro** | **$1.54** | 1080p | Made AREAREA. Held Kira's face best in the film #9 test of 6 Oct. Identity can drift after 4-5 s of a 10 s clip, so the best 6-8 s are used |
-| Wan 3.0 (the `venice` word) | $1.30 | 720p | The 018 video you liked today. In the 6 Oct test Wan changed the woman's face. 720p has to be enlarged for a 1080p film |
+| **Kling O3 Pro** | **$1.54** | 1080p | Made AREAREA, two dancing bodies included. Held Kira's face best in the film #9 test of 6 Oct. Identity can drift after 4-5 s, so the best 6-8 s of each clip are used |
+| Wan 3.0 (the `venice` word) | $1.30 | 720p | The 018 video she liked today. In the 6 Oct test Wan changed the woman's face. 720p is enlarged for a 1080p film |
 | Wan 3.0 Pro (the `venice18` word) | $3.38 | 1080p | Same family at full size. More than twice Kling's price |
-| Kling 4.0 | $2.94 | 1080p | Next generation of Kling. Second in the public vote. Never run through the film generator; untested on Kira |
+| Kling 4.0 | $2.94 | 1080p | Next generation of Kling. Never run through the film generator; untested on the cast |
 
-**Recommended:** film shot 1 twice from the same still, on Kling O3 Pro and on Wan 3.0, and let your eye decide on full-size
-face crops. Then the other six shots on the winner. If you want Kling 4.0 in that test too, it adds $2.94.
+**Recommended:** film shot 1a twice from the same still, on Kling O3 Pro and on Wan 3.0, and let her eye decide on full-size
+frames. Then every other shot on the winner.
 
-## 5. Money (prices read today from the vendors; nothing is spent until you say yes at each gate)
+## 5. Money (prices read today from the vendors; nothing is spent until she says yes at each gate)
 
-Wallets, read from each vendor's own API on Oracle, 8 Dec 15:04 UTC: **Venice $9.09** · Luma 2,323 credits · Runway 169 credits ·
-DeepSeek $11.51 · Replicate gives no balance (last paid success 14:45 UTC) · Google prepaid was answering 402 this morning.
+Venice wallet, read from Venice's own API: **$34.09** at 15:29 UTC (it was $9.09 at 15:04; her top-up arrived).
 
-| Gate | What you get | Paid | Wallet |
-|---|---|---|---|
-| 1 | Seven stills of Kira, one per stanza. You approve or reject each photograph | 7 x $0.12 = **$0.84** | Venice |
-| 2 | Shot 1 filmed on Kling O3 Pro and on Wan 3.0 from the same still. You pick the engine | $1.54 + $1.30 = **$2.84** | Venice |
-| 3 | The other six shots on the winner | Kling O3 Pro 6 x $1.54 = **$9.24** (Wan 3.0: $7.80) | Venice |
-| 4 | Free finishing looks, flashes, your stanzas typed and spoken, music, the compiled film for you to watch | voice about **$0.01**; music **$0** (see below) | OpenAI |
-| 5 | Published in the Arthouse Studio, film page, copy on drive D | $0 | |
+| Gate | What she gets | Paid (Venice) |
+|---|---|---|
+| 1 | All 26 stills: the whole film as photographs. She approves or rejects each one | 26 x $0.12 = **$3.12** |
+| 2 | Shot 1a filmed on Kling O3 Pro and on Wan 3.0 from the same still. She picks the engine | $1.54 + $1.30 = **$2.84** |
+| 3 | **Act one**, shots 1b to 8c (13 more shots; with 1a, about 2:20 of film). She watches it compiled before act two is paid | Kling O3 Pro 13 x $1.54 = **$20.02** (Wan 3.0: $16.90) |
+| 4 | **Act two**, shots 9a to 14b (12 shots) | Kling O3 Pro 12 x $1.54 = **$18.48** (Wan 3.0: $15.60) |
+| 5 | Her English approved, narrator, music, free looks, flashes, the compiled film | voice about $0.02 on OpenAI; music $0 |
+| 6 | Published in the Arthouse Studio, film page, copy on drive D | $0 |
 
-- **Total on Venice: $12.92** with Kling O3 Pro. Reserve for two re-takes (still + video each): $3.32. Ceiling **$16.24**.
-- Venice holds $9.09: enough for gates 1 and 2 and three shots of gate 3. **To finish with the reserve, top up $10**:
-  https://venice.ai/settings/api. Work can start before the top-up.
-- **Music, free first:** two deep-house takes made for film #9 on 10 Oct were paid for and never used in a published film:
-  `film9_v2_noir` (minimal, hypnotic, rolling sub, 117.5 BPM) and `film9_v2_velvet` (swung, sultry, 123 BPM). The third take,
-  `basement`, is AREAREA's. I cannot hear; you pick by ear. If neither fits, a new 140 s track is $1.54 on Replicate.
-- The `image` price is the last one billed (11 Oct); Venice has no quote call for stills. Videos are quoted before each order
-  and refused above the cap passed on the command line.
+- **Total on Venice: $44.46 on Kling O3 Pro, or $38.46 on Wan 3.0.** Each re-take (still + video) adds $1.66.
+- The wallet's $34.09 covers gates 1, 2 and 3 on either engine ($25.98 on Kling O3 Pro), which is all of act one. Act two
+  then needs about $10.40 more on Kling O3 Pro ($4.40 more on Wan 3.0), plus re-takes: a top-up of about $15, decided after
+  she has watched act one. Nothing more is needed to start.
+- **Why two acts.** In October the 5:24 preview of film #9 had 39 shots; after she watched it, 13 shots were removed and the
+  final ran 2:49. Those 13 shots were already paid. Watching act one before paying act two keeps that from repeating.
+- **Music, free first:** two deep-house takes made on 10 Oct, paid and never used in a published film: `film9_v2_noir`
+  (minimal, hypnotic, rolling sub, 117.5 BPM) and `film9_v2_velvet` (swung, sultry, 123 BPM), 140 s each, extended by the
+  compiler's own crossfade. She picks by ear. A new 4-minute track is about $2.64 on Replicate if neither fits.
+- The still price is the last one billed (11 Oct: $0.12 with references); Venice has no quote call for stills. Every video is
+  quoted before its order and refused above the cap on the command line.
 
-## 6. Order of work after your yes
+## 6. Order of work after her yes
 
-1. Back up `plan.json`; add seven new stills (`mk1`..`mk7`) and seven shots (`vmk1`..`vmk7`) by a script kept in
-   `docs/atuona/film10_mortal_kombat/`. Gate 1: stills. You see them at full size.
-2. Gate 2, then gate 3. Every clip is checked at full size for the face at the first, middle and last frame.
-3. Clips, stills and md5 list to `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\`. Free looks on the laptop.
-4. Cut file `docs/atuona/film10_mortal_kombat/cut_v1.json`; preview on the laptop; you watch; your notes; master.
-5. Publish on your word; prove it (gallery file md5 = laptop, studio list, film page 200); NOW.md.
+1. Back up `plan.json`; add the stills (`mk1a` .. `mk14b`) and shots (`vmk1a` .. `vmk14b`) by a script kept in
+   `docs/atuona/film10_mortal_kombat/`. Check how the generator joins the film #9 movement look ("bodies nearly still") to a
+   shot, and give these shots their own movement words, as the AREAREA dance shot had.
+2. Gate 1: stills, shown at full size. Rejected stills are rewritten, not argued with.
+3. Gate 2, then gate 3. Every clip is checked at full size at its first, middle and last frame: faces, hands, invented people.
+4. Clips, stills and an md5 list to `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\`. Free looks on the laptop.
+5. Cut file `docs/atuona/film10_mortal_kombat/cut_act1.json`; act one compiled on the laptop; she watches; her notes.
+6. Gate 4, the full cut, her notes, the master. Publish on her word; prove it (gallery file md5 = laptop, studio list, film
+   page 200); NOW.md.
 
-## 7. Found on the way, not touched
+## 7. Risks, said plainly
 
-- `metadata/101.json` now carries Russian in its `English Text` field (after `/update 101 ru`). `/film build 101` prefers that
+- Two people in one moving frame is where video models fail most: a face can change, a hand can merge. AREAREA's dance worked
+  on Kling O3 Pro; seven of these shots put two cast faces in one frame (8b, 10b, 11a, 11b, 13a, 13b, 14b).
+- Background people ("strangers", "dancers") can come out as copies of one face. They are written as back-lit figures.
+- The mother without a face is a choice made to avoid casting a new person; it may read as cold. Her call.
+- A provider's refusal of a still is final: the shot is redesigned with her, never re-worded to pass a filter.
+
+## 8. Found on the way, not touched
+
+- `metadata/101.json` carries Russian in its `English Text` field (after `/update 101 ru`). `/film build 101` prefers that
   field, so it would put Russian on screen. This film does not use `/film build`.
-- `VENICE_VIDEO_MAX_USD` (default $3) is below today's price of `venice18` ($3.38). One line in Oracle's `.env` would lift it,
-  on your word. No code change.
+- `VENICE_VIDEO_MAX_USD` (default $3) is below today's price of `venice18` ($3.38). One line in Oracle's `.env` lifts it, on
+  her word. No code change.
 - The Venice 018 video (`venice-018-1796741332343.mp4`) is on Oracle only; the cut puller copies `dcut-*` files only.
+- The bot's error log on Oracle prints the Atuona bot's Telegram token inside a network error line.
