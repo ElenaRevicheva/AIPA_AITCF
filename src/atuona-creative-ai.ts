@@ -11010,14 +11010,22 @@ _Director's Cut: Modify Video (fashion/editorial) auto-runs after base video_ �
           deepKb.llmKeysRaw.length > 0
             ? deepKb.llmKeysRaw.join(', ')
             : `${deepKb.llmKeysForMerge.join(', ')} _(empty model output — fallback)_`;
-        await ctx.reply(
-          `🧠 *Knowledge base — modules used (after video)*
+        const auditText = `🧠 *Knowledge base — modules used (after video)*
 
 *Merged (LLM-first, then regex):* \`${mergedLine}\`
 *LLM router:* ${llmLine}
-*Regex scan:* \`${deepKb.triggerKeys.join(', ') || '—'}\``,
-          { parse_mode: 'Markdown' }
-        );
+*Regex scan:* \`${deepKb.triggerKeys.join(', ') || '—'}\``;
+        // An optional note. If Telegram does not answer (8 Dec 2026: ETIMEDOUT right after a delivered video),
+        // try once more, then move on: it must never stop the Director's Cut or the gallery save that follow it.
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            await ctx.reply(auditText, { parse_mode: 'Markdown' });
+            return;
+          } catch (e: any) {
+            console.error(`knowledge audit note not sent (attempt ${attempt}/2):`, e?.message || e);
+            if (attempt < 2) await new Promise(r => setTimeout(r, 3000));
+          }
+        }
       };
 
       await ctx.reply('🎨 *Generating cinematic prompt...*', { parse_mode: 'Markdown' });

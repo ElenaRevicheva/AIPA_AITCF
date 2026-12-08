@@ -38,6 +38,13 @@ ok('Veo is out of the default chain', !bot.includes('2e. GOOGLE VEO 3.1'));
 ok('Veo is out of the backup chain', !bot.includes("exclude.has('veo')"));
 ok('Kling 4.0 is sent its own size field', bot.includes('klingInput.resolution = KLING_VIDEO_RESOLUTION'));
 ok('Kling is not asked twice in one run', bot.includes('if (replicate && !klingTried)'));
+// 8 Dec 2026: Telegram timed out (ETIMEDOUT) on the optional note sent after a delivered video. The error stopped the free
+// Director's Cut and the gallery save that come after it, and the bot told Elena the whole command had failed.
+const auditAt = bot.indexOf('const sendKnowledgeAuditAfterVideo = async');
+const audit = bot.slice(auditAt, bot.indexOf('Generating cinematic prompt', auditAt));
+ok('the after-video note is found', audit.length > 200 && audit.length < 2500);
+ok('the after-video note tries twice and never throws', /attempt <= 2/.test(audit) && /catch \(e: any\)/.test(audit) && !/^\s*await ctx\.reply\(\s*$/m.test(audit));
+ok('every delivered video still starts the cut after the note', (bot.match(/await sendKnowledgeAuditAfterVideo\(\);\s+startDirectorsCutPipeline\(/g) || []).length === 4);
 
 // 7 Dec 2026, evening: Elena found the Kling video better than Luma's cut. The cut asks Kling first, and a Luma cut
 // may only be anchored on the clip's own first frame (page 100 opened on one picture and turned into another woman).
