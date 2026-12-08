@@ -48,3 +48,26 @@ Names from the archived site (public pages, no private contacts recorded here):
 ## Not touched
 
 The DNA page on atuona.xyz links to `litprom.ru` and to the profile there; both links are dead for now. Left as is.
+
+## Letters to the three people who can answer (drafted 8 Dec 2026, about 12:40 UTC; NOT sent yet)
+
+Elena: "we need to write all of them". Contact channels, each taken from a page the person published themselves:
+
+| Who | Role, and where it is stated | Channel |
+|---|---|---|
+| Евгений Морызев | Editor-in-chief of Litprom (his archived profile `profil2679.html`: "Главный редактор Литпрома") | The Facebook page named on that profile, `facebook.com/ujinmor.m`. His Litprom mailbox is dead with the domain. Elena sends by hand (no automation on Meta) |
+| Лев Рыжков | The editor who answered most feedback messages, 2021 to 2025 | The address he prints on his Proza.ru page (`proza.ru/avtor/levushka1`, line "Писать:"). Not copied here. Reported, not confirmed: that page and the Litprom editor are the same person |
+| The Alef studio | Named in the footer of litprom.ru as the developer | The sales address on `alef.im`, or its Telegram contact bot |
+
+Two emails (Рыжков, Alef) sit as drafts in Elena's Gmail. The Facebook message is hers to paste.
+
+**To Лев Рыжков and, shortened, to Евгений Морызев:**
+
+> Здравствуйте. Пишу вам как автор Литпрома: я публикуюсь там с 2019 года под именем Атуона (profil69387).
+> Сайт litprom.ru перестал открываться. Домен зарегистрирован и оплачен до ноября 2027 года, но хостинг REG.RU, на который
+> он указывает, на запросы не отвечает. Последняя живая копия в веб-архиве сделана 31 августа 2026 года.
+> Вы знаете, что случилось? 1. Сайт вернётся? 2. Тексты и архив сохранены? 3. Кто сейчас отвечает за домен и хостинг?
+> Если для возвращения сайта нужна помощь, напишите, подумаю, чем могу быть полезна. Спасибо, что столько лет вели Литпром.
+
+**To the studio:** the same facts, and three questions: do they still maintain the site, do they know what happened and
+whether it returns, is the database of authors' texts kept. It asks them to pass the letter to the owner, not for his contacts.
