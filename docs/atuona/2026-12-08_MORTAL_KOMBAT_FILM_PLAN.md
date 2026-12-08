@@ -789,3 +789,45 @@ dark; a frame keeps its face and lets an object be changed (10.16). The filming 
 
 Saved: Oracle and drive D, the same by md5 (`mk3a2.jpg` 11ee40b9...); records refreshed. Money: ledger $150.34, so $37.71
 this session; Venice wallet about $21.39 ($21.50 read at 21:02 UTC, less this still).
+
+### 10.24 Her rule for the action: an event, not a podium; the pipe removed (8 Dec, 21:55-21:59 UTC)
+
+Elena, about 21:55 UTC, on `mk3a2`: "Yes, remove the pipe. And what is most important, that scenario should be interesting.
+It's not like a podium where heroes are just going back and forth. So this poem has very interesting scenario. Not just
+like going or sitting or walking. Okay?"
+
+**The rule, from here on, for every shot of this film:** the ten seconds show something HAPPENING that the poem itself
+tells, with a beginning, a turn and an end. A hero who only walks, sits or stands in a beautiful place is a podium, and it
+fails, however good the still. The still is the first frame of an event, not a portrait. (Shots 1a and 2 are approved as
+they are; this is for 3a onward.)
+
+corrects: section 10.3, stanza 3, "she takes it standing" (my reading), and the filming text `vmk3a2` (her head turns, she
+brings it back and stands) - was a pose held for ten seconds; now the event below, because of her words above.
+
+| Piece | Id | What |
+|---|---|---|
+| Still, one change | `mk3a3` (reference: `mk3a2` alone; `mk_plan_v17_shot3a_no_pipe.py`), $0.11 | the pipe and its jet are gone; the rain bursts out of the empty dark at the left, under the same starry sky; her face, dress, the mud, the boat and the towers did not change. Sent to her 21:59 UTC |
+| The action, text only, NOT filmed | `vmk3a3` | three beats, the poem's own ("a backhand" and, two lines on, "many a time the bastards hit just like this"): **the blow lands** (her head snaps aside, the heel is torn out of her fingers into the mud); **it puts her down on one knee**, one hand in the black mud; **she gets up out of the mud** and turns her face back into the rain |
+
+Still not as asked in the still: one heel, not the pair; the striped top lies on her arms like a shawl.
+`vmk3a2` is never to be filmed (its first frame has the pipe).
+
+What the rule asks of the stanzas to come (the events are in her lines; each is shown to her one at a time, as a still plus
+its action in words, before it is filmed):
+
+| Stanza | The event in her lines |
+|---|---|
+| 3b | they beat her like one of their own, and even strangers were afraid: the crowd backs away from her |
+| 4 | inside out, wide open, she goes now swimming, now wading, back to the port and up on board |
+| 5 | she struts and it is funny: the sailor's shirt no longer fits her |
+| 6 | "I will make my flight": she spins the top with all her strength |
+| 7 | she crosses the pass where others are dust, the song worn to holes in her ears |
+| 8 | she breaks the skeletons in the closet, again and again, her strength going |
+| 9 | a game of silence with a closed door; the machine spits out a ticket |
+| 10 | at dawn she switches off the hissing receiver; the lover's one uneven look breaks bone |
+| 11 | two people running turn to stone; the sledgehammer |
+| 12 | his Lotus takes every bridge of the embankment, down the oncoming lane |
+| 13 | the last reverse: slow circles down into a cheap service bay |
+| 14 | she stands up without a word and frees her place for the next lovers |
+
+Money: ledger $150.45, so $37.82 this session; Venice wallet about $21.28.
