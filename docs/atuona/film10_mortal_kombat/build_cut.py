@@ -30,6 +30,10 @@ ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
 # Crimson glitch flash that opens the shot (the compiler's `glitch_before`, AREAREA's own effect).
 NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5', '3a': 'vmk3a3'}
 NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg', '3a': 'mk3a3.jpg'}
+# 'stills': her stills put INTO the shot as slowly moving pictures (film #7's tool, scripts/atuona-still-motion.py; no
+# glitch). Elena on mk3a3, 8 Dec 22:23 UTC: "shot is good but I like this to be integrated there with a pipe as well".
+# before/after = (still-motion take in 04_STILL_MOTION, seconds on screen); the compiler dissolves between them (1.3 s).
+STILL_MOTION = {'3a': {'before': ('sm_mk3a3', 3.2), 'after': ('sm_mk3a2', 4.6)}}
 # per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
 QC = {}
 
@@ -63,7 +67,12 @@ def main(which):
         if use: it['edit'] = round(use * slow, 2)
         if glitch: it.update(glitchy='flow', glitch_before=NEW_STILL[k])
         if not one: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
+        sm = STILL_MOTION.get(k, {}) if 'stills' in flags else {}
+        still = lambda tag, take, d: {'sid': f'{k}_{tag}', 'poem': '#101', 'lang': 'en', 'clip': f'{k}_{tag}.mp4', 'take': take,
+                                      'engine': 'still-motion', 'look': LOOK[k], 'edit': d, 'slow': 1.0}
+        if 'before' in sm: items.append(still('in', *sm['before']))
         items.append(it)
+        if 'after' in sm: items.append(still('out', *sm['after']))
     cut = {'title': 'MORTAL KOMBAT', 'cover': order[0], 'music': 'music/film9_v2_noir.mp3',
            'moments': '08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA',
            'poems_atuona': '#101', 'poems_litprom': '', 'items': items,

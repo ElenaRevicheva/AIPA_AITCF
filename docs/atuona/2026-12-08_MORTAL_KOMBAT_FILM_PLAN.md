@@ -867,3 +867,31 @@ face) is the face leaving the camera's view, not the walk.
 
 Saved: clip on Oracle and on drive D, the same by md5 (5be95c2a...); ledger and log refreshed. Money: ledger $151.99, so
 $39.36 this session; Venice wallet about $19.74.
+
+### 10.26 Shot 3a approved; both stills put into it, the one with the pipe too (8 Dec, 22:23-22:32 UTC)
+
+Elena, 22:23 UTC, with a screenshot of `mk3a3`: "Yes shot is good but I like this to be integrated there with a pipe as
+well". Read as: the filmed shot stays; the still she likes (`mk3a3`) goes into the shot, and the still with the pipe
+(`mk3a2`) too. No new filming, $0.
+
+Nothing new was built for it. What exists and was used:
+
+| Need | Existing machine |
+|---|---|
+| a still that moves | film #7's `scripts/atuona-still-motion.py` (a depth map of the still, a slow camera through it, lamp flicker, water shimmer), run on the laptop; depth model `depth_anything_v2_small.onnx` from Oracle `~/atuona-film7/models/` (used from a temporary copy, removed after) |
+| the look on it | `looks.cjs`, the same SURREAL look as the clip |
+| joining it to the clip | the AREAREA compiler's own 1.3 s dissolve between shots; no glitch (the compiler's only other way to show a still is the Crimson flash, which she refused for this film, 10.18) |
+
+The shot now, 20 s on screen (29.7 s with the cards): **her still `mk3a3`** for 3 s, the camera pulling back to the exact
+first frame of the clip, so the picture comes alive without a jump -> **the clip**, 7.3 s at x1.5: the blow, down on one
+knee, she rises, her hair over her face -> **the still with the pipe `mk3a2`** for 4.6 s, a slow push toward her face.
+The last picture gives the beat the clip lost (10.25): her own face, Kira's, turned to the lens in the rain.
+
+Files: still-motion shots, their settings and depth maps in `04_STILL_MOTION\` on drive D (with `MANIFEST.md5`); cut
+`cut_shot_3a_slow1.5_use7.3_stills.json` from `build_cut.py shot:3a:slow1.5:use7.3:stills` (the new word `stills`; the
+table `STILL_MOTION` in that file says which stills go before and after a shot); full quality
+`render_newlook_shot3a_stills\work\final.mp4`; phone copy `00_PLAN\MORTAL_KOMBAT_shot3a_newlook_WITH_BOTH_STILLS_phone.mp4`,
+sent to her 22:32 UTC. The version without the stills is kept (`render_newlook_shot3a_use73\`).
+
+Still true and told to her: in the filmed middle the rain is gone after the first second, so rain is seen only in the two
+stills; a white lamp appears in the clip that the stills do not have; the order of the two stills is my choice.
