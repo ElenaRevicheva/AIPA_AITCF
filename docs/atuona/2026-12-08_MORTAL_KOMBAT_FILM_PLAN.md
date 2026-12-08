@@ -923,3 +923,38 @@ now 24 s on screen for a stanza of three lines.
 
 Saved: clip on Oracle and on drive D, the same by md5 (bb1c5d45...); records refreshed; the two earlier versions of the
 shot are kept. Money: ledger $152.76, so $40.13 this session; Venice wallet about $18.97.
+
+### 10.28 Shot 3a approved with the pipe video; the author's name; stanza 3b, one still (8 Dec, 22:44-22:48 UTC)
+
+Her message, 22:44 UTC: "Not Elena anywhere, just Kira Velerevich! Move on. We are doing good job".
+
+- **Shot 3a is approved** in the form of 10.27 (pipe video, her still, the filmed blow and rise, the pipe photo).
+- **The author's name.** On the film and on everything published for it: Kira Velerevich, and no other name. Checked
+  22:45 UTC: the outro card signs "atuona.xyz // Paradise.js · by Kira Velerevich"; no on-screen text file of the compile
+  and no tag of the compiled file carries another name. To be checked again before any publish (the film page, captions).
+
+**Stanza 3b**: "Many a time the bastards hit just like this, / the way you beat your own, till even strangers were afraid."
+
+One still, `mk3b2`, $0.11 (`mk_plan_v19_shot3b_still.py`; her portrait is the only reference; my reasons are in the file):
+
+| The poem's fact | In the picture |
+|---|---|
+| "just like this": the same blow as in 3a | the rain bursts on her cheek like the flat of a hand; she does not step back |
+| "many a time", "as one of their own" | her look: tired, knowing, unafraid; the filmed action repeats the blow three times |
+| "even strangers were afraid" | six night people under the awning back away: a man with his hand up before his face, two women with their hands at their mouths, a chair overturned |
+| Panama | the seafood stalls on the waterfront at the foot of the old quarter (my choice of place); the towers across the bay |
+| the look, FEVER COLOUR | the red bulbs and neon of the stalls; her own skin is lit less red than asked |
+
+The bastards are never shown: the rain stands for their hands. Nobody touches her.
+
+Held against her portrait: the face is hers (grave, grey-green eyes, the brows), a little narrower. The pair of heels is
+in her hand, the gown is muddy from 3a. Not as asked: the striped top hangs off one arm behind her; a bottle on the ground
+shows a blurred label.
+
+The action, text only, NOT filmed (`vmk3b2`, five seconds, her face to the lens the whole time): the rain hits her from
+the right, the left, the right; each time her eyes come back to the lens; behind her the strangers back away step by
+step, a chair goes over, the red bulbs swing, the cook drags his shutter half down; at the end one corner of her mouth
+lifts. Sent to her 22:48 UTC with this action in words.
+
+Saved: Oracle and drive D, the same by md5 (`mk3b2.jpg` ad04596b...); records refreshed. Money: ledger $152.87, so $40.24
+this session; Venice wallet about $18.86.
