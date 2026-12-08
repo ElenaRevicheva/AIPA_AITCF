@@ -527,3 +527,40 @@ movement is the poem's own verb, because of her words "It is a scenario inside t
 **Open, hers to decide:** shot 1b ("на ручки к маме"), whose still the provider refused (10.13). Not re-worded. Either a
 different picture of the same line by her direction, or the line is spoken over the end of the walk with no picture of
 its own.
+
+### 10.15 Stanza 2: her notes on the face and the shoes; the re-make waits for a top-up (8 Dec, about 20:05 UTC)
+
+Elena on `mk2v2`, after her yes: "but Kiras face is different on stanza 2 still and also her shoes - they should be
+latest trendy 2026 super sexy high heels"; "like Prada"; "shoes should be exactly on the table but one shoe should stand,
+one like fallen on the side showing this expensive bottom of the shoe".
+
+corrects: 10.14 ("approved stills in the poem's order: 1a, 2") - shot 2 is approved as a FRAME only; its face and shoes
+are to be re-made, because of her words above. `vmk2v2` must not be filmed.
+
+**The face, checked against her portrait: she is right.** In `mk2v2` the face is narrower, the lips thinner, the eyes
+smaller, and the broad smile changes her. The portrait: a broad face, wide strong cheekbones, large wide-set pale
+grey-green eyes under straight dark brows, a full mouth, a firm jaw, a grave look. My cause, not verified: the portrait
+was the second reference and the first one (`mk1a2`) shows her face small.
+
+**The shoes, from the 2026 runways** (searched 8 Dec):
+
+- the season's heel is a sky-high stiletto pump with a sharply elongated pointed toe;
+- the house she names showed, for spring-summer 2026, sharp-toed slingbacks with a strap across the foot and crystals
+  hanging off the back of the heel. Its own heels that season were low; she asked for super sexy high heels, so its
+  details sit on the season's high stiletto;
+- written in the text: glossy black patent slingback stilettos, a sharply pointed toe, a needle heel, a string of crystals
+  off the back of each heel, soles of mirror-polished dark-gold lacquer (the sole colour is my choice). One shoe stands on
+  the table, the other lies on its side with the sole to the camera. No name and no logo in the still.
+
+Sources: [Who What Wear, shoe trends 2026](https://www.whowhatwear.com/fashion/shoes/shoe-trends-2026),
+[Who What Wear, Prada spring 2026](https://www.whowhatwear.com/fashion/runway/prada-milan-fashion-week-spring-2026),
+[Harper's Bazaar Arabia, shoe trends from Milan](https://www.harpersbazaararabia.com/hbanews/shoes-trends-milan-fashion-week),
+[ELLE Singapore, shoes spring-summer 2026](https://elle.com.sg/fashion/accessories/shoes-spring-summer-2026/),
+[Marie Claire, high-vamp heels 2026](https://www.marieclaire.com/fashion/high-vamp-heels-trend-2026).
+
+**Ready as text, free:** `docs/atuona/film10_mortal_kombat/mk_plan_v12_shot2_face_shoes.py`, still id `mk2v3` (the frame
+`mk2v2` kept as image 1, her portrait as image 2, only the face and the shoes change) and filming id `vmk2v3`. Both are in
+`plan.json` on Oracle. NOT generated: the wallet is $0.027. Cost when there is money: $0.114.
+
+These heels are Kira's shoes in every still from here on. The approved key still `mk1a2` shows the earlier gold sandals
+in her hand: hers to say whether that still gets the new shoes too ($0.114, same method).
