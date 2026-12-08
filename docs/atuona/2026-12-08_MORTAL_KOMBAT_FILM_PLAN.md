@@ -419,3 +419,19 @@ hypercar, the Evija, gloss black with gold lines and gold wheels, because of her
 (image 1 = the approved frame, image 2 = his portrait, so the man and the avenue stayed as they were). Flaw still there
 and said: two crosses (lips and chest); the instruction to keep one was not followed. On Oracle and on drive D, md5 the
 same. Sent to her. Spent $33.62; about $0.47 left on Venice.
+
+### 10.10 The Lotus approved, step 3 = Mila (8 Dec, about 18:15 UTC)
+
+Elena: "yes, Ule super now. head to Mila". So `mk12b3` is Ule's approved look and the Evija in black and gold is the film's
+Lotus.
+
+**Step 3: Mila, one still (`mk8b2`, $0.11)**, inside stanza 8 ("в этом безбашенном ривью"). Text:
+`docs/atuona/film10_mortal_kombat/mk_plan_v6_mila_still.py`. In the picture: a roofless colonial ruin in Panama's old
+quarter used as an underground club, a strangler fig on the wall, the downpour falling in on a dancing crowd; Mila turning
+over her bare shoulder in a floor-length champagne-gold "liquid metal" dress, open at the back, slit on the thigh, fine gold
+chains across her back, a gold drop earring and a gold cuff; one crimson lamp and one gold lamp burning in the rain.
+Said plainly: the frame came out full-body, so her face is smaller than Kira's and Ule's and harder to judge against her
+portrait (very pale, high forehead, small smile: it reads as her); her hair is long and loose, in the portrait it is
+slicked back and tied. On Oracle and on drive D, md5 the same. Sent to her.
+
+Jean-Marc is not made yet. Spent $33.73; about $0.36 left on Venice.
