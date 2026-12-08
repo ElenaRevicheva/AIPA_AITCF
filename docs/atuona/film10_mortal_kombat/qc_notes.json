@@ -1,0 +1,5 @@
+{
+ "1b": {"pre": "crop=iw*0.8:ih*0.8:iw*0.12:ih*0.2", "qc": "Wan 3.0 (Kling refused). The mother's mouth and nose enter the top of the frame from second 3: the top fifth is cropped away so her face is never shown (Elena: just symbolic)"},
+ "7b": {"trim": 4.6, "slow": 1.7, "edit": 8.0, "qc": "Wan 3.0 (Kling refused). Clean to 4.6 s; after that the camera closes on a different woman's face and she lies down on a table beside a bottle. WEAK: needs Elena's call"},
+ "8b": {"trim": 3.9, "slow": 1.7, "qc": "Wan 3.0 (Kling refused). Clean to 3.9 s; after that the two women swap sides and Kira's face drifts"}
+}

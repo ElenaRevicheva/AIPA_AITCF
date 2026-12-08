@@ -1,0 +1,57 @@
+"""8 Dec 2026, film #10 MORTAL KOMBAT (fragment #101): writes the cut file for scripts/atuona-film9.mjs (the film #9 / AREAREA
+compiler, unchanged). Run from the repo root on the LAPTOP:  python docs/atuona/film10_mortal_kombat/build_cut.py act1|full
+
+Text = stanzas_v1.json (her Russian beside my English; the English is typed and spoken). Typed-text design = the AREAREA
+master's own block, read from cut_v17_2026-10-12.json (one source). Clip per shot = CLIP below: the take that passed the
+full-size check, after its free finishing look (base/clips/<shot>.mp4, made by looks.cjs)."""
+import json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ACT1 = ['1a', '1b', '2', '3a', '3b', '4', '5', '6a', '6b', '7a', '7b', '8a', '8b', '8c']
+ACT2 = ['9a', '9b', '10a', '10b', '11a', '11b', '12a', '12b', '13a', '13b', '14a', '14b']
+# the finishing look of each shot (plan section 3): BL = BROKEN LIGHT, S = SURREAL, F = FEVER COLOUR
+LOOK = {'1a': 'BL', '1b': 'BL', '2': 'S', '3a': 'S', '3b': 'F', '4': 'BL', '5': 'F', '6a': 'BL', '6b': 'S', '7a': 'BL', '7b': 'BL',
+        '8a': 'F', '8b': 'F', '8c': 'S', '9a': 'BL', '9b': 'BL', '10a': 'S', '10b': 'S', '11a': 'S', '11b': 'BL', '12a': 'BL',
+        '12b': 'F', '13a': 'S', '13b': 'F', '14a': 'BL', '14b': 'BL'}
+# which generator take is used for a shot (default vmk<shot>); re-takes after the still check of 8 Dec
+TAKE = {'1b': 'vmk1b2', '10a': 'vmk10a2', '13b': 'vmk13b2', '14b': 'vmk14b2'}
+# the engine that filmed the take. Kling O3 Pro unless Kling's provider refused the shot (8 Dec: 1b2, 7b, 8b refused on its
+# content policy, credits refunded); those three were filmed on Wan 3.0 instead (Elena: "let us try both versions").
+ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
+# per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
+QC = {}
+
+def main(which):
+    order = ACT1 if which == 'act1' else ACT1 + ACT2
+    st = {x['shot']: x for x in json.load(open(os.path.join(HERE, 'stanzas_v1.json'), encoding='utf-8'))}
+    v17 = json.load(open(os.path.join(HERE, '..', 'film9_stanza_work', 'cut_v17_2026-10-12.json'), encoding='utf-8'))
+    qc = dict(QC)
+    qf = os.path.join(HERE, 'qc_notes.json')
+    if os.path.exists(qf): qc.update(json.load(open(qf, encoding='utf-8')))
+    items = []
+    for k in order:
+        # chr(10): one typed line per line of hers (a ' / ' would be typed on screen as a slash)
+        it = {'sid': k, 'stanza': chr(10).join(st[k]['en']),
+              'stanza_ru': ' / '.join(st[k]['ru']), 'poem': '#101', 'lang': 'en',
+              'voice': 'onyx', 'clip': f'{k}.mp4', 'take': TAKE.get(k, f'vmk{k}'), 'engine': ENGINE.get(k, 'kling-o3-pro'), 'look': LOOK[k],
+              # shot length = the pause before the line + the line at the narrator's measured pace (2.67 words a second,
+              # pace_check.py) + the tail; with a recorded voice the compiler stretches to the real file anyway
+              'edit': round(0.7 + len(' '.join(st[k]['en']).split()) / 2.67 + 1.9, 2), 'slow': 1.2, 'glitchy': 'flow'}
+        it.update(qc.get(k, {}))
+        items.append(it)
+    cut = {'title': 'MORTAL KOMBAT', 'cover': order[0], 'music': 'music/film9_v2_noir.mp3',
+           'moments': '08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA',
+           'poems_atuona': '#101', 'poems_litprom': '', 'items': items,
+           '_note': f'{which}: film #10 from fragment #101, whole fragment in English; see docs/atuona/2026-12-08_MORTAL_KOMBAT_FILM_PLAN.md',
+           'poem_links': [{'num': '101', 'title': 'Mortal Kombat'}], 'poem_card_dur': 5.0, 'text_style': 'flow',
+           'text_design': v17['text_design'], 'poem_card_title': 'the fragment in this film',
+           'outro': {'title': 'MORTAL KOMBAT', 'dur': 8,
+                     'sign': 'atuona.xyz // Paradise.js · by Kira Velerevich',
+                     'note': ['fragment #101', 'Panama, the rainy season.'] if which != 'act1' else
+                             ['fragment #101', 'act one of two · private preview']}}
+    out = os.path.join(HERE, f'cut_{which}.json')
+    json.dump(cut, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    print('wrote', out, len(items), 'shots')
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'act1')

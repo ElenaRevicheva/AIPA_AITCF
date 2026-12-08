@@ -1,6 +1,6 @@
 # MORTAL KOMBAT: film #10, from fragment #101. The plan, version 3 (8 Dec 2026)
 
-Status: **plan only. Nothing paid was fired, nothing was published.** Waiting for Elena's yes on the stills (gate 1).
+Status, 8 Dec 17:00 UTC: **19 of 26 shots are filmed, act one is compiled as a private preview, nothing is published.** What was made, what was refused and what is left: section 9. (The plan below was written before her yes at 16:00 UTC.)
 
 Elena, 8 Dec:
 - "dive into practice of Arearea creation and we should move to MORTAL KOMBAT movie creation based on 101 poem on atuona.xyz -
@@ -232,3 +232,60 @@ Venice wallet, read from Venice's own API: **$34.09** at 15:29 UTC (it was $9.09
   her word. No code change.
 - The Venice 018 video (`venice-018-1796741332343.mp4`) is on Oracle only; the cut puller copies `dcut-*` files only.
 - The bot's error log on Oracle prints the Atuona bot's Telegram token inside a network error line.
+
+## 9. What was made on 8 Dec (16:00-17:00 UTC, after her yes)
+
+All of it with the film #9 machinery, unchanged: the film generator on Oracle (`~/atuona-film9/gen.mjs`), the bot's own
+finishing looks, the film #9 compiler on the laptop. The only new files are small data and helper files in
+`docs/atuona/film10_mortal_kombat/`.
+
+**Stills: 30 made, all accepted, $3.45.** 26 first takes, then 4 re-takes after looking at each one full size:
+1b (her mother read as a man: now a flower-print dress, a grey braid, slender hands, no face), 10a (lightning bolts were
+drawn: now only bands of light), 13b (the car had become a different car: now the same black Lotus), 14b (Kira walked
+toward the lovers: now she leaves up the steps). Elena on the sheets: "They are good and I like them".
+
+**Engine test on shot 1a, $2.84.** From the same still, Kling O3 Pro kept Kira's face through a full turn at 1920x1080;
+Wan 3.0 replaced her with a different woman by about second 3 and gives 1280x720. So Kling films everything it accepts and
+Wan films only what Kling refuses (Elena: "let us try both versions").
+
+**Filmed: 19 of 26 shots.**
+
+| | Shots | Engine |
+|---|---|---|
+| Act one, all 14 | 1a, 2, 3a, 3b, 4, 5, 6a, 6b, 7a, 8a, 8c | Kling O3 Pro |
+| | 1b (re-take), 7b, 8b | Wan 3.0, because Kling's provider refused them |
+| Act two, 5 of 12 | 9a, 11a, 11b, 12a, 12b | Kling O3 Pro |
+| Refused by Kling, not filmed yet | 13a | waits for money (Wan) |
+| Not started | 9b, 10a (re-take), 10b, 13b (re-take), 14a, 14b (re-take) | wait for money |
+
+**Kling's provider refused four shots** ("provider_content_policy", credits refunded each time): her head in her mother's
+lap, the cantina dance, Kira and Mila dancing, and the two lovers in the car. The scenes were not re-worded to get past
+the filter: a refusal is final on that engine. Wan accepted the first three. The answers are kept on Oracle in
+`~/atuona-film9/refused/`.
+
+**What the full-size check found, said plainly:**
+- Wan clips are usable only for their first seconds: 7b until 4.6 s (after that a different woman's face), 8b until 3.9 s.
+  They are slowed down to fill their line. 7b is the weakest shot in act one.
+- 1b: her mother's mouth enters the frame from second 3. The clip is cropped so that no face shows (her word: "just
+  symbolic").
+- 3a: her shirt and face change a little in the middle of the clip. Checked on four frames only.
+- 12a (the Lotus grazes a bridge pier in sparks) and 12b (Ule on his knees in front of it) are the strongest shots so far.
+
+**Act-one preview:** 2:10, 14 shots, title card, typed English lines in the AREAREA terminal design, closing card with
+the link to fragment #101. Laptop: `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\render_act1\work\preview.mp4`, phone copy
+in `00_PLAN\`. The music is the film #9 noir track as a placeholder. **There is no narrator in it**: the OpenAI wallet
+that the narrator script uses answered "You have no credits remaining" on every line.
+
+**Money, from the film generator's ledger:** $112.63 before, $145.92 after = **$33.29 spent** (stills $3.45, engine test
+$2.84, act one $19.30, act two $7.70). By that ledger about $0.80 is left on Venice; the wallet itself was not re-read.
+
+**Copies:** 20 clips and 30 stills are on Oracle and on the laptop (`D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\`),
+compared file by file with md5, 0 different. Stills and clips are not in this public repo.
+
+**What is left, in order:**
+1. Elena watches the act-one preview and marks the English lines, the looks (they are strong: deep blacks, smeared fast
+   movement) and the weak shots.
+2. Her decision on the narrator: top up the OpenAI wallet (the 26 lines cost cents), or another voice.
+3. A Venice top-up of about $11 for the seven shots left ($1.54 each on Kling, $1.30 on Wan), more if she wants re-takes
+   of 7b and 8b.
+4. Music by her ear, master compile on the laptop, and publishing only on her explicit word.
