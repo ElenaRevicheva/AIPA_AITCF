@@ -150,8 +150,11 @@ const PHONE_RE = /(?<![\w+-])(\+?)\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-
  * In text quoted inside text a line break is the two characters `\n`, so the letter n stands right
  * before the "+": the second lookbehind accepts a number that starts a quoted line (the same rule
  * the name swap uses). Without it a signature block inside a quoted letter kept its number.
+ * A ONE-digit area code (8 Dec 2026): "+99-9-999-9999" matched nothing, because every group above
+ * wants at least 2 digits. The second alternative takes exactly that shape: a country code, one
+ * digit, then 3-4 and 4 digits, each after a separator. Office switchboards are written this way.
  */
-const PHONE_PLUS_RE = /(?:(?<![\w+-])|(?<=\\[ntr]))\+\d{1,3}(?:[\s.-]?\(?\d{2,4}\)?){2,4}(?![\w-])/g;
+const PHONE_PLUS_RE = /(?:(?<![\w+-])|(?<=\\[ntr]))\+\d{1,3}(?:(?:[\s.-]?\(?\d{2,4}\)?){2,4}|[\s.-]\(?\d\)?[\s.-]\d{3,4}[\s.-]\d{4})(?![\w-])/g;
 /** YYYYMMDD and YYYY-MM-DD read as 8-digit "phones". They are dates. */
 const DATEISH = /^(19|20)\d{6}$/;
 /** HubSpot record ids appear as /record/0-1/12345678901 — never publish these. */
@@ -474,7 +477,10 @@ function exportRepo(repo) {
 const VERIFY_RULES = [
   // In a session file a newline is the two characters `\n`: a decorator on the next line (`\n` then
   // an at-sign and `app.route`) must not read as an address that starts with the letter n.
-  ['email', (t) => ((SESSIONS ? t.replace(/\\[nrt"\\/]/g, ' ') : t).match(EMAIL_RE) || []).filter((m) => !SAFE_EMAIL.test(m) && !(SESSIONS && KEEP_EMAIL.test(m)))],
+  // `:REDACTED@host` is this tool's own marker for a password inside a URL (scrubSecrets). Read as an
+  // address it made the gate fail on every run that held one, and a gate that always fails gets
+  // ignored. Only the exact marker is exempt: the colon, the word, the at-sign.
+  ['email', (t) => ((SESSIONS ? t.replace(/\\[nrt"\\/]/g, ' ') : t).replace(/:REDACTED@/g, ':REDACTED ').match(EMAIL_RE) || []).filter((m) => !SAFE_EMAIL.test(m) && !(SESSIONS && KEEP_EMAIL.test(m)))],
   ['local-phone', (t) => (SESSIONS ? [...(t.replace(/\\[nrt"\\/]/g, ' ').match(LOCAL_MOBILE_RE) || []), ...(t.match(PREFIXED_BARE_RE) || [])] : [])],
   ['cut-email', (t) => (SESSIONS && t.includes('@') ? (t.replace(/\\[nrt"\\/]/g, ' ').match(CUT_EMAIL_RE) || []) : [])],
   // The `(?!REDACTED@)` is load-bearing: without it this rule flags the scrubber's own
