@@ -1,5 +1,6 @@
 """8 Dec 2026, film #10 MORTAL KOMBAT (fragment #101): writes the cut file for scripts/atuona-film9.mjs (the film #9 / AREAREA
 compiler, unchanged). Run from the repo root on the LAPTOP:  python docs/atuona/film10_mortal_kombat/build_cut.py act1|full
+One shot of the NEW look, to show Elena a single piece with every effect on it:  ... build_cut.py shot:2
 
 Text = stanzas_v1.json (her Russian beside my English; the English is typed and spoken). Typed-text design = the AREAREA
 master's own block, read from cut_v17_2026-10-12.json (one source). Clip per shot = CLIP below: the take that passed the
@@ -18,11 +19,17 @@ TAKE = {'1b': 'vmk1b2', '10a': 'vmk10a2', '13b': 'vmk13b2', '14b': 'vmk14b2'}
 # the engine that filmed the take. Kling O3 Pro unless Kling's provider refused the shot (8 Dec: 1b2, 7b, 8b refused on its
 # content policy, credits refunded); those three were filmed on Wan 3.0 instead (Elena: "let us try both versions").
 ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
+# THE NEW LOOK (8 Dec from 17:20 UTC, her direction: one piece at a time, each approved before the next). Only shots she
+# has approved are here: the filmed take and its still. `shot:<id>` builds a one-shot cut from these; the still is also the
+# Crimson glitch flash that opens the shot (the compiler's `glitch_before`, AREAREA's own effect).
+NEW_TAKE = {'2': 'vmk2v5'}
+NEW_STILL = {'2': 'mk2v5.jpg'}
 # per-shot edit notes from the full-size clip check: trim = last clean second, ss = first clean second, slow, lead
 QC = {}
 
 def main(which):
-    order = ACT1 if which == 'act1' else ACT1 + ACT2
+    one = which.split(':', 1)[1] if which.startswith('shot:') else None
+    order = [one] if one else (ACT1 if which == 'act1' else ACT1 + ACT2)
     st = {x['shot']: x for x in json.load(open(os.path.join(HERE, 'stanzas_v1.json'), encoding='utf-8'))}
     v17 = json.load(open(os.path.join(HERE, '..', 'film9_stanza_work', 'cut_v17_2026-10-12.json'), encoding='utf-8'))
     qc = dict(QC)
@@ -33,11 +40,13 @@ def main(which):
         # chr(10): one typed line per line of hers (a ' / ' would be typed on screen as a slash)
         it = {'sid': k, 'stanza': chr(10).join(st[k]['en']),
               'stanza_ru': ' / '.join(st[k]['ru']), 'poem': '#101', 'lang': 'en',
-              'voice': 'onyx', 'clip': f'{k}.mp4', 'take': TAKE.get(k, f'vmk{k}'), 'engine': ENGINE.get(k, 'kling-o3-pro'), 'look': LOOK[k],
+              'voice': 'onyx', 'clip': f'{k}.mp4', 'take': NEW_TAKE[k] if one else TAKE.get(k, f'vmk{k}'),
+              'engine': 'kling-o3-pro' if one else ENGINE.get(k, 'kling-o3-pro'), 'look': LOOK[k],
               # shot length = the pause before the line + the line at the narrator's measured pace (2.67 words a second,
               # pace_check.py) + the tail; with a recorded voice the compiler stretches to the real file anyway
               'edit': round(0.7 + len(' '.join(st[k]['en']).split()) / 2.67 + 1.9, 2), 'slow': 1.2, 'glitchy': 'flow'}
-        it.update(qc.get(k, {}))
+        if one: it['glitch_before'] = NEW_STILL[k]
+        else: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
         items.append(it)
     cut = {'title': 'MORTAL KOMBAT', 'cover': order[0], 'music': 'music/film9_v2_noir.mp3',
            'moments': '08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA',
@@ -47,9 +56,10 @@ def main(which):
            'text_design': v17['text_design'], 'poem_card_title': 'the fragment in this film',
            'outro': {'title': 'MORTAL KOMBAT', 'dur': 8,
                      'sign': 'atuona.xyz // Paradise.js · by Kira Velerevich',
-                     'note': ['fragment #101', 'Panama, the rainy season.'] if which != 'act1' else
+                     'note': ['fragment #101', f'shot {one} alone · private preview'] if one else
+                             ['fragment #101', 'Panama, the rainy season.'] if which != 'act1' else
                              ['fragment #101', 'act one of two · private preview']}}
-    out = os.path.join(HERE, f'cut_{which}.json')
+    out = os.path.join(HERE, f"cut_{which.replace(':', '_')}.json")
     json.dump(cut, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print('wrote', out, len(items), 'shots')
 

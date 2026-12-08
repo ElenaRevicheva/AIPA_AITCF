@@ -595,3 +595,57 @@ notes, and showing them would have cost her two rounds on the phone. Cost of the
 
 Filming ids: `vmk2v5` starts from `mk2v5`. `vmk2v2`, `vmk2v3`, `vmk2v4` must not be filmed.
 Spent this session $34.41; wallet about $24.69.
+
+### 10.17 Stanza 2 filmed and finished with the effects; everything on disk D; the table of every take (8 Dec, about 20:15-20:30 UTC)
+
+Elena on `mk2v5`: "Yes, film it". Then: "make sure you save all material in disk d, even what i did not approve - we may
+use it for another film"; and: "make sure we use special effects approach - we encoded it yesterday in dcut plus existing
+special effects approach that was previously integrated into atuona and arearea film machinery".
+
+**Filmed: `vmk2v5`, Kling O3 Pro, 10.04 s, 1920x1080, $1.54**, from `mk2v5` with the filming text of 10.14. Checked second
+by second (`00_PLAN/qc/shot2_vmk2v5_strip.jpg`, face strip `shot2_vmk2v5_portrait_LEFT_then_seconds_0_4_9_10.jpg`): she
+holds the toast, drinks the whisky down, sets the glass on the marble, pinches out the candle, lifts the coffee and looks
+back into the lens. The face stays one woman for the ten seconds; in the last second it reads a little leaner and darker
+in the eyes. Both heels stay on the table the whole time, the gold sole to the camera.
+
+**The effects, all from existing machinery (nothing new built):**
+
+| Effect | Where it comes from | On this shot |
+|---|---|---|
+| Finishing look SURREAL: true black, a cold second self half a second behind her, an afterimage on what moves | yesterday's Director's Cut, `dist/atuona-dcut-finish.js` -> `dcutFinishFilter`, run by `film10_mortal_kombat/looks.cjs` at film quality | the whole shot |
+| Crimson glitch flash of the still (blur, black stutter frames, a jumping colour split) | AREAREA compiler `scripts/atuona-film9.mjs`, `glitch_before` | 1.2 s before the shot |
+| Flowing glitch on the moving shot (short bursts that move across the frame) | the same compiler, `glitchy: 'flow'` | inside the shot |
+| Slow motion x1.2 with made-up in-between frames | the same compiler, `slow` | the whole shot |
+| The stanza typed as a terminal reading the fragment file | the same compiler, AREAREA's own text design (`cut_v17` `text_design`) | her four lines, one per line |
+| Title card over the shot, end card, the fragment card, music under it | the same compiler | around the shot |
+
+One-shot cut: `film10_mortal_kombat/cut_shot_2.json`, written by `build_cut.py shot:2` (a new mode of the same file; the
+approved new-look takes are listed there in `NEW_TAKE` / `NEW_STILL`). Compiled on the laptop: 27.8 s, 1 shot, 0 voice
+lines, EXIT 0 (`render_newlook_shot2/build.log`). Phone copy sent to her:
+`00_PLAN/MORTAL_KOMBAT_shot2_newlook_with_effects_phone.mp4` (7.9 MB). No narrator voice: the OpenAI wallet is still empty.
+
+**Everything is on disk D**, `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\` (`READ_ME_FIRST.md` there says where each thing
+is). Checked file by file against Oracle by md5 at 20:18 UTC: 44 pictures (40 stills + 4 portraits) and 20 clips the
+same, none missing; `vmk2v5` added and the same at 20:22 UTC. Added to disk D on her word: `00_PLAN\oracle_records\` =
+the exact text of every still and shot (`plan.json` and its 13 backups), the money ledger, the four refusal answers, the
+logs. Scanned for keys before copying: none.
+
+**Every take of this film, approved or not (all kept):**
+
+| Take | What it is | Her word |
+|---|---|---|
+| 30 stills `mk1a` ... `mk14b2` (first look) | the whole poem as stills, simple clothes, the 1980s car | "not bad ... I like them", then the new direction: clothes too simple, Kira not Kira, Panama not seen. Kept for another film |
+| 20 clips `vmk1a` ... `vmk12b` (first look) | 19 shots filmed, 16 on Kling, 3 on Wan, + the Wan test of 1a | drafts under the new look. Kept |
+| `mk1a2` | Kira, key still, new look | approved ("much better"); shows the earlier gold sandals |
+| `mk12b2` | Ule, new look, 1980s Lotus | man approved, car refused ("old-fashioned") |
+| `mk12b3` | Ule with the Lotus Evija | approved ("Ule super now") |
+| `mk8b2` | Mila, gold liquid-metal dress | approved ("Yes, Jean-Marc next") |
+| `mk14b3` | Jean-Marc, green silk suit jacket | jacket refused |
+| `mk14b4` | Jean-Marc, sheer torn blouse | approved ("super now - approved") |
+| `mk1b3` | shot 1b, mother's lap | no picture: refused by the provider. Hers to decide |
+| `mk2v2` | stanza 2, first take | frame approved, face and shoes refused |
+| `mk2v3`, `mk2v4` | stanza 2, two re-takes | not shown as answers (one shoe / cake gone, face still off) |
+| `mk2v5` | stanza 2, portrait-only take, heels on the table | approved to film ("Yes, film it") |
+| `vmk2v5` | stanza 2 filmed on Kling, + its compile with effects | sent, waiting for her word |
+
+Spent this session $35.95; wallet about $23.15.
