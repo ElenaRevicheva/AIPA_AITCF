@@ -565,7 +565,7 @@ Sources: [Who What Wear, shoe trends 2026](https://www.whowhatwear.com/fashion/s
 These heels are Kira's shoes in every still from here on. The approved key still `mk1a2` shows the earlier gold sandals
 in her hand: hers to say whether that still gets the new shoes too ($0.114, same method).
 
-### 10.16 Her top-up; stanza 2 re-made in three takes; what the picture model keeps (8 Dec, about 20:06-20:20 UTC)
+### 10.16 Her top-up; stanza 2 re-made in three takes; what the picture model keeps (8 Dec, about 20:06-20:12 UTC)
 
 Elena: "i have just topped up venice with 20 usd more". Wallet read live at 20:07 UTC: **$25.03**, access permitted.
 
