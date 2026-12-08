@@ -49,7 +49,7 @@ Names from the archived site (public pages, no private contacts recorded here):
 
 The DNA page on atuona.xyz links to `litprom.ru` and to the profile there; both links are dead for now. Left as is.
 
-## Letters to the three people who can answer (drafted 8 Dec 2026, about 12:40 UTC; NOT sent yet)
+## Letters to the three people who can answer (drafted and sent 8 Dec 2026)
 
 Elena: "we need to write all of them". Contact channels, each taken from a page the person published themselves:
 
@@ -59,7 +59,15 @@ Elena: "we need to write all of them". Contact channels, each taken from a page 
 | Лев Рыжков | The editor who answered most feedback messages, 2021 to 2025 | The address he prints on his Proza.ru page (`proza.ru/avtor/levushka1`, line "Писать:"). Not copied here. Reported, not confirmed: that page and the Litprom editor are the same person |
 | The Alef studio | Named in the footer of litprom.ru as the developer | The sales address on `alef.im`, or its Telegram contact bot |
 
-Two emails (Рыжков, Alef) sit as drafts in Elena's Gmail. The Facebook message is hers to paste.
+**SENT 8 Dec 2026 12:21 UTC** (Elena: "sure, you should send it, putting me into the copy ... from Elena Revicheva Gmail"): both emails went from her
+personal Gmail with her in copy. Read back from Gmail: label SENT, her copy in INBOX, no bounce at 12:25 UTC. The Facebook message
+to Евгений Морызев is hers to paste and was not sent by me.
+
+Wording differs from the draft below in one place: the sent emails say "сайт Литпрома" and "хостинг Рег.ру" instead of the Latin
+`litprom.ru` and `REG.RU`. Reason (verified in the raw draft): the Gmail connector turned those two words into long Google redirect
+links inside the letter. The studio letter keeps the address in its subject line.
+
+Gmail gives no "delivered" or "opened" mark on a personal account. A bounce comes back as a letter if an address is wrong; a reply is the only proof of reading.
 
 **To Лев Рыжков and, shortened, to Евгений Морызев:**
 
