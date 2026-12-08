@@ -764,7 +764,7 @@ Still true and told to her: her face is younger and softer than her portrait fro
 she smiles with her teeth; the ankle-deep water is gone after the first second. The typed stanza is finished by about
 second 6 on screen and stays while she opens her arms.
 
-### 10.23 Shot 1a approved; stanza 3a, one still in the new look (8 Dec, 21:10-21:14 UTC)
+### 10.23 Shot 1a approved; stanza 3a, one still in the new look (8 Dec, 21:10-21:13 UTC)
 
 Elena, 21:10 UTC, on shot 1a from the whole clip: "good. next piece". Shot 1a is approved in that form (10.22).
 
@@ -783,7 +783,7 @@ One still, `mk3a2`, $0.11 (`mk_plan_v16_shot3a_still.py`; her portrait is the on
 Also not as asked: one heel in her hand, not the pair; the striped top has slid down to her elbows like a shawl (as in
 `mk2v5`); she stands in water to the calf, the mud is around her.
 
-Sent to her 21:14 UTC with the pipe said plainly. Not made again without her word (one at a time). If she wants the pipe
+Sent to her 21:13 UTC with the pipe said plainly. Not made again without her word (one at a time). If she wants the pipe
 gone: one take with `mk3a2` as the only reference and one change, the pipe removed and the rain coming out of the empty
 dark; a frame keeps its face and lets an object be changed (10.16). The filming text `vmk3a2` is written, not run.
 
