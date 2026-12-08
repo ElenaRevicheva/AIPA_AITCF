@@ -103,7 +103,22 @@ Every new file gets a new name. Nothing of film #9 is renamed, overwritten or re
 | **Her mother** | no portrait | Hands and lap only, her face is never shown. 1 shot |
 | Street people | no portraits | Strangers under an arcade, dock men, sleepers in a terminal, two old men at a bar, a queue at dawn, dancers: background figures |
 
-**Two decisions that are Elena's** (the plan follows the film #9 canon until she says otherwise):
+**Elena's answers, 8 Dec about 16:00 UTC** ("lovers should be lovers"; "Lotus should be Lotus, definitely", not red; "maximum
+adult arthouse. Sure, no porn, but ... very hot, very attractive ... fulfilled with this movement scenes"; mother: "just
+symbolic"; "heroes approved"; "go ahead ... use what we have", Kling and Wan combined if they fit, top-up later):
+- **Kira and Ule are lovers in this film.** corrects: the rows below for 10b and 11a-13b — were antagonists who never touch, now
+  lovers who fight and love (collide and wrestle, mouths either side of a glass wall, a slow dance and a kiss in the
+  headlights, spent on the bonnet), because of her words above. The exact scene text of every shot is in
+  `film10_mortal_kombat/mk_plan_v1.py`, which is what the generator receives.
+- **10b, the "old lover", is Ule** (her word "любовник" is a man), not Mila. Mila keeps three shots: 8b, 8c, 14b.
+- **The Lotus is a Lotus, gloss black with a thin gold line** (the classic black-and-gold Lotus colours; a wedge-shaped Esprit,
+  the shape that reads as Lotus with no badge). Black is the reason: on wet black every bridge lamp is collected as a streak
+  of light, which is her line. In 12a he drives it drunk and grazes the bridge piers in sparks ("собраны все мосты").
+  A different colour is one still, $0.12.
+- **The mother stays symbolic:** hands and a lap, no face.
+- **Adult register:** wet silk, bare shoulders and backs, bodies close and moving, kisses; implied, never explicit.
+
+**The two decisions as they stood before her answer** (kept for the record):
 1. In film #9 Kira is a lesbian and Ule is never her lover. The fragment says "baby" and "lover". Here Kira and Ule are filmed
    as **two antagonists**: circling, mirroring, back to back, never kissing. Say if this film should let them be lovers.
 2. The mother is hands and a lap. If she should have a face, that is one cast portrait to approve first ($0.12).

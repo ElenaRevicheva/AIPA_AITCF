@@ -1,0 +1,129 @@
+"""8 Dec 2026, film #10 MORTAL KOMBAT (fragment #101). Adds 26 stills (mk<shot>) and 26 shots (vmk<shot>) to the film
+generator's plan.json on Oracle (~/atuona-film9), the same way the AREAREA scripts did. Run there: python3 mk_plan_v1.py
+
+Elena, 8 Dec: "Lotus should be Lotus, definitely" (not red) - "lovers should be lovers" - "maximum adult arthouse. Sure, no
+porn, but ... very hot, very attractive ... fulfilled with this movement scenes" - mother: "just symbolic" - "heroes approved".
+
+Rules kept: new ids only (an existing id is never re-run); plan.json backed up first; look:false with the film's own look
+(the film #9 look says "the bodies stay still", these bodies move); only objects the fragment names; implied, never explicit.
+Refs: the approved cast portraits kira / ule / mila / jean. mk1a is made first and then used as image 1 (her wardrobe, the
+rain, the night) for the other Kira stills, the way kS3 carried AREAREA's people into kD1."""
+import json, shutil, sys, time
+
+LOOK = (" Photoreal 35mm film still, Kodak Vision3 500T grain, anamorphic lens, low-key light from practical sources only, deep "
+        "crushed blacks, wet tropical night air. Luxurious sensual underground arthouse cinema in the tradition of Helmut Newton, "
+        "Paolo Roversi and Wong Kar-wai: real skin with pores, rain and sweat on skin, wet silk clinging to the body, raw adult "
+        "emotion. Super human-realistic adults, natural asymmetry, no beauty filter, nothing cartoon-like. Whole bodies caught "
+        "mid-movement with motion blur on hair, hands and water, sharp faces. Sensual and intimate, never explicit. No text, no "
+        "letters, no watermark, no logo.")
+KIRA = ("Kira (the woman from the kira reference image: about 34, true black long wavy hair, never blue, soaked; pale skin "
+        "glistening with rain; grey-green eyes; full lips; a faint healed scar through the left eyebrow; slender and strong)")
+WEAR = "barefoot, in a soaked oversized sailor-striped long-sleeve shirt, navy and white stripes, worn open over a short black silk slip that clings wet to her body"
+ULE = ("Ule (the man from the ule reference image: about 47, tall, athletic, tanned, light ash-blond hair with silver at the "
+       "temples, golden stubble, pale blue eyes) in a soaked white dress shirt open at the chest, a loosened black tie, dark trousers")
+MILA = "Mila (the pale blonde woman from the mila reference image, hair slicked back wet)"
+LOTUS = ("a gloss-black Lotus Esprit Turbo, the low wedge-shaped 1980s Lotus sports car with pop-up headlights and a thin gold "
+         "pinstripe along its flank, its wet black body a mirror")
+
+# id: (refs, still prompt, motion)   -- 'W' in refs = mk1a (wardrobe and night), added once mk1a exists
+S = {}
+S['1a'] = (['kira'],
+    f"Full-body wide shot, night, a narrow street of Panama's old quarter in a tropical downpour, flooded to the ankles, peeling colonial balconies, one sodium lamp and one cold blue window breaking in the rain. {KIRA}, {WEAR}, mid-stride through the water, head thrown back, laughing into the rain, arms opening. The light shatters in every drop into broken prismatic streaks.",
+    "Continuous movement, the body always moving: she wades toward the camera kicking arcs of water, throws her arms open and turns a full slow circle in the downpour, head back, laughing, the open striped shirt swinging heavy with rain. The camera walks backward in front of her at her pace. Rain falls hard the whole time; the lamp light breaks in the drops.")
+S['1b'] = (['W', 'kira'],
+    f"Medium-wide shot, a stone doorstep sheltered from the downpour. {KIRA}, {WEAR}, curled up wet like a child, her whole body folded into the lap of an older woman sitting in the doorway whose face is out of frame above the top edge: only the woman's lap in a dark cotton dress and her two worn tender hands, one in Kira's wet hair, one on her shoulder. A warm amber lamp behind them, cold blue rain in front, the two colours meeting on Kira's skin.",
+    "Continuous slow movement: Kira pulls her knees in and presses closer into the lap, the two older hands gather her, stroke the wet hair back from her forehead and hold her shoulder; her body shudders once and lets go, her breath slows, her eyes close. Rain pours in the foreground. The camera drifts slowly closer. The older woman's face never enters the frame.")
+S['2'] = (['W', 'kira'],
+    f"Overhead wide shot looking straight down: {KIRA} floating on her back in black water under heavy rain, arms open, the striped shirt open and drifting around her like wings, the black silk slip clinging to her, hair spread in the water, eyes closed, lips parted. Whisky-amber light pools on the water on one side and coffee-black darkness on the other; rain rings everywhere on the surface.",
+    "Continuous slow movement: she floats and turns slowly on the dark water, arms drifting open, the shirt drifting around her; she lets herself sink under the surface, then rises again, breaking the water, breathing in deeply, water running off her face and throat. For one long beat the raindrops around her hang still and rise upward, then fall again. The camera turns slowly above her.")
+S['3a'] = (['W', 'kira'],
+    f"Full-body shot from the side, night, open flooded ground at the edge of the old quarter. A wall of wind-driven rain hits {KIRA} from the left like a backhand blow: she is caught mid-recoil, torso twisted, one foot off the ground, the striped shirt thrown wide open by the gust, the wet black slip tight on her body, hair whipping across her face. White rain against pure black, one hard side light.",
+    "Continuous movement: the sheet of rain slams into her from the side, she staggers two steps, catches her balance, slowly squares her shoulders like a fighter, wipes the water from her mouth with the back of her hand and walks straight into the rain, chin down, eyes up. The camera tracks beside her. The rain comes in hard horizontal gusts.")
+S['3b'] = (['W', 'kira'],
+    f"Wide shot along a colonial arcade at night in the downpour. {KIRA}, {WEAR}, stands in the open rain in the street, whole figure, chin up, fists loose, looking straight at the lens. Under the arches beside her a row of men and women, back-lit amber silhouettes, have stepped back from her, pressed to the wall. Nobody touches anybody. Fever colours: hot amber under the arches, deep crimson in the puddles, black sky.",
+    "Continuous movement: she walks slowly the length of the arcade through the rain, not looking at them; one after another the back-lit strangers draw back into the arches as she passes; she turns her head once toward them, a slow dangerous half smile, and keeps walking. The camera tracks backward in front of her.")
+S['4'] = (['W', 'kira'],
+    f"Wide shot, a night port in the rain: a long wet pier, the lit gangway of a rust-streaked ship, two dock men in oilskins hauling a thick rope in the background, back-lit. {KIRA}, {WEAR}, seen from the side in full stride along the pier, the shirt flying open behind her, the pier lamps breaking into long prismatic streaks on the wet planks and on her skin.",
+    "Continuous movement: she strides along the pier, wades knee-deep through a flooded stretch without slowing, reaches the gangway, lays one hand on its wet rail, and looks back over her shoulder at the lens, breathing hard, half laughing. The dock men keep hauling the rope behind. The camera tracks alongside her. Rain and broken lamp light the whole time.")
+S['5'] = (['W', 'kira'],
+    f"Full-body shot, the flooded old-quarter street again, crimson and magenta neon glowing in the puddles (no readable signs). {KIRA} strutting barefoot toward the camera, laughing with her whole face, pulling the huge soaked sailor-striped shirt up over her head with both arms, the short black silk slip dark with rain and clinging to her, bare shoulders shining. Fever colours: crimson, magenta, hot amber on wet skin.",
+    "Continuous movement: she struts toward the camera with an exaggerated funny swagger, drags the soaked striped shirt off over her head mid-stride, whirls it above her like a flag, spraying water, spins once, laughing out loud, and walks on in the wet black slip with the shirt over her shoulder. The camera walks backward before her. Neon ripples in the puddles under her feet.")
+S['6a'] = (['W', 'kira'],
+    f"Wide shot, an empty night airport terminal, the polished wet floor full of the blurred coloured glow of a departure board (no letters readable), rows of benches far away with three travellers asleep. {KIRA}, {WEAR}, whole figure, sliding down a concrete pillar to the floor, head tipped back against it, mouth open for air, chest heaving, a trail of rainwater behind her on the floor.",
+    "Continuous movement: she comes in fast, slows, turns her back to the pillar and slides down it to the floor, legs folding, head falling back, her chest rising and falling hard; she pushes the wet hair off her face with both hands and laughs once without sound. The board's coloured light shifts over the wet floor. The camera glides slowly toward her along the floor.")
+S['6b'] = (['W', 'kira'],
+    f"Low wide shot at floor level in the same empty night terminal. {KIRA}, {WEAR}, lying on her side on the wet polished floor, propped on one elbow, her other hand just releasing a small painted wooden spinning top that spins on the tiles in front of her; her bare legs stretched long behind her. The departure board's blurred coloured glow lies in the wet floor around her like spilled paint.",
+    "Continuous movement: she snaps her fingers and the wooden top spins fast across the wet floor, throwing a thin ring of water; she rolls slowly onto her back, stretching her whole body, one knee rising, turns her head to watch it; the top wobbles in wide slow circles. For one beat the top's reflection spins the other way. The camera slides low along the floor past the top toward her.")
+S['7a'] = (['W', 'kira'],
+    f"Wide shot, first grey light on a high mountain pass road inside a rain cloud, wet asphalt, a steel guard rail, switchbacks dropping into mist far below. {KIRA}, barefoot, the striped shirt knotted at her waist over the black silk slip, whole figure, climbing the road into the wind, hair blown back, one hand out for balance. One blade of pale sun cuts through the cloud across her body and breaks into a faint spectrum in the rain.",
+    "Continuous movement: she climbs the steep wet road leaning into the wind, slips, drops to one knee and one hand, pushes herself up and keeps climbing, jaw set. The cloud tears open and a blade of sun crosses her face and shoulders. The camera rises slowly beside her, the valley opening below.")
+S['7b'] = (['W', 'kira'],
+    f"Medium-wide shot, an empty neon-lit cantina at night, rain streaming down the window (no readable signs). {KIRA}, in the wet black silk slip with the striped shirt tied round her hips, dancing alone between the tables, mocking, one white earphone in her ear and its cable swinging, hips thrown to one side, an ironic pout. At the bar two working men watch her over their shoulders without a smile. Pink and green neon breaks in the wet glass.",
+    "Continuous movement, the body always moving: she dances a pop routine as a joke, hips, shoulders, a hair flip, one spin with her arms up, laughing at herself, then rolls her body slowly, for real, eyes closing. The two men at the bar do not move. The neon flickers and breaks in the rain on the window. Handheld camera moving with her.")
+S['8a'] = (['W', 'kira'],
+    f"Full-body shot, a bare dark room, a tall open wardrobe like a black mouth with deep crimson light pouring out of it. {KIRA}, in the wet black silk slip, barefoot, caught mid-strike at the empty air in front of the wardrobe, fist driven forward, back arched, hair flying. Her shadow on the wall behind is larger than she is and out of step with her. No bones, no skeletons shown. Fever colours: crimson, black, one hot amber edge on her skin.",
+    "Continuous movement, the body always moving: she strikes at the air in front of the open wardrobe, turns, strikes again, drops to her knees, drags something invisible out with both arms, rises and strikes again, breathless, hair whipping. Her huge shadow on the wall moves a half beat late. The camera circles her slowly. The crimson light from the wardrobe pulses.")
+S['8b'] = (['W', 'kira', 'mila'],
+    f"Medium-wide shot, an underground basement club, crimson and black, haze, a crowd of dancing bodies as dark silhouettes behind. In the middle {KIRA} in the wet black silk slip and {MILA} in an ivory satin slip dress, dancing against each other like two fighters sparring: foreheads close, Kira's hand at the back of Mila's neck, Mila's hands on Kira's hips, wet hair, bare shoulders, parted lips. Fever colours on sweat-wet skin.",
+    "Continuous slow sensual movement, the bodies always moving: the two women close, sway hip to hip, break apart, turn around each other, close again; Kira's hand slides from Mila's neck down her arm; Mila pulls her in by the hips; their faces pass a breath apart. The dancers behind surge on a slow deep beat. Handheld camera circling them. Seductive, intimate, never explicit; nobody undresses.")
+S['8c'] = (['W', 'kira', 'mila'],
+    f"High-angle medium-wide shot in the same crimson basement: the dancers' raised bare arms and elbows close in around {KIRA} from every side like a ring of pikes. She is in the centre in the wet black silk slip, head thrown back, eyes closed, throat bare, a column of honey-gold light pouring down over her face, throat and shoulders. {MILA} close behind her, mouth at her ear, an arm round her waist.",
+    "Continuous slow movement, the bodies always moving: the ring of arms rises and falls around her on the beat; she turns slowly at the centre with her head back, the honey-gold light pouring over her throat and shoulders and breaking into drops; the blonde woman behind her sways with her, arm round her waist. For one beat everything slows except the falling light. The camera descends slowly toward her face and shoulders.")
+S['9a'] = (['W', 'kira'],
+    f"Full-body shot from behind, a dark corridor: {KIRA} standing with her forehead and both palms pressed against a tall closed steel door, barefoot, the black silk slip cut low on her bare wet back, the striped shirt fallen to her elbows. Beside the door the glowing slot of an old ticket machine is the only light, a hard white-green blade that breaks into a spectrum across her shoulder blades and the wet floor.",
+    "Continuous slow movement: her palm slides slowly down the door; she turns, leans her bare back against it and sinks down it to a crouch, eyes on the lens, a finger to her lips. Beside her the machine's slot flickers and a single paper ticket slides out and falls to the wet floor. The camera moves slowly in.")
+S['9b'] = (['W', 'kira'],
+    f"Wide shot before dawn in thin cold rain: a line of people standing straight and silent in front of the same tall steel door, all back-lit dark figures in coats. Among them {KIRA}, {WEAR}, the only one lit, the most upright of all, chin lifted with comic dignity, hands folded in front of her. Cold blue-grey light, one white lamp above the door breaking in the rain.",
+    "Continuous movement: the queue shuffles forward one step in unison; she takes her step with slow ceremony, chin up, smooths the soaked shirt as if it were an evening dress, and gives the closed door a small ironic bow, a slow curtsey, then straightens, a private smile. The others never look at her. The camera tracks slowly along the line toward her.")
+S['10a'] = (['W', 'kira'],
+    f"Wide shot from above at an angle, a bare room just before dawn. {KIRA} lying on the floorboards in the wet black silk slip, her back arched off the floor, one arm stretched toward an old valve radio receiver with a glowing amber dial beside her. Blue-white light runs across her whole body from feet to throat like an electric current, branching over her skin.",
+    "Continuous movement: the blue-white light travels through her body in waves and her back arches with each wave, her fingers spreading, her breath catching; she rolls onto her side, reaches the receiver and turns its dial; the current-light dies out along her legs, the room falls to darkness, then slow grey dawn light comes over her skin as she lies breathing. For one beat the light runs backward. The camera circles slowly above her.")
+S['10b'] = (['W', 'kira', 'ule'],
+    f"Medium-wide shot, a dim hallway, grey dawn. {ULE} leans full-length in a doorway at the far end, watching, his head tilted, one eyebrow raised: an uneven glance. In the foreground {KIRA} in the wet black silk slip, whole figure, mid-step with her back half to us, has stopped as if struck, one hand at her own collarbone. A single hard line of light lies across her shoulder and collarbone like a fracture.",
+    "Continuous slow movement: his eyes travel slowly over her; she stops mid-step as if hit, her hand goes to her collarbone, her knees give a little, her head turns slowly to profile toward him, lips parting. He pushes off the door frame and takes one slow step toward her. The hard line of light slides across her shoulder and breaks. The camera pushes slowly past her shoulder toward him.")
+S['11a'] = (['W', 'kira', 'ule'],
+    f"Wide shot, a night river embankment in the rain, stone parapet, the lamps of bridges receding. Two full figures running toward each other from opposite sides of the frame: {KIRA}, {WEAR}, and {ULE}; they are a stride apart, about to collide, both laughing and furious, rain exploding off their shoulders. Each trails a faint double of light behind them like a figure caught in stone.",
+    "Continuous movement: they run at each other and collide chest to chest, he catches her and the force spins them round; she shoves him off with both hands, he pulls her back by the wrist, they wrestle, laughing, and stop face to face, breathing hard, foreheads together. For one beat both hang perfectly still like statues while the rain keeps falling, then they move again. The camera circles them.")
+S['11b'] = (['W', 'kira', 'ule'],
+    f"Medium-wide shot through a tall rain-streaked glass wall at night. {KIRA} on the near side in the wet black silk slip and {ULE} on the far side, full figures pressed to the glass from either side, palm against palm, forehead against forehead, mouths a breath apart with the glass between them. Each one's reflection lies over the other's body. City light breaks in the running water on the glass.",
+    "Continuous slow movement: they slide along the glass together, palm to palm, bodies pressed to either side; her mouth opens against the glass where his mouth is; a passing car's headlight swings through the glass like a blow and both flinch and close their eyes; then she slaps the glass with her open hand and he lays his forehead where her hand is. Water runs down between them. The camera drifts sideways with them.")
+S['12a'] = (['ule'],
+    f"Wide low tracking shot, night, a river embankment in heavy rain: {LOTUS}, at speed and slightly sideways on the wet road, passing under the arch of a stone bridge, a fan of orange sparks where its flank grazes the bridge pier, spray flying. Every bridge lamp along the embankment is collected in long broken streaks of light on its wet black body and windscreen. Through the glass, the driver: {ULE}, one hand on the wheel, laughing.",
+    "Continuous fast movement: the black wedge-shaped Lotus sweeps along the wet embankment weaving from side to side, slides under one bridge after another, its flank kissing a stone pier in a burst of sparks; bands of bridge light run over its black body and windscreen one after another like beads on a string; spray and rain everywhere. The camera races low alongside, then lets the car pull ahead under the next arch.")
+S['12b'] = (['W', 'ule', 'kira'],
+    f"Wide shot, night, heavy rain: {LOTUS}, stopped slanted across the oncoming lane of the embankment road, driver's door open, pop-up headlights blazing straight at the camera through the rain. In the beams {ULE}, whole figure, on one knee on the wet asphalt, arms open to the sky, head back, laughing. Far up the road, small and back-lit, {KIRA}, standing barefoot in the middle of the lane, watching him. Fever colours: hot white beams, crimson tail-light, black water.",
+    "Continuous movement: he climbs out of the low black car, sways, walks into his own headlights, drops to one knee in the water, crosses himself slowly, then throws his arms open to the rain and laughs up at the sky. Far behind, the woman starts walking toward him down the middle of the road. The camera pushes in low through the rain and the beams.")
+S['13a'] = (['W', 'kira', 'ule'],
+    f"Medium-wide shot, night rain, in the blazing headlights of the black Lotus on the empty embankment road. {KIRA} in the wet black silk slip and {ULE}, full bodies, slow-dancing close like two fighters at the end of the last round: her arms round his neck, his hands low on her back, her bare thigh against his leg, foreheads together, eyes closed, mouths almost touching, rain running down both their faces. Their long shadows stretch toward the camera.",
+    "Continuous slow sensual movement, the bodies always moving: the two lovers turn slowly together in the headlights, slower and slower, her fingers in his wet hair, his hands sliding down her back and pulling her in; she tips her head back and he kisses her throat, then her mouth, a long slow kiss as they keep turning. Rain falls through the beams. The camera circles them the other way. Intimate, adult, never explicit; nobody undresses.")
+S['13b'] = (['W', 'kira', 'ule'],
+    f"Wide shot, the end of the night, thinning rain, steam rising from the asphalt: a grey row of closed roadside service bays behind. {KIRA} in the wet black silk slip and {ULE} lying spent against the low sloping bonnet of the black Lotus, she on her back along the bonnet with her head on his chest, one bare leg hanging down, his arm across her waist, both soaked, both breathing hard, eyes open to the sky. One crimson tail-light glow, low fever colour fading to grey.",
+    "Continuous slow movement: both breathe hard, chests rising and falling; her hand travels slowly up his chest to his jaw; he turns his face into her wet hair and kisses her forehead; she laughs once, silently, and lets her arm fall open off the bonnet. The rain thins to single drops; steam rises around the car. The camera rises slowly above them.")
+S['14a'] = (['W', 'kira'],
+    f"Wide shot, the rain has stopped, first grey-blue light, steam lifting off the street and the still water of the bay. {KIRA} sits on wide wet stone steps that go down into the water, whole figure, barefoot, in the black silk slip with the striped shirt over one shoulder, hair drying into waves, elbows on her knees, listening, her face calm for the first time. The last drops fall from a balcony and break the soft light into small spectrums.",
+    "Continuous very slow movement: she sits listening to the quiet; the last drops fall one by one; her shoulders come down, she breathes out a long breath, lifts her face to the light and closes her eyes, the faintest smile. Steam drifts over the water. The camera moves in very slowly.")
+S['14b'] = (['W', 'kira', 'mila', 'jean'],
+    f"Wide shot, the same wet stone steps down to the water at dawn, soft grey-blue light. {KIRA}, in the black silk slip, the striped shirt in her hand, rising from the step and already turning away up the stairs, whole figure. Coming down the steps past her, wet and laughing, hand in hand: {MILA} in an ivory satin slip dress and Jean-Marc (the man from the jean reference image) in an open dark linen shirt, their eyes only on each other.",
+    "Continuous slow movement: Kira rises without a word and walks up the steps out of the frame, trailing the striped shirt; the two lovers come down hand in hand, sit down in her place on the wet step, the blonde woman leaning back between his knees, his mouth at her temple, both looking out at the water. The camera stays with them and settles. The light slowly warms.")
+
+ORDER = ['1a', '1b', '2', '3a', '3b', '4', '5', '6a', '6b', '7a', '7b', '8a', '8b', '8c', '9a', '9b', '10a', '10b',
+         '11a', '11b', '12a', '12b', '13a', '13b', '14a', '14b']
+assert sorted(S) == sorted(ORDER) and len(ORDER) == 26
+
+if __name__ == '__main__':
+    plan = json.load(open('plan.json'))
+    clash = [k for k in ORDER if f'mk{k}' in plan['images'] or f'vmk{k}' in plan['shots']]
+    if clash: sys.exit(f'ids already in plan.json, nothing written: {clash}')
+    shutil.copy('plan.json', f'plan.json.bak-pre-mortalkombat-{time.strftime("%Y%m%d-%H%M%S")}')
+    for k in ORDER:
+        refs, still, motion = S[k]
+        refs = ['mk1a' if r == 'W' else r for r in refs]
+        names = ', '.join(f'image {i + 1} = {r}' for i, r in enumerate(refs))
+        ward = ' Image 1 shows her wardrobe, the rain and the night of this film: keep them.' if refs[0] == 'mk1a' else ''
+        plan['images'][f'mk{k}'] = {'engine': 'venice', 'vmodel': 'seedream-v5-pro-edit', 'refs': refs, 'aspect': '16:9',
+            'look': False, 'prompt': f'{still} Reference images: {names}.{ward}{LOOK}',
+            'note': f'8 Dec 2026 MORTAL KOMBAT (fragment #101) shot {k}'}
+        plan['shots'][f'vmk{k}'] = {'start': f'mk{k}', 'engine': 'venice', 'duration': 10,
+            'motion': motion + ' Real people, real rain; no text.', 'note': f'8 Dec 2026 MORTAL KOMBAT shot {k}'}
+    json.dump(plan, open('plan.json', 'w'), indent=1, ensure_ascii=False)
+    print('added', len(ORDER), 'stills mk* and', len(ORDER), 'shots vmk*; images', len(plan['images']), 'shots', len(plan['shots']))
