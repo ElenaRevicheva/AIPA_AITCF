@@ -688,3 +688,21 @@ Lesson (verified, source: the compiler lines above and her message): a slow-moti
 fast preview mode; one shot compiles at full quality in about three minutes on the laptop.
 If x1.5 is still too quick, the next step is not more slow motion (past about x1.7 the in-between frames start to smear)
 but fewer actions per filmed shot: one or two verbs in ten seconds.
+
+### 10.20 Her picks from the bot, to wire in after the whole film is compiled (8 Dec, about 20:46 UTC)
+
+Elena, with three screenshots of the Atuona bot's chat: "show me when it is ready and btw these shots - are super cool -
+they should be wired also into this film - but in the end, after you compile all the film, i will think where exactly to
+wire them, also this image is worth wiring somewhere - but only after we compile all the film first".
+
+("when it is ready" = the slower shot 2 of 10.19; it was sent at 20:39 UTC, her message crossed it.)
+
+| Her pick | File | Saved |
+|---|---|---|
+| Page 101, Director's Cut BROKEN LIGHT (13:46 UTC) | `dcut-101-finish-1796737586653.mp4` | Oracle `~/cto-aipa/data/atuona/films/shots/` = drive D `04.04.2026_Atuona Gallery materials\` by md5; its base clip `101.mp4` copied to the film folder |
+| Page 018, Venice Wan 3.0 video (14:48 UTC) | `venice-018-1796741332343.mp4` + start frame `venice-frame-018.jpg` | Oracle = the film folder on drive D, `03_TO_WIRE_LATER\`, by md5. corrects: section 1 and 9 "the Venice 018 video is on Oracle only" - now on drive D too |
+| Page 018, the Runway Gen-4 picture, a woman praying at a sink (13:39 UTC) | none on disk | the bot sent it to Telegram and kept no copy (verified: no such file under `data/atuona`, no "persist" line for it in the bot log). Full size it lives only in her Telegram chat; her screenshot of it is saved |
+
+Nothing is wired now. Order she set: compile the whole film first, then she says where each pick goes.
+`03_TO_WIRE_LATER\READ_ME.md` on the drive carries this table and her three screenshots. Both pages show other women than
+this film's Kira (the bot casts a new face on every run): how they enter the film is hers to say.
