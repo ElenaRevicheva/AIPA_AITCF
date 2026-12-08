@@ -54,6 +54,9 @@ def main(which):
               # shot length = the pause before the line + the line at the narrator's measured pace (2.67 words a second,
               # pace_check.py) + the tail; with a recorded voice the compiler stretches to the real file anyway
               'edit': round((0.7 + len(' '.join(st[k]['en']).split()) / 2.67 + 1.9) / 1.2 * slow, 2), 'slow': slow}
+        # 'whole': the shot shows the whole ten-second clip, not only the seconds the stanza needs
+        # (Elena on the strip of vmk1a3, walk then open arms, 8 Dec 21:05 UTC: "i like this approach - make this one")
+        if 'whole' in flags: it['edit'] = round(9.9 * slow, 2)
         if glitch: it.update(glitchy='flow', glitch_before=NEW_STILL[k])
         if not one: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
         items.append(it)

@@ -1,0 +1,64 @@
+{
+ "title": "MORTAL KOMBAT",
+ "cover": "1a",
+ "music": "music/film9_v2_noir.mp3",
+ "moments": "08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA",
+ "poems_atuona": "#101",
+ "poems_litprom": "",
+ "items": [
+  {
+   "sid": "1a",
+   "stanza": "You're out walking in a Panama downpour.\nObviously, it's freedom you're after.",
+   "stanza_ru": "Ты гуляешь под ливнем в Панаме. / Очевидно - ты хочешь свободы.",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "1a.mp4",
+   "take": "vmk1a3",
+   "engine": "kling-o3-pro",
+   "look": "BL",
+   "edit": 14.85,
+   "slow": 1.5
+  }
+ ],
+ "_note": "shot:1a:slow1.5:whole: film #10 from fragment #101, whole fragment in English; see docs/atuona/2026-12-08_MORTAL_KOMBAT_FILM_PLAN.md",
+ "poem_links": [
+  {
+   "num": "101",
+   "title": "Mortal Kombat"
+  }
+ ],
+ "poem_card_dur": 5.0,
+ "text_style": "flow",
+ "text_design": {
+  "mode": "terminal",
+  "font": "JetBrains Mono",
+  "size": 46,
+  "cols": 50,
+  "x": 110,
+  "y": 1012,
+  "colour": "&H00E6E6E6",
+  "outColour": "&HE6E6E6&",
+  "promptColour": "&H8A8A8A&",
+  "cmdColour": "&H4A3AD8&",
+  "cursorColour": "&H2F14C0&",
+  "cursorChar": "█",
+  "shade": {
+   "blur": 8,
+   "bord": 4
+  },
+  "shadeAlpha": "&H60&",
+  "cardHeaderFont": "JetBrainsMono-400.ttf",
+  "cmdDir": "fragments"
+ },
+ "poem_card_title": "the fragment in this film",
+ "outro": {
+  "title": "MORTAL KOMBAT",
+  "dur": 8,
+  "sign": "atuona.xyz // Paradise.js · by Kira Velerevich",
+  "note": [
+   "fragment #101",
+   "shot 1a alone · private preview"
+  ]
+ }
+}

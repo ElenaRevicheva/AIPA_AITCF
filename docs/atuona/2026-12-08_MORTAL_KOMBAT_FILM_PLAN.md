@@ -741,3 +741,25 @@ where the video model lets the face go. source: `02_CLIPS\vmk1a3__venice-kling-o
 Saved: still and clip on Oracle and on drive D, the same by md5 (`mk1a3.jpg` f45a88b2..., `vmk1a3` clip 6eee1a7e...);
 records in `00_PLAN\oracle_records\` refreshed (plan.json, ledger, the backup `plan.json.bak-pre-mk-1a3-20261208-205217`,
 the log). Money: generator ledger $150.23, so $37.60 this session; Venice wallet read 21:02 UTC: $21.50.
+
+### 10.22 Shot 1a from the whole clip, on her word (8 Dec, 21:05-21:09 UTC)
+
+Elena, 21:05 UTC, with a screenshot of the ten-second strip of `vmk1a3` (the walk, then the open arms):
+"i like this approach - make this one".
+
+Read as: the shot shows the whole clip, not only its first 5.9 seconds. No new take, $0.
+
+| What | Where |
+|---|---|
+| Cut | `cut_shot_1a_slow1.5_whole.json`, made by `build_cut.py shot:1a:slow1.5:whole` (the new word `whole` = the shot is as long as the clip: 9.9 s of film, 14.85 s on screen at x1.5) |
+| Finished shot, full quality | `render_newlook_shot1a_whole\work\final.mp4` (28.4 s with the cards) |
+| Phone copy, sent to her 21:09 UTC | `00_PLAN\MORTAL_KOMBAT_shot1a_newlook_WHOLE_CLIP_phone.mp4` |
+| Check sheet | `00_PLAN\qc\shot1a_whole_finished_sheet.jpg` |
+
+corrects: section 10.21 point 2 - was "the film uses only the first 5.9 seconds, so the open arms are not in it", now the
+whole clip with the open arms, because of her words above. The 5.9-second version is kept
+(`render_newlook_shot1a_slow15\`), not deleted.
+
+Still true and told to her: her face is younger and softer than her portrait from about second 3, and in the last second
+she smiles with her teeth; the ankle-deep water is gone after the first second. The typed stanza is finished by about
+second 6 on screen and stays while she opens her arms.
