@@ -405,3 +405,17 @@ cross. His face matches his portrait (ash-blond hair pushed back, pale blue eyes
 Flaw seen and said: there are two crosses, one at his lips and one on his chest. On Oracle and on drive D, md5 the same.
 
 Mila and Jean-Marc are not made yet: one at a time, each after her answer. Spent $33.51; about $0.58 left on Venice.
+
+### 10.9 Ule approved, the car changed (8 Dec, about 18:00 UTC)
+
+Elena: "Yes, Ule fits. That's cool. But I don't like the car. The car is like old-fashioned. It is Lotus. Super speedy car.
+Super fashionable."
+
+corrects: the Lotus of this film was a 1980s Esprit (my choice in `mk_plan_v1.py`); it is now the present-day Lotus
+hypercar, the Evija, gloss black with gold lines and gold wheels, because of her words above. Every Lotus shot (12a, 12b,
+13a, 13b) uses this car from now on; the filmed 12a and 12b show the old one and are drafts.
+
+**The same still again, car changed (`mk12b3`, $0.11).** Text: `docs/atuona/film10_mortal_kombat/mk_plan_v5_ule_modern_lotus.py`
+(image 1 = the approved frame, image 2 = his portrait, so the man and the avenue stayed as they were). Flaw still there
+and said: two crosses (lips and chest); the instruction to keep one was not followed. On Oracle and on drive D, md5 the
+same. Sent to her. Spent $33.62; about $0.47 left on Venice.
