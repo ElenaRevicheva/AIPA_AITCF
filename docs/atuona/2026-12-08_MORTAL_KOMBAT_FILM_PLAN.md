@@ -763,3 +763,29 @@ whole clip with the open arms, because of her words above. The 5.9-second versio
 Still true and told to her: her face is younger and softer than her portrait from about second 3, and in the last second
 she smiles with her teeth; the ankle-deep water is gone after the first second. The typed stanza is finished by about
 second 6 on screen and stays while she opens her arms.
+
+### 10.23 Shot 1a approved; stanza 3a, one still in the new look (8 Dec, 21:10-21:14 UTC)
+
+Elena, 21:10 UTC, on shot 1a from the whole clip: "good. next piece". Shot 1a is approved in that form (10.22).
+
+The next piece in the poem's order is 3a (1b still waits for her decision, 10.13):
+"The downpour, a backhand out of nowhere, / whips into the very swamp, / unashamed."
+
+One still, `mk3a2`, $0.11 (`mk_plan_v16_shot3a_still.py`; her portrait is the only reference; my reasons are in the file):
+
+| The poem's fact | How it was asked for | What came out |
+|---|---|---|
+| the mire | the mud flat the Bay of Panama leaves under the Casco Viejo sea wall at low tide, a fishing boat lying on it (my choice of place) | there: black mud, pools, one boat, the towers of the city across the flat |
+| backhand | the rain flies level from the left and bursts on her cheek and shoulder, her hair thrown across | there |
+| out of nowhere | the SURREAL rule of the Director's Cut: one impossible thing; the sky is clear and full of stars and the rain still comes | the stars are there, **but the rain comes out of a pipe in the sea wall, like a hose**: it has a source, so it is not "out of nowhere" |
+| she takes it standing | feet planted, eyes on the lens, grave, no smile | there; her face is her portrait's face |
+
+Also not as asked: one heel in her hand, not the pair; the striped top has slid down to her elbows like a shawl (as in
+`mk2v5`); she stands in water to the calf, the mud is around her.
+
+Sent to her 21:14 UTC with the pipe said plainly. Not made again without her word (one at a time). If she wants the pipe
+gone: one take with `mk3a2` as the only reference and one change, the pipe removed and the rain coming out of the empty
+dark; a frame keeps its face and lets an object be changed (10.16). The filming text `vmk3a2` is written, not run.
+
+Saved: Oracle and drive D, the same by md5 (`mk3a2.jpg` 11ee40b9...); records refreshed. Money: ledger $150.34, so $37.71
+this session; Venice wallet about $21.39 ($21.50 read at 21:02 UTC, less this still).
