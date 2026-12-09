@@ -1138,3 +1138,41 @@ take's finished clip is kept as `base_newlook/clips/4__vmk4v2.mp4` (renamed, not
 
 Saved: Oracle and drive D, the same by md5 (`vmk4v3` clip 4c0abc4e...); records refreshed. Money: ledger $155.62, so
 $42.99 this session; Venice wallet about $16.11.
+
+### 10.35 Shot 4 approved; the other heroes; stanza 11a, one still of Kira and Ule (9 Dec, 12:27-12:30 UTC)
+
+Her message, about 12:27 UTC: "Approved. Okay, so, but where is our Ule? Where is our Mila? Where is our John? I just see
+for a while just Kira. We should, I think, pivot to other heroes, right?" **Shot 4 is approved** as
+`build_cut.py shot:4:slow1.5:use5.0` (`vmk4v3`, the shoes thrown away).
+
+Where the other heroes stand in her poem (the shot table above): Ule enters at 10b ("the old lover") and is in 11a-13b
+("we"); Mila is in 8b and 8c (the revue) and 14b; Jean-Marc only in 14b ("the other fanatical lovers of Hiva Oa").
+Stanzas 5, 6a, 6b, 7a, 7b, 8a are Kira alone in her words. From now the pieces are made out of the poem's order; the
+cut stays in the poem's order.
+
+**Stanza 11a**: "We are such funny antagonisms, / fossils on the run."
+
+One still, `mk11a2`, $0.11 (`mk_plan_v26_shot11a_still.py`; references: her two cast portraits only, kira and ule):
+
+| Her words | In the picture |
+|---|---|
+| "мы" (we) | Kira and Ule in one frame, for the first time |
+| "антагонизмы" (antagonisms) | they run at each other head-on, fists loose, like two fighters coming in |
+| "забавные" (funny) | the same small half-smile on both; their eyes locked |
+| "окаменелости на бегу" (fossils on the run) | from the bare feet up to the knees their legs are grey cracked stone, mid-run (the SURREAL look's one impossible thing) |
+| Panama | the embankment by the bay, palms, the towers with the spiral tower |
+
+Not in her lines, so not in the picture: the Lotus (12a), other people. Ule wears his approved look (`mk12b3`).
+
+Held against the portraits: Ule is his approved face (ash-blond, stubble, blue eyes, the cross, the ring). Kira is seen
+in profile only, so her face can be judged less well; it reads as hers but younger. Not as asked: both faces are in
+profile rather than turned toward the lens; only one of her legs is stone; the spiral tower glows and is larger than in life.
+
+The action, text only, NOT filmed (`vmk11a2`, five seconds): they run at each other; with every step the stone climbs
+higher, to the hips, the waist, the chest, slowing them; one step apart, his hand reaching for her and hers for him,
+they stop, stone to the shoulders; only their faces stay alive, the eyes locked, the half-smile still there.
+
+Money: about 20 pieces are left (stanzas 5-14), at about $0.88 each with no retake: more than the wallet holds.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a2.jpg` 693f3c77...); records refreshed. Money: ledger $155.73, so
+$43.10 this session; Venice wallet about $16.00.
