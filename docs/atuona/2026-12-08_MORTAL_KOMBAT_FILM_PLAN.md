@@ -1360,3 +1360,31 @@ action `vmk11a7` (5 s: she stares, then joy comes, she steps toward the road loo
 
 Saved: Oracle and drive D, the same by md5 (`vmk11a6` clip 3b1426d3..., `mk11a8.jpg` 55e02878...); records refreshed.
 Money: ledger $161.80, so $49.17 this session; Venice wallet about $9.93.
+
+### 10.42 Piece 2 still: her three changes, checked against the 2026 sources (9 Dec, 14:42-14:44 UTC)
+
+Her words on `mk11a8`, about 14:42 UTC: "earrings should be flowing down like waterfall and also the dress yes it should
+be short but with waves of long cords flowing down and color of shoes should be different now they look like cheap
+prostitute". Then, with the source list of 10.41 pasted: "still revise that my suggestions fit the source".
+
+`mk11a9`, $0.11 (`mk_plan_v32_shot11a_kira_cords.py`; image 1 = mk11a8 kept, image 2 = kira for the face), three
+changes only: long cascading earrings of diamond and crystal strands to the collarbone; the short silver mesh dress
+with long fine silver chain cords flowing from the hips past the knees; mirror-silver sandals with a slender stiletto,
+a thin platform under the toes and fine chain straps set with small diamonds. All three came out as asked; her face,
+pose, cuff, bangles and watch held. `vmk11a7` now starts from `mk11a9`; not filmed.
+
+Her three ideas checked against the 2026 fashion press (web search, 9 Dec):
+
+| Her idea | What the sources say | Fits? |
+|---|---|---|
+| waterfall earrings | Who What Wear, earring trends 2026: diamond earrings "evolving into showstoppers"; at Stephane Rolland, diamond earrings reaching the collarbone. National Jeweler, shoulder-duster style file. Long drops are not new (earlier seasons too) | yes |
+| short dress with waves of long cords | fringe is a defining 2026 runway trend: Chanel spring/summer 2026; Burberry sparkly fringe in eveningwear; fall 2026 fringe dresses top to bottom (Altuzarra, Akris); Harper's Bazaar India: "especially in the evening, fringe comes into its own"; the 2026 fringe is "sleeker, sharper". Chain-link fringe appeared on Alexander McQueen bags, not dresses: chain cords on a dress is our blend | yes, strongly |
+| shoes in another colour | Mallet's 2026 heel report names metallic silver among the year's heel colours; Who What Wear: chrome finishes; burgundy/bordeaux is a big autumn 2026 shoe colour. The gold chunky platform of `mk11a8` went against the press too: platforms are back but "their volume is tempered" | yes (silver) |
+
+Sources: apparelresources.com (fringe, SS26), marieclaire.com (fringe trend spring 2026; fall 2026 shoe trends),
+harpersbazaar.in (fringe fever 2026), whowhatwear.com (fringe winter 2026; earring trends 2026; heel colour trends
+2026; autumn shoe colour trends 2026), nationaljeweler.com (shoulder dusters), us.mallet.com (heels in fashion 2026),
+refinery29.com (shoe trends 2026).
+
+Saved: Oracle and drive D, the same by md5 (`mk11a9.jpg` 5ae89417...); records refreshed. Money: ledger $161.92, so
+$49.29 this session; Venice wallet about $9.81.
