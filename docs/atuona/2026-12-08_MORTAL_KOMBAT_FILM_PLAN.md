@@ -1934,3 +1934,21 @@ world lives), ref mk11a37 (her face, which also fixes the younger face): the cam
 behind them; cars drive past, rain falls and splashes; they lean the last bit closer and their fingertips finally touch
 while the stone climbs from their feet to their faces; they stop as stone in the last seconds while everything around keeps
 moving. $2.24 (Replicate about $3.85). It replaces both the turning to stone and the still statues hold; the crash stays.
+
+### 10.69 The living turning to stone, take 1; the stronger screen break (9 Dec, 22:46-23:00 UTC)
+
+Her yes (22:46-22:51): "Yes, film this. And they should move a little bit, so while stone is covering their bodies, they
+should be alive ... They shouldn't stand like in a photograph is." `vmk11a47` (v55, Kling v3 omni, Replicate, 10 s, start
+mk11a49, ref mk11a37, $2.24): the world is alive (the camera circles, cars pass, rain), Ule turns to light grey stone, but
+KIRA NEVER TURNS TO STONE: the face reference held her human. Sent to her as not usable.
+
+Proposed, waiting for her yes: the same take again on Venice Kling O3 Pro, 10 s, no reference (Replicate has about $1.61
+left, too little for $2.24), the motion saying both turn to stone at the same pace; Venice quotes before filming, about
+$1.54 (its 10 s Kling price in the ledger), capped so it refuses anything higher.
+
+Her question (after 22:51): "Is it possible to make the best special effects ever than when the statue pieces like is
+falling into the screen? Like you should feel it with the skin that your screen is broken." Built free on the laptop:
+`screenbreak_fx.py` -> `vmk11a43_screenbreak2__fx.mp4` (the shard rushes at the lens, white flash, one dark frame, a
+decaying jolt, colour split, cracks racing out in 0.15 s with refraction, black ink bleeding from the hit, dead coloured
+lines, jumping rows); preview `fx_screenbreak2_preview_phone.mp4` SENT. Asked her: may one free human-recorded glass-break
+sound be downloaded from Pixabay for the hit (no answer yet).
