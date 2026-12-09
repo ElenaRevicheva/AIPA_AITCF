@@ -1818,3 +1818,15 @@ Render `render_newlook_shot11a_piece4g_marble_satin`; phone copy `MORTAL_KOMBAT_
 First use of Seedance in this film: the Replicate engine `seedance` was in gen.mjs, never used before (0 ledger rows).
 
 Money: ledger $186.95, so $74.32 this session; Venice wallet about $8.17, Replicate about $11.77.
+
+### 10.63 Her rule from now on: her yes before every still and every clip (9 Dec, about 20:25-20:35 UTC)
+
+Her words: "I have just top up Venice with $20 more, but we should waste money more reasonably. Each dollar should be
+counted because it's a huge sum that was already spent with a very low result. We still have John, we still have Mila,
+and we still did not proceed with this shot with Kira and Uli running and crashing." Then: "You should approve each photo,
+each shot with me, uh, because lots of time is wasted, not just money. Time is being wasted for nothing."
+
+So, for every remaining still and clip of this film: show her the plan and its price, wait for her yes, then make it;
+one take per shot (no double takes unless she asks); the cheapest engine that already worked for that kind of shot.
+Started before this rule and still running: `vmk11a37` Kira (Kling v3 omni with refs, Replicate), `vmk11a38` her approved
+stone statues (Kling O3 Pro, Venice), `vmk11a39` the real-Lotus crash (Seedance, Replicate): $3.05 (v51b).
