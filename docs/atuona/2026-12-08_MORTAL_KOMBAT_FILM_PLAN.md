@@ -1917,3 +1917,20 @@ shards, a white flash, a jolt, mk11a50 screened over the rest), answering "ос�
 Cut `cut_shot_11a_piece4j_stone_wave_glass.json` in her order: Ule 0-2.5, Kira's run 0-5, Kira's face, Ule's reaching hand,
 the turning to stone (slow x1.5), the statues in rain, the crash with the screen break; rendered on the laptop (47.7 s);
 `MORTAL_KOMBAT_shot11a_piece4_v7_STONE_WAVE_GLASS_phone.mp4` SENT.
+
+### 10.68 Piece 4 v7: "much better"; the turning to stone must be a living video (9 Dec, after 22:41 UTC)
+
+Her words, with a screenshot at 00:27 of v7: "Yes, everything is much better now. But in this moment, when there is a
+still ... they are standing still, and they are fulfilling with stone. Okay, they can be still, fulfilling with the stone,
+but everything else should move. So cars should ride, the rain should fall ... it shouldn't be like a photography ... Can we
+just make this still not a still, but they finally they are close to each other, and finally the stone should cover their
+bodies, and it should be a video ... The landscape should move around them, and they should move, in fact."
+
+Why: vmk11a46 had start mk11a49 and end mk11a36 in the same pose, so Kling kept everything nearly frozen; the statues hold
+after it is a still with laid-over rain (the cars do not move).
+
+Proposal, nothing made until her yes: `vmk11a47`, Kling v3 omni on Replicate, 10 s, start mk11a49, NO end frame (so the
+world lives), ref mk11a37 (her face, which also fixes the younger face): the camera arcs slowly around them so the city moves
+behind them; cars drive past, rain falls and splashes; they lean the last bit closer and their fingertips finally touch
+while the stone climbs from their feet to their faces; they stop as stone in the last seconds while everything around keeps
+moving. $2.24 (Replicate about $3.85). It replaces both the turning to stone and the still statues hold; the crash stays.
