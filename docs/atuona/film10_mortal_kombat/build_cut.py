@@ -70,6 +70,10 @@ def main(which):
         # under her hair as another woman's face, so the shot ends before it; plan doc 10.25)
         use = next((float(f[3:]) for f in flags if f.startswith('use')), None)
         if use: it['edit'] = round(use * slow, 2)
+        # 'take-vmk11a7': another filmed piece of the same stanza, finished under its own name (11a_vmk11a7.mp4), so the
+        # approved piece in <shot>.mp4 is never overwritten (stanza 11a is four pieces, plan 10.40; piece 2 = vmk11a7, 10.49)
+        tk = next((f[5:] for f in flags if f.startswith('take-')), None)
+        if tk: it.update(take=tk, sid=f'{k}_{tk}', clip=f'{k}_{tk}.mp4')
         if glitch: it.update(glitchy='flow', glitch_before=NEW_STILL[k])
         if not one: it.update(qc.get(k, {}))   # the clip notes belong to the old-look takes
         sm = STILL_MOTION.get(k, {}) if 'stills' in flags else {}
@@ -81,7 +85,8 @@ def main(which):
         if 'before' in sm: items.append(still('in', *sm['before']))
         items.append(it)
         if 'after' in sm: items.append(still('out', *sm['after']))
-    cut = {'title': 'MORTAL KOMBAT', 'cover': order[0], 'music': 'music/film9_v2_noir.mp3',
+    cover = items[-1]['sid'] if one and any(f.startswith('take-') for f in flags) else order[0]
+    cut = {'title': 'MORTAL KOMBAT', 'cover': cover, 'music': 'music/film9_v2_noir.mp3',
            'moments': '08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA',
            'poems_atuona': '#101', 'poems_litprom': '', 'items': items,
            '_note': f'{which}: film #10 from fragment #101, whole fragment in English; see docs/atuona/2026-12-08_MORTAL_KOMBAT_FILM_PLAN.md',

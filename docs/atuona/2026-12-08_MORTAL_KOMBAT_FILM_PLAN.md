@@ -1512,3 +1512,22 @@ her approved still. `vmk11a7` now starts from `mk11a18`; not filmed.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a18.jpg` 52e382e0...); records refreshed. Money: ledger $162.93, so
 $50.30 this session; Venice wallet about $8.79.
+
+### 10.49 Piece 2 filmed from her pick, the wider ribbon (9 Dec, 15:33-15:41 UTC)
+
+Her words, about 15:33 UTC, on a screenshot of `mk11a17` (the wider ribbon), answering "Do I film piece 2 from the
+light-ribbon still ($0.77)?": "no. this is better - go with this one". So `mk11a17` is her still for piece 2, and the
+light ribbon `mk11a18` is kept, not used.
+
+The action text of `vmk11a7` (written for `mk11a8`, never run) still said "her hair stays slicked back" and "the same
+gold"; rewritten for her look before the first run (`mk_plan_v39_shot11a_film2.py`): she walks along the edge of the
+highway in the rain, sees him across the lanes, stops and stares; joy slowly comes; one step toward the road; her curls,
+the coat, the cords and the red ribbon move in the wind. Filmed: Kling O3 Pro, 5 s, quoted and charged $0.77.
+
+Finished like piece 1 (slow x2, SURREAL look, typed stanza, no glitch). `build_cut.py` got one flag, `take-<id>`: another
+filmed piece of the same stanza is finished under its own name (`11a_vmk11a7.mp4`), so the approved piece 1 in
+`11a.mp4` is never overwritten (its md5 checked before and after); the piece 1 cut file rebuilt byte-identical. Seen on
+the check strip: she walks, the smile comes, the ribbon streams, a white car passes close in front of her.
+
+Saved: Oracle and drive D, the same by md5 (`vmk11a7__venice-kling-o3-pro.mp4` 17084b17...); records refreshed. Money:
+ledger $163.70, so $51.07 this session; Venice wallet about $8.02.
