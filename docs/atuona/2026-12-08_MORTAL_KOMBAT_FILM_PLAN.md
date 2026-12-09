@@ -1952,3 +1952,21 @@ falling into the screen? Like you should feel it with the skin that your screen 
 decaying jolt, colour split, cracks racing out in 0.15 s with refraction, black ink bleeding from the hit, dead coloured
 lines, jumping rows); preview `fx_screenbreak2_preview_phone.mp4` SENT. Asked her: may one free human-recorded glass-break
 sound be downloaded from Pixabay for the hit (no answer yet).
+
+### 10.70 Piece 4 v8 and v9: both turn to stone while the world moves; the screen breaks with sound (9 Dec, 22:58-23:15 UTC)
+
+On vmk11a47 she wrote "It stopped here but I like it" (a screenshot at 00:10: Kira alive, Ule stone); v8
+(`cut_shot_11a_piece4k_alive_glass2.json`: vmk11a47 in place of vmk11a46 and the still hold, the crash with
+screenbreak_fx.py) rendered and kept on D, not sent, because she then wrote (22:58-23:00): "Yes, and make the sound like
+you suggested ... Yes, and Kira should not stay alive all the time, so both of them should gradually cover with stone."
+
+`vmk11a48` (v55b, Kling O3 Pro on Venice, 10 s, start mk11a49, no reference, quoted and charged $1.54): the camera circles,
+cars pass, both turn to stone together (pale grey-white stone). The sound she approved: Pixabay "Slow Motion Glass
+Shatter" by freesound_community (id 6898, 5.16 s, md5 3ffc5df7420f795a9ddb1bad0778b02d, in 03_SOUND), fetched from the
+cdn link its page names (the page itself refuses plain downloads). `screenbreak_sound.py` finds the white flash (the biggest
+brightness jump in the last part of the film: 33.33 s), lays the shatter 0.12 s before it with a made 48 Hz thud on the
+frame, and ducks the music under the hit for about 3 s (unducked, the shatter was buried: tested on v8, +30 dB in the
+high band after the fix).
+
+v9: `cut_shot_11a_piece4l_both_stone_glass2.json`, rendered on the laptop (47.5 s), sound laid on:
+`MORTAL_KOMBAT_shot11a_piece4_v9_BOTH_STONE_SCREENBREAK_SOUND_phone.mp4` SENT.
