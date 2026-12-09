@@ -1831,7 +1831,7 @@ one take per shot (no double takes unless she asks); the cheapest engine that al
 Started before this rule and still running: `vmk11a37` Kira (Kling v3 omni with refs, Replicate), `vmk11a38` her approved
 stone statues (Kling O3 Pro, Venice), `vmk11a39` the real-Lotus crash (Seedance, Replicate): $3.05 (v51b).
 
-### 10.64 The three takes: none approved; the proposal waiting for her yes (9 Dec, between 20:32 and 20:40 UTC)
+### 10.64 The three takes: none approved; the proposal waiting for her yes (9 Dec, between 20:32 and 20:48 UTC)
 
 Her words: "Nothing is approved. First video shot. I think it will be better if Kira will run in her code [coat]. This
 way, her bust will look better. It will not be so open, and her arms will not be looking like she's a sprinter ... code
@@ -1849,3 +1849,8 @@ Proposal sent to her, NOTHING made until her yes (10.63):
    frozen in the picture); or (b) $0.77: film again (video engines keep moving the jacket and tie: vmk11a23, vmk11a38).
 3. The crash again from mk11a35 on Seedance ($1.16): the Lotus hits and drives straight on down the lane, never turning;
    real stone pieces lying on the wet road.
+
+Then, after 20:48 UTC: "Давай, наконец, сделаем это абсолютно живым кино, с живыми людьми. Кира – живой человек. Да, статуи
+каменные, они должны стоять как каменные статуи. Должна ехать живая машина марки «Лотус» по автостраде и просто безбашенно,
+просто напрочь разбить эти статуи и продолжить ехать дальше. Это не должно быть как в компьютерной игре, и каменные статуи
+не должны развиваться как пластилин."
