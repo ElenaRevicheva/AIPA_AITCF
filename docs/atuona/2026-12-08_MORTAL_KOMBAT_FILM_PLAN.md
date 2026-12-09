@@ -1112,3 +1112,29 @@ The finished shot, sent to her 12:01 UTC: BROKEN LIGHT, slow x1.5, typed stanza,
 
 Saved: Oracle and drive D, the same by md5 (`vmk4v2` clip 7f80d8e3...); records refreshed. Money: ledger $154.85, so
 $42.22 this session; Venice wallet about $16.88.
+
+### 10.34 Stanza 4 refilmed: the shoes thrown away, then into the water (9 Dec, 12:05-12:17 UTC)
+
+Her answer to the finished shot 4 of 10.33, about 12:05 UTC: "no. she should throw away with a fierce force her shoes in
+the water and yes, then go inside the water herself".
+
+The still stays (`mk4v2`); the action was rewritten (`mk_plan_v25_shot4_throw.py`, shot `vmk4v3`) and filmed: Kling O3
+Pro, 5 seconds, $0.77. corrects: `vmk4v2` "the hand with the shoes still held up out of the water, never letting them get
+wet" - was a woman who keeps her shoes; now she throws them away, because of her words above.
+
+| Seconds | What |
+|---|---|
+| 0-1.2 | she wades toward the lens, the shoes held high; her face hers |
+| 1.2-2.2 | she swings the arm and throws the shoes far out to the left; her head turns with the throw and her hair covers her face |
+| 2.2-3.0 | the shoes splash down far away; her face comes back to the lens, hers |
+| 3.0-5.0 | she goes down into the water and swims toward the lens; her feet kick up behind her for a moment |
+
+Not as asked: for about a second in the throw her face is hidden by her hair; swimming, her face looks younger, as in
+`vmk4v2`; the rain is thin.
+
+The finished shot, sent to her 12:17 UTC: BROKEN LIGHT, slow x1.5, typed stanza, no glitch
+(`build_cut.py shot:4:slow1.5:use5.0`, `render_newlook_shot4_throw`), the whole clip, 7.5 seconds on screen. The first
+take's finished clip is kept as `base_newlook/clips/4__vmk4v2.mp4` (renamed, not deleted). Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`vmk4v3` clip 4c0abc4e...); records refreshed. Money: ledger $155.62, so
+$42.99 this session; Venice wallet about $16.11.
