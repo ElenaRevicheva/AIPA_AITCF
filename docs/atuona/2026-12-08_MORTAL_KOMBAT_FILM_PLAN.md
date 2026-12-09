@@ -998,3 +998,26 @@ strangers step back one after another; at the end one corner of her mouth lifts.
 `vmk3b2` and `vmk3b3` are not to be filmed unless she says so. All three stills are kept on Oracle and on drive D, the
 same by md5 (`mk3b3.jpg` 8385e40d..., `mk3b4.jpg` c250b00a...); records refreshed. Money: ledger $153.09, so $40.46 this
 session; Venice wallet about $18.64.
+
+### 10.30 Stanza 3b: the towers still liked, the splash at her face removed (9 Dec, 00:28-00:31 UTC)
+
+Her answer to `mk3b4`, 00:28 UTC, then a screenshot of it: "much better but i do not like this splash of water out of
+her nose - the rest is super cool".
+
+`mk3b5`, $0.11 (`mk_plan_v22_shot3b_no_splash.py`): the reference is `mk3b4` alone, one change. The white jet at her
+face is gone, and the same jet at her reflection. Held against `mk3b4`: her face, hair, dress, the shoe, the towers, the
+strangers by the lobby, the red lights and the reflection did not change. The rain is still the thin slanting rain of
+`mk3b4`; it is not heavier than before.
+
+corrects: 10.28, 10.29 and `mk_plan_v19`-`v21`, "the rain bursts on her cheek like the flat of a hand" - was my way to
+show the blow in a still; in the picture it reads as water coming out of her nose; now no burst of water at a face in
+any still or filming text, because of her words above. The blow belongs to the filmed movement.
+
+The action, text only, NOT filmed (`vmk3b5`, five seconds, her face to the lens the whole time): three gusts of driven
+rain, from the left, the right, the left, rock her shoulders and whip her hair back; after each her eyes come back to
+the lens; her reflection is rocked by the same gusts; the strangers step back one after another; at the end one corner
+of her mouth lifts. `vmk3b4` is not to be filmed (its first frame has the splash).
+
+Still not as the stanza asks, unchanged from 10.29: the glass repeats her once; one shoe; the strangers walk away more
+than they are afraid. Saved: Oracle and drive D, the same by md5 (`mk3b5.jpg` 9efbd37c...); records refreshed. Money:
+ledger $153.20, so $40.57 this session; Venice wallet about $18.53.
