@@ -1091,3 +1091,24 @@ out of the water; she does not slow down. A second little video would take her u
 
 Saved: Oracle and drive D, the same by md5 (`mk4v2.jpg` f7ce721e...); records refreshed. Money: ledger $154.08, so
 $41.45 this session; Venice wallet about $17.65.
+
+### 10.33 Stanza 4 filmed and finished (9 Dec, 11:55-12:01 UTC)
+
+Her word, about 11:55 UTC, on `mk4v2` and its action in words (10.32): "Yes, film it". Filmed as written (`vmk4v2`,
+Kling O3 Pro, 5 seconds, $0.77).
+
+| Seconds | What |
+|---|---|
+| 0-2.5 | she wades toward the lens through the flooded port, the top wide open, the shoes held high; her face hers |
+| 2.5-3.2 | the water deepens; she goes down into it |
+| 3.2-5.0 | she swims toward the lens, head and shoulders above the water, the shoes held up out of it |
+
+Not as asked: once she is in the water her face gets younger and rounder (grey eyes and brows kept), the same drift as
+in 1a and 3b when the head moves low or the face changes; the rain is thin; the inside-out seams do not show.
+
+The finished shot, sent to her 12:01 UTC: BROKEN LIGHT, slow x1.5, typed stanza, no glitch
+(`build_cut.py shot:4:slow1.5:use5.0` -> `cut_shot_4_slow1.5_use5.0.json`; `render_newlook_shot4_swim`), the whole clip,
+7.5 seconds on screen. Not approved yet. "Back on board" (the gangway) is not in it; a second little video on her word.
+
+Saved: Oracle and drive D, the same by md5 (`vmk4v2` clip 7f80d8e3...); records refreshed. Money: ledger $154.85, so
+$42.22 this session; Venice wallet about $16.88.
