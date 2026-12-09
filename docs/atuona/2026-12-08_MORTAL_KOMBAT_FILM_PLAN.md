@@ -1328,7 +1328,7 @@ Saved: Oracle and drive D, the same by md5 (`mk11a7.jpg` 44dd26b6...); records r
 $48.29 this session; Venice wallet about $10.81. After the four pieces, about $7.3 would remain for 17 stanzas (about
 $15 at one try each): not enough.
 
-### 10.41 Stanza 11a, piece 1 filmed; Kira's new look, piece 2 still (9 Dec, 14:28-14:40 UTC)
+### 10.41 Stanza 11a, piece 1 filmed; Kira's new look, piece 2 still (9 Dec, 14:28-14:38 UTC)
 
 Her word on `mk11a7`, about 14:28 UTC: "Yes, film it". Piece 1 filmed (`vmk11a6`, Kling O3 Pro, 5 seconds, $0.77):
 0-3 he laughs at the wheel, arm thrown up, the towers and the spiral tower in the window; at about 3 the model cuts to a
