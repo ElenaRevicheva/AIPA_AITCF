@@ -1327,3 +1327,36 @@ leaves his face, he brakes hard and stares) is written and NOT filmed.
 Saved: Oracle and drive D, the same by md5 (`mk11a7.jpg` 44dd26b6...); records refreshed. Money: ledger $160.92, so
 $48.29 this session; Venice wallet about $10.81. After the four pieces, about $7.3 would remain for 17 stanzas (about
 $15 at one try each): not enough.
+
+### 10.41 Stanza 11a, piece 1 filmed; Kira's new look, piece 2 still (9 Dec, 14:28-14:40 UTC)
+
+Her word on `mk11a7`, about 14:28 UTC: "Yes, film it". Piece 1 filmed (`vmk11a6`, Kling O3 Pro, 5 seconds, $0.77):
+0-3 he laughs at the wheel, arm thrown up, the towers and the spiral tower in the window; at about 3 the model cuts to a
+closer angle and he stares ahead, stunned, the laugh gone. Not as asked: after that cut his face looks younger and
+sharper, less like Ule. Finished for her preview (SURREAL, slow x1.5, typed stanza, no glitch; `build_cut.py` points
+11a at `vmk11a6` for now, `shot:11a:slow1.5:use5.0`, `render_newlook_shot11a_lotus1`); the fourth take's finished clip
+is kept as `base_newlook/clips/11a__vmk11a5.mp4`. Sent about 14:37 UTC, not approved yet.
+
+Her notes while it was being finished, about 14:33-14:36 UTC: "and when it moves to Kira she should wear something
+completely different but very sexy but not a red silky dress - it is too popular. look for sexy night wear for women in
+2026 super hot like maybe Versace, other sexy trends?"; "super high heels sure with maximum open shoe structure and a
+platform"; "and she should wear super cool bracelets and watches".
+
+What the 2026 fashion press says (web search, 9 Dec): Versace's new direction looks back to Gianni Versace's 1980s
+Miami collections; bare shoulders across Bottega Veneta, Valentino and Versace; Saint Laurent and Tom Ford with latex,
+lace and vampy collars; extreme heights and platforms back, jewel-like strappy sandals; sculptural gold cuffs worn high
+up the arm, stacked bangles, jewel-like cocktail watches. Sources: net-a-porter.com (FW26 and SS26 trend reports),
+thezoereport.com (Versace SS26 review), vogueadria.com (dress trends 2026), whowhatwear.com (shoe and jewellery trends
+2026), marieclaire.com (jewellery trends 2026), bustle.com (jewellery trends 2026).
+
+Her look for piece 2 (`mk_plan_v31_shot11a_kira_mesh.py`), my pick of three weighed (Versace metal mesh, latex and
+lace, 80s shoulders): a short dress of liquid silver metal mesh with a high slit; gold stilettos about 15 cm on a
+platform with only thin crystal straps; a sculptural gold cuff high on the upper arm, a stack of gold bangles, a
+diamond-set cocktail watch, gold hoops; wet hair slicked straight back (also keeps her face free, which four 11a takes
+lost). Still `mk11a8`, $0.11, reference the kira portrait only: she stands at the far edge of the viaduct by the
+barrier, cars streaking past, the towers and the spiral tower behind, and looks toward the lens stunned. Not as asked:
+the dress has thin straps and a cowl, not off one shoulder; the watch face is round and large, not a small oval. The
+action `vmk11a7` (5 s: she stares, then joy comes, she steps toward the road looking for a gap) is written and NOT filmed.
+
+Saved: Oracle and drive D, the same by md5 (`vmk11a6` clip 3b1426d3..., `mk11a8.jpg` 55e02878...); records refreshed.
+Money: ledger $161.80, so $49.17 this session; Venice wallet about $9.93.
