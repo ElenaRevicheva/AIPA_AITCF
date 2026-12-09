@@ -1550,3 +1550,27 @@ Kira running alone in another, each from the portrait, cut together; they meet i
 
 Saved: Oracle and drive D, the same by md5 (`mk11a19.jpg` f362d8d3...); records refreshed. Money: ledger $163.81, so
 $51.18 this session; Venice wallet about $7.91.
+
+### 10.51 Piece 3 shown by cutting: Ule runs, Kira runs (9 Dec, 15:51-16:07 UTC)
+
+Her word, about 15:51 UTC, quoting my proposal (two short pieces, Ule running alone and Kira running alone, each from
+the portrait, cut together; about $1.76): "Yes, do that." Then (Russian): the run must be slow, slowed down like the
+special effect in films; the coat must slip off her shoulders or fall during the movement and show the red ribbon
+flying; Kira's face must be Kira's and Ule's must be Ule's, to the maximum.
+
+`mk_plan_v41_shot11a_run_cut.py`: each still has its own portrait as the only reference, the face features named (seen
+on the portraits: Ule = dark-blond wet hair pulled back to the shoulders, pale blue eyes, weathered tanned skin, a short
+sandy beard; Kira = long loose black curls, pale grey-green eyes); each runs toward the lens, framed head to knees, so the
+face is large. `mk11a20` (Ule, his Lotus stopped behind him, door open) and `mk11a21` (Kira, the coat sliding off her
+shoulders, the ribbon streaming), $0.11 each. Filmed: `vmk11a9` and `vmk11a10`, Kling O3 Pro, 5 s each, $0.77 each,
+the action asking true slow motion (high-speed camera); in `vmk11a10` the coat slides down and falls on the road.
+
+Cut together: both finished with the `take-` flag (10.49), then `cut_shot_11a_piece3_crosscut.json` alternates them:
+Ule 0-2.5 s, Kira 0-2.5 s, Ule 2.5-5 s, Kira 2.5-5 s, each at slow x2 (5 s on screen), the stanza typed once on the first
+cut; the compiler's own dissolve joins them. Pieces 1 and 2's finished clips: md5 unchanged.
+
+Her standing order, about 15:58 UTC: "Make sure you are keeping on my disk D in appropriate folder all the shots, all the
+images, even those that I did not approve ... Do not wipe anything." Checked the same minute: Oracle holds 68 stills and
+35 clips of this film, and every one is on drive D (`01_STILLS`, `02_CLIPS`); both MANIFEST.md5 files check clean.
+
+Money: ledger $165.57, so $52.94 this session; Venice wallet about $6.15.
