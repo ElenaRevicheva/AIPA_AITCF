@@ -1854,3 +1854,23 @@ Then, after 20:48 UTC: "Давай, наконец, сделаем это абс
 каменные, они должны стоять как каменные статуи. Должна ехать живая машина марки «Лотус» по автостраде и просто безбашенно,
 просто напрочь разбить эти статуи и продолжить ехать дальше. Это не должно быть как в компьютерной игре, и каменные статуи
 не должны развиваться как пластилин."
+
+### 10.65 Piece 4 v6: Kira's run, the stone statues in live rain, the real Lotus (9 Dec, 21:06-21:40 UTC)
+
+Her notes on vmk11a40 (21:06-21:12): "Кира вообще фактически не бежит ... на ее руке появляется просто надетая серая
+перчатка из глины ... Кира должна бежать в пальто, с нее должно медленно спадать пальто, открывать ее плечи, появляться вот
+эта красная ленточка." Kling v3 omni takes an end frame: start `mk11a47` (mk11a45 without the ribbon; "Да, вот это сейчас
+хорошо"), end her approved `mk11a46`. `vmk11a41` failed at $0 (no reference images with an end frame); `vmk11a42` without
+the reference: she runs all 5 s, the coat slides off, the ribbon appears; no stone hand in this shot. Approved ("Yes, I
+approve. Do that.", 21:20-21:24).
+
+The crash `vmk11a43` (Seedance, from mk11a35, the Lotus drives straight on, v53): a real shatter, sharp stone, dust, pieces
+on the road; flaw: at 3.3 s the car flips from facing us to driving away in one frame, so the cut ends at 3.3 s. The
+statues: "I want statues with a leaf [live] rain ... Everything should be leaf [live]. Human, realistic." `vmk11a44`
+(Kling O3 Pro on Venice, from mk11a36, no wind, fixed camera, v53b): nothing on the stone moves, the ribbon sways; the
+camera still creeps a little closer.
+
+Cut `cut_shot_11a_piece4i_coat_stone_rain.json`: Ule vmk11a21 and Kira vmk11a42 2.5 s each twice at slow x2, the statues
+vmk11a44 at real speed, the crash vmk11a43 0-3.3 s at slow x2; rendered on the laptop (38.8 s), phone copy
+`MORTAL_KOMBAT_shot11a_piece4_v6_COAT_STONE_RAIN_phone.mp4` SENT. (`piece4h`, the statues as a free push-in on the still,
+rendered too and kept on D, not sent: she asked for live rain.) Spent this round: $3.05 ($1.12 + $1.16 + $0.77).
