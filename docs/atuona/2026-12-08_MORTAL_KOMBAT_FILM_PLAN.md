@@ -1778,3 +1778,28 @@ hailuo). Runway direct and Grok Imagine direct are used by the Atuona bot code (
 `src/atuona-image-waterfall.ts`), not by gen.mjs.
 
 Money: ledger $173.75, so $61.12 this session; Venice wallet about $17.98.
+
+### 10.61 Piece 4 again on her notes: Kira's own face and energy, the stone on the run, statues of real people (9 Dec, 18:41-19:30 UTC)
+
+Her notes on piece 4 (vmk11a17-20), between 18:41 and 18:46 UTC: Kira again with red lipstick and a much older face; two
+red ribbons, there must be one; a second or two on the run where a little stone appears, so the turning is clear; the
+statues must not shake hands, "Statues are statues. They should just stay, and then they should be crushed by the car."
+
+| Step | Made | What came out |
+|---|---|---|
+| v48 | `mk11a33` Kira from the portrait; `mk11a34` statues apart; `vmk11a21` Ule, `vmk11a22` Kira (stone patch on the reaching hand at 3.5-5 s) | Ule good, the stone patch shows; Kira's big smile aged her and reddened her lips: rejected by her |
+| v48b | her words between 18:46 and 18:49 UTC: "make these statues more more expressive ... looking like a toys of Ken and Barbie ... statues of real people ... we clearly should see the rain ... everything else is live" -> `mk11a36` from the two portraits only: frozen mid-run, leaning to each other, hands apart, heavy visible rain, the city alive; `mk11a35` the empty Lotus rushing at them | she: "Yes, I see what you are making right now. It is better." |
+| Replicate | `vmk11a23` statues (only the rain, cars and the ribbon move), `vmk11a24` the crash: her Replicate credit, Kling v3 omni pro, $1.12 each (gen.mjs engine `kling`) | statues still, hands apart; the Lotus smashes through, the ribbon flies, stones on the road |
+| v49 | her words between 19:03 and 19:06 UTC: red lipstick again, not her face, "She's just running like an ordinary woman on sprint" -> `mk11a37` = her APPROVED mk11a23 with the coat and its loose second ribbon removed | the second ribbon was the one flying from the coat in mk11a23; now one |
+| v49b | her words between 19:06 and 19:09 UTC: "Ule is super cool ... you did very good job ... make her true Kira with her energy. Dive again inside the content of my poetry ... She is a luxurious editorial chief ... a personal assistant of Ule" -> the poem's Kira: "you stride", "You strut along", "Stoically I follow Etiquette", "my irony, a Woman's True Tale": poise and irony, longing only in the eyes; `vmk11a25` from mk11a37 | face hers, no smile, stone on the hand; kept, unused |
+| v49c | her words between 19:11 and 19:13 UTC: her legs on high heels, the bust better shaped, the coat falling -> `mk11a38` head to heels, the coat sliding off; `vmk11a26` | the coat falls to the road; kept, unused |
+| v49d-f | "the bust is not looking good" -> `mk11a39` (she: "like after the plastic surgery"), `mk11a40` with a thin lace bra (she: "ugly lingerie ... avoid lingerie ... medium-sized, natural-looking"), `mk11a41` (big again and the mesh turned to satin: not shown to her); `vmk11a27`, `vmk11a28` filmed, kept, unused | |
+| v49g | her words between 19:22 and 19:24 UTC: "it is art house adult. So there is no porn ... sexually, emotionally fulfilled. She should run sexy, attractive ... with her unique emotions, not just running like a sprinter" -> `mk11a42` = mk11a38 with a little more fullness and soft open arms; `vmk11a30` the art-house run: desire, pride, a little irony, longing, then fear and the stone | the coat falls, she runs on, the push-in, her hand turns to stone |
+
+Cut `cut_shot_11a_piece4e_kira_arthouse.json`: Ule `vmk11a21` and Kira `vmk11a30` 2.5 s each twice at slow x2, the
+statues `vmk11a23` at real speed, the crash `vmk11a24` at slow x2. `looks.cjs` now takes `file` for a take filmed on
+Replicate (`vmk11a23__kling.mp4`). An earlier render with `vmk11a22` (`render_newlook_shot11a_piece4d_notes`) is kept,
+not sent. Pieces 1-3 finished clips: md5 unchanged. Every still and clip is on drive D by md5; logs scanned, no secret.
+
+Money: ledger $182.49, so $69.86 this session; Venice wallet about $11.47, Replicate about $12.92 (her $15.16 minus the
+two $1.12 clips). Oracle disk 14 GB free of 45 (70%), unchanged.

@@ -11,7 +11,7 @@ const cut = JSON.parse(fs.readFileSync(cutFile, 'utf8'));
 const pick = only ? only.split(',') : null;
 for (const it of cut.items) {
   if (pick && !pick.includes(it.sid)) continue;
-  const src = path.join(rawDir, `${it.take}__venice-${it.engine || 'kling-o3-pro'}.mp4`), out = path.join(outDir, `${it.sid}.mp4`);
+  const src = path.join(rawDir, it.file || `${it.take}__venice-${it.engine || 'kling-o3-pro'}.mp4`), out = path.join(outDir, `${it.sid}.mp4`);   // it.file: a take filmed on Replicate (9 Dec, vmk11a23__kling.mp4)
   if (!fs.existsSync(src)) { console.log('MISSING', it.sid, src); continue; }
   if (fs.existsSync(out) && fs.statSync(out).size > 1e5) { console.log('kept', it.sid); continue; }
   const p = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'csv=p=0', src]).toString().trim().split(/\s+/);
