@@ -1874,3 +1874,19 @@ Cut `cut_shot_11a_piece4i_coat_stone_rain.json`: Ule vmk11a21 and Kira vmk11a42 
 vmk11a44 at real speed, the crash vmk11a43 0-3.3 s at slow x2; rendered on the laptop (38.8 s), phone copy
 `MORTAL_KOMBAT_shot11a_piece4_v6_COAT_STONE_RAIN_phone.mp4` SENT. (`piece4h`, the statues as a free push-in on the still,
 rendered too and kept on D, not sent: she asked for live rain.) Spent this round: $3.05 ($1.12 + $1.16 + $0.77).
+
+### 10.66 Piece 4 v6: her notes, and the proposal waiting for her yes (9 Dec, between 21:40 and 22:13 UTC)
+
+Her words: "I do not know. Kira still doesn't look very well. Her face is like stuck because Uli shows emotions on her
+face. Kira is like still, her face is stuck. Her body moves, but her face does not change. And I see nobody of them
+gradually covering with stone. So they're just running, and then just statues appear. Can you make something worth out of
+that all?" Checked: the earlier close-up (vmk11a40, 2.2-3.8 s) is as blank, so no free fix from what is filmed.
+
+Proposal, NOTHING made until her yes (10.63):
+1. Kira's face, alive: a close-up still from her approved mk11a46 ($0.11, shown first), filmed on Kling v3 omni with her
+   face as reference ($1.12): her expression changes through the 5 s: longing, hope, a flash of irony, then fear.
+2. The turning to stone, the missing beat: a still of the two of them alive in exactly the pose of her approved statues
+   mk11a36 ($0.11, shown first), then Kling v3 omni from it to mk11a36 as the end frame ($1.12): grey stone climbs from
+   their feet up over legs, bodies and faces while they slow to a stop; only the red ribbon stays red.
+New order: the run cross-cut -> Kira's face and Ule's reaching hand -> the turning to stone -> the statues in live rain ->
+the crash. Both: $2.46; the turning to stone alone: $1.23.
