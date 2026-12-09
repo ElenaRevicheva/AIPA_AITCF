@@ -1176,3 +1176,25 @@ Money: about 20 pieces are left (stanzas 5-14), at about $0.88 each with no reta
 
 Saved: Oracle and drive D, the same by md5 (`mk11a2.jpg` 693f3c77...); records refreshed. Money: ledger $155.73, so
 $43.10 this session; Venice wallet about $16.00.
+
+### 10.36 Stanza 11a filmed and finished (9 Dec, 12:50-12:58 UTC)
+
+Her word, about 12:50 UTC, on `mk11a2` and its action in words (10.35): "Okay, do that." Filmed as written (`vmk11a2`,
+Kling O3 Pro, 5 seconds, $0.77).
+
+| Seconds | What |
+|---|---|
+| 0-2.0 | Kira and Ule run at each other on the embankment, fists loose, both laughing; the stone is at their knees |
+| 2.0-3.5 | the stone climbs up their legs to the hips as they run; they slow |
+| 3.5-5.0 | the camera comes closer; the stone reaches her hips and the front of his jacket; both look down laughing, his hand opens toward her |
+
+Not as asked: they laugh openly rather than keep a small half-smile; the stone stops at the hips and his jacket, not the
+shoulders; they do not stop one step apart; from about 3 seconds Kira looks down and her hair hides her face. Ule is
+his approved face throughout.
+
+The finished shot, sent to her about 12:58 UTC: SURREAL, slow x1.5, typed stanza, no glitch
+(`build_cut.py shot:11a:slow1.5:use5.0` -> `cut_shot_11a_slow1.5_use5.0.json`; `render_newlook_shot11a_stone`), the
+whole clip, 7.5 seconds on screen. Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`vmk11a2` clip 5d65c381...); records refreshed. Money: ledger $156.50, so
+$43.87 this session; Venice wallet about $15.23.

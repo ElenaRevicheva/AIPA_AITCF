@@ -28,8 +28,8 @@ ENGINE = {'1b': 'wan-3-0', '7b': 'wan-3-0', '8b': 'wan-3-0'}
 # THE NEW LOOK (8 Dec from 17:20 UTC, her direction: one piece at a time, each approved before the next). Only shots she
 # has approved are here: the filmed take and its still. `shot:<id>` builds a one-shot cut from these; the still is also the
 # Crimson glitch flash that opens the shot (the compiler's `glitch_before`, AREAREA's own effect).
-NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5', '3a': 'vmk3a3', '3b': 'vmk3b6', '4': 'vmk4v3'}   # 3b: approved 9 Dec about 00:55 UTC as shot:3b:slow1.5:use3.6 ("Super, approved, go on"); 4: vmk4v3 (the shoes thrown away; vmk4v2 refused by her 12:05 UTC, its finished clip kept as base_newlook/clips/4__vmk4v2.mp4), approved 9 Dec about 12:27 UTC as shot:4:slow1.5:use5.0
-NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg', '3a': 'mk3a3.jpg', '3b': 'mk3b5.jpg', '4': 'mk4v2.jpg'}
+NEW_TAKE = {'1a': 'vmk1a3', '2': 'vmk2v5', '3a': 'vmk3a3', '3b': 'vmk3b6', '4': 'vmk4v3', '11a': 'vmk11a2'}   # 11a: shown to her 9 Dec, not yet approved   # 3b: approved 9 Dec about 00:55 UTC as shot:3b:slow1.5:use3.6 ("Super, approved, go on"); 4: vmk4v3 (the shoes thrown away; vmk4v2 refused by her 12:05 UTC, its finished clip kept as base_newlook/clips/4__vmk4v2.mp4), approved 9 Dec about 12:27 UTC as shot:4:slow1.5:use5.0
+NEW_STILL = {'1a': 'mk1a3.jpg', '2': 'mk2v5.jpg', '3a': 'mk3a3.jpg', '3b': 'mk3b5.jpg', '4': 'mk4v2.jpg', '11a': 'mk11a2.jpg'}
 # 'stills': her stills put INTO the shot as slowly moving pictures (film #7's tool, scripts/atuona-still-motion.py; no
 # glitch). Elena on mk3a3, 8 Dec 22:23 UTC: "shot is good but I like this to be integrated there with a pipe as well".
 # before/after = (still-motion take in 04_STILL_MOTION, seconds on screen); the compiler dissolves between them (1.3 s).
