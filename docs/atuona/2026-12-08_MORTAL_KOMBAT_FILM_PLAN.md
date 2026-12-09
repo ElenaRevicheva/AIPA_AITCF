@@ -1970,3 +1970,27 @@ high band after the fix).
 
 v9: `cut_shot_11a_piece4l_both_stone_glass2.json`, rendered on the laptop (47.5 s), sound laid on:
 `MORTAL_KOMBAT_shot11a_piece4_v9_BOTH_STONE_SCREENBREAK_SOUND_phone.mp4` SENT.
+
+### 10.71 Piece 4 APPROVED; next Mila and Jean-Marc, three scenes proposed (9 Dec, 23:15-23:40 UTC)
+
+Her words on v9 (between 23:15 and 23:32 UTC): "Okay, keep me updated. I would like to see what we have finally with this
+very, very hard shot. Yes, finally it is good. Let us move to Mila and John." **Piece 4 of stanza 11a is APPROVED as v9**
+(`cut_shot_11a_piece4l_both_stone_glass2.json` + `screenbreak_sound.py`; file on D:
+`render_11a_piece4l/work/final_sound.mp4`).
+
+Mila and Jean-Marc ("John") in her poem: Mila in 8b and 8c (the revue) and 14b; Jean-Marc in 14b. The act one cut still
+holds 8b and 8c in the FIRST look (`vmk8b` Wan, `vmk8c` Kling: Kira in a black slip, Mila in an ivory slip), and 14b has
+only the first-look still `mk14b`. Their approved new looks: Mila `mk8b2` (champagne-gold liquid-metal dress, in the
+roofless colonial ruin club in the rain), Jean-Marc `mk14b4` (sheer torn ivory blouse, bottle-green silk trousers, on the
+old-quarter steps above the bay).
+
+Proposed, nothing made, waiting for her yes (her rule 10.63: each still and each clip after her yes, price first):
+
+| Scene | Her line | The still (Venice, about $0.11 each) | The clip (Kling O3 Pro on Venice, 5 s, $0.77) |
+|---|---|---|---|
+| 8b | "in this unhinged review" | Kira and Mila dance against each other like two fighters sparring, in Mila's ruin club in the rain, the crowd behind | they close, break, circle; handheld camera |
+| 8c | "they drive their bones like pikes" | Kira in the middle of the crowd, raised arms and elbows close around her like pikes, Mila among them, honey-gold light | the arms rise and fall on the beat, she turns slowly |
+| 14b | "for other fanatical lovers of Hiva Oa" | dawn on Jean-Marc's steps above the bay: Kira rising, Mila and Jean-Marc coming down, wet, laughing, hand in hand | Kira passes them without a word; the two take her place |
+
+Total $0.33 for the stills, then $2.31 for the clips. Venice wallet about $24.42. Kling's provider refused 8b once (act
+one); if it refuses again, Wan on Venice.
