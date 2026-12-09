@@ -1640,3 +1640,35 @@ apart, quiet fear; heads up, faces never hidden. Written, NOT filmed; it starts 
 
 Saved: Oracle and drive D, the same by md5 (`mk11a24.jpg` a8a53ac3..., `mk11a25.jpg` 8908c050...); records refreshed.
 Money: ledger $166.80, so $54.17 this session; Venice wallet about $4.93.
+
+### 10.56 Piece 4: the stone rises on the run; long flying cords (9 Dec, 17:14-17:32 UTC)
+
+Her words, about 17:14 UTC, on `mk11a25`: "I have topped up Venice with $20 more. Yes, your approach is good, but make
+them stone up, slowly, gradually, on the go, on their run. So they run towards each other and very slowly, when they are
+getting close to each other, they are fulfilling with these stones. Remember, her грозди на платье должны развиваться. У
+нее должны быть длинные грозди, не короткие." (her dress cords must fly; long ones, not short.)
+
+A run with both in one frame collapses the distance (10.40, 10.50), so piece 4 is cut like piece 3, each from an
+approved frame with small changes (`mk_plan_v44_shot11a_stone_run.py`, $0.11 each):
+
+| Still | From | What came out |
+|---|---|---|
+| `mk11a26` | mk11a20 | the stone already covers his trousers to the hips and the framing did not move back: NOT used; his clip starts from mk11a20 itself (`mk_plan_v44b_shot11a_ule_start.py`), the stone rising from below the frame |
+| `mk11a27` | mk11a23 + kira | her face kept; the coat lies far behind on the road; long cords hung with crystal grapes, flying; the stone at the shins and knees |
+| `mk11a28` | mk11a25 + kira | long cords with crystal clusters; the stone stayed at the knees; part of the burgundy drape remains |
+
+Filmed (Kling O3 Pro, 5 s each, $0.77 each), checked one frame a second:
+- `vmk11a13` Ule: he runs; from about 3 s grey stone appears on his legs and climbs as he keeps running, as asked.
+- `vmk11a14` Kira: she runs, the ribbon flies, the stone climbs to her thighs, the fear grows; the cords look shorter
+  later in the clip, and her face is less clearly hers when she is afraid.
+- `vmk11a15` the meeting: the stone climbs to their hips; NOT as asked, their hands meet and hold, and they look down
+  at their hands; at the end a pale mist at her hips.
+
+Cut `cut_shot_11a_piece4_stone.json`: Ule 0-2.5 s, Kira 0-2.5 s, Ule 2.5-5 s, Kira 2.5-5 s, then the meeting whole; all
+at slow x2, the stanza typed once; about 30 s plus the title and outro. Render `render_newlook_shot11a_piece4_stone`;
+phone copy `MORTAL_KOMBAT_shot11a_piece4_STONE_ON_THE_RUN_phone.mp4`, sent about 17:32 UTC. Pieces 1-3 finished clips:
+md5 unchanged. `vmk11a12` (from mk11a24) stays written, not filmed.
+
+Saved: Oracle and drive D, the same by md5 (stills `mk11a26`-`28`; clips `vmk11a13` 32940e1c..., `vmk11a14` 5a2c0c78...,
+`vmk11a15` ad055758...); records refreshed. Money: ledger $169.44, so $56.81 this session; Venice wallet about $22.29
+after her $20.
