@@ -1715,3 +1715,32 @@ Her order stands: compile the whole film first, then she says where each one goe
 
 Saved: Oracle and drive D, the same by md5 (`vmk11a16` 3aa1d26c...); records refreshed. Money: ledger $170.21, so $57.58
 this session; Venice wallet about $21.52.
+
+### 10.59 Piece 4 rejected: the stone looks AI-made; the cut instead of the morph (9 Dec, 17:52-18:06 UTC)
+
+Her words, between 17:52 and 18:00 UTC: "No, it's not good. You made the first video shot. That was looking okay. I
+approved it. When they just run ... That was good. Then you moved forward, making them full of stones. And that is not
+good because they move like in cartoons. They are like heroes of artificial intelligence generated movie. Exactly ... We
+need true people that are covering with stones, and now it's artificial, but the beginning is good when they run. So that
+part that I approved is still good, but the latest part with the stones is bad."
+
+Piece 3 (the runs, `render_newlook_shot11a_piece3b_crosscut`) stays approved. Both piece 4 cuts are rejected and kept on D.
+
+Why, my reading (not verified beyond these two takes and the four of 10.35-10.39): a body that changes material on
+screen is exactly where a video model shows itself; the grey creeps like paint and the legs go rubbery. Real cinema
+shows a transformation by cutting: the living face in fear, then the next shot shows the result. So the proposal:
+
+| Piece | What | Cost |
+|---|---|---|
+| 4a | Ule close, real: he slows, his legs heavy, joy -> fear; nothing changes on his body | still $0.12 + 5 s $0.77 |
+| 4b | Kira close, the same | still $0.12 + 5 s $0.77 |
+| 4c | cut to the result: two real limestone statues of them where they stood; the camera barely moves; only rain and her red silk ribbon move | 5 s $0.77 |
+
+Test still of 4c, made and sent about 18:06 UTC: `mk11a29` (`mk_plan_v46_shot11a_statues.py`, refs mk11a28, kira, ule,
+$0.12): two life-size statues of weathered grey limestone in their pose, hands a finger's width apart, fear carved in the
+faces, rain streaming down the stone, moss in a crack; her red silk ribbon still real and moving; her coat on the road.
+Flaws: her stone dress came out long, not the short corded dress; her stone face is generic, his is close to Ule. Nothing
+filmed; the rest waits for her word.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a29.jpg` d0720aba...); records refreshed. Money: ledger $170.33, so
+$57.70 this session; Venice wallet about $21.40.
