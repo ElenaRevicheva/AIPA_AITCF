@@ -958,3 +958,43 @@ lifts. Sent to her 22:48 UTC with this action in words.
 
 Saved: Oracle and drive D, the same by md5 (`mk3b2.jpg` ad04596b...); records refreshed. Money: ledger $152.87, so $40.24
 this session; Venice wallet about $18.86.
+
+### 10.29 Stanza 3b: two more stills; her rule, each stanza holds only its own words (9 Dec, 00:18-00:24 UTC)
+
+Her answer to `mk3b2` (the seafood stalls), 00:18 UTC: "make another option of still fitting the poem content".
+
+| Still | What | Her word |
+|---|---|---|
+| `mk3b3`, $0.11 (`mk_plan_v20_shot3b_bus.py`) | Kira in a flooded avenue, the rain's blow from the left; behind her a painted city bus has braked, its strangers at the windows. Sent 00:22 UTC | 00:23 UTC: "stop. made a stanza in Panama skyscrapers but fitting my true poem words - go with each stanza fitting each part of my poem" |
+| `mk3b4`, $0.11 (`mk_plan_v21_shot3b_towers.py`) | among the glass towers of Panama City, the spiral tower behind her; sent 00:24 UTC | waiting |
+
+**Her rule, as I read it** (my reading, told to her): the picture of a stanza holds what that part of the poem says, in
+her words, and nothing added. The stalls, the cook and the chair of `mk3b2` and the bus of `mk3b3` are not in her lines.
+Panama is shown by its skyscrapers; whether every stanza is set among them she did not say.
+
+corrects: 10.24, "an event from the poem" - was read as licence to invent a place and props for the event, now the event
+is only what the lines themselves say, because of her words above. The table of events in 10.24 stays a list of what the
+lines say; each row is checked word by word against its stanza before its still is written.
+
+`mk3b4`, the stanza word by word:
+
+| Her words | In the picture |
+|---|---|
+| "вот так" (just like this) | the blow of 3a: the rain bursts on her cheek like the flat of a hand |
+| "много раз" (many a time) | the mirrored glass beside her repeats her and the same burst of water; in the film the blow comes three times |
+| "как свою" (as their own) | she does not step back; her look is calm, tired, unafraid |
+| "аж чужие боялись" (even strangers were afraid) | strangers in suits and evening dress by the lit lobby draw away from her |
+| "паскуды" (the bastards) | not shown: the rain is their hand. Nobody touches her |
+
+Held against her portrait: the face is hers (grey-green eyes, the brows, the cheekbones). Not as asked: the glass repeats
+her once, not many times; the sky is grey like dusk, not black night; one shoe in her hand, not the pair; the strangers
+stand outside by the lobby, not behind its glass, and they walk away more than they are afraid; her own skin is lit less
+red than asked.
+
+The action, text only, NOT filmed (`vmk3b4`, five seconds, her face to the lens the whole time): the rain hits her from
+the left, the right, the left; each time her eyes come back to the lens; her reflection takes the same blow; the
+strangers step back one after another; at the end one corner of her mouth lifts.
+
+`vmk3b2` and `vmk3b3` are not to be filmed unless she says so. All three stills are kept on Oracle and on drive D, the
+same by md5 (`mk3b3.jpg` 8385e40d..., `mk3b4.jpg` c250b00a...); records refreshed. Money: ledger $153.09, so $40.46 this
+session; Venice wallet about $18.64.
