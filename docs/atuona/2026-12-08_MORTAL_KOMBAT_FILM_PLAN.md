@@ -1294,3 +1294,36 @@ The finished shot, sent about 14:19 UTC: SURREAL, slow x1.5, typed stanza, no gl
 
 Saved: Oracle and drive D, the same by md5 (`mk11a6.jpg` 5fd4530d..., `vmk11a5` clip 9086a1d2...); records refreshed.
 Money: ledger $160.81, so $48.18 this session; Venice wallet about $10.92.
+
+### 10.40 Stanza 11a as her new scene: the Lotus on the bridge, a sudden meeting, the run (9 Dec, 14:21-14:25 UTC)
+
+Her answer on the fourth take, about 14:21 UTC: "No, still not good. They are still jumping on one place. They are not
+running towards each other. They should run. Maybe it should be a scene with a lotus first. When Ule is sexy and drunk,
+full of this euphoria emotions ... He's driving on the bridge. Finally, he stops, seeing Kira on the opposite side, and
+she sees him ... like lovers from the past that see each other suddenly by occasion ... they start slowly running towards
+each other, but this is a night street, night highway ... with other cars ... and suddenly other cars, they stop to avoid
+accident ... and they run towards each other, gradually, slowly motion, and they gradually, slowly turn stones."
+
+Why four takes "jumped on one place" (my reading): one clip that starts with them two steps apart has no room to run,
+so the video model fills the time by bouncing in place. A real film shows a run by cutting. Her scene in four pieces,
+made one at a time, each about $0.12 (still) + $0.77 (5 s), about $3.56 in all:
+
+| Piece | What |
+|---|---|
+| 1 | inside the Lotus on the sea viaduct: Ule drunk and euphoric at the wheel, weaving through traffic; he sees someone at the far side, stares, brakes hard |
+| 2 | Kira on the opposite side of the highway, the lanes of traffic between them; she sees him: lovers from the past, by chance |
+| 3 | wide: they start to run toward each other across the lanes; the cars brake hard and stop; the drivers watch |
+| 4 | close, slow motion: almost together, the plain stone rises, joy -> not understanding -> fear (10.39) |
+
+Her earlier rule "each stanza only its own words": the Lotus is named in 12a ("твоим Лотусом"); she herself now puts it
+in 11a, and her word as the author is the newer one.
+
+Piece 1, still `mk11a7`, $0.11 (`mk_plan_v30_shot11a_lotus.py`; references `mk12b3` for his clothes and car, `ule` for
+the face): Ule in the Lotus cockpit, laughing aloud, one arm thrown up, one hand on the wheel with the signet ring, the
+shirt open and soaked, the cross; through the window the towers and the spiral tower, the viaduct lights and rain. His
+face holds against the portrait. The action `vmk11a6` (5 s: laughing at the wheel, then he sees something, the laugh
+leaves his face, he brakes hard and stares) is written and NOT filmed.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a7.jpg` 44dd26b6...); records refreshed. Money: ledger $160.92, so
+$48.29 this session; Venice wallet about $10.81. After the four pieces, about $7.3 would remain for 17 stanzas (about
+$15 at one try each): not enough.
