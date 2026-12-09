@@ -1744,3 +1744,37 @@ filmed; the rest waits for her word.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a29.jpg` d0720aba...); records refreshed. Money: ledger $170.33, so
 $57.70 this session; Venice wallet about $21.40.
+
+### 10.60 Piece 4 made by cutting: real faces, the statues, the driverless Lotus (9 Dec, 18:08-18:43 UTC)
+
+Her words, about 18:08 UTC: "yeah, make it and then the shot when these statues are crashed by a rushing lotus without a
+driver inside - maximum realism, like in hollywood".
+
+`mk_plan_v47_shot11a_cut_statues_crash.py` (stills $0.11 each, clips Kling O3 Pro 5 s $0.77 each):
+
+| Piece | Made from | What came out (checked one frame a second) |
+|---|---|---|
+| 4a `vmk11a17` | mk11a20 (Ule's run) | the camera pushes in; he slows and stops; joy turns to real fear; nothing on his body changes |
+| 4b `vmk11a18` | `mk11a30` = mk11a27 with real skin, no stone | the same for her; real fear; at the very end, close, her face drifts from Kira's |
+| 4c `vmk11a19` | `mk11a31` = mk11a29, her statue with stone cords | the statues stand still in the rain, only the red ribbon moves; the stone hands seem to touch; her stone dress is still long |
+| 4d `vmk11a20` | `mk11a32`: the empty Lotus rushing at them | the Lotus smashes through, heavy limestone chunks fly, the ribbon is torn up into the rain, stones left on the road |
+
+During the filming the ssh link to Oracle dropped; the generator ran on under nohup and finished all four; the copies to
+drive D were made again and checked by md5 (vmk11a17 99f085c4..., vmk11a18 448bbb7c..., vmk11a19 167a3854..., vmk11a20
+908cef17...). Cut `cut_shot_11a_piece4c_statues_crash.json`: the faces Ule-Kira-Ule-Kira 2.5 s each at slow x2, the
+statues at real speed, the crash at slow x2; render `render_newlook_shot11a_piece4c_statues_crash`; phone copy sent
+about 18:43 UTC. Pieces 1-3 finished clips: md5 unchanged.
+
+Her words, about 18:30 UTC: "I hope that you follow the last golden rule of not wasting space on Oracle. Everything
+should be kept on disk D because otherwise Oracle will be frozen again." Checked: Oracle 14 GB free of 45 GB (70%); this
+film's own files there are about 856 MB (clips 827 MB, stills 29 MB), every one also on drive D by md5. All cutting,
+slowing and rendering runs on the laptop; gen.mjs refuses any paid call when Oracle has under 3 GB free (its disk guard
+of 9 Oct). Freeing those 856 MB on Oracle is a deletion: only on her word.
+
+Her words, about 18:36 UTC, with three screenshots: "btw, remember we have credits here and here and here - we should use
+them for the film": xAI console $8.41, Runway developer 169 credits, Replicate $15.16. gen.mjs already spends Replicate
+(engines kling = Kling v3 omni, grok = Grok Imagine video 1.5 at $0.08/s, runway = Gen-4.5 at $0.12/s, wan, seedance,
+hailuo). Runway direct and Grok Imagine direct are used by the Atuona bot code (`src/atuona-creative-ai.ts`,
+`src/atuona-image-waterfall.ts`), not by gen.mjs.
+
+Money: ledger $173.75, so $61.12 this session; Venice wallet about $17.98.
