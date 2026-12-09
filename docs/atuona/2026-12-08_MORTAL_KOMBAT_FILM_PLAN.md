@@ -1416,3 +1416,31 @@ also draws a new pose and place.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a10.jpg` 68adc16a..., `mk11a11.jpg` 9e081f82..., `mk11a12.jpg`
 e6a4ecce...); records refreshed. Money: ledger $162.26, so $49.63 this session; Venice wallet about $9.47.
+
+### 10.44 Piece 2 still with the burgundy coat, from the portrait alone; the whole look checked against 2026 (9 Dec, 15:01-15:06 UTC)
+
+Her words, about 15:01 UTC (Russian): she also wears a bright unisex burgundy coat; it must not hide the dress; while she
+moves the coat is clearly seen, slipping off her; open, showing the legs, the dress, the watch; maybe with cut-off
+sleeves, but surely with a belt. Then, about 15:04: check everything: the latest trend of this year, the best and most
+expensive brands.
+
+`mk11a13` ($0.11, `mk_plan_v35_shot11a_kira_coat.py`) was made from the kira portrait alone, as 10.43 found it must be
+for new shoes. What came out: needle-thin heels much higher on a big platform (the first time in four stills); an
+oversized burgundy wool coat slipping off one shoulder, its long belt flying in the wind; the silver mesh dress with
+chain cords; grape-cluster earrings; the diamond cocktail watch; a crystal clutch; hair slicked back. Flaws seen: the
+coat kept a sleeve on one arm; the spiral tower came out like a DNA helix, not Panama's real twisting tower; the gold
+cuff carries a pattern like letters.
+
+The trend check, piece by piece (fashion press, 2026):
+
+| Piece | 2026 source |
+|---|---|
+| burgundy belted coat | Burberry FW26: a burgundy and plum wool coat with a tie belt; deep burgundy across many FW26 collections |
+| sleeveless, slipping off the shoulder | FW26 runways: capes and wraps (Givenchy, Khaite, Altuzarra, Balenciaga); coats worn over the shoulders in street style |
+| crystal clutch | Bulgari Icons Minaudiere (2026), Saint Laurent crystal-mesh evening bag, Judith Leiber crystal minaudieres, Valentino crystal clutches |
+| arm cuff and diamond cocktail watch | arm cuffs moving up the arm toward the shoulder (2026); cocktail watches with diamonds (Cartier Baignoire, Chanel Premiere) |
+| stiletto and platform | FW26 brings back the full stiletto (Tom Ford); the platform heel returning (FW26), ultra-high platforms at The Attico and Ferragamo (SS26) |
+| fringe dress, collarbone diamond earrings, silver heels | checked earlier, 10.41-10.42 |
+
+Saved: Oracle and drive D, the same by md5 (`mk11a13.jpg` ce5b6845...); records refreshed. Money: ledger $162.37, so
+$49.74 this session; Venice wallet about $9.36.
