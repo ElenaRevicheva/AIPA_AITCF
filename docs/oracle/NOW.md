@@ -540,6 +540,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop) | 9 Dec ~19:15 | VJH mail watch: read all Zoho folders + AI-only data-buyer alert (Elena's go) | VJH `src/autonomous/response_detector.py`, `orchestrator.py`, new eval; Oracle `.env` VJH_BD_DOMAINS; restart `vibejobhunter` only | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
