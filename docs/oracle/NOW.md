@@ -533,6 +533,8 @@ Pere/Titi context: the Telegram kids bot only plays stored `heroes/` clips; new 
   4. **API version `2026-10-21`** rejects `temperature` on every model; the bots send `2023-06-01`. An SDK upgrade that moves the default version would break those calls.
 - Portfolio badge + CTO AIPA card (EN/ES) now describe this order: aideazz `b4ae153`.
 
+**✅ 9 Dec 19:09 UTC: VJH mail watch reads EVERY Zoho folder + AI-only data-buyer alert (Elena's go; VJH `7cc43fe`, live md5 = git, `vibejobhunter` restarted 19:09:25, backups `~/_session-backups/vjh-*.bak-202612091909`).** Zoho filters had moved 205 mails in 30 days into Notification/Newsletter, which the detector never opened (Teamtailor + Ashby hiring mail, every DataVendor roundup). DataVendor mail: fixed rule, no model: Telegram "💰 Data buyer" only when it is about her listing or names AI products/agent traces/AI-built code; silent for manual-code buyers (her rule). Never a hiring deal. Dry run on 18 real mails: 3 alert, 15 silent. Do NOT widen it to all DataVendor mail: she said it would flood Telegram.
+
 ## 1. The session board — claim before you touch
 
 There is no file locking. This table is the substitute, and it works only because both
@@ -540,7 +542,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (laptop) | 9 Dec ~19:15 | VJH mail watch: read all Zoho folders + AI-only data-buyer alert (Elena's go) | VJH `src/autonomous/response_detector.py`, `orchestrator.py`, new eval; Oracle `.env` VJH_BD_DOMAINS; restart `vibejobhunter` only | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
