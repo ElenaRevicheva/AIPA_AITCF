@@ -1499,3 +1499,16 @@ she approved it. `vmk11a7` now starts from `mk11a17`; not filmed.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a17.jpg` bd1d78b3...); records refreshed. Money: ledger $162.82, so
 $50.19 this session; Venice wallet about $8.91.
+
+### 10.48 The red ribbon made light (9 Dec, 15:23-15:26 UTC)
+
+Her words, about 15:23 UTC: "Yes, the concept is right, but the ribbon should be not so huge. It should be lighter. It
+should be bright red and lighter. Now it's too rough, and it should flow on the go. It should serve like a symbol."
+
+`mk11a18` ($0.11, `mk_plan_v38b_shot11a_kira_ribbon2.py`) was made on her approved `mk11a16`, not on `mk11a17`, so the
+heavy ribbon could not be copied (10.46): the gold cuff is gone, and a thin ribbon of bright red silk, about a finger
+wide, is tied in a small knot on her upper arm; its two long fine ends flow behind her in the wind. Everything else is
+her approved still. `vmk11a7` now starts from `mk11a18`; not filmed.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a18.jpg` 52e382e0...); records refreshed. Money: ledger $162.93, so
+$50.30 this session; Venice wallet about $8.79.
