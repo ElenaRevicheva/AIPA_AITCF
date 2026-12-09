@@ -1056,7 +1056,7 @@ the shot ends, which is short. Not approved yet.
 Saved: Oracle and drive D, the same by md5 (`vmk3b6` clip 2cde7639...); records refreshed. Money: ledger $153.97, so
 $41.34 this session; Venice wallet about $17.76.
 
-### 10.32 Shot 3b approved; stanza 4, one still (9 Dec, 00:55-00:59 UTC)
+### 10.32 Shot 3b approved; stanza 4, one still (9 Dec, 00:55-00:58 UTC)
 
 Her message, about 00:55 UTC, on the finished shot 3b of 10.31: "Super, approved, go on". **Shot 3b is approved** as
 `build_cut.py shot:3b:slow1.5:use3.6` (the wave and the smile, 5.4 seconds on screen).
@@ -1087,7 +1087,7 @@ her eyes look a little above the lens; the rain is thin. No splash at her face.
 The action, text only, NOT filmed (`vmk4v2`, five seconds, her face to the lens and above the water the whole time): she
 wades toward the lens, the water rises to her waist and chest, she pushes off and swims, the hand with the shoes held up
 out of the water; she does not slow down. A second little video would take her up the gangway and on board. Sent to her
-00:59 UTC with this action in words.
+00:58 UTC with this action in words.
 
 Saved: Oracle and drive D, the same by md5 (`mk4v2.jpg` f7ce721e...); records refreshed. Money: ledger $154.08, so
 $41.45 this session; Venice wallet about $17.65.
