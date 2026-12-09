@@ -1021,3 +1021,37 @@ of her mouth lifts. `vmk3b4` is not to be filmed (its first frame has the splash
 Still not as the stanza asks, unchanged from 10.29: the glass repeats her once; one shoe; the strangers walk away more
 than they are afraid. Saved: Oracle and drive D, the same by md5 (`mk3b5.jpg` 9efbd37c...); records refreshed. Money:
 ledger $153.20, so $40.57 this session; Venice wallet about $18.53.
+
+### 10.31 Stanza 3b filmed with her movement: the wave and the smile (9 Dec, 00:38-00:45 UTC)
+
+Her answer to `mk3b5` and my action in words, about 00:38 UTC: "she still needs interesting movements fitting the poem in
+addition to her just walking like for example waving hand and smiling sarcastically to all those people standing under
+the roof".
+
+The still stays (`mk3b5`); the action was rewritten with her example (`mk_plan_v23_shot3b_wave.py`, shot `vmk3b6`) and
+filmed: Kling O3 Pro, 5 seconds, $0.77. The waving hand is the one with the shoe, on the lobby's side, so it never
+crosses her face.
+
+What the clip shows, second by second (strips in drive D `00_PLAN/qc/shot3b_vmk3b6_*.jpg`):
+
+| Seconds | What |
+|---|---|
+| 0-1.5 | she walks toward the lens, grave, her face hers |
+| 1.5-2.5 | she lifts the hand with the shoe out to her side, toward the people under the roof |
+| 2.5-3.6 | she waves the shoe at them, her eyes lowered, and smiles |
+| 3.75-5.0 | the smile widens to the lens and the face is no longer hers (rounder, younger; the earrings change) |
+
+Not as asked: the smile is warm and amused, not sarcastic; the people under the roof walk on, they do not flinch or step
+back; the rain is thin; no gust is seen.
+
+Lesson (verified on this one clip): a strong change of expression changes the face as surely as hiding it. A smile asked
+for in the motion text pulled the face away from the portrait within about a second. Next time: ask for the smallest
+movement of the mouth, and put it early, while the first frame still holds the face.
+
+The finished shot, sent to her 00:45 UTC: FEVER COLOUR, slow x1.5, typed stanza, no glitch
+(`build_cut.py shot:3b:slow1.5:use3.6` -> `cut_shot_3b_slow1.5_use3.6.json`; `render_newlook_shot3b_wave`). It uses the
+first 3.6 seconds of the clip, so the shot is 5.4 seconds on screen: the stanza is typed in full about 1.5 seconds before
+the shot ends, which is short. Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`vmk3b6` clip 2cde7639...); records refreshed. Money: ledger $153.97, so
+$41.34 this session; Venice wallet about $17.76.
