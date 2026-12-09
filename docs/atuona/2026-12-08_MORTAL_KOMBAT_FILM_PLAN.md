@@ -1890,3 +1890,16 @@ Proposal, NOTHING made until her yes (10.63):
    their feet up over legs, bodies and faces while they slow to a stop; only the red ribbon stays red.
 New order: the run cross-cut -> Kira's face and Ule's reaching hand -> the turning to stone -> the statues in live rain ->
 the crash. Both: $2.46; the turning to stone alone: $1.23.
+
+Then, between 22:13 and 22:15 UTC: "И галстук на статуях также развивается, как он и развивался. И самое главное, осколки
+от статуи должны лететь прямо в экран либо телефона, либо компьютера, либо телевизора, то есть прямо в экран смотрящего
+и бить его в щепки, в осколки, понимаешь? Это возможно сделать с помощью спецэффектов."
+
+Added to the proposal:
+3. The statues (free): her approved still mk11a36, the end frame of the turning to stone, held while real moving rain is
+   laid over it on the laptop; nothing on the statues can move, the tie included (vmk11a44 moved it again).
+4. The viewer's screen breaks (free compositing + one still of shattered screen glass on black, $0.11, shown first): in
+   the existing crash vmk11a43 at about 1.6-2.0 s, as the big shards fly at the lens, a quick push toward the nearest
+   shard, a white flash, a jolt, and the glass of the screen cracks from the impact point; the rest of the crash is seen
+   through the broken glass, ending before the car's one-frame turn.
+All four: $2.57.
