@@ -1226,3 +1226,35 @@ shot:11a:slow1.5:use5.0`, now `vmk11a3`; `render_newlook_shot11a_real`). The fir
 
 Saved: Oracle and drive D, the same by md5 (`mk11a3.jpg` 188d7121..., `vmk11a3` clip f801c753...); records refreshed.
 Money: ledger $157.38, so $44.75 this session; Venice wallet about $14.35.
+
+### 10.38 Stanza 11a, third take: ten slow seconds, happiness -> not understanding -> fear (9 Dec, 13:14-13:27 UTC)
+
+Her words on the second take, about 13:14 UTC: "no. this shot should be retaken. firstly it should show the movement how
+they run to each other long enough, slowly. gradually turning to stones and emotions should change gradually, naturally
+from happiness to see each other to being full of this not understanding what is going on, and fear". And about 13:17
+UTC: "now everything is too quick and toyish, not human".
+
+Why the second take could not do it: 5 seconds, starting with the stone already at the knees and the two one step apart.
+So (`mk_plan_v28_shot11a_long.py`, `mk_plan_v28b_shot11a_far.py`):
+
+| Piece | What | Cost |
+|---|---|---|
+| `mk11a4` (refs mk11a3, kira, ule) | start of the run, glad, no stone; came out one step apart and Ule in shorts: NOT filmed | $0.12 |
+| `mk11a5` (refs mk11a4, kira, ule) | two changes: far apart, his long trousers | $0.12 |
+| `vmk11a4`, Kling O3 Pro, **10 seconds** | slow run, plain dull stone (no shells), real human pace and weight; 0-3 happy, 3-6 the stone climbs and they do not understand, 6-10 fear, hands reach and cannot meet | $1.54 |
+
+A first try of `mk11a4` was refused by my own budget cap (three references cost $0.12, the cap allowed $0.11); nothing
+was charged, and it was run again with the right cap.
+
+What came out, second by second: 0-3 they run slowly toward each other, smiling; 3-5 they look down as plain beige
+stone appears at their feet; 5-9 the stone climbs to their thighs, they slow to a stop; 7-10 Ule turns to her with
+clear, real fear (eyes wide, mouth open), both reach their hands out. Not as asked: from about second 3 Kira's wet hair
+falls over most of her face and stays there, so her change of feeling can hardly be seen (the third time in this stanza:
+when they look down, the video model drops her head and her hair follows).
+
+The finished shot, sent about 13:27 UTC: SURREAL, slow x1.5, typed stanza, no glitch (`build_cut.py
+shot:11a:slow1.5:whole` -> `cut_shot_11a_slow1.5_whole.json`; `render_newlook_shot11a_long`), about 15 seconds on screen.
+Earlier finished takes kept as `base_newlook/clips/11a__vmk11a2.mp4` and `11a__vmk11a3.mp4`. Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a4.jpg` 1a4bf31a..., `mk11a5.jpg` 5b3b78b2..., `vmk11a4` clip
+9e9cffba...); records refreshed. Money: ledger $159.15, so $46.52 this session; Venice wallet about $12.58.
