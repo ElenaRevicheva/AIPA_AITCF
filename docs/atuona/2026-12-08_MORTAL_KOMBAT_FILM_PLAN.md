@@ -1258,3 +1258,39 @@ Earlier finished takes kept as `base_newlook/clips/11a__vmk11a2.mp4` and `11a__v
 
 Saved: Oracle and drive D, the same by md5 (`mk11a4.jpg` 1a4bf31a..., `mk11a5.jpg` 5b3b78b2..., `vmk11a4` clip
 9e9cffba...); records refreshed. Money: ledger $159.15, so $46.52 this session; Venice wallet about $12.58.
+
+### 10.39 Stanza 11a, fourth take: running to embrace, stopped by the fear of the past (9 Dec, 13:32-14:19 UTC)
+
+Her words on the third take, about 13:32 UTC: "No, it's looking like they are playing a game, like a Star Wars or a
+computer game ... their emotions are not natural human emotions. When two people are running towards each other, they
+are full of this happiness ... wanting to see each other, to hug each other, full of passion ... when they're turning to
+stones, gradually they feel scared. They do not understand what's going on. Like in life, when two people getting
+attached to each other, they are some kind of stuck because they have their experiences in the past, they have their
+mistakes in the past ... They are afraid that they may again make the mistake, destroy everything ... They should run
+gradually, slowly, motion of running, not jumping ... their faces show this fear, this anxiety, this paralysis of the
+past".
+
+**Root cause, mine:** in `mk11a2` (10.35) I read "антагонизмы" as a fight and posed them "like two fighters coming in,
+fists loose". Every later frame was made from that one, so they kept crouching and lunging with fists: a fighting game.
+Her meaning: the antagonism is inside them, the wish to hold each other against the fear from the past; "fossils on the
+run" is that fear stopping them just before the embrace. Saved to the film-style memory with a `corrects:` line.
+
+| Piece | What | Cost |
+|---|---|---|
+| `mk11a6` (refs mk11a5, kira, ule) | the pose changed entirely: upright real run, open arms for the embrace, joy and passion, her face free | $0.12 |
+| `vmk11a5`, Kling O3 Pro, 10 s | 0-4 a slow real run to embrace; 4-7 they slow, the stone rises, joy turns to not understanding and anxiety; 7-10 stopped an arm's length apart, arms frozen open, quiet fear; heads up, never looking down | $1.54 |
+
+`mk11a6` came out with them about two steps apart (the distance has collapsed in every frame), so the first beat asks
+for true slow motion over the last steps.
+
+What came out: 0-3 they run upright with open arms, laughing, like two people about to embrace (human at last); 3-5 they
+reach each other's hands and slow; from about 4 they drop their heads although asked not to, and Kira's hair hides her
+face to the end (the fourth time in this stanza); 5-10 the stone rises only to the shins, like pale socks; Ule's face
+shows a mild worry, not strong fear; their arms stay open.
+
+The finished shot, sent about 14:19 UTC: SURREAL, slow x1.5, typed stanza, no glitch (`shot:11a:slow1.5:whole`,
+`render_newlook_shot11a_embrace`), about 15 seconds on screen. The third take's finished clip is kept as
+`base_newlook/clips/11a__vmk11a4.mp4`. Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a6.jpg` 5fd4530d..., `vmk11a5` clip 9086a1d2...); records refreshed.
+Money: ledger $160.81, so $48.18 this session; Venice wallet about $10.92.
