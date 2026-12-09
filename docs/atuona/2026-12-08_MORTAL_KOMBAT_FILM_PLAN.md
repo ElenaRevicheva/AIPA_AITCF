@@ -1574,3 +1574,18 @@ images, even those that I did not approve ... Do not wipe anything." Checked the
 35 clips of this film, and every one is on drive D (`01_STILLS`, `02_CLIPS`); both MANIFEST.md5 files check clean.
 
 Money: ledger $165.57, so $52.94 this session; Venice wallet about $6.15.
+
+### 10.52 Piece 3: Kira's run again, her face, no lipstick (9 Dec, 16:09-16:12 UTC)
+
+Her words, about 16:09 UTC, on the cross-cut: "Better, but it is not the face of Kira. Ule is super, but Kira's face is
+not her face. And she should not wear red lipstick. No lipstick, how to say it, very, just gloss on her lips."
+
+Ule's run (`vmk11a9`) stays. Kira's run is made again from the kira portrait only, framed closer (head to hips) so her
+face is larger, and kept as bare as the portrait: no lipstick, no visible make-up, only clear gloss on natural lips
+(`mk_plan_v42_shot11a_kira_run2.py`). `mk11a22` ($0.11): her pale green eyes, straight dark brows, freckles, nude glossy
+lips; the coat sliding off, the ribbon streaming. Flaw seen: a red ribbon on each side of her, not one. Its action
+`vmk11a11` (the coat falls, the ribbon flies; "no lipstick, only clear gloss" said in the action too) is written and NOT
+filmed until her word. `mk11a21` and `vmk11a10` are kept on D, not used.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a22.jpg` d3c1f2a6...); records refreshed. Money: ledger $165.68, so
+$53.05 this session; Venice wallet about $6.04.
