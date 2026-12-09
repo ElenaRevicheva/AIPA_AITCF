@@ -1481,3 +1481,21 @@ trade-off; now also: slicking her hair back cost Kira her likeness, so her own c
 
 Saved: Oracle and drive D, the same by md5 (`mk11a15.jpg` 16ebd8c8..., `mk11a16.jpg` 9de2be5f...); records refreshed.
 Money: ledger $162.70, so $50.07 this session; Venice wallet about $9.02.
+
+### 10.47 Piece 2 still approved; the red ribbon instead of the gold cuff (9 Dec, 15:19-15:20 UTC)
+
+Her words, about 15:19 UTC: "Yeah, now it is what I want. Yeah, that's a really good job, and yeah, I like it. But uh,
+keep it." `mk11a16` is APPROVED. Then (Russian): instead of the gold bracelet a red ribbon, streaming, like the red
+ribbon in the shot of a completely different woman she asked yesterday to keep after the film is compiled; it is a
+symbol.
+
+That shot: page 018, Venice Wan 3.0, kept 8 Dec as `03_TO_WIRE_LATER/venice-018-1796741332343.mp4` (with its start
+frame). In its frames the ribbon is long, flat, bright red satin, a few centimetres wide, looping through the air. Its
+frame was not used as a reference (a different woman would be copied in, 10.46); the ribbon is written in words.
+
+`mk11a17` ($0.11, `mk_plan_v38_shot11a_kira_ribbon.py`, refs mk11a16 kept and kira): the gold cuff is gone; a long red
+satin ribbon is knotted around her upper arm, its ends streaming and looping in the wind and rain; everything else is as
+she approved it. `vmk11a7` now starts from `mk11a17`; not filmed.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a17.jpg` bd1d78b3...); records refreshed. Money: ledger $162.82, so
+$50.19 this session; Venice wallet about $8.91.
