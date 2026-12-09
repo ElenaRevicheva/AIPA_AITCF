@@ -1589,3 +1589,18 @@ filmed until her word. `mk11a21` and `vmk11a10` are kept on D, not used.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a22.jpg` d3c1f2a6...); records refreshed. Money: ledger $165.68, so
 $53.05 this session; Venice wallet about $6.04.
+
+### 10.53 Piece 3: Kira's face accepted; the extra hand removed, the earrings long (9 Dec, 16:15-16:29 UTC)
+
+Her words, about 16:15 UTC, on `mk11a22`: "On the photo she has 2 hands from one. Maybe it will be polished during the
+video. So the Kira's face okay. Now it's okay. But the earrings, they are too short. It should be grapevine earrings
+falling down in a very sophisticated way, like truly luxurious earrings, but they should be long, you know. Now they are
+too short, but everything else it's okay."
+
+`mk11a23` ($0.11, `mk_plan_v42b_shot11a_kira_earrings.py`, refs mk11a22 kept and kira): two changes only. The extra hand
+by her left arm is gone (two arms, two hands). The earrings are long diamond grapevines, clusters hanging from a fine
+vine down her neck to the collarbones. Her face, bare with clear gloss, and everything else are kept. `vmk11a11` now
+starts from `mk11a23`; not filmed.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a23.jpg` 4d155344...); records refreshed. Money: ledger $165.80, so
+$53.17 this session; Venice wallet about $5.93.
