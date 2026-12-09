@@ -1457,3 +1457,27 @@ asked. The face and the legs changed only a little: the kept frame holds them, t
 
 Saved: Oracle and drive D, the same by md5 (`mk11a14.jpg` 8835f398...); records refreshed. Money: ledger $162.48, so
 $49.85 this session; Venice wallet about $9.24.
+
+### 10.46 Piece 2 still: Kira's face, long legs, the bag on cords (9 Dec, 15:12-15:16 UTC)
+
+Her words, about 15:12 UTC (Russian): the clutch must have a handle on a long cord, or several long cords like the
+strands on the dress, the bag and the dress one set; again Kira does not look like Kira; the legs are not long, Kira
+must have long legs.
+
+Cause of the face, found by putting the kira portrait beside the stills: Kira is long, loose, curly black hair with a
+middle parting, pale grey-green eyes, straight dark brows, full lips, high cheekbones. Since `mk11a8` the stills slicked
+her hair straight back (my choice, so her hair would not hide her face when she looks down); without her curls she stops
+reading as Kira.
+
+| Still | References | What came out | Cost |
+|---|---|---|---|
+| `mk11a15` (`mk_plan_v37_shot11a_kira_face.py`) | kira first, mk11a14 second | a near copy of mk11a14: same face, slicked hair, legs, helix tower; only the bag hung on chains | $0.11 |
+| `mk11a16` (`mk_plan_v37b_shot11a_kira_alone.py`) | kira alone, the whole look in words | her own curls and pale eyes; long legs from a low camera; very short dress; a small crystal bag on long chain cords; big silver platform heels; the twisted tower as a real building. Off: the coat darker (plum) with one sleeve; the cords to mid-calf, not the ankles | $0.11 |
+
+Lesson (verified four times: `mk11a10`, `mk11a11`, `mk11a12`, `mk11a15`): any earlier frame among the references is
+copied, first or second, whatever the words say. A real change of face, body or shoes needs the portrait alone.
+corrects: 10.43 "a still from the portrait alone ... draws new shoes but also a new pose and place" was the whole
+trade-off; now also: slicking her hair back cost Kira her likeness, so her own curls stay from here on.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a15.jpg` 16ebd8c8..., `mk11a16.jpg` 9de2be5f...); records refreshed.
+Money: ledger $162.70, so $50.07 this session; Venice wallet about $9.02.
