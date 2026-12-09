@@ -1618,3 +1618,25 @@ The first cross-cut and `vmk11a10` are kept on D, not used. Finished clips of pi
 
 Saved: Oracle and drive D, the same by md5 (`vmk11a11` 1d35fe62...); records refreshed. Money: ledger $166.57, so
 $53.94 this session; Venice wallet about $5.16.
+
+### 10.55 Piece 3 approved; piece 4 still: they meet, the stone at the knees (9 Dec, 16:50-17:10 UTC)
+
+Her words, about 16:50 UTC, on the second cross-cut: "Yeah go on moving towards where they become stonish". Piece 3
+APPROVED (`render_newlook_shot11a_piece3b_crosscut`).
+
+Piece 4 (10.40: close, slow motion, almost together, the plain stone rises, joy -> not understanding -> fear; her meaning
+in 10.39: the fear from the past stops the embrace; never a fight; heads up). `mk_plan_v43_shot11a_stone.py`: `mk11a24`
+from the two cast portraits only (kira, ule), each face named feature by feature; they stand an arm's length apart in the
+stopped lane, hands almost touching, framed from the heads to the knees, plain dull grey cracked stone already up to the
+knees; Kira after the coat fell (silver dress, long grapevine earrings, the red ribbon, bare face with gloss), Ule as in
+pieces 1 and 3. What came out: the meeting, the reaching hands, the stone and the first fear are right, Ule is his own
+face; Kira is in profile looking up at him, her face small and not clearly hers. So `mk11a25` (`mk_plan_v43b_shot11a_stone_face.py`,
+refs mk11a24 kept and kira, $0.11): one change, her head turned three-quarters to the lens with her face. Sent `mk11a25`
+about 17:10 UTC. Still to note: she is smaller in the frame than in pieces 2 and 3; a burgundy drape hangs behind her hips.
+
+Action `vmk11a12` (5 s, Kling O3 Pro, $0.77): slow motion; 0-2 they lean in to embrace, smiling; 2-4 the stone climbs over
+thighs and hips to the waist, the smiles fade; 4-5 the stone reaches their chests, the hands stop a finger's width
+apart, quiet fear; heads up, faces never hidden. Written, NOT filmed; it starts from her pick.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a24.jpg` a8a53ac3..., `mk11a25.jpg` 8908c050...); records refreshed.
+Money: ledger $166.80, so $54.17 this session; Venice wallet about $4.93.
