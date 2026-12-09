@@ -1673,7 +1673,7 @@ Saved: Oracle and drive D, the same by md5 (stills `mk11a26`-`28`; clips `vmk11a
 `vmk11a15` ad055758...); records refreshed. Money: ledger $169.44, so $56.81 this session; Venice wallet about $22.29
 after her $20.
 
-### 10.57 Her standing words: human realism, her poem exactly, its atmosphere (9 Dec, about 17:36 UTC)
+### 10.57 Her standing words: human realism, her poem exactly, its atmosphere (9 Dec, between 17:32 and 17:35 UTC)
 
 Her words, after piece 4: "И должно быть все не как в мультфильме, не как в фильме «Звездные войны». Это должно быть
 максимально human realistically. They should be human, real humans. Otherwise you will make again them like in cartoons
