@@ -1055,3 +1055,39 @@ the shot ends, which is short. Not approved yet.
 
 Saved: Oracle and drive D, the same by md5 (`vmk3b6` clip 2cde7639...); records refreshed. Money: ledger $153.97, so
 $41.34 this session; Venice wallet about $17.76.
+
+### 10.32 Shot 3b approved; stanza 4, one still (9 Dec, 00:55-00:59 UTC)
+
+Her message, about 00:55 UTC, on the finished shot 3b of 10.31: "Super, approved, go on". **Shot 3b is approved** as
+`build_cut.py shot:3b:slow1.5:use3.6` (the wave and the smile, 5.4 seconds on screen).
+
+**Stanza 4**: "All inside out, wide open, / you stride, now swimming, now wading. / And doesn't it weary you that nothing
+wearies you: / back to the port, and back on board?"
+
+One still, `mk4v2`, $0.11 (`mk_plan_v24_shot4_still.py`; her portrait is the only reference), the stanza word by word:
+
+| Her words | In the picture |
+|---|---|
+| "нараспашку" (wide open) | the striped top hangs wide open off her arms; her arms are open |
+| "вся навыворот" (all inside out) | asked: the top worn inside out, seams outside. Not readable in the picture |
+| "шагаешь ... то вброд" (you stride, wading) | she strides through the water of the flooded quay, white water at her legs |
+| "то вплавь" (now swimming) | in the film: the water deepens and she swims |
+| "не лень тебе" (nothing wearies you) | her look; she does not slow down |
+| "снова в порт" (back to the port) | the quay with its mooring bollards, a moored ship |
+| "снова на борт" (back on board) | the ship's lit gangway at the right; boarding is a second little video |
+| Panama | the towers across the bay, the spiral tower among them |
+
+The pair of shoes from the earlier shots is in her hand, held high out of the water. Look: BROKEN LIGHT, amber from the
+ship and turquoise from the towers on the water.
+
+Held against her portrait: the face is hers (grey-green eyes, the brows, the mouth). Not as asked: the water is at her
+knees, not her thighs; the inside-out seams do not show; the spiral tower glows turquoise and stands larger than it is;
+her eyes look a little above the lens; the rain is thin. No splash at her face.
+
+The action, text only, NOT filmed (`vmk4v2`, five seconds, her face to the lens and above the water the whole time): she
+wades toward the lens, the water rises to her waist and chest, she pushes off and swims, the hand with the shoes held up
+out of the water; she does not slow down. A second little video would take her up the gangway and on board. Sent to her
+00:59 UTC with this action in words.
+
+Saved: Oracle and drive D, the same by md5 (`mk4v2.jpg` f7ce721e...); records refreshed. Money: ledger $154.08, so
+$41.45 this session; Venice wallet about $17.65.
