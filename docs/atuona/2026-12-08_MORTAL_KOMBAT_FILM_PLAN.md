@@ -1803,3 +1803,18 @@ not sent. Pieces 1-3 finished clips: md5 unchanged. Every still and clip is on d
 
 Money: ledger $182.49, so $69.86 this session; Venice wallet about $11.47, Replicate about $12.92 (her $15.16 minus the
 two $1.12 clips). Oracle disk 14 GB free of 45 (70%), unchanged.
+
+### 10.62 The satin Kira, the marble statues, the shatter (9 Dec, 19:29-20:05 UTC)
+
+| Her words | Made | What came out |
+|---|---|---|
+| about 19:29 UTC on mk11a41: "this is good as well"; then between 19:33 and 19:35: "the satin top looks much better ... a combination of different textures" | v49h: `vmk11a29` from mk11a41 with the art-house run | her face, the satin bodice over the mesh, the coat falls, the stone hand; piece 4 v4 sent |
+| between 19:46 and 19:49 UTC (her screenshot of v3 at 0:24): the dress and Ule's tie flutter on the statues; "На статуях вообще не должно ничего двигаться ... как будто человек окаменел, а не как будто кукла сделана из пластилина ... Но из чего делаются статуи?"; then "Это самое красивое шот всего фильма ... как будто это сделано в Голливуде" | v50: `mk11a43` = mk11a36 in real white Carrara marble, all carved rigid; `mk11a44` the empty Lotus rushing at them; `vmk11a31` the statues (Kling O3 Pro): nothing on them moves; the shatter twice: `vmk11a32` Seedance 2.5 on Replicate ($1.16, 720p), `vmk11a33` Kling O3 Pro ($0.77) | statues still, only rain, cars and the ribbon move; Seedance: hundreds of sharp white shards, slabs and dust, the ribbon flies, the empty Lotus skids away (chosen); Kling: fewer, softer lumps (kept, unused) |
+| between 19:50 and 19:55 UTC: "the bust is like jumping too much ... not jump just so like a balloon ... move sexy, attractive, juicy, but not jumping" | v50b: `vmk11a34` from mk11a41: a smooth gliding stride, the upper body calm, the bust held by the bodice | upper body calm, the coat falls, the push-in, the stone hand |
+
+Cut `cut_shot_11a_piece4g_marble_satin.json`: Ule `vmk11a21` and the satin Kira `vmk11a34` 2.5 s each twice at slow x2,
+the marble statues `vmk11a31` at real speed, the shatter `vmk11a32` at slow x2 (looks.cjs `file` for the Seedance take).
+Render `render_newlook_shot11a_piece4g_marble_satin`; phone copy `MORTAL_KOMBAT_shot11a_piece4_v5_MARBLE_SATIN_phone.mp4`.
+First use of Seedance in this film: the Replicate engine `seedance` was in gen.mjs, never used before (0 ledger rows).
+
+Money: ledger $186.95, so $74.32 this session; Venice wallet about $8.17, Replicate about $11.77.

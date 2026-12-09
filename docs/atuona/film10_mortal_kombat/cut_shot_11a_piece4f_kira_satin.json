@@ -1,0 +1,134 @@
+{
+ "title": "MORTAL KOMBAT",
+ "cover": "11a_vmk11a21_a",
+ "music": "music/film9_v2_noir.mp3",
+ "moments": "08.12.2026  ·  atuona.xyz Gallery  ·  Fragments\nfragment #101  ·  ATUONA",
+ "poems_atuona": "#101",
+ "poems_litprom": "",
+ "items": [
+  {
+   "sid": "11a_vmk11a21_a",
+   "stanza": "We are such funny antagonisms,\nfossils on the run.",
+   "stanza_ru": "Мы такие забавные антагонизмы, / окаменелости на бегу.",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a21.mp4",
+   "take": "vmk11a21",
+   "engine": "kling-o3-pro",
+   "look": "S",
+   "edit": 5.0,
+   "slow": 2.0,
+   "ss": 0,
+   "trim": 2.5
+  },
+  {
+   "sid": "11a_vmk11a29_a",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a29.mp4",
+   "take": "vmk11a29",
+   "engine": "kling-o3-pro",
+   "look": "S",
+   "edit": 5.0,
+   "slow": 2.0,
+   "ss": 0,
+   "trim": 2.5
+  },
+  {
+   "sid": "11a_vmk11a21_b",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a21.mp4",
+   "take": "vmk11a21",
+   "engine": "kling-o3-pro",
+   "look": "S",
+   "edit": 5.0,
+   "slow": 2.0,
+   "ss": 2.5,
+   "trim": 5.0
+  },
+  {
+   "sid": "11a_vmk11a29_b",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a29.mp4",
+   "take": "vmk11a29",
+   "engine": "kling-o3-pro",
+   "look": "S",
+   "edit": 5.0,
+   "slow": 2.0,
+   "ss": 2.5,
+   "trim": 5.0
+  },
+  {
+   "sid": "11a_vmk11a23",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a23.mp4",
+   "take": "vmk11a23",
+   "engine": "replicate-kling-v3-omni-pro",
+   "look": "S",
+   "edit": 5.0,
+   "slow": 1.0,
+   "file": "vmk11a23__kling.mp4"
+  },
+  {
+   "sid": "11a_vmk11a24",
+   "poem": "#101",
+   "lang": "en",
+   "voice": "onyx",
+   "clip": "11a_vmk11a24.mp4",
+   "take": "vmk11a24",
+   "engine": "replicate-kling-v3-omni-pro",
+   "look": "S",
+   "edit": 10.0,
+   "slow": 2.0,
+   "file": "vmk11a24__kling.mp4"
+  }
+ ],
+ "_note": "shot 11a piece 4 on her notes (plan 10.61): Ule and Kira close, real faces, slow, fear, a patch of stone on the reaching hand (vmk11a21, vmk11a30, cut 2.5 s each twice, slow x2), then the expressive statues frozen mid-run in live rain (vmk11a23, Replicate, real speed), then the driverless Lotus smashes them (vmk11a24, Replicate, slow x2); the stanza typed once; Kira = vmk11a29 (from mk11a41, the satin top she chose: head to heels, the coat falls, the art-house run)",
+ "poem_links": [
+  {
+   "num": "101",
+   "title": "Mortal Kombat"
+  }
+ ],
+ "poem_card_dur": 5.0,
+ "text_style": "flow",
+ "text_design": {
+  "mode": "terminal",
+  "font": "JetBrains Mono",
+  "size": 46,
+  "cols": 50,
+  "x": 110,
+  "y": 1012,
+  "colour": "&H00E6E6E6",
+  "outColour": "&HE6E6E6&",
+  "promptColour": "&H8A8A8A&",
+  "cmdColour": "&H4A3AD8&",
+  "cursorColour": "&H2F14C0&",
+  "cursorChar": "█",
+  "shade": {
+   "blur": 8,
+   "bord": 4
+  },
+  "shadeAlpha": "&H60&",
+  "cardHeaderFont": "JetBrainsMono-400.ttf",
+  "cmdDir": "fragments"
+ },
+ "poem_card_title": "the fragment in this film",
+ "outro": {
+  "title": "MORTAL KOMBAT",
+  "dur": 8,
+  "sign": "atuona.xyz // Paradise.js · by Kira Velerevich",
+  "note": [
+   "fragment #101",
+   "shot 11a piece 4 · private preview"
+  ]
+ }
+}
