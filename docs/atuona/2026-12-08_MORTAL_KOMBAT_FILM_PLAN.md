@@ -1417,7 +1417,7 @@ also draws a new pose and place.
 Saved: Oracle and drive D, the same by md5 (`mk11a10.jpg` 68adc16a..., `mk11a11.jpg` 9e081f82..., `mk11a12.jpg`
 e6a4ecce...); records refreshed. Money: ledger $162.26, so $49.63 this session; Venice wallet about $9.47.
 
-### 10.44 Piece 2 still with the burgundy coat, from the portrait alone; the whole look checked against 2026 (9 Dec, 15:01-15:06 UTC)
+### 10.44 Piece 2 still with the burgundy coat, from the portrait alone; the whole look checked against 2026 (9 Dec, 15:01-15:05 UTC)
 
 Her words, about 15:01 UTC (Russian): she also wears a bright unisex burgundy coat; it must not hide the dress; while she
 moves the coat is clearly seen, slipping off her; open, showing the legs, the dress, the watch; maybe with cut-off
