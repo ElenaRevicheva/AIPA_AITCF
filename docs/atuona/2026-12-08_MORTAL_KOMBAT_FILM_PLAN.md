@@ -1444,3 +1444,16 @@ The trend check, piece by piece (fashion press, 2026):
 
 Saved: Oracle and drive D, the same by md5 (`mk11a13.jpg` ce5b6845...); records refreshed. Money: ledger $162.37, so
 $49.74 this session; Venice wallet about $9.36.
+
+### 10.45 Piece 2 still: her notes on the coat still (9 Dec, 15:07-15:09 UTC)
+
+Her words, about 15:07 UTC (Russian): the coat is good; Kira's face does not look quite like Kira's; the strands on the
+dress longer and more of them; the dress shorter; the shoes are good now; Kira's legs longer. "Strands on the dress"
+(грозди на платье) read as the hanging chain cords, not the earrings.
+
+`mk11a14` ($0.11, `mk_plan_v36_shot11a_kira_legs.py`, refs mk11a13 kept and kira for the face): the dress now ends high
+on the thighs; the cords are denser and longer, past the knees toward the ankles; the coat and the shoes are kept, as she
+asked. The face and the legs changed only a little: the kept frame holds them, the same way it held the shoes in 10.43.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a14.jpg` 8835f398...); records refreshed. Money: ledger $162.48, so
+$49.85 this session; Venice wallet about $9.24.
