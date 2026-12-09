@@ -1691,3 +1691,27 @@ been approved by her (table above: "She approves the English before the narrator
 word. Nothing is spoken until she approves it.
 
 Her realism rule is already in the film-style memory; for piece 4 it is weighed when she answers on it.
+
+### 10.58 Piece 4: the meeting redone with real human weight; Mila, Jean-Marc and her bot picks (9 Dec, 17:38-17:50 UTC)
+
+Her words, about 17:38 UTC: "Yes, you should redo. Please do that. And remember, we have Mila, we have John. Each of them
+fitting the scenario of my poem. And also we have to add the shots I asked yesterday."
+
+The meeting again: `vmk11a16` from the same frame `mk11a28` (`mk_plan_v45_shot11a_meeting_real.py`, Kling O3 Pro, 5 s,
+$0.77). The action names what went wrong in `vmk11a15` (hands that held, eyes on the hands, mist at her hips) as what must
+not happen, and asks real weight: legs heavy like wading through wet cement, the stone real old wet limestone. Checked
+one frame a second: they reach for each other smiling, the hands stay apart, the smiles turn to fear, their eyes stay on
+each other, no mist; Kira is mostly in profile. Re-cut `cut_shot_11a_piece4b_stone.json` (the same four run cuts, then
+`vmk11a16` whole, slow x2); render `render_newlook_shot11a_piece4b_stone`; phone copy sent about 17:50 UTC.
+
+"John" is Jean-Marc. Where the two stand in her poem (the table above): Mila in 8b, 8c (the revue), 10b (the doorway) and
+14b; Jean-Marc in 14b ("the other fanatical lovers of Hiva Oa"). Their approved looks: Mila `mk8b2` (gold liquid-metal
+dress), Jean-Marc `mk14b4` (sheer torn ivory blouse, bottle-green silk trousers). Their stanzas are still to be filmed.
+
+"The shots I asked yesterday" are her bot picks of 10.20 (Director's Cut BROKEN LIGHT of page 101, the Venice video of
+page 018, the Runway picture of page 018 as her screenshot). Checked on drive D: `03_TO_WIRE_LATER` holds the 018 video and
+frame, the 101 base clip, her screenshots and READ_ME; the Director's Cut file is in `04.04.2026_Atuona Gallery materials`.
+Her order stands: compile the whole film first, then she says where each one goes.
+
+Saved: Oracle and drive D, the same by md5 (`vmk11a16` 3aa1d26c...); records refreshed. Money: ledger $170.21, so $57.58
+this session; Venice wallet about $21.52.
