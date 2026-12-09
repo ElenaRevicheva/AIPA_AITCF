@@ -1605,9 +1605,9 @@ starts from `mk11a23`; not filmed.
 Saved: Oracle and drive D, the same by md5 (`mk11a23.jpg` 4d155344...); records refreshed. Money: ledger $165.80, so
 $53.17 this session; Venice wallet about $5.93.
 
-### 10.54 Piece 3 again: Kira's run filmed from her approved still (9 Dec, 16:37-16:48 UTC)
+### 10.54 Piece 3 again: Kira's run filmed from her approved still (9 Dec, 16:30-16:47 UTC)
 
-Her words, about 16:37 UTC, on `mk11a23`: "Yeah, that is super cool. Yeah, I approve it. Move on."
+Her words, between 16:30 and 16:40 UTC, on `mk11a23`: "Yeah, that is super cool. Yeah, I approve it. Move on."
 
 `mk11a23` APPROVED. Filmed `vmk11a11` from it (Kling O3 Pro, 5 s, $0.77, the action of 10.52). Checked one frame a
 second: her face holds from the first frame to the last, the lips stay bare with gloss, the long earrings swing, the
