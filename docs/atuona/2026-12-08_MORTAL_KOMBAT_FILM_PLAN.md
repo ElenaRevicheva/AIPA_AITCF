@@ -1903,3 +1903,17 @@ Added to the proposal:
    shard, a white flash, a jolt, and the glass of the screen cracks from the impact point; the rest of the crash is seen
    through the broken glass, ending before the car's one-frame turn.
 All four: $2.57.
+
+### 10.67 Piece 4 v7: her order, Kira's living face, the turning to stone, the viewer's screen breaks (9 Dec, 22:16-22:41 UTC)
+
+Her approval of 10.66 (22:16-22:18): "Yes, I approve it. Do this, please. Let us make it." Stills (v54, $0.34): `mk11a48`
+Kira's face, `mk11a49` the two alive in the pose of mk11a36 (flaw named to her: Kira's face younger), `mk11a50` cracked
+screen glass. Her yes to film (22:22-22:25): "Sure, do this." (v54b, $2.24): `vmk11a45` Kira's face, expression changing
+(longing, hope and a smile, fear); `vmk11a46` mk11a49 -> mk11a36: real grey stone climbs from their feet to their faces,
+the ribbon stays red. Laptop effects, free: `mk11a36_rainhold2__fx.mp4` (her still, real moving rain laid over it; nothing
+on the statues can move, answering "галстук ... развивается"); `vmk11a43_screenbreak__fx.mp4` (at 1.7 s a push toward the
+shards, a white flash, a jolt, mk11a50 screened over the rest), answering "осколки ... прямо в экран смотрящего".
+
+Cut `cut_shot_11a_piece4j_stone_wave_glass.json` in her order: Ule 0-2.5, Kira's run 0-5, Kira's face, Ule's reaching hand,
+the turning to stone (slow x1.5), the statues in rain, the crash with the screen break; rendered on the laptop (47.7 s);
+`MORTAL_KOMBAT_shot11a_piece4_v7_STONE_WAVE_GLASS_phone.mp4` SENT.
