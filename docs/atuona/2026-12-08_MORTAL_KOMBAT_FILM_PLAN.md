@@ -1198,3 +1198,31 @@ whole clip, 7.5 seconds on screen. Not approved yet.
 
 Saved: Oracle and drive D, the same by md5 (`vmk11a2` clip 5d65c381...); records refreshed. Money: ledger $156.50, so
 $43.87 this session; Venice wallet about $15.23.
+
+### 10.37 Stanza 11a again: maximum human realism; happy, then scared (9 Dec, 13:00-13:08 UTC)
+
+Her notes on the first take, about 13:00 UTC: "make sure that this shot is not like toyish, is not like cartoonish, or
+like a fantasy movie about Star Wars ... my film is not about fantasy. It is about maximum human realism. Maximum." The
+surreal stays ("surrealistic impressionism effects"), "sexy, but not porn ... something vulnerable". On the faces:
+"firstly, they are happy to run to each other. But when they see that they turn out to be stones ... They should be
+scared", naturalistically, not cartoon crying or sadness. The rule is saved to the film-style memory.
+
+What read as fantasy (my reading): grey statue plaster with a hard edge, like costume boots; and one laughing mood to the
+end. So, two changes, nothing else (`mk_plan_v27_shot11a_real.py`):
+
+| Piece | Change |
+|---|---|
+| still `mk11a3`, $0.11, reference `mk11a2` only | ONE change: the stone is real wet fossil coral limestone (Panama's old sea walls; "окаменелости" are fossils), porous, small shells, no edge, no glow |
+| action `vmk11a3`, Kling 5 s, $0.77 | happy run -> the stone climbs, they glance down -> real fear (eyes wide, breath caught, lips parted; no tears, no grimace); hands reach, cannot meet |
+
+What came out: 0-2.0 s both run laughing; 2.0-3.0 s they look down at their legs; 3.0-5.0 s Ule turns to her with open,
+real fear (eyes wide, mouth open), she to him, mouth open, hands reaching. Not as asked: Kira's wet hair falls over part
+of her face from about 2.5 s, and she is seen in profile; the stone stays at the shins and does not climb much; the small
+shells on the stone are bright.
+
+The finished shot, sent about 13:08 UTC: SURREAL, slow x1.5, typed stanza, no glitch (`build_cut.py
+shot:11a:slow1.5:use5.0`, now `vmk11a3`; `render_newlook_shot11a_real`). The first take's finished clip is kept as
+`base_newlook/clips/11a__vmk11a2.mp4`. Not approved yet.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a3.jpg` 188d7121..., `vmk11a3` clip f801c753...); records refreshed.
+Money: ledger $157.38, so $44.75 this session; Venice wallet about $14.35.
