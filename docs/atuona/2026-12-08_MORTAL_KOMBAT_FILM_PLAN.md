@@ -1672,3 +1672,22 @@ md5 unchanged. `vmk11a12` (from mk11a24) stays written, not filmed.
 Saved: Oracle and drive D, the same by md5 (stills `mk11a26`-`28`; clips `vmk11a13` 32940e1c..., `vmk11a14` 5a2c0c78...,
 `vmk11a15` ad055758...); records refreshed. Money: ledger $169.44, so $56.81 this session; Venice wallet about $22.29
 after her $20.
+
+### 10.57 Her standing words: human realism, her poem exactly, its atmosphere (9 Dec, about 17:36 UTC)
+
+Her words, after piece 4: "И должно быть все не как в мультфильме, не как в фильме «Звездные войны». Это должно быть
+максимально human realistically. They should be human, real humans. Otherwise you will make again them like in cartoons
+or like in a truly toyish video game. Yes, and remember, you stick to my poetry. Okay, so the stanzas should exactly match
+my current poem. English stanzas should absolutely exactly juicy match, so that I have this translation of. And you
+should feel the atmosphere that is inside my poetry. Feel that. You're not just technical co-founder. Ationa machinery
+sits inside you, so you are my creative co-founder as well."
+
+Checked the same minutes, free: her live poem is `metadata/101.json` on atuona `origin/main` (last change 9508d2c07,
+"МОРТАЛ КОМБАТ"). Its 61 Russian lines against the film's `stanzas_v1.json`: the same words in the same order; the only
+differences are that 7b's two lines stand on one line in the poem and two double spaces (8c, 12a). The English typed in
+every finished cut equals `stanzas_v1.json` (0 mismatches; shots 1a-8c and 11a typed so far). The English has never
+been approved by her (table above: "She approves the English before the narrator is recorded"), so the phone page
+`00_PLAN/MORTAL_KOMBAT_poem101_RU_EN_for_approval.html` (all 26 stanzas, her Russian over my English) was sent for her
+word. Nothing is spoken until she approves it.
+
+Her realism rule is already in the film-style memory; for piece 4 it is weighed when she answers on it.
