@@ -1388,3 +1388,31 @@ refinery29.com (shoe trends 2026).
 
 Saved: Oracle and drive D, the same by md5 (`mk11a9.jpg` 5ae89417...); records refreshed. Money: ledger $161.92, so
 $49.29 this session; Venice wallet about $9.81.
+
+### 10.43 Piece 1 approved and slowed; piece 2 still, her next corrections (9 Dec, 14:47-14:59 UTC)
+
+Her notes on `mk11a9`, about 14:47 UTC: "better now - make heels and platform higher, heels also thinner, remove bracelet
+from the right hand and earrings should be longer and thinner".
+
+| Still | How | What came out | Cost |
+|---|---|---|---|
+| `mk11a10` (refs mk11a9, kira; `mk_plan_v33_shot11a_kira_heels.py`) | four changes, "keep image 1" | bangles removed, earrings thinner; heels, platform and earring length almost unchanged | $0.11 |
+| `mk11a11` (refs mk11a10, kira; `mk_plan_v33b_shot11a_kira_heels2.py`) | two changes with sizes (18 cm heel, 5 cm platform, earrings to the chest) | almost no change again | $0.11 |
+
+Her word on piece 1, about 14:53 UTC: "Ule is approved but this process inside the car should be slower motion showing
+his euphoria more expressively when slower". Re-finished from the same clip at slow x2 instead of x1.5 (no new cost;
+`build_cut.py shot:11a:slow2.0:use5.0` -> `cut_shot_11a_slow2.0_use5.0.json`, `render_newlook_shot11a_lotus1_slow2`),
+10 seconds on screen; sent.
+
+Her notes on `mk11a11`, about 14:55 UTC: "no. earrings should be longer but they should not be so thin - they should
+look like beautiful grapes and heels should be thinner, but higher and platform bigger"; then "and also she should have a
+super sexy clutch". `mk11a12` ($0.11, `mk_plan_v34_shot11a_kira_grapes.py`) was written as a fresh photograph with the
+whole look spelled out, image 1 = mk11a11 only for place, dress and pose: the earrings came out as long clusters like
+bunches of grapes, and a small crystal clutch is in her hand; the heels came out unchanged a third time.
+
+Lesson (verified three times, `mk11a10`, `mk11a11`, `mk11a12`): while the previous frame is a reference image, the edit
+model copies its shoes whatever the words say. New shoes need a still made without that frame (the portrait only), which
+also draws a new pose and place.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a10.jpg` 68adc16a..., `mk11a11.jpg` 9e081f82..., `mk11a12.jpg`
+e6a4ecce...); records refreshed. Money: ledger $162.26, so $49.63 this session; Venice wallet about $9.47.
