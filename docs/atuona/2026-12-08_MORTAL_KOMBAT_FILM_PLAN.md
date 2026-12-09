@@ -1692,9 +1692,9 @@ word. Nothing is spoken until she approves it.
 
 Her realism rule is already in the film-style memory; for piece 4 it is weighed when she answers on it.
 
-### 10.58 Piece 4: the meeting redone with real human weight; Mila, Jean-Marc and her bot picks (9 Dec, 17:38-17:50 UTC)
+### 10.58 Piece 4: the meeting redone with real human weight; Mila, Jean-Marc and her bot picks (9 Dec, 17:36-17:50 UTC)
 
-Her words, about 17:38 UTC: "Yes, you should redo. Please do that. And remember, we have Mila, we have John. Each of them
+Her words, between 17:36 and 17:41 UTC: "Yes, you should redo. Please do that. And remember, we have Mila, we have John. Each of them
 fitting the scenario of my poem. And also we have to add the shots I asked yesterday."
 
 The meeting again: `vmk11a16` from the same frame `mk11a28` (`mk_plan_v45_shot11a_meeting_real.py`, Kling O3 Pro, 5 s,
