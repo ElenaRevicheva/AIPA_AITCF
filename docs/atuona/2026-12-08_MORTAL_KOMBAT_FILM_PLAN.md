@@ -1531,3 +1531,22 @@ the check strip: she walks, the smile comes, the ribbon streams, a white car pas
 
 Saved: Oracle and drive D, the same by md5 (`vmk11a7__venice-kling-o3-pro.mp4` 17084b17...); records refreshed. Money:
 ledger $163.70, so $51.07 this session; Venice wallet about $8.02.
+
+### 10.50 Piece 2 approved; piece 3 still, the run (9 Dec, 15:43-15:48 UTC)
+
+Her word, about 15:43 UTC, on piece 2 (`vmk11a7`): "approved. move on". Piece 2 is APPROVED (finished as
+`base_newlook/clips/11a_vmk11a7.mp4`, slow x2).
+
+Piece 3 still `mk11a19` ($0.11, `mk_plan_v40_shot11a_run.py`), made from the two cast portraits only (kira, ule), both
+looks in words (Kira as she approved her, with the wide red satin ribbon; Ule as in piece 1). What came out: Ule has
+just left his black Lotus, its door open; Kira runs to him, the ribbon streaming; the other cars have stopped, their
+headlights on, a driver watching; both upright, heads up, faces toward each other, arms opening. What did not: the
+distance. Asked for about twenty metres and four lanes between them, they came out a few steps apart, large in the frame.
+
+This is the known failure (10.39-10.40): stills collapse the distance, and a clip that starts a few steps apart bounces
+in place. The action `vmk11a8` (5 s, slow-motion run, the cars braking) is written and NOT filmed until her choice:
+film this still as it is, or show the run by cutting, the way a real film does: Ule running alone in one short piece,
+Kira running alone in another, each from the portrait, cut together; they meet in piece 4.
+
+Saved: Oracle and drive D, the same by md5 (`mk11a19.jpg` f362d8d3...); records refreshed. Money: ledger $163.81, so
+$51.18 this session; Venice wallet about $7.91.
