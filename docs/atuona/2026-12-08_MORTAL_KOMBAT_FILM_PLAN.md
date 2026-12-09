@@ -1551,7 +1551,7 @@ Kira running alone in another, each from the portrait, cut together; they meet i
 Saved: Oracle and drive D, the same by md5 (`mk11a19.jpg` f362d8d3...); records refreshed. Money: ledger $163.81, so
 $51.18 this session; Venice wallet about $7.91.
 
-### 10.51 Piece 3 shown by cutting: Ule runs, Kira runs (9 Dec, 15:51-16:07 UTC)
+### 10.51 Piece 3 shown by cutting: Ule runs, Kira runs (9 Dec, 15:51-16:06 UTC)
 
 Her word, about 15:51 UTC, quoting my proposal (two short pieces, Ule running alone and Kira running alone, each from
 the portrait, cut together; about $1.76): "Yes, do that." Then (Russian): the run must be slow, slowed down like the
