@@ -1604,3 +1604,17 @@ starts from `mk11a23`; not filmed.
 
 Saved: Oracle and drive D, the same by md5 (`mk11a23.jpg` 4d155344...); records refreshed. Money: ledger $165.80, so
 $53.17 this session; Venice wallet about $5.93.
+
+### 10.54 Piece 3 again: Kira's run filmed from her approved still (9 Dec, 16:37-16:48 UTC)
+
+Her words, about 16:37 UTC, on `mk11a23`: "Yeah, that is super cool. Yeah, I approve it. Move on."
+
+`mk11a23` APPROVED. Filmed `vmk11a11` from it (Kling O3 Pro, 5 s, $0.77, the action of 10.52). Checked one frame a
+second: her face holds from the first frame to the last, the lips stay bare with gloss, the long earrings swing, the
+coat falls onto the road. Finished with the `take-` flag and cut with Ule's run as before (10.51):
+`cut_shot_11a_piece3b_crosscut.json`, Ule 0-2.5 s, Kira 0-2.5 s, Ule 2.5-5 s, Kira 2.5-5 s, each at slow x2, the stanza
+typed once. Render `render_newlook_shot11a_piece3b_crosscut`; phone copy `MORTAL_KOMBAT_shot11a_piece3_RUN_CROSSCUT_v2_phone.mp4`.
+The first cross-cut and `vmk11a10` are kept on D, not used. Finished clips of pieces 1 and 2: md5 unchanged.
+
+Saved: Oracle and drive D, the same by md5 (`vmk11a11` 1d35fe62...); records refreshed. Money: ledger $166.57, so
+$53.94 this session; Venice wallet about $5.16.
