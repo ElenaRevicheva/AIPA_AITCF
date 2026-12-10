@@ -2650,3 +2650,20 @@ Ledger $213.14 (Venice $183.17 of all time).
   $0.124, md5 8282a5d4fda1, sent.
 - Ledger total $222.22, Venice $192.24. Filming waits for her yes on the price.
 
+### 10.113 More versions; the crystal pump will not come by edit (10 Dec, between 19:56 and 20:14 UTC)
+
+- Her notes (between 19:56 and 20:06 UTC): the four "better, but Mila is not erotically beautiful ... make some more versions ...
+  the concept is right"; the jet "Ule is much better now", but the table is little, the seat is in the wrong place, sports
+  luxury may be better, "another version"; the dance "again not the right shoes ... One shoe was on Kira's leg" (the gold
+  crystal-covered peep-toe pump with a thin ankle strap on Kira's foot in mk8b10, cut out free as
+  `01_STILLS\shoe_crystal_from_mk8b10.jpg` md5 796f6744428d, img/shoe_crystal.jpg on Oracle).
+- `mk_plan_v92_versions.py`, sent: `mk8a24` (Mila kneeling at the centre, head back, Jean-Marc at her neck) md5 d599777a6df3,
+  `mk8a25` (Mila lying across the silk, arms in the ribbon) md5 9b4b8f4cfecb, both seedream $0.124; `mkjet5` (a long walnut
+  table, a cream cashmere tracksuit open on the chest) md5 03bdcc9e4f81, `mkjet6` (a long sofa, a black silk tracksuit, an
+  overcoat on the shoulders, a decanter) md5 371f01806727, both nano-banana-pro-edit $0.23.
+- Mila's shoes, two failed takes, not sent: `mk8b13` (seedream, $0.117, md5 c576f3ba1f53) and `mk8b14`
+  (`mk_plan_v93_shoes_nano.py`, nano-banana-pro-edit, $0.23, md5 442701bd2e6a) both kept T-strap sandals on Mila, checked on
+  crops. An edit of this picture keeps the shoes it already has. Next, only with her word: a fresh still drawn from scratch
+  with the shoe as reference.
+- Ledger total $223.27, Venice $193.30.
+
