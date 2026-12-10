@@ -1,0 +1,20 @@
+{
+ "title": "MORTAL KOMBAT",
+ "_note": "10 Dec 2026, stanza 8a: vmk8a7 and vmk8a13, both APPROVED ('yeah, approved, but again this golden colored cinderella magic - we should make it atmospheric and dark and surrealistic but not cinderella'). Slow x2 on the laptop, then the gold light drained toward cold smoke (selectivecolor pulls the yellow out), cold shadows lifted enough to see everyone (her 'too dark' note on the gold-powder v1), grain, then the film's SURREAL look. Plan 10.104.",
+ "items": [
+  {
+   "sid": "8a_vmk8a7_slow2_dark_S",
+   "take": "vmk8a7",
+   "look": "S",
+   "file": "slow/vmk8a7_slow2.0.mp4",
+   "pre": "selectivecolor=yellows='0.15 0.05 -0.55 0.05':whites='0 0 -0.2 0',eq=saturation=0.68:contrast=1.03:brightness=0.04:gamma=1.18,curves=all='0/0.04 0.12/0.15 0.5/0.55 1/0.95',colorbalance=rs=-0.05:bs=0.09:rm=-0.03:bm=0.05:rh=0.0:bh=0.02,noise=alls=9:allf=t,vignette=PI/6"
+  },
+  {
+   "sid": "8a_vmk8a13_slow2_dark_S",
+   "take": "vmk8a13",
+   "look": "S",
+   "file": "slow/vmk8a13_slow2.0.mp4",
+   "pre": "selectivecolor=yellows='0.15 0.05 -0.55 0.05':whites='0 0 -0.2 0',eq=saturation=0.68:contrast=1.03:brightness=0.04:gamma=1.18,curves=all='0/0.04 0.12/0.15 0.5/0.55 1/0.95',colorbalance=rs=-0.05:bs=0.09:rm=-0.03:bm=0.05:rh=0.0:bh=0.02,noise=alls=9:allf=t,vignette=PI/6"
+  }
+ ]
+}

@@ -2492,3 +2492,19 @@ Ledger $213.14 (Venice $183.17 of all time).
   half-time (13), silence, the sea, a heartbeat and one note flying up like the ribbon (14).
 - Venice quotes read before 15:49 UTC: ElevenLabs v2.5 3 min $2.08, 4 min $2.76. Nothing made; waits for her yes and length.
 
+### 10.104 Heel and neck clips APPROVED and made dark; the journey brief confirmed, with room for the voice (10 Dec, 15:50-16:05 UTC)
+
+- **`vmk8a7` and `vmk8a13` APPROVED**, her words between 15:49 and 15:53 UTC: "yeah, approved, but again this golden colored
+  cinderella magic - we should make it atmospheric and dark and surrealistic but not cinderella". Laptop, free: slow x2
+  interpolated, then `cut_8a_heel_neck_slow2_dark_surreal.json` (selectivecolor pulls the yellow out of the gold light so it
+  reads as cold smoke, cold shadows lifted enough to see everyone after her 'too dark' on the gold powder v1, grain, SURREAL
+  look). `8a_vmk8a7_slow2_dark_S.mp4` md5 c0ec101feea4, `8a_vmk8a13_slow2_dark_S.mp4` md5 19e913dfd647; checked side by side
+  with the originals: the ribbons of light now pale smoke, Ule, Jean-Marc, Mila and the skeleton seen. Both phone copies sent.
+  Copied into `05_APPROVED_FOR_THE_FILM\06_8a_hotel_room`; my own copies taken out of `waiting_for_your_word` (only `vmk8a1`
+  and `vmk8a5`, the first takes, still wait there). All copies md5 0 failing.
+- **Music**: her word between 15:53 and 15:58 UTC on the ten-part brief: "yeah - exactly - and poem stanzas in english will be
+  pronounced over the music with my onyx tech co founder voice - but deep house 2026 track for adult after parties should follow
+  this journey". Brief updated: a deep house groove runs under the whole journey (kick and rolling bass), the journey lives in
+  the arrangement; the middle of the sound left open for the narrator (OpenAI voice `onyx`, as in the cut files). Length and
+  price (3 min $2.08 / 4 min $2.76) wait for her choice.
+

@@ -75,6 +75,10 @@ for p in ('02_CLIPS/vmk8a19__venice-wan-3-0.mp4', '02_CLIPS/slow/vmk8a19_slow2.0
           '02_CLIPS/slow/8a_vmk8a19_slow2_dark_S.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GOLD_SLOW_DARK_SURREAL_phone.mp4',
           '02_CLIPS/slow/8a_vmk8a19_slow2_dark_S_v2.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GOLD_SLOW_DARK_SURREAL_v2_phone.mp4'):
     put(R + '/' + p, A + '/06_8a_hotel_room', '10.100: "the shot itself is super, approved" + dark surreal, "not Cinderella magic"')
+for t in ('vmk8a7', 'vmk8a13'):
+    for p in (f'02_CLIPS/{t}__venice-wan-3-0.mp4', f'02_CLIPS/slow/{t}_slow2.0.mp4', f'02_CLIPS/slow/8a_{t}_slow2_dark_S.mp4',
+              f'00_PLAN/MORTAL_KOMBAT_8a_{t}_SLOW_DARK_SURREAL_phone.mp4'):
+        put(R + '/' + p, A + '/06_8a_hotel_room', '10.104: "yeah, approved" + "atmospheric and dark and surrealistic but not cinderella"')
 
 # approved once, then replaced by a later take she preferred: kept apart inside the approved folder
 REPLACED = {'mk8a1.jpg', 'mk8a5.jpg', 'mk1a2.jpg', 'mk11a16.jpg', 'mk11a36.jpg', 'vmk11a47__kling.mp4',
@@ -89,7 +93,7 @@ for u in lst['uncertain']:
         put(u['path'], A + '/12_11a_piece4/picture_without_sound', u['why'])
 
 # 2. everything else she has not approved (yet), so nothing is lost
-WAITING = {'vmk8a1__venice-kling-o3-pro.mp4', 'vmk8a5__venice-kling-o3-pro.mp4', 'vmk8a7__venice-wan-3-0.mp4', 'vmk8a13__venice-wan-3-0.mp4'}
+WAITING = {'vmk8a1__venice-kling-o3-pro.mp4', 'vmk8a5__venice-kling-o3-pro.mp4'}
 pools = (glob.glob(R + '/01_STILLS/*.jpg') + glob.glob(R + '/02_CLIPS/*.mp4') + glob.glob(R + '/02_CLIPS/slow/*.mp4') +
          glob.glob(R + '/04_STILL_MOTION/*.mp4') + glob.glob(R + '/04_MUSIC/*.mp3') + glob.glob(R + '/04_MUSIC/*/*.mp3') +
          glob.glob(R + '/03_SOUND/*.*') + glob.glob(R + '/03_TO_WIRE_LATER/*.*') + glob.glob(R + '/00_PLAN/*.mp4') +
