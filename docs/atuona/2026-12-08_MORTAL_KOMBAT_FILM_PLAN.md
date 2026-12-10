@@ -2168,3 +2168,29 @@ foreheads touching; the camera pulls back and by second 3 both are whole, head t
 hanging rain, floating flowers, the crowd behind. Flaws: at the end they are small in the frame; they sway more than dance;
 a red glow sits at Mila's hand. Waits for her word. Ledger $206.52 (Venice $178.08).
 
+### 10.83 The dance APPROVED; her new scene for stanza 8a: the hotel room, the lingerie, death in the closet (10 Dec, between 13:09 and 13:12 UTC)
+
+Elena: "Yes ... I will top up Venice." **`vmk8b4` (the seductive dance) is APPROVED; everything else she has seen is approved.**
+Her new scene, right after the dance: a little glitch; then Kira and Mila in a luxurious hotel room, in beautiful lingerie (one in
+stockings, one without), dark, beautiful light, beautiful sheets; "не порно", seduction, no sex scene; and in the room the
+presence of death, the spirit of death, because of her line "Я ломаю скелеты в шкафу, / Достаю их и снова ломаю, / Ломаю,
+ломаю" (stanza 8a). "This is why the poem is called Mortal Kombat."
+
+corrects: 10.19 "no glitch flash and no flowing glitch anywhere in this film" - was her word of 8 Dec, now one short glitch at
+this one cut (dance -> room), because of her message of 10 Dec. Every other cut stays without glitch.
+
+**The proposal (nothing made; each still and clip with her yes and price first):**
+- **The cut (free, laptop):** about one second; the ruin tears in red and black lines, the moon flickers, and the room is there.
+- **8a-1, the seduction, death watching (still about $0.12):** a dark luxury suite high above Panama City at night, rain on the
+  floor-to-ceiling glass, the city lights blurred; ivory silk sheets on a wide low bed, one warm lamp and candles. Mila lies on
+  the sheets in champagne-gold silk and lace lingerie, her gold collar and bangles, bare legs. Kira stands at the foot of the bed
+  in black lace lingerie, black silk stockings with lace tops, the red ribbon on her arm, looking down at her. Behind them a
+  tall wardrobe stands ajar; crimson light inside; among the hanging evening dresses a skeleton in a black evening suit leans in
+  the dark and watches. Its shadow on the wall is larger than the room. In the mirror of the wardrobe door the skeleton is
+  seen; in the room only its shadow.
+- **8a-2, "достаю их и снова ломаю" (still about $0.12):** Kira opens the wardrobe, pulls the skeleton out by its lapels and it
+  breaks in her hands into pale bone and grey dust that falls slowly, like snow, over the silk sheets and over Mila, who
+  laughs. Then the wardrobe is full again, and she breaks it again.
+- **Filming:** Kling $0.77 each; if Kling refuses (likely, for lingerie), Wan $1.30 each.
+- Not porn: no nudity, no sex; lingerie, light, faces, hands, sheets; the death is the erotic tension made visible.
+
