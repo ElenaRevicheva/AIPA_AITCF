@@ -2743,3 +2743,19 @@ Ledger $213.14 (Venice $183.17 of all time).
   on mk8a23's room, $0.11): a heap of bones from many bodies over the bed and the floor, three skulls, the ribbon tangled
   through, the katana among them. md5 d1c1e3835982, sent. The glitch is remade from it on her word (free).
 
+### 10.122 The four filmed on Wan; three skeletons; her notes on the jet (10 Dec, between 20:43 and 20:50 UTC)
+
+- `vmk8a23` filmed on Wan, $1.30 (Kling refused, refunded): `02_CLIPS\vmk8a23__venice-wan-3-0.mp4` md5 0e856de10a07 (=
+  Oracle), 1080p 5 s, phone copy sent. Waits for her word.
+- Her note on mkbones2: "a huge heap of bones ... at most 3 skeletons ... should be 3, because Ule stayed alive and found a new
+  girl ... 3 skulls fine, but fewer bones". `mkbones3` (`mk_plan_v99_bones_three.py`, seedream edit on mkbones2, $0.11): three
+  skulls, the bones of three bodies mixed over the black silk, a few on the floor, ribbon, katana. md5 6e4560d363ed, sent.
+  `bones_glitch.py mkbones3` (free): `02_CLIPS\glitch\glitch_mkbones3.mp4` md5 443e821a1943, sent.
+- Her notes on `vmkjet6q`: "the video with Ule is fine, I like it. Only it should be slower. He must study this diamond very
+  closely ... And again the face is not Ule, it should be more beautiful ... This Ule is somehow ugly." Then: "this shot must
+  be philosophically meaningful: how closely he studies the diamond, how he moves his eyes to the photo of the girl,
+  critically weighing how worthy they are of each other. She is his new victim ... and he must be a handsome man."
+- Proposed, waits for her yes: refilm from mkjet6q on Replicate Kling v3 omni pro with his portrait `ule` as the face
+  reference (as Kira's take vmk11a35 on 9 Dec), $1.12, one take: the diamond turned slowly in the light, studied, then his
+  eyes move to the photo and weigh her; the camera barely moves so his face holds. Then 2x slower on the laptop, free.
+
