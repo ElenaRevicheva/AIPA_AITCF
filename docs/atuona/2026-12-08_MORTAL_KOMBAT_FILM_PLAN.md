@@ -2508,3 +2508,34 @@ Ledger $213.14 (Venice $183.17 of all time).
   the arrangement; the middle of the sound left open for the narrator (OpenAI voice `onyx`, as in the cut files). Length and
   price (3 min $2.08 / 4 min $2.76) wait for her choice.
 
+### 10.105 Misty powder and bubbles (10 Dec, between 16:00 and 16:15 UTC)
+
+- Her question between 15:59 and 16:02 UTC: "is it possible to make the color of powder and bubbles not so golden - more
+  white-grey, more misty colored?". Laptop, free: `cut_8a_mist.json`: a mask catches only strongly yellow light (R+G against B,
+  soft edge) and turns it white-grey and softened like mist; skin, the red ribbon and the room keep their colour (tested on two
+  frames first, then on all three). Then each clip's dark grade and the SURREAL look. `8a_vmk8a19_mist_S.mp4` md5 7d65258a16e5,
+  `8a_vmk8a7_mist_S.mp4` md5 a791311aead3, `8a_vmk8a13_mist_S.mp4` md5 1cd885492468; phone copies sent; copied into
+  `05_APPROVED_FOR_THE_FILM\06_8a_hotel_room`. The misty versions are the ones the cut uses.
+
+### 10.106 The first whole cut: every approved piece in the poem's order, one flow (10 Dec, 16:05-16:45 UTC)
+
+- Her words: "firstly we should compile all video shots to see the length of the film - then pivot to the music"; "the last shot
+  should be when Kira is putting the ribbon to the sky ... and this other girl ... appears with the ribbon, and that's the
+  finish"; "Carefully dig for each video shot exactly I approved. Do not lose anything"; "each video shot should go to other
+  video shot without any interruption ... organic flow"; "each video shot that I approved should correspond to each poem part
+  ... the order"; then "Dance should be before hotel room sure".
+- `rough_cut.py` (laptop, free, picture only, writes only into `render_rough_cut_v*`): v1 used each render's `body.mp4`, which
+  still carried its own title cards ("MORTAL KOMBAT ... private preview") at start and end: caught on the check sheet, not sent,
+  kept. v2 takes each finished piece as its pure shot segments (`seg_*.mp4` in timeline order) with its typed stanza burnt in
+  (`flow_*.ass`, JetBrains Mono from `fonts_term`); the 5-second clips of 8b, 8c, 14b slowed x2 and given their stanza's look
+  (8b FEVER COLOUR, 8c SURREAL, 14b BROKEN LIGHT, as in `build_cut.py`); `flow_cut.py` joins all with a 0.6 s dissolve, hard
+  cuts only into and out of her one glitch (0.8 s, made from the end of the seductive dance).
+- Order: 1a, 2, 3a, 3b, 4, the club (8b dance, 8c, 8b seductive dance), GLITCH, the hotel room (8a heel, neck, powder, katana),
+  11a pieces 1-4, 14b, 14b ribbon, her kept pick 018 (the ribbon girl in the tunnel) last.
+- Length: 3:54.4 (234.4 s) with the dissolves (4:11.7 end to end). `MORTAL_KOMBAT_ROUGH_CUT_v2_FLOW.mp4` md5 4a43a3c292f3, phone
+  copy md5 42438b8a53e2, sent.
+- **Nothing lost, checked** (`check_cut.py`, read-only): 27 approved filmed takes in `05_APPROVED_FOR_THE_FILM`; missing from the
+  cut: none; in the cut but not approved: none.
+- Still to come in the final cut: the typed stanzas on 8a, 8b, 8c, 14b (only the finished pieces carry them now), the narrator
+  (after she approves the English), the ribbon effects on 14b, the music to this length, the cards.
+

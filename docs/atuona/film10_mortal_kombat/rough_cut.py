@@ -1,0 +1,122 @@
+"""10 Dec 2026, MORTAL KOMBAT: the ROUGH CUT of every approved piece, to see the film's length before the music.
+Elena: "as for the music - firstly we should compile all video shots to see the length of the film - then pivot to the music".
+
+Picture only, no sound: the music is chosen after this, to its length. On the LAPTOP, free. It changes nothing that exists:
+it reads the approved pieces and writes only into D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08/render_rough_cut_v1/.
+- the finished pieces (1a, 2, 3a, 3b, 4, 11a pieces 1-4) are their approved renders' body.mp4 (typed stanza inside, no cards);
+- the hotel room (8a) is its four approved clips, slowed and graded (misty powder, dark surreal);
+- the five 5-second clips of 8b, 8c, 14b get slow x2 (interpolated, like the rest) and the film's look for their stanza;
+- one short glitch at the single cut she asked for (the dance -> the hotel room); every other cut is a plain cut;
+- her kept pick (page 018, the woman with the red ribbon) closes it, after the flying ribbon.
+The final cut (typed stanzas on 8a/8b/8c/14b, the narrator, the music, the ribbon effects, the cards) comes after.
+
+    python docs/atuona/film10_mortal_kombat/rough_cut.py      (run from the repo root)
+"""
+import json, os, re, subprocess
+
+R = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
+V = 'v2'   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
+W = R + f'/render_rough_cut_{V}/work'
+W1 = R + '/render_rough_cut_v1/work'   # the slowed and looked short clips are reused from v1, not made again
+os.makedirs(W, exist_ok=True)
+
+def run(*a):
+    subprocess.run(a, check=True)
+
+def dur(p):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode().strip())
+
+NORM = 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=24,format=yuv420p,setsar=1'
+
+def norm(src, out):
+    if not os.path.exists(out):
+        run('ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', NORM, '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', out)
+    return out
+
+# 1. the five short clips: slow x2, then the look of their stanza (build_cut.py LOOK: 8b F, 8c S, 14b BL)
+SHORT = [('8b', 'vmk8b2', 'venice-kling-o3-pro', 'F'), ('8c', 'vmk8c2', 'venice-kling-o3-pro', 'S'),
+         ('8b', 'vmk8b4', 'venice-wan-3-0', 'F'), ('14b', 'vmk14b3', 'venice-kling-o3-pro', 'BL'),
+         ('14b', 'vmk14b4', 'venice-kling-o3-pro', 'BL')]
+os.makedirs(W + '/slow', exist_ok=True)
+items = []
+for st, t, eng, look in SHORT:
+    s = f'{W}/slow/{t}_slow2.0.mp4'
+    if os.path.exists(f'{W1}/slow/{t}_slow2.0.mp4'): s = f'{W1}/slow/{t}_slow2.0.mp4'
+    if not os.path.exists(s):
+        run('ffmpeg', '-v', 'error', '-y', '-i', f'{R}/02_CLIPS/{t}__{eng}.mp4', '-an', '-vf',
+            'minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,setpts=2.0*PTS', '-r', '24',
+            '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', s)
+    items.append({'sid': f'{st}_{t}_slow2', 'take': t, 'look': look, 'file': os.path.relpath(s, W).replace(os.sep, '/')})
+cutf = W + '/cut_rough_short.json'
+os.makedirs(W + '/slow', exist_ok=True)
+json.dump({'title': 'MORTAL KOMBAT', 'items': items}, open(cutf, 'w', encoding='utf-8'), indent=1)
+os.makedirs(W + '/looked', exist_ok=True)
+if not all(os.path.exists(f"{W1}/looked/{it['sid']}.mp4") for it in items):
+    run('node', 'docs/atuona/film10_mortal_kombat/looks.cjs', cutf, W, W + '/looked')
+L = lambda t, st: f'{W1}/looked/{st}_{t}_slow2.mp4' if os.path.exists(f'{W1}/looked/{st}_{t}_slow2.mp4') else f'{W}/looked/{st}_{t}_slow2.mp4'
+
+def piece(r):
+    # a finished render = its timeline's shot segments in order, each with its typed stanza (flow_<shot>.ass) burnt in
+    w = f'{R}/{r}/work'
+    out = []
+    for i, x in enumerate(json.load(open(w + '/timeline.json', encoding='utf-8'))):
+        seg, ass, o = f"seg_{x['shot']}.mp4", f"flow_{x['shot']}.ass", f'{W}/{r}__{i}.mp4'
+        if not os.path.exists(o):
+            vf = (f"subtitles={ass}:fontsdir=../../fonts_term," if os.path.exists(f'{w}/{ass}') else '') + NORM
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', seg, '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '16', o], check=True, cwd=w)
+        out.append(o)
+    return out
+
+# 2. the film in the poem's order, stanza by stanza (her words, 10 Dec: 'each video shot that I approved should correspond
+#    to each poem part ... in the chain, how poem part goes'): 1a 2 3a 3b 4 8a 8b 8c 11a 14b, then her kept pick.
+#    One exception, her word right after: "Dance should be before hotel room sure" -> the club (8b dance, 8c, 8b seductive
+#    dance), then her one glitch, then the hotel room (8a), as she first asked ("after that dance ... a little glitch").
+B = lambda r: ('PIECE', r)
+C = lambda f: f'{R}/02_CLIPS/slow/{f}'
+SEQ = [('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')),
+       ('3a', B('render_newlook_shot3a_pipevideo')), ('3b', B('render_newlook_shot3b_wave')),
+       ('4', B('render_newlook_shot4_throw')),
+       ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c')), ('8b seductive dance', L('vmk8b4', '8b')),
+       ('GLITCH', None),
+       ('8a heel', C('8a_vmk8a7_mist_S.mp4')), ('8a neck', C('8a_vmk8a13_mist_S.mp4')),
+       ('8a powder', C('8a_vmk8a19_mist_S.mp4')), ('8a katana', C('8a_vmk8a18_slow2.5_S.mp4')),
+       ('11a piece 1', B('render_newlook_shot11a_lotus1_slow2')), ('11a piece 2', B('render_newlook_shot11a_piece2')),
+       ('11a piece 3', B('render_newlook_shot11a_piece3b_crosscut')), ('11a piece 4', B('render_11a_piece4l')),
+       ('14b', L('vmk14b3', '14b')), ('14b ribbon', L('vmk14b4', '14b')),
+       ('kept pick 018', f'{R}/03_TO_WIRE_LATER/venice-018-1796741332343.mp4')]
+
+parts, table, t0 = [], [], 0.0
+for i, (name, src) in enumerate(SEQ):
+    out = f"{W}/p_{re.sub(r'[^a-z0-9]+', '_', name.lower())}.mp4"   # named by piece, so a new order never reuses a wrong file
+    if name == 'GLITCH':
+        # 0.8 s: the last 0.8 s of the piece before (the seductive dance), torn into red and cyan, flickering, grain (her one glitch, dance -> room)
+        prev = parts[-1]
+        if not os.path.exists(out):
+            run('ffmpeg', '-v', 'error', '-y', '-sseof', '-0.8', '-i', prev, '-an', '-vf',
+                "rgbashift=rh=-18:bh=18:gv=6,noise=alls=40:allf=t+u,eq=contrast=1.4:brightness='0.12*sin(40*t)',"
+                "crop=iw:ih-8*mod(n\\,3):0:0," + NORM, '-c:v', 'libx264', '-crf', '16', out)
+    elif isinstance(src, tuple):
+        segs = piece(src[1])
+        d = sum(dur(x) for x in segs)
+        table.append((name, round(t0, 1), round(d, 1)))
+        t0 += d
+        parts.extend(segs)
+        continue
+    else:
+        norm(src, out)
+    d = dur(out)
+    table.append((name, round(t0, 1), round(d, 1)))
+    t0 += d
+    parts.append(out)
+
+with open(W + '/list.txt', 'w', encoding='utf-8') as f:
+    f.writelines(f"file '{p}'\n" for p in parts)
+final = R + '/render_rough_cut_' + V + '/MORTAL_KOMBAT_ROUGH_CUT_' + V + '.mp4'
+run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', W + '/list.txt', '-c', 'copy', final)
+phone = R + '/00_PLAN/MORTAL_KOMBAT_ROUGH_CUT_' + V + '_phone.mp4'
+run('ffmpeg', '-v', 'error', '-y', '-i', final, '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-crf', '24', '-preset', 'fast',
+    '-movflags', '+faststart', phone)
+json.dump({'pieces': table, 'total_seconds': round(t0, 1)}, open(R + f'/render_rough_cut_{V}/timeline.json', 'w', encoding='utf-8'), indent=1)
+for n, s, d in table:
+    print(f'{int(s // 60)}:{s % 60:04.1f}  {d:5.1f} s  {n}')
+print(f'TOTAL {int(t0 // 60)}:{t0 % 60:04.1f}  ({t0:.1f} s)')

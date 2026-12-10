@@ -79,6 +79,9 @@ for t in ('vmk8a7', 'vmk8a13'):
     for p in (f'02_CLIPS/{t}__venice-wan-3-0.mp4', f'02_CLIPS/slow/{t}_slow2.0.mp4', f'02_CLIPS/slow/8a_{t}_slow2_dark_S.mp4',
               f'00_PLAN/MORTAL_KOMBAT_8a_{t}_SLOW_DARK_SURREAL_phone.mp4'):
         put(R + '/' + p, A + '/06_8a_hotel_room', '10.104: "yeah, approved" + "atmospheric and dark and surrealistic but not cinderella"')
+for t in ('vmk8a19', 'vmk8a7', 'vmk8a13'):
+    for p in (f'02_CLIPS/slow/8a_{t}_mist_S.mp4', f'00_PLAN/MORTAL_KOMBAT_8a_{t}_MIST_phone.mp4'):
+        put(R + '/' + p, A + '/06_8a_hotel_room', '10.105: "more white-grey, more misty colored" powder and bubbles')
 
 # approved once, then replaced by a later take she preferred: kept apart inside the approved folder
 REPLACED = {'mk8a1.jpg', 'mk8a5.jpg', 'mk1a2.jpg', 'mk11a16.jpg', 'mk11a36.jpg', 'vmk11a47__kling.mp4',
