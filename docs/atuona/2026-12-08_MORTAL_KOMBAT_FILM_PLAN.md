@@ -2313,3 +2313,13 @@ still as image 1 with "keep exactly"; give the place and faces and describe the 
 Next take, her yes first: the same notes built that way (about $0.11), or on nano-banana-pro-edit, which follows edit
 instructions more closely ($0.23). Ledger $207.43 (Venice $179.00 of all time).
 
+### 10.91 mk8a9: one ribbon, Mila on Ule's lap, built as a new composition (10 Dec, 14:03-14:08 UTC)
+
+Elena, between 14:03 and 14:04 UTC: "Not two red ribbons". Taken as her yes to the next take the cheaper way ($0.11).
+`mk8a9`: `docs/atuona/film10_mortal_kombat/mk_plan_v67_hotel_room_lap2.py` (refs `mk8a7`, `mk11a46`; every position written
+out, no "keep exactly"). $0.114, no refusal, md5 37301844f6e1, drive D `01_STILLS` (MANIFEST 0 failures); sent. Seen: Mila lies
+across Ule's lap in the armchair, his hand on her, both looking toward Kira; Kira stands on clear platform heels, one heel on
+Jean-Marc, who lies at the foot of the bed looking up; ONE red ribbon, knotted on her left upper arm, long ends to her knee;
+the tuxedo skeleton with champagne in the crimson wardrobe. The lesson of 10.90 held. Flaw: Mila and Ule look a little past
+Kira rather than straight at her. Filming waits for her word. Ledger $207.54 (Venice $179.11 of all time).
+
