@@ -2759,3 +2759,17 @@ Ledger $213.14 (Venice $183.17 of all time).
   reference (as Kira's take vmk11a35 on 9 Dec), $1.12, one take: the diamond turned slowly in the light, studied, then his
   eyes move to the photo and weigh her; the camera barely moves so his face holds. Then 2x slower on the laptop, free.
 
+### 10.123 The bed scene slow and surreal (approved); the jet refilmed (10 Dec, between 20:50 and 21:05 UTC)
+
+- Her words: "Да, вот сейчас хороший снимок с костями. Мне нравится, я утверждаю." -> `mkbones3` and its glitch approved.
+  "Да, я одобряю клип с телами, только он должен быть также замедленный и со спецэффектами." -> `vmk8a23` approved:
+  2x slower (minterpolate) and the hotel room's misty grade + SURREAL look (`cut_8a23_mist.json`, as vmk8a7):
+  `02_CLIPS\slow\8a_vmk8a23_mist_S.mp4` md5 b4afdfe27925, 9.96 s, sent. Then: "That scene is absolutely spectacular. I like it."
+- The jet: her note "a beautiful sexy Ule, studying the diamond very closely, then looking at the photo, weighing critically,
+  a very thoughtful, very ironic, very mature look ... the very best super shot". `vmkjet6r` (`mk_plan_v100_jet_ule_refilm.py`):
+  Replicate Kling v3 omni pro from mkjet6q, his portrait as the face reference, $1.12. The first try hit an expired cached
+  Replicate link for `ule.jpg` ($0); a fresh copy `img/ule_r1210.jpg` (same picture, a few bytes appended so it uploads anew)
+  fixed it; `uploads.json` untouched. `02_CLIPS\vmkjet6r__kling.mp4` md5 7e53a569bbe2 (= Oracle); 2x slower
+  `02_CLIPS\slow\vmkjet6r_slow2.0.mp4` md5 00e15d0cb748, 10 s, sent. His face holds (his portrait) through the take; at the
+  end he glances toward the camera rather than down at the photo. Waits for her word, then cut v4.
+

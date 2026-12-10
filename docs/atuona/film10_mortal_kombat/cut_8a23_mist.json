@@ -1,0 +1,13 @@
+{
+ "title": "MORTAL KOMBAT",
+ "_note": "10 Dec 2026, stanza 8a, the four (vmk8a23, Wan) approved by her: 'Да, я одобряю клип с телами, только он должен быть также замедленный и со спецэффектами.' 2x slower (minterpolate), then the same misty grade and SURREAL look as the approved heel clip vmk8a7. Plan 10.123.",
+ "items": [
+  {
+   "sid": "8a_vmk8a23_mist_S",
+   "take": "vmk8a23",
+   "look": "S",
+   "file": "slow/vmk8a23_slow2.0.mp4",
+   "pre": "format=gbrp,split=3[mb][m0][k0];[m0]hue=s=0,eq=brightness=0.06:contrast=0.92,colorbalance=bs=0.05:bm=0.04:bh=0.03,gblur=sigma=1.6[mist];[k0]colorchannelmixer=rr=0.5:rg=0.5:rb=-1:gr=0.5:gg=0.5:gb=-1:br=0.5:bg=0.5:bb=-1,format=gray,curves=all='0/0 0.15/0 0.30/1 1/1',gblur=sigma=2,format=gbrp[mk];[mb][mist][mk]maskedmerge,format=yuv420p,selectivecolor=yellows='0.15 0.05 -0.55 0.05':whites='0 0 -0.2 0',eq=saturation=0.68:contrast=1.03:brightness=0.04:gamma=1.18,curves=all='0/0.04 0.12/0.15 0.5/0.55 1/0.95',colorbalance=rs=-0.05:bs=0.09:rm=-0.03:bm=0.05:rh=0.0:bh=0.02,noise=alls=9:allf=t,vignette=PI/6"
+  }
+ ]
+}
