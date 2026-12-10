@@ -2508,7 +2508,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   the arrangement; the middle of the sound left open for the narrator (OpenAI voice `onyx`, as in the cut files). Length and
   price (3 min $2.08 / 4 min $2.76) wait for her choice.
 
-### 10.105 Misty powder and bubbles (10 Dec, between 16:00 and 16:15 UTC)
+### 10.105 Misty powder and bubbles (10 Dec, between 16:00 and 17:10 UTC)
 
 - Her question between 15:59 and 16:02 UTC: "is it possible to make the color of powder and bubbles not so golden - more
   white-grey, more misty colored?". Laptop, free: `cut_8a_mist.json`: a mask catches only strongly yellow light (R+G against B,
@@ -2517,7 +2517,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   `8a_vmk8a7_mist_S.mp4` md5 a791311aead3, `8a_vmk8a13_mist_S.mp4` md5 1cd885492468; phone copies sent; copied into
   `05_APPROVED_FOR_THE_FILM\06_8a_hotel_room`. The misty versions are the ones the cut uses.
 
-### 10.106 The first whole cut: every approved piece in the poem's order, one flow (10 Dec, 16:05-16:45 UTC)
+### 10.106 The first whole cut: every approved piece in the poem's order, one flow (10 Dec, between 16:05 and 17:10 UTC)
 
 - Her words: "firstly we should compile all video shots to see the length of the film - then pivot to the music"; "the last shot
   should be when Kira is putting the ribbon to the sky ... and this other girl ... appears with the ribbon, and that's the
