@@ -2948,4 +2948,5 @@ Ledger $213.14 (Venice $183.17 of all time).
   `02_CLIPS/slow/8b_vmk8b4_devil.mp4` (md5 55636859b299). Sent; held in reserve.
 - `flow_cut.py`: every glitch piece now keeps hard edges (the 0.6 s dissolves had eaten the 1.2 s glitches).
 - Cut v4 rebuilt with the Seedance dance after 8c (`rough_cut.py`).
-
+- APPROVED, between 22:59 and 23:00 UTC: "Yes, because we need to pivot towards finishing this project. Yeah, and the
+  [Seedance] dance, I think it's super cool." -> vmk8b18 (+ its start mk8b17 and phone copy) copied into `05/07_8b`.
