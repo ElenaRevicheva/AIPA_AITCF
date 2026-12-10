@@ -2810,3 +2810,14 @@ Ledger $213.14 (Venice $183.17 of all time).
   vanilla"). Her choice: drop the moon dance from the cut; or a free laptop treatment of the still mk8b15 (it would read as a
   photo, which she disliked before); or another engine she names, with its price.
 
+### 10.127 Her direction for the dance: like the Arearea dance (10 Dec, between 21:19 and 21:24 UTC)
+
+- Her words: "So we are still waiting for the dance video and the video of Ule in the jet." Then: "Find the clip Arearea.
+  There Kira dances with Mila. The dance should be roughly the same. Look."
+- Found: `D:\ATUONA_FILM9_ALL_MATERIAL_2026-10-08\11_AREAREA_2026-10-11\v4\vkD1__venice-kling-o3-pro.mp4` (11 Oct, 10 s,
+  Kling O3 Pro on Venice, from `arearea_plan_v4_dance.py`): a slow, sensual dance, Kira's hair swinging in a turn, Mila's
+  hands at her waist, hips swaying together on a slow deep beat, the handheld camera circling; "nobody undresses". Sent to her.
+- Proposed, waits for her yes: film mk8b15 with that dance (her new direction, not a retake of the refused sharp-moves
+  prompt) on Kling O3 Pro, 10 s like Arearea, about $1.54; and the jet still drawn fresh from his portrait (as the dance
+  finally worked drawn fresh), about $0.23.
+
