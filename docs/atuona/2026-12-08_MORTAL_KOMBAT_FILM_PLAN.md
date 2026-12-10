@@ -2696,3 +2696,11 @@ Ledger $213.14 (Venice $183.17 of all time).
   his sneaker so the shoe stays in front (an alpha mask), light grain to match. `01_STILLS\mkjet6p.jpg` md5 389188fdc4f3,
   sent. A first try (face cut off, photo poking above the lid) was replaced the same minute, never sent.
 
+### 10.117 Her pick for the four: mk8a23 (10 Dec, between 20:24 and 20:27 UTC)
+
+- Her words: "i choose this one", with a screenshot of `mk8a23` (the four in the wide suite: Kira in black lace and stockings
+  kissing Ule, Mila in the champagne slip across Jean-Marc, the ribbon, bones, ash and the katana). Nothing filmed yet.
+- The three new shots now stand as: the four `mk8a23` (her pick), the jet `mkjet6p` (her pick with the girl's photo laid on),
+  the underground dance `mk8b12` (Mila's crystal pump still not right; a fresh still $0.12 waits for her word). Filming: the
+  four on Kling $0.77 (if refused, refunded, then Wan $1.30), the jet on Kling $0.77, the dance on Wan $1.30.
+
