@@ -2068,3 +2068,15 @@ bare back). **8b = `mk8b4`.**
   have her rise).
 Oracle and drive D the same by md5 (71f16ac3..., c898624a...). Nothing filmed: the three clips (8b from mk8b4, 8c from
 mk8c3, 14b from mk14b7) cost $2.31 on Venice and wait for her yes.
+
+### 10.76 Mila and Jean-Marc filmed: 8b, 8c, 14b (10 Dec, 01:16-01:35 UTC)
+
+Her words (between 00:57 and 01:16 UTC): "Yes film". `mk_plan_v59_mila_jean_film.py`, Kling O3 Pro on Venice, 5 s each,
+quoted and charged $0.77 each, $2.31 in all; no refusal. Checked one frame a second, SENT as phone copies:
+- `vmk8b2` (8b, from mk8b4): Kira in black lace and Mila in gold spar-dance, close, push, break, circle; the camera
+  circles; the crowd and the red and gold lights behind. Both stay themselves.
+- `vmk8c2` (8c, from mk8c3): the raised arms rise and fall around Kira, she turns slowly away from the camera, her bare
+  back in the lace; Mila behind her in the gold light.
+- `vmk14b3` (14b, from mk14b7): Kira rises and walks out past the camera; Mila and Jean-Marc reach her step and sit;
+  honest flaw: at the end Mila is mostly hidden behind Jean-Marc (only her laughing face at his shoulder).
+Oracle and drive D the same by md5 (94bf3bce..., 4efce3a0..., 91c5617b...). Logs scanned for secrets: 0.
