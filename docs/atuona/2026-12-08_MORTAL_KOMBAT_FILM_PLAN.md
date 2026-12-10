@@ -2112,3 +2112,20 @@ that". Made with `mk_plan_v60_dance_leaving_stills.py` (Venice seedream-v5-pro-e
   and Mila laughs broadly rather than her quiet smile.
 Next, on her yes: film each (Kling O3 Pro on Venice, 5 s, $0.77; $1.54 for both). Venice about $20.83.
 
+### 10.79 The film's ending: the red ribbon flies off Kira's arm into the stranger woman's shot (10 Dec, 11:06-11:12 UTC)
+
+Her words (Russian and English, between 10:50 and 11:06 UTC), after mk14b8: "Okay but when Mila walks, this red ribbon
+appears again on her arm and then the ribbon tears off and flies away into the air. The last shot ends on that and
+passes into the shot with the other girl with the red ribbon, which I told you to keep." The one walking in mk14b8 is
+Kira, so this is read as Kira (asked her to correct it if she meant Mila).
+
+Planned, nothing made, waiting for her yes:
+- 14b clip from `mk14b8` (Kling O3 Pro on Venice, 5 s, $0.77): Kira walks down the wet steps toward the bay, turns her
+  head back to Mila and Jean-Marc; a thin bright red silk ribbon (the light ribbon of `mk11a18`, a finger wide) appears
+  tied on her bare upper arm; the wind tears it loose; it flies up into the dawn sky. The clip ends on the ribbon in the
+  air.
+- Then the last cut of the film (laptop, free): the ribbon in the air passes into the kept stranger-woman shot
+  `03_TO_WIRE_LATER/venice-018-1796741332343.mp4` (10 s, the tiled tunnel, the red ribbon in her mouth), the shot she
+  asked on 8 Dec to keep for after the film is compiled (10.47).
+- The dance clip from `mk8b7` ($0.77) as before. Both clips: $1.54; Venice about $20.83.
+
