@@ -2144,3 +2144,17 @@ and surrealistic highest quality human". Written in `mk_plan_v61_dance_leaving_f
   recommends, MiniMax H3 (768p), quotes $0.17 and is untested in this film. Asked her which; nothing charged.
 Money: ledger $205.22 (+$0.77); Venice about $20.06.
 
+### 10.81 The ribbon ending APPROVED; which stanzas are filmed and which are not (10 Dec, between 11:45 and 13:04 UTC)
+
+Elena: "Super, I like it. This is super cool. I truly like it. Okay, yeah, I approve it." **`vmk14b4` (Kira leaves, the ribbon
+flies off) is APPROVED.** She asked: "when the ribbon is flowing, I hope you will make special effects, right? These
+surrealistic effects". Yes: in the final cut, free, on the laptop (red glow and a trail of light behind the ribbon, the world
+dims around it, then a red match-cut into `venice-018`). Shown to her before the film is final.
+
+**Approved, by stanza (new look):** 1a, 2, 3a, 3b, 4, 11a (pieces 1-4, v9), 8b (`vmk8b2`), 8c (`vmk8c2`), 14b (`vmk14b3` +
+the ending `vmk14b4`). Waiting: the extra seductive dance in 8b (Kling refused; her pick of engine, 10.80).
+
+**Not filmed in the new look (17 of 26 shots):** 1b (still refused by the provider on 8 Dec, hers to decide), 5, 6a, 6b, 7a, 7b,
+8a, 9a, 9b, 10a, 10b, 11b, 12a, 12b, 13a, 13b, 14a. Some have old-look clips from 8 Dec (black slip); none of those are approved.
+12a is partly carried by piece 1 of 11a (the Lotus on the bridge). Which of these get filmed is hers to decide.
+
