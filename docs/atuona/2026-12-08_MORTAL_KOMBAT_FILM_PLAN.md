@@ -2841,3 +2841,11 @@ Ledger $213.14 (Venice $183.17 of all time).
   Ule's jet clip made? (No: mkjet9 failed.) Her standing rule for a Kling refusal is Wan ($1.30); Wan refused the dance
   vmk8b15 at 21:19. Waits for her word.
 
+### 10.130 The jet still drawn fresh from his portrait (10 Dec, between 21:34 and 21:39 UTC)
+
+- Her yes: "Да, мы должны сделать jet видео. Давай, сделай это." `mkjet10` (`mk_plan_v105_jet_fresh.py`, nano edit, image 1 =
+  ule, image 2 = mkjet6q, $0.23): framed close from the chest up, his face from the portrait, no smile, a heavy cold gaze down
+  on the red diamond he holds up, the girl's photo with the ribbon in the open box. md5 3060efa3b03d, sent. Seen: the cabin is
+  still lit more brightly than the portrait; a second print under the girl's photo in the box. Filming on Venice Kling
+  ($0.77) waits for her word.
+
