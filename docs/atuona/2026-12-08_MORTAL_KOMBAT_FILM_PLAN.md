@@ -2211,3 +2211,20 @@ drive D `01_STILLS` (MANIFEST 0 failures); sent to her. Not in the public repo.
   down her front like a tie.
 Filming each: Kling $0.77; if Kling refuses (likely for lingerie), Wan $1.30. Waits for her word. Ledger $206.75 (Venice $178.32).
 
+### 10.85 Stanza 8a: her notes on the two stills; the new pair proposed (10 Dec, between 13:16 and 13:20 UTC)
+
+Elena: "Mila is fine. lingerie of Kira should be more luxurious, more sexy, more extravagant and also she should wear bracelets,
+necklace and high heels." On the skeleton: like Halloween, death as a skeleton in a business suit, in the wardrobe; "Кира может
+достать его из шкафа и как бы показать Уле, показать Жану. И да, потом как бы ломать все эти кости".
+
+**Proposed (nothing made; two stills about $0.24, her yes first):**
+- `mk8a3`, the seduction: as `mk8a1` (Mila unchanged), but Kira in extravagant black lingerie: a black lace corset embroidered
+  with jet crystals over sheer tulle, high-cut lace briefs, a garter belt with jewelled clasps, sheer black stockings with lace
+  tops, a long sheer black lace robe slipping off her shoulders, black patent stilettos with ankle straps; a diamond and gold
+  collar, layered gold chains, stacked gold and diamond bracelets on both wrists; the red ribbon on her arm. In the wardrobe, in
+  crimson light, a skeleton in a sharp dark business suit, white shirt and tie, hands in its pockets, watching.
+- `mk8a4`, the showing: Kira has pulled the suited skeleton out and holds it up by the lapels like a dance partner, showing it to
+  Ule in the armchair and Jean-Marc in the doorway, a mocking smile; Mila laughing on the bed. The clip from this still ends with
+  her breaking it: the bones fall apart into dust over the sheets.
+- Filming after her yes on the stills: Kling $0.77 each, Wan $1.30 each if Kling refuses.
+
