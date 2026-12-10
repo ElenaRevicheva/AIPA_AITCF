@@ -2492,7 +2492,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   half-time (13), silence, the sea, a heartbeat and one note flying up like the ribbon (14).
 - Venice quotes read before 15:49 UTC: ElevenLabs v2.5 3 min $2.08, 4 min $2.76. Nothing made; waits for her yes and length.
 
-### 10.104 Heel and neck clips APPROVED and made dark; the journey brief confirmed, with room for the voice (10 Dec, 15:50-16:05 UTC)
+### 10.104 Heel and neck clips APPROVED and made dark; the journey brief confirmed, with room for the voice (10 Dec, 15:50-15:59 UTC)
 
 - **`vmk8a7` and `vmk8a13` APPROVED**, her words between 15:49 and 15:53 UTC: "yeah, approved, but again this golden colored
   cinderella magic - we should make it atmospheric and dark and surrealistic but not cinderella". Laptop, free: slow x2
