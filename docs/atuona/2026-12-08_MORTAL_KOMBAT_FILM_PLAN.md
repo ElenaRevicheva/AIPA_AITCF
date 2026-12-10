@@ -2922,3 +2922,16 @@ Ledger $213.14 (Venice $183.17 of all time).
   (`slow/vmkjet6q_slow2.0.mp4`, md5 a2b9b750414e), then the hotel room's misty grade and SURREAL look. Both sent.
 - Planned order after the bones glitch: glitch_mkjet13 (the curly Ule flash), then the jet take surreal.
 
+### 10.137 The dance in her gowns refused too; cut v4 (10 Dec, between 22:40 and 22:43 UTC)
+
+- Her words: "Can we just take this ... experience from Arearea and make this video just in another lingerie or in another
+  dresses? Show me again the approved video with all in jet ... Okay, let it be a grown woman. Yeah, you film, make the
+  filming." -> `vmk8b17` (the Arearea motion from the first frame of her approved vmk8b2, the gowns) filmed on Kling: refused,
+  provider content policy, refunded, $0 (`logs/vmk8b17_kling_refused.part.txt`). Three dance refusals; no more dance takes.
+  The jet with the grown woman had already been blocked (10.135); not resent. vmkjet6q resent.
+- Her words: "So we should finally pivot to the end of this process, because several days are dedicated to this."
+- Approved into `05/06_8a_hotel_room` (copies): vmkjet6q, 8a_vmkjet6q_mist_S, glitch_mkjet13.
+- Cut v4 (`rough_cut.py` V='v4', new folder `render_rough_cut_v4`): the moon dance vmk8b4 out (her "too romantic, vanilla");
+  after the katana: the four (mist), the bones glitch, the curly-Ule glitch, the jet (mist); then 14b, the ribbon girl.
+- Her question: "But why Aria dance was not refused? Why aren't you trying C dance, for example?" Seedance 2.5 is on Venice
+  (`seedance-2-5-image-to-video-basic`): quoted $2.89 for 10 s, $1.44 for 5 s (flash: $1.89 / $0.95). Waits for her yes.
