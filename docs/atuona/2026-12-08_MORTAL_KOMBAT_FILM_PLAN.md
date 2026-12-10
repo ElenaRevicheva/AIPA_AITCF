@@ -2898,7 +2898,7 @@ Ledger $213.14 (Venice $183.17 of all time).
 - "Where is the dance final video shot?" -> the dance in the film is `vmk8b2` (approved, resent); the Arearea-way remake
   `vmk8b16` was refused by Kling (10.129), so there is no new dance clip.
 
-### 10.135 The jet with an adult woman's photo; the dance held (10 Dec, between 22:15 and 22:26 UTC)
+### 10.135 The jet with an adult woman's photo; the dance held (10 Dec, between 22:15 and 22:23 UTC)
 
 - Her words: "But we need to make this area style dance. Find a workaround and make it. And ... the jet ... also find a
   workaround as well. Do that." (`mk_plan_v110_dance_jet_way.py`)
@@ -2907,4 +2907,6 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Dance: `mk8b17` = the first frame of her approved `vmk8b2` (free, md5 ed0c9595a3bb); `vmk8b17` = the Arearea dance motion
   from it, Kling 10 s, $1.54, in the plan but NOT filmed: the laptop's safety check (auto mode) refused the command that
   would film it after the two refusals. Not retried; waits for her own explicit word on that exact take.
-
+- `vmkjet13` blocked by content moderation too (22:23 UTC, refunded, $0; `logs/vmkjet13_kling_refused.part.txt`). The photo
+  was not the cause. Four blocks in a row on stills drawn from mkjet11; the earlier jet take `vmkjet6q` (another face) filmed
+  fine. Cause unknown; not retried. Waits for her word.
