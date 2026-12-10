@@ -2158,3 +2158,13 @@ the ending `vmk14b4`). Waiting: the extra seductive dance in 8b (Kling refused; 
 8a, 9a, 9b, 10a, 10b, 11b, 12a, 12b, 13a, 13b, 14a. Some have old-look clips from 8 Dec (black slip); none of those are approved.
 12a is partly carried by piece 1 of 11a (the Lotus on the bridge). Which of these get filmed is hers to decide.
 
+### 10.82 The seductive dance filmed on Wan (10 Dec, between 13:04 and 13:12 UTC)
+
+Elena: "where is this filming of full bodies with legs and heels in the dance? ... Please try again. We need this one more."
+Kling had refused it (10.80), so on her standing word (Wan through Venice when Kling refuses) `vmk8b4` was filmed from `mk8b7`
+on `wan-3-0-image-to-video`, $1.30, one take (cap one cent over the quote for rounding). md5 `0182465c4d03`, 1920x1080, 5.04 s,
+drive D `02_CLIPS` (MANIFEST 0 failures); phone copy sent. Seen on a 1.6 fps sheet: body to body, Kira's gloved hand on Mila,
+foreheads touching; the camera pulls back and by second 3 both are whole, head to heels, high heels on the wet stone; moon,
+hanging rain, floating flowers, the crowd behind. Flaws: at the end they are small in the frame; they sway more than dance;
+a red glow sits at Mila's hand. Waits for her word. Ledger $206.52 (Venice $178.08).
+
