@@ -2580,3 +2580,18 @@ Ledger $213.14 (Venice $183.17 of all time).
   Kira on very high black patent platform heels, Mila in gold sandals laced up to the knee, both whole. $0.117, then Wan $1.30.
   The three stills together: about $0.35, only after her yes on that price.
 
+### 10.109 The three stills made (10 Dec, between 19:33 and 19:40 UTC)
+
+- Her yes between 19:32 and 19:34 UTC: "Good ... tomorrow is my birthday. It is the present for me myself ... Please do that";
+  "This is exactly what our house for adults is about. Underground aesthetic ... let's make it live."
+- Made on Venice seedream-v5-pro-edit, one take each, $0.344 in all (ledger total $220.92, Venice $190.94); copied to
+  `01_STILLS`, MANIFEST 0 failing, sent:
+  - `mk8b8` md5 8b62aaf4284b: the dance in a raw concrete underground club, red and cyan haze, the crowd in shadow; Kira on
+    black platform stilettos, Mila in gold sandals laced up the leg; both whole, head to heels. No moon, no flowers.
+  - `mk8a20` md5 3e6a9d93081c: the four entwined on black silk, one red ribbon winding through all of them, the katana by the
+    bed, the rain on the window. Flaw: Jean-Marc's face is not his (long hair, lighter skin).
+  - `mkjet1` md5 246cb8fb713e: Ule alone in the jet, the open auction box with the red-diamond necklace-like chain and the lot
+    photo of the 018 girl, the bracelet held up in his hand, a half smile.
+- Filming waits for her yes on the price: the dance on Wan $1.30 (Kling refused it before); the four on Kling $0.77 (refunded
+  if refused, then Wan $1.30); the jet on Kling $0.77.
+
