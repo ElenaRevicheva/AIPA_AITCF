@@ -2731,7 +2731,7 @@ Ledger $213.14 (Venice $183.17 of all time).
 - She asked where her approved and not-approved work is: `05_APPROVED_FOR_THE_FILM` and `06_NOT_APPROVED_KEPT` at the top
   of the film folder on D; File Explorer opened there for her.
 
-### 10.121 The jet filmed; the four on Wan; the bones remade (10 Dec, between 20:38 and 20:45 UTC)
+### 10.121 The jet filmed; the four on Wan; the bones remade (10 Dec, between 20:38 and 20:43 UTC)
 
 - `vmkjet6q` filmed on Kling, $0.77: the photo in the box, the diamond swinging, the push-in to his ironic smile.
   `02_CLIPS\vmkjet6q__venice-kling-o3-pro.mp4` md5 b9491e973a1f (= Oracle), phone copy sent. Waits for her word.
