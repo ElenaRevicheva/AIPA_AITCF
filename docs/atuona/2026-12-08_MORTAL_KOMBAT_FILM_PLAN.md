@@ -2711,3 +2711,23 @@ Ledger $213.14 (Venice $183.17 of all time).
   scaled to the lid of `mkjet6` and laid on it, cut away below the line of his sneaker so the shoe stays in front.
   `01_STILLS\mkjet6q.jpg` md5 e842d9552bc8, sent. `mkjet6p` (the earlier overlay from her video frame) is kept.
 
+### 10.119 The jet and the four filming (10 Dec, from 20:30 UTC)
+
+- Her yes, between 20:29 and 20:31 UTC: "yeah. let us film it." and "let us fire last 2 videos".
+  `mk_plan_v96_jet_four_film.py`: `vmkjet6q` from mkjet6q (the jet, the photo she liked in the lid), `vmk8a23` from mk8a23
+  (the four), Kling on Venice $0.77 each. Two first tries stopped at Venice's checks, $0 (no clip length; Kling refuses
+  aspect_ratio/resolution: `VENICE_OMIT` added, as the earlier Kling runs had). Filming since 20:31 UTC.
+
+### 10.120 The bones still and its glitch (10 Dec, between 20:31 and 20:44 UTC)
+
+- Her words: "after the bed scene can we make a short glitch of the still with bones lying on the bed with a red ribbon around
+  them and a katana nearby? - not a video - just a glitch of the still - no cartoonish, realistic and scary"; her yes "yes make
+  the bones still". No existing frame had the bones alone (the katana clip ends with everyone in the room).
+- `mkbones1` (`mk_plan_v97_bones_still.py`, seedream edit on mk8a23's room, $0.11): the empty suite, the skeleton on the
+  black silk bound in the red ribbon, the katana on the marble beside the bed. md5 247575cfc36a, sent.
+- `bones_glitch.py` (laptop, free): 1.17 s from the still: creep in, sideways tears, red/cyan split, dark flicker, a red-only
+  flash, black noise. `02_CLIPS\glitch\glitch_bones.mp4` md5 91af480e2251, phone copy sent. Waits for her word; goes after
+  the four in cut v4.
+- She asked where her approved and not-approved work is: `05_APPROVED_FOR_THE_FILM` and `06_NOT_APPROVED_KEPT` at the top
+  of the film folder on D; File Explorer opened there for her.
+
