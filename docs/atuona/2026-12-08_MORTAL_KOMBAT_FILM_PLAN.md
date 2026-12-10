@@ -2595,3 +2595,18 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Filming waits for her yes on the price: the dance on Wan $1.30 (Kling refused it before); the four on Kling $0.77 (refunded
   if refused, then Wan $1.30); the jet on Kling $0.77.
 
+### 10.110 Ule's jet and Mila's shoes remade on her notes (10 Dec, between 19:37 and 19:43 UTC)
+
+- Her notes on mkjet1 (between 19:37 and 19:39 UTC): not Ule's face ("Look at the Uli's portrait ... Uli should be Uli"); the
+  jewel thinner, "truly luxurious, something unique. Maybe a chain with one diamond, just one, but enormous, red"; the jet "small,
+  tiny, not comfortable": a luxurious cabin, "an extremely luxurious costume ... like Tom Ford". `mk_plan_v84_jet_ule_luxury.py`:
+  `mkjet2` (refs ule portrait first, mk12b3, girl018): a wide jet lounge in walnut, gold and cream leather, a midnight velvet
+  Tom Ford dinner jacket, one enormous red diamond on a thin platinum chain, the girl's lot photo in the auction box.
+  $0.117, md5 e9278e3f68be, sent. His face now matches the portrait far better (slicked dark-blond hair, stubble, pale eyes).
+- Her notes on mk8b8 (between 19:39 and 19:41 UTC): Mila's rope must wind higher, to the knee, and a platform; "everything else
+  is fine"; and for the clip: sharp body moves, head whipping, swinging each other side to side, more passion, "like a real
+  dance ... beautiful jerks ... modern, a super erotic dance 2026". `mk_plan_v85_dance_rope_platform.py`: `mk8b9` (only Mila's
+  shoes: gold platform sandals, rope laces wound up toward the knee). $0.114, md5 ed6166e3d959, sent.
+- Still open: `mk8a20` (the four entwined) has neither Ule's nor Jean-Marc's face; a remake with their portraits as references
+  ($0.12) before it is filmed. Ledger total $221.15, Venice $191.17.
+
