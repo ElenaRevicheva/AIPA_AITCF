@@ -2849,3 +2849,16 @@ Ledger $213.14 (Venice $183.17 of all time).
   still lit more brightly than the portrait; a second print under the girl's photo in the box. Filming on Venice Kling
   ($0.77) waits for her word.
 
+### 10.131 Ule as Ule Glensdagen of her novel; the dance on hold (10 Dec, between 21:37 and 21:42 UTC)
+
+- Her words: "Отложи пока танец Милы и Киры. Пусть он сделается, как уже делается. Я на него посмотрю" — but nothing is
+  being made for the dance: Kling refused vmk8b16 at 21:33 (refunded). Told her; the dance waits for her word.
+- On mkjet10: "too slicked hair ... looks like a basketball player. He is the owner of the richest auction house in the world
+  ... Gauguin, impressionists, underground aesthetics. Now he opens the blockchain auction house Pastorales on Atuona. Dive
+  into the content." From her novel (`2026-10-05_CLOSE_READING_ATUONA.md`): "a curly light-haired Creature who'd aged 47",
+  "devilishly-angelically beautiful, as if he'd stepped down from church frescoes", Norwegian, a hundred identical white
+  shirts, a double whiskey, his Embraer.
+- `mkjet11` (`mk_plan_v106_jet_glensdagen.py`, nano edit, refs ule + mkjet10, $0.23): curly light-blond hair to the jaw,
+  a white shirt open at the collar, the black overcoat, a double whiskey, his gaze on the red diamond, the girl's photo in the
+  box. md5 4cc39f51bfa8, sent. Seen: the cabin is still brighter than his portrait. Filming ($0.77) waits for her word.
+
