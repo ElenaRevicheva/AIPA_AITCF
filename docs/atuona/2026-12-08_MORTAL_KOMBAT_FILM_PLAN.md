@@ -2097,3 +2097,18 @@ old sea wall below the steps toward the bay and the city in the first light, the
 head and looks back up at them; behind her on her step Mila and Jean-Marc, close, his arm around her, Mila's face clearly
 seen (her portrait), laughing into each other. One still (about $0.12, from mk14b7 with Mila's portrait), then the clip
 ($0.77). Both new shots: $1.78 in all; Venice about $21.06.
+
+### 10.78 The two extra stills made: full bodies, surreal world (10 Dec, 10:44-10:50 UTC)
+
+Her words (between 02:25 and 10:44 UTC): "Yes. And their full bodies should be shown. Surrealistic stuff around them. Do
+that". Made with `mk_plan_v60_dance_leaving_stills.py` (Venice seedream-v5-pro-edit, $0.23 for both), sent to her phone,
+**not yet approved, nothing filmed**:
+- `mk8b7` (8b, from mk8b4 + Mila's portrait): Kira in black lace and Mila in gold body to body, hands on waist and
+  neck, faces almost touching; a huge full moon in the broken roof, raindrops hanging in the air, bougainvillea floating.
+  Flaw: framed from the shins up, the feet are cut.
+- `mk14b8` (14b, from mk14b7 + Mila's portrait): Kira walks away down the wet steps toward the bay, her lace train behind
+  her, looking back over her bare shoulder; Mila and Jean-Marc on the wall, his arm around her, both laughing. Surreal:
+  two moons in the dawn sky, the city mirrored in the still bay, mist. Flaws: the surreal is quiet (no sun with the moon),
+  and Mila laughs broadly rather than her quiet smile.
+Next, on her yes: film each (Kling O3 Pro on Venice, 5 s, $0.77; $1.54 for both). Venice about $20.83.
+
