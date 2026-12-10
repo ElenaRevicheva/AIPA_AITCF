@@ -2704,3 +2704,10 @@ Ledger $213.14 (Venice $183.17 of all time).
   the underground dance `mk8b12` (Mila's crystal pump still not right; a fresh still $0.12 waits for her word). Filming: the
   four on Kling $0.77 (if refused, refunded, then Wan $1.30), the jet on Kling $0.77, the dance on Wan $1.30.
 
+### 10.118 The jet still with the photo she liked (10 Dec, between 20:27 and 20:30 UTC)
+
+- Her words, with a screenshot of `mkjet1`: "the photo is good here - can we use it partly but keep the still in black sneakers?"
+- Laptop, ffmpeg, free: the printed photo cut out of `mkjet1` (its tilted border traced as four edges, outside made clear),
+  scaled to the lid of `mkjet6` and laid on it, cut away below the line of his sneaker so the shoe stays in front.
+  `01_STILLS\mkjet6q.jpg` md5 e842d9552bc8, sent. `mkjet6p` (the earlier overlay from her video frame) is kept.
+
