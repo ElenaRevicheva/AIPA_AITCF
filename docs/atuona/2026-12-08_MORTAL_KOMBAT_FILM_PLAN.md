@@ -2849,7 +2849,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   still lit more brightly than the portrait; a second print under the girl's photo in the box. Filming on Venice Kling
   ($0.77) waits for her word.
 
-### 10.131 Ule as Ule Glensdagen of her novel; the dance on hold (10 Dec, between 21:37 and 21:42 UTC)
+### 10.131 Ule as Ule Glensdagen of her novel; the dance on hold (10 Dec, between 21:37 and 21:41 UTC)
 
 - Her words: "Отложи пока танец Милы и Киры. Пусть он сделается, как уже делается. Я на него посмотрю" — but nothing is
   being made for the dance: Kling refused vmk8b16 at 21:33 (refunded). Told her; the dance waits for her word.
