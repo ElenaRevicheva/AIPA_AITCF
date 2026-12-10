@@ -2227,4 +2227,7 @@ necklace and high heels." On the skeleton: like Halloween, death as a skeleton i
   Ule in the armchair and Jean-Marc in the doorway, a mocking smile; Mila laughing on the bed. The clip from this still ends with
   her breaking it: the bones fall apart into dust over the sheets.
 - Filming after her yes on the stills: Kling $0.77 each, Wan $1.30 each if Kling refuses.
+- Her next note (between 13:16 and 13:27 UTC): "красная ленточка на Кире должна быть длиннее. Посмотри на предыдущие шоты".
+  So in both stills the ribbon is the one of 11a and 14b: a thin bright red silk ribbon tied on her upper arm, its two long
+  ends hanging down past her knee and lifting in the air, never a short bow.
 
