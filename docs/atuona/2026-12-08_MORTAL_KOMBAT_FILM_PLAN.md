@@ -2349,3 +2349,12 @@ sent. Seen, fixed: Mila's face is now her own long narrow pale face; Ule's mouth
 hands on her thigh and knee. Not fixed: the chair is still close to the bed (her heels rest on its edge); the gold crystal sandals
 are elegant but not very high; her legs are longer but not extraordinary. Ledger $207.88 (Venice $179.45 of all time).
 
+### 10.94 mk8a13: the skeleton in a plain Tom Ford tuxedo (10 Dec, 14:19-14:23 UTC)
+
+Elena, between 14:17 and 14:20 UTC: "and delete the chain from skeleton - just tom ford suite on skeleton and champagne glass".
+`mk8a13`: `docs/atuona/film10_mortal_kombat/mk_plan_v71_skeleton_tomford.py` (refs `mk8a12`, `mila`; also carries her 14:10
+notes that mk8a12 left open). $0.114, no refusal, md5 ca49238ebe02, drive D (MANIFEST 0 failures); sent. Seen, fixed: the
+skeleton wears only a black tuxedo, white shirt, bow tie, one champagne glass; no chain, no watch. Mila's gold crystal-strap
+stilettos are higher, her legs longer; Mila's own face; Ule's lips at her neck. Still not fixed: the armchair stays close to the
+bed and her heels rest on its edge. Ledger $207.99 (Venice $179.56 of all time).
+
