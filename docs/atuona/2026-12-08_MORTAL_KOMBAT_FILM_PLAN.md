@@ -2231,3 +2231,20 @@ necklace and high heels." On the skeleton: like Halloween, death as a skeleton i
   So in both stills the ribbon is the one of 11a and 14b: a thin bright red silk ribbon tied on her upper arm, its two long
   ends hanging down past her knee and lifting in the air, never a short bow.
 
+### 10.86 Stanza 8a: the two stills made again on her notes (10 Dec, 13:30-13:35 UTC)
+
+Elena, between 13:28 and 13:30 UTC: "remember - we should show Kira long legs on high heels go". Her yes to `mk8a3` and `mk8a4`.
+Text: `docs/atuona/film10_mortal_kombat/mk_plan_v63_hotel_room_stills2.py` (refs `mk8a1` for the room and everyone, `mk11a46`
+for Kira's face and the long ribbon). $0.114 each, no refusal. md5 `mk8a3` 8f88501fdc1e, `mk8a4` c9a8b71ef82f; Oracle and drive
+D `01_STILLS` (MANIFEST 0 failures); sent. Not in the public repo.
+
+- `mk8a3`: Kira stands at the bedpost in a black crystal-embroidered sheer corset, garters, lace-top stockings, a long sheer
+  lace robe, black heels; diamond-and-gold collar, gold chains, stacked bracelets on both wrists; the long red ribbon on her
+  upper arm, its ends past her knee. Mila unchanged on the sheets. In the crimson wardrobe a skeleton in a grey business suit,
+  white shirt and tie, hands in pockets. Ule in the armchair, Jean-Marc in the doorway. Flaw: her lower legs are partly hidden
+  by the bed and the robe.
+- `mk8a4`: on the bed, Kira holds the suited skeleton by the shoulder like a dance partner and shows it to the men, smiling; a
+  bone falls from its sleeve; her legs whole, from head to the high heels. Ule smiles with his whisky, Jean-Marc steps in, Mila
+  laughs. Flaw: the skeleton is smaller than a man and wears patent shoes with a heel.
+Filming: Kling $0.77 each, Wan $1.30 if Kling refuses. Waits for her word. Ledger $206.98 (Venice $178.54).
+
