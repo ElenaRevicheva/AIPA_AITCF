@@ -2878,3 +2878,10 @@ Ledger $213.14 (Venice $183.17 of all time).
   - *Vision After the Sermon* (1888): Jacob wrestling the angel on a red field: a mortal combat, red like the ribbon.
   Proposed: *Nevermore* as the lot in Ule's auction box / the Pastorales sale. Waits for her choice.
 
+### 10.133 Both jet takes blocked by content moderation (10 Dec, 22:04 and 22:10 UTC)
+
+- `vmkjet12` (from mkjet12) and `vmkjet11` (from mkjet11, her pick): Venice "Your input was blocked by content moderation",
+  credits refunded, $0 each. Kept as `logs/vmkjet12_kling_refused.part.txt` and `logs/vmkjet11_kling_refused.part.txt`.
+- Likely cause, not confirmed: the second print in the auction box shows bare skin. Not retried; a fix (covering that print,
+  free, on the laptop) waits for her word.
+
