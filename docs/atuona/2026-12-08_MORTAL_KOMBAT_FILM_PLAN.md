@@ -2800,3 +2800,13 @@ Ledger $213.14 (Venice $183.17 of all time).
   05_APPROVED; everything else into 06_NOT_APPROVED_KEPT, with `waiting_for_your_word` holding vmkjet6q, mkjet9, mk8b15.
   375 files copied or confirmed; no file is in both folders; every MANIFEST.md5 checks clean.
 
+### 10.126 Wan refused the underground dance (10 Dec, 21:19 UTC)
+
+- `vmk8b15` on Wan: Venice answered "provider_content_policy ... Credits have been refunded" (kept as
+  `logs/vmk8b15_wan_refused.part.txt`); no charge in the ledger. Kling refused the dances before, so both engines of her
+  standing rule have now refused this shot. Final for this prompt: no reworded retake, no other engine without her word.
+  My own process waiting on the refused job was stopped.
+- What stands for 8b: the approved dance `vmk8b2`, 8c, and the moon dance `vmk8b4` (she did not approve it: "too romantic,
+  vanilla"). Her choice: drop the moon dance from the cut; or a free laptop treatment of the still mk8b15 (it would read as a
+  photo, which she disliked before); or another engine she names, with its price.
+
