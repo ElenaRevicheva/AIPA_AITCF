@@ -2731,3 +2731,15 @@ Ledger $213.14 (Venice $183.17 of all time).
 - She asked where her approved and not-approved work is: `05_APPROVED_FOR_THE_FILM` and `06_NOT_APPROVED_KEPT` at the top
   of the film folder on D; File Explorer opened there for her.
 
+### 10.121 The jet filmed; the four on Wan; the bones remade (10 Dec, between 20:38 and 20:45 UTC)
+
+- `vmkjet6q` filmed on Kling, $0.77: the photo in the box, the diamond swinging, the push-in to his ironic smile.
+  `02_CLIPS\vmkjet6q__venice-kling-o3-pro.mp4` md5 b9491e973a1f (= Oracle), phone copy sent. Waits for her word.
+- `vmk8a23` (the four): Kling refused it (provider content policy, refunded, 20:42 UTC). By her standing rule and her yes
+  ("up to $2.07"), the same prompt went to Wan ($1.30, `run_8a23_wan.sh`), filming. I stopped my own process that was still
+  waiting on the refused Kling job; its answer is kept as `logs/vmk8a23_kling_refused.part.txt`.
+- Her note on mkbones1 (between 20:38 and 20:41 UTC): "the skeleton lies very neatly ... bones should be chaotically scattered
+  over the bed, mixed, so you cannot tell how many bodies there are". `mkbones2` (`mk_plan_v98_bones_chaos.py`, seedream edit
+  on mk8a23's room, $0.11): a heap of bones from many bodies over the bed and the floor, three skulls, the ribbon tangled
+  through, the katana among them. md5 d1c1e3835982, sent. The glitch is remade from it on her word (free).
+
