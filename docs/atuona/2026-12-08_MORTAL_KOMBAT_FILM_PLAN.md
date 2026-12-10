@@ -2040,3 +2040,15 @@ Kira's options, each the dark answer to Mila's gold:
 - **C, black latex and lace:** a glossy black latex corset bodice with a sheer black lace skirt slit to the hip, black
   sheer gloves.
 Waiting for her pick; then the three stills again (about $0.35), then the three clips ($2.31).
+
+### 10.74 Kira's three new looks shown in 8b; the 14b face fix did not take (10 Dec, 00:47-01:00 UTC)
+
+Her words (between 00:47 and 00:50 UTC): "show me another options that I ask for. But if they will be worse, we will come
+back to what we have." `mk_plan_v57_kira_looks_mila_face.py`, Venice seedream-v5-pro-edit, $0.47 in all:
+`mk8b4` (A, black waxed lace gown, high lace collar, long lace gloves), `mk8b5` (B, scarlet silk-velvet corset gown, one
+black lace glove), `mk8b6` (C, black latex corset, sheer black lace skirt, sheer gloves): the same dance, place and Mila
+as her liked mk8b3, Mila's legs longer. SENT.
+`mk14b6` (Mila's own face from her portrait in 14b): checked by a face crop against `mila.jpg` and `mk8b2`: it came out
+almost the same as mk14b5, still NOT her face (rounder, a broad laugh; hers is long and narrow with a closed smile).
+Keeping image 1 exactly held the old face. Not sent. Next try: build 14b from mk14b4 (Jean-Marc's place) with Mila's
+portrait as her only face, about $0.12.
