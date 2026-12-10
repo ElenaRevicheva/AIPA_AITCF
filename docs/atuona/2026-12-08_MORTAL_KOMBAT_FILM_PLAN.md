@@ -2194,3 +2194,20 @@ this one cut (dance -> room), because of her message of 10 Dec. Every other cut 
 - **Filming:** Kling $0.77 each; if Kling refuses (likely, for lingerie), Wan $1.30 each.
 - Not porn: no nudity, no sex; lingerie, light, faces, hands, sheets; the death is the erotic tension made visible.
 
+### 10.84 Stanza 8a, the hotel room: two stills made, Ule and Jean-Marc watching (10 Dec, 13:12-13:20 UTC)
+
+Elena, between 13:12 and 13:13 UTC: "Да, и в этой красивой комнате отеля должен присутствовать Уля и Жан. Обязательно. Как
+наблюдатель за этой красивой сценой." Her yes to the two stills, with both men as watchers. Text and my reasons:
+`docs/atuona/film10_mortal_kombat/mk_plan_v62_hotel_room_stills.py` (refs `mk8b7` for Kira and Mila, `mk12b3` Ule, `mk14b7`
+Jean-Marc). $0.117 each, Venice seedream-v5-pro-edit, no refusal. md5 `mk8a1` 188b7f40b5a6, `mk8a2` bcf66ff95793; Oracle and
+drive D `01_STILLS` (MANIFEST 0 failures); sent to her. Not in the public repo.
+
+- `mk8a1`: the suite above the rainy city, ivory silk sheets, lamp and candles. Mila lies back in gold silk and lace, bare legs;
+  Kira kneels at the foot of the bed in black lace lingerie, stockings and garters, the red ribbon on her arm. In the half-open
+  wardrobe, crimson inside, a skeleton stands among the dresses and watches; a huge shadow on the wall. Ule in the velvet
+  armchair by the window with a whisky; Jean-Marc in the doorway. Flaw: the skeleton wears a dark robe, not a clear suit.
+- `mk8a2`: Kira pulls the skeleton in its black suit out of the wardrobe and it breaks into bone and dust over the sheets;
+  Mila kneels on the bed and laughs; Ule leans forward with his whisky, Jean-Marc stares. Flaw: a red strip of the ribbon hangs
+  down her front like a tie.
+Filming each: Kling $0.77; if Kling refuses (likely for lingerie), Wan $1.30. Waits for her word. Ledger $206.75 (Venice $178.32).
+
