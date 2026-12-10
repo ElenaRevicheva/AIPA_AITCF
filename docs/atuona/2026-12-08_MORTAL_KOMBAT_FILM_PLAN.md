@@ -2423,3 +2423,25 @@ Ledger $213.14 (Venice $183.17 of all time).
   2 CPUs, 11 GB RAM and no GPU (checked 15:10 UTC); open music models need a GPU; training a Suno-class model needs licensed
   music at a scale no one-person lab has. Our own machinery = our briefs + our scripts + the best engines behind them.
 
+### 10.99 Katana approved, slow and surreal; three Kling refusals to Wan; music direction; her "own Suno" (10 Dec, 15:19-15:40 UTC)
+
+- **Katana `vmk8a18` APPROVED**, her words between 15:19 and 15:21 UTC: "katana is super, make it slower". Laptop, free:
+  slow x2.5 with motion-interpolated frames (`02_CLIPS\slow\vmk8a18_slow2.5.mp4`, 12.42 s, md5 05e0d98a897b), then her
+  "super but do not forget to fulfill it with surrealistic effects": the film's own SURREAL look via `looks.cjs`
+  (`cut_8a_katana_slow2.5_surreal.json`), `02_CLIPS\slow\8a_vmk8a18_slow2.5_S.mp4` (md5 81ffce32e56a), phone copy
+  `00_PLAN\MORTAL_KOMBAT_8a_KATANA_SLOW_SURREAL_phone.mp4`, sent.
+- Kling refused `vmk8a19` (15:19) and `vmk8a13` (15:21) on content, refunded; I stopped my own waiting processes (by pid) so
+  the queue moved on. `vmk8a7` on Wan: OK, $1.30, 1920x1080, 5.04 s, golden light ribbons, floating hair, rising golden
+  bubbles; sent, waits for her word. `vmk8a19` and `vmk8a13` on Wan next, $1.30 each.
+- **Music, her brief** (between 15:30 and 15:35 UTC): "similar to manual DJ made, latest hottest trends of 2026 autumn, deep
+  house for adults afterparties in combination of chill out but still atmospheric fitting my poem content, not joyful -
+  seductive, sexy, full of underground poetry sense". The lounge take was not liked. Next take waits for her pick of route.
+- **Her question, twice: "why do not we make our own Suno or maybe something even better for music?"** Answered with proof,
+  nothing built (golden rule 2). Our own model: no GPU (2 CPUs, 11 GB, checked 15:10 UTC) and no licensed training set. What is
+  ours and better than one engine: one brief to several engines at once, her ear picks. Venice prices read 15:40 UTC: ACE-Step
+  1.5 (open model) $0.03 per minute, Lyria 3 Pro $0.10, MiniMax 2.6 $0.18 (instrumental switch), Stable Audio 2.5 $0.19,
+  ElevenLabs v2.5 $0.69 per minute (instrumental switch). It reuses `venice_music.mjs`; the fan-out idea is the one already in
+  `src/llm-fanout.ts`.
+- Her order, same message: approved stills and shots into one folder on drive D, the rest into another, nothing lost or wiped.
+  Copies only; the originals in `01_STILLS` and `02_CLIPS` stay as they are (the list is being made from this plan).
+
