@@ -2689,7 +2689,7 @@ Ledger $213.14 (Venice $183.17 of all time).
 - What stands: mk8a23 (the four, partly undressed, her liked wide suite), mk8a24 and mk8a25 (Mila the centre). A wider,
   bolder ribbon could still be painted onto a chosen one free on the laptop, or asked of the engine as a ribbon-only change.
 
-### 10.116 The girl's photo laid on the jet still, free (10 Dec, between 20:20 and 20:25 UTC)
+### 10.116 The girl's photo laid on the jet still, free (10 Dec, between 20:20 and 20:24 UTC)
 
 - Her word: "Lay the photo on, free". Laptop, ffmpeg, no engine: from `girl018_photo_7.5s.jpg` her face and ribbon (crop
   440x500 at 420,40), a cream print border, tilted to the lid, laid on the box lid of `mkjet6`, cut away below the line of
