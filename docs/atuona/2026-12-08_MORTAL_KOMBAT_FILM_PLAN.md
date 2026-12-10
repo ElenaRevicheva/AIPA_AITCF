@@ -2080,3 +2080,13 @@ quoted and charged $0.77 each, $2.31 in all; no refusal. Checked one frame a sec
 - `vmk14b3` (14b, from mk14b7): Kira rises and walks out past the camera; Mila and Jean-Marc reach her step and sit;
   honest flaw: at the end Mila is mostly hidden behind Jean-Marc (only her laughing face at his shoulder).
 Oracle and drive D the same by md5 (94bf3bce..., 4efce3a0..., 91c5617b...). Logs scanned for secrets: 0.
+
+### 10.77 The three clips APPROVED; one more dance shot, more seductive, proposed (10 Dec, 01:26-01:40 UTC)
+
+Her words (between 01:26 and 01:40 UTC): "Yes approved, but we should add the dance video shot more seductive one more
+sexy". **`vmk8b2`, `vmk8c2`, `vmk14b3` are APPROVED.**
+
+Proposed, nothing made, waiting for her yes: one more dance shot in 8b (the revue), closer and slower: Kira (look A) and
+Mila (gold) dance body to body, waist up, a hand sliding down the other's waist, hips moving together, faces almost
+touching, breath, rain running down their skin, the crowd and lights soft behind. Adult arthouse, never explicit. One
+still first (about $0.12, from mk8b4, shown to her), then the clip (Kling O3 Pro on Venice, 5 s, $0.77). Total $0.89.
