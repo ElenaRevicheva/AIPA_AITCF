@@ -2885,7 +2885,7 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Likely cause, not confirmed: the second print in the auction box shows bare skin. Not retried; a fix (covering that print,
   free, on the laptop) waits for her word.
 
-### 10.134 The covered jet take blocked too; her Gauguin pick (10 Dec, between 22:10 and 22:19 UTC)
+### 10.134 The covered jet take blocked too; her Gauguin pick (10 Dec, between 22:10 and 22:15 UTC)
 
 - Her yes: "Yes, filmed the jet again." `mkjet11c` (`mk_plan_v109_jet11_covered.py`): mkjet11 with the lower print in the
   box covered by the cream lining (PIL, free, md5 3f7a01fa4d5f); my first cover also hid the bottom of the girl's photo, so
