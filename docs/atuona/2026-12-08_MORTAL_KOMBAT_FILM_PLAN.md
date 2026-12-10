@@ -2385,3 +2385,25 @@ fine gold chain with a small pendant on Mila's bust, a slim gold bracelet; Ule's
 hand still on her thigh; Kira and Jean-Marc unchanged. Flaw: Ule's gaze goes toward Kira's side but slightly past her, not a hard
 fixed stare; Mila's slipped strap is now subtler. Ledger $208.46 (Venice $180.02 of all time).
 
+### 10.97 The hotel room filmed; our own score; katana and gold remakes (10 Dec, 14:31-15:00 UTC)
+
+**Filmed** (her word "film these", with screenshots of mk8a7, mk8a13, mk8a1, mk8a5; Kling first, Wan if refused):
+`docs/atuona/film10_mortal_kombat/mk_plan_v76_hotel_room_film.py`. `vmk8a1` and `vmk8a5` came out on Kling ($0.77 each,
+1920x1080, 5.04 s), sent. Her later word ("remember skeleton should be smashed in the end with a samurai knife") changed vmk8a5's
+motion before it started; Kling still drew no katana (she throws the skeleton down and beats it to dust). `vmk8a7` was still
+processing at 15:00 UTC. Trap: the music takes were paid from the same ledger, so the loop's cap (213.67) will refuse `vmk8a13`
+(no charge); it is filmed again by hand after vmk8a7.
+
+**Music:** her studio already exists (`gen.mjs music`, ElevenLabs on Replicate, since 3 Oct); Venice also offers music models
+(`/audio/queue`, `/audio/quote`, `/audio/retrieve`; ElevenLabs Music v2.5 at $0.69 per started minute, Lyria 3 Pro $0.10, MiniMax
+2.6 $0.18). Takes: `mortal_kombat` (techno noir, 140 s, Replicate, $1.54, `mk_plan_v77_music.py`) and `mortal_kombat_deephouse`
+(deep house, 119 s, Venice ElevenLabs v2.5, $1.38, `mk_plan_v78_music_deephouse.py` + `venice_music.mjs`), both on drive D
+`04_MUSIC` (MANIFEST 0 failures), sent. Her verdict, between 14:57 and 15:00 UTC: "music is not approved. it should be
+underground arthouse lounge for adults style - that will fit atmosphere of seductive deep house". Next take waits for her yes.
+
+**Remakes** (her words between 14:50 and 14:56 UTC: a real katana; Kira's long red ribbon, now torn; her fingertip drawing a
+gold-powder line on the inside of Mila's leg; both slower and full of surreal effects): stills `mk8a18` (a real katana raised over
+the tuxedo skeleton, md5 2f933288a5da) and `mk8a19` (long ribbon whole, gold powder at Mila's knee, md5 5d51d372754b),
+`mk_plan_v79_katana_gold.py`, $0.114 each, sent. Filming them waits for her yes (still first, film second, 10.63).
+Ledger $213.14 (Venice $183.17 of all time).
+
