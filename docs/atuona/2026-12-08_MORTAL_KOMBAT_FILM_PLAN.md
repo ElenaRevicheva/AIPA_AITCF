@@ -2810,7 +2810,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   vanilla"). Her choice: drop the moon dance from the cut; or a free laptop treatment of the still mk8b15 (it would read as a
   photo, which she disliked before); or another engine she names, with its price.
 
-### 10.127 Her direction for the dance: like the Arearea dance (10 Dec, between 21:19 and 21:24 UTC)
+### 10.127 Her direction for the dance: like the Arearea dance (10 Dec, between 21:19 and 21:21 UTC)
 
 - Her words: "So we are still waiting for the dance video and the video of Ule in the jet." Then: "Find the clip Arearea.
   There Kira dances with Mila. The dance should be roughly the same. Look."
