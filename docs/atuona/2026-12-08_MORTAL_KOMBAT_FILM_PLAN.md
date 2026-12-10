@@ -2718,7 +2718,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   (the four), Kling on Venice $0.77 each. Two first tries stopped at Venice's checks, $0 (no clip length; Kling refuses
   aspect_ratio/resolution: `VENICE_OMIT` added, as the earlier Kling runs had). Filming since 20:31 UTC.
 
-### 10.120 The bones still and its glitch (10 Dec, between 20:31 and 20:44 UTC)
+### 10.120 The bones still and its glitch (10 Dec, between 20:31 and 20:38 UTC)
 
 - Her words: "after the bed scene can we make a short glitch of the still with bones lying on the bed with a red ribbon around
   them and a katana nearby? - not a video - just a glitch of the still - no cartoonish, realistic and scary"; her yes "yes make
