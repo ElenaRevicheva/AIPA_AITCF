@@ -2773,3 +2773,16 @@ Ledger $213.14 (Venice $183.17 of all time).
   `02_CLIPS\slow\vmkjet6r_slow2.0.mp4` md5 00e15d0cb748, 10 s, sent. His face holds (his portrait) through the take; at the
   end he glances toward the camera rather than down at the photo. Waits for her word, then cut v4.
 
+### 10.124 The jet refilm rejected; a darker still proposed (10 Dec, between 21:03 and 21:08 UTC)
+
+- Her words on `vmkjet6r`: "Нет, переделанный джет видео не пойдет. Ули в конце смотрит не на фотографию, а в кадр ... Лицо
+  Ули некрасивое ... это не Ули, это не сексуальный Ули. И вид у него веселый, совершенно не вдумчивый. И он не должен быть
+  слишком ироничным, он должен быть таким вот вульгарным взглядом уставшего ангельского ублюдка, которым он является из моей
+  поэзии ... красивое норвежское лицо. Посмотри на его портрет." Kept in 06_NOT_APPROVED_KEPT, never deleted.
+- Seen side by side: the portrait `ule` is dark and moody, ice-blue piercing eyes, loose longer hair, weathered skin, an
+  intense heavy gaze, no smile; every jet still and take is bright flash-lit fashion light, which softens and cheers him.
+- Proposed, waits for her yes: `mkjet9` on nano-banana-pro-edit ($0.23), refs ule + mkjet6q: the same jet, outfit, box and
+  photo, but low moody night light like the portrait, framed closer, his eyes down on the diamond, heavy-lidded, tired,
+  vulgar, no smile. Then film on Venice Kling ($0.77; Replicate is nearly spent): the camera almost still, his eyes go
+  from the diamond down to the photo and stay there, never to the camera. 2x slower on the laptop, free.
+
