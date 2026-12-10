@@ -2580,7 +2580,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   Kira on very high black patent platform heels, Mila in gold sandals laced up to the knee, both whole. $0.117, then Wan $1.30.
   The three stills together: about $0.35, only after her yes on that price.
 
-### 10.109 The three stills made (10 Dec, between 19:33 and 19:40 UTC)
+### 10.109 The three stills made (10 Dec, between 19:33 and 19:37 UTC)
 
 - Her yes between 19:32 and 19:34 UTC: "Good ... tomorrow is my birthday. It is the present for me myself ... Please do that";
   "This is exactly what our house for adults is about. Underground aesthetic ... let's make it live."
