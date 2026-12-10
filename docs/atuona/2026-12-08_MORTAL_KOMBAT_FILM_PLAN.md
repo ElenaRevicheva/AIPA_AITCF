@@ -2610,3 +2610,22 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Still open: `mk8a20` (the four entwined) has neither Ule's nor Jean-Marc's face; a remake with their portraits as references
   ($0.12) before it is filmed. Ledger total $221.15, Venice $191.17.
 
+### 10.111 The four, the jet and Mila's shoes, retaken on her notes (10 Dec, between 19:42 and 19:49 UTC)
+
+- The four (her notes between 19:42 and 19:43 UTC: "looks like fragments of bodies ... Jean and Ule do not look like themselves
+  ... make the room more luxurious ... the ash and bones are good ... the sword must be there"): `mk8a21`
+  (`mk_plan_v86_four_luxury.py`, refs ule, jean, kira, mila, mk8a20; a grand suite, chandelier, bones and ash on black marble,
+  the katana) $0.124, md5 7ace599e8ce2, sent. Her word on it (between 19:45 and 19:47 UTC): "much better ... but there are 2
+  Ules. There must be 1 Jean, 1 Mila, 1 Kira, 1 Ule ... let's make a real bomb ... everything must be clear, the faces natural"
+  -> `mk8a22` (`mk_plan_v88_four_exact.py`, refs the four portraits + mk8a21): exactly four, closer, natural faces, the ribbon
+  through all, the katana. $0.124, md5 5300a746c880, sent. Kept symbolic, not explicit (her own "sure not porn").
+- The jet (her notes on mkjet2, between 19:43 and 19:46 UTC: still not Ule; he must look at the diamond himself; a grey suit,
+  this season; a living man, not painted): FW26 runways show the suit back, sharp, strong shoulders, grey on grey (Armani's
+  pristine grey). `mkjet3` (`mk_plan_v87_jet_grey_mila_shoes.py`, refs ule, mk12b3, mk12b2, girl018, mkjet2): a dove-grey
+  double-breasted suit, he looks at the one red diamond, the lot photo in the box. $0.124, md5 2d775fc79c46, sent. Honest:
+  his face is closer but still heavier and older than the portrait.
+- Mila's shoes (her notes on mk8b9: the rope still too short; maybe no rope, beautiful sexy shoes of the latest collection,
+  different from Kira's, provocative): FW26 evening shoes: crystal-embellished heels (Prada), Art Deco T-strap pumps. `mk8b10`
+  (same script): very high gold crystal-covered T-strap stilettos, no rope. $0.114, md5 94fe4d6e9919, sent.
+- Ledger total $221.63, Venice $191.66. Filming waits for her yes on the price.
+
