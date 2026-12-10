@@ -2966,3 +2966,17 @@ Ledger $213.14 (Venice $183.17 of all time).
   (23 MB, 960 wide; the 65 MB copy is too big for her phone). Sent with the RU/EN poem page for her word on the English.
 - Next, after her approval of the film: the music.
 
+### 10.140 The Gauguin opening: Spirit of the Dead Watching (10 Dec, between 23:31 and 23:51 UTC)
+
+- Her words: "It should start with this picture of Paul Gauguin. I've asked you, I've approved you need to make this like we made
+  aria [Arearea]", then "Show me this shot with this painting and with the Gauguin I asked for."
+- The painting: Manao tupapau (1892), Albright-Knox (Buffalo AKG), 1965:1, public domain, the museum's own scan on Wikimedia
+  Commons (JPG rendering 1920x1519, md5 a8169703e426). On D in `07_GAUGUIN/` with SOURCE.txt and MANIFEST.md5.
+- `gauguin_opening.py` (free, laptop): the painting shown as itself, unchanged (no AI redraw: the girl on the bed was Gauguin's
+  very young wife, so the painting appears only as the museum work). Fades in whole from black, holds, then one continuous slow
+  push to the spirit at the back, who alone takes a faint cold glow; grain; 9 s. Take 1 had a mirror seam and a jump (kept);
+  take 2 `gauguin_opening_v2.mp4` md5 b6be3050ad4d. Phone preview dissolving into the Lotus:
+  `00_PLAN/MORTAL_KOMBAT_GAUGUIN_OPENING_phone.mp4` (15.5 s). Waiting for her word before it goes into the cut.
+- Music: the journey brief on Venice ElevenLabs v2.5 was refused by my own cap at $0: Venice quotes by the started minute,
+  4:25 = $3.45 (cap $3.10). Waiting for her choice: 5 min $3.45 or 4 min $2.76.
+
