@@ -47,7 +47,11 @@ seq = open('docs/atuona/film10_mortal_kombat/rough_cut.py', encoding='utf-8').re
 for m in re.findall(r"[LC]\('([^']+)'", seq) + re.findall(r'venice-018', seq):
     t = take(m)
     if t: shown.add(t)
-missing = sorted(approved - shown)
+# left out on her word, kept on drive D (10 Dec, her notes on v2)
+LEFT_OUT = {'sm_mk3a3': '3a still with a camera move, "looks unnatural"', 'vmk8a13': '8a neck shot, "exclude it temporarily"'}
+for t, why in LEFT_OUT.items():
+    if t in approved and t not in shown: print('left out on her word:', t, '-', why)
+missing = sorted(approved - shown - set(LEFT_OUT))
 extra = sorted(shown - approved)
 print('MISSING from the cut (approved, not shown):', missing or 'none')
 print('in the cut but not in the approved folder:', extra or 'none')

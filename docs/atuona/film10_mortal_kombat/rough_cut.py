@@ -15,9 +15,11 @@ The final cut (typed stanzas on 8a/8b/8c/14b, the narrator, the music, the ribbo
 import json, os, re, subprocess
 
 R = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
-V = 'v2'   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
+V = 'v3'   # v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
 W = R + f'/render_rough_cut_{V}/work'
-W1 = R + '/render_rough_cut_v1/work'   # the slowed and looked short clips are reused from v1, not made again
+W1 = R + '/render_rough_cut_v1/work'
+W2 = R + '/render_rough_cut_v2/work'   # pieces v2 already made are read from there, never made again
+have = lambda o: o if os.path.exists(o) else (o.replace(W, W2) if os.path.exists(o.replace(W, W2)) else None)   # the slowed and looked short clips are reused from v1, not made again
 os.makedirs(W, exist_ok=True)
 
 def run(*a):
@@ -60,7 +62,11 @@ def piece(r):
     w = f'{R}/{r}/work'
     out = []
     for i, x in enumerate(json.load(open(w + '/timeline.json', encoding='utf-8'))):
+        if (r, x['shot']) in SKIP:
+            continue
         seg, ass, o = f"seg_{x['shot']}.mp4", f"flow_{x['shot']}.ass", f'{W}/{r}__{i}.mp4'
+        if have(o):
+            out.append(have(o)); continue
         if not os.path.exists(o):
             vf = (f"subtitles={ass}:fontsdir=../../fonts_term," if os.path.exists(f'{w}/{ass}') else '') + NORM
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', seg, '-an', '-vf', vf, '-c:v', 'libx264', '-crf', '16', o], check=True, cwd=w)
@@ -71,17 +77,26 @@ def piece(r):
 #    to each poem part ... in the chain, how poem part goes'): 1a 2 3a 3b 4 8a 8b 8c 11a 14b, then her kept pick.
 #    One exception, her word right after: "Dance should be before hotel room sure" -> the club (8b dance, 8c, 8b seductive
 #    dance), then her one glitch, then the hotel room (8a), as she first asked ("after that dance ... a little glitch").
+# Her notes on v2 (10 Dec, between 17:10 and 19:13 UTC), on three screenshots:
+#  - 0:36 "we should exclude this still from one of video shots - it is integrated like a photography and looks unnatural"
+#    -> 3a_in (still sm_mk3a3 with a camera move) left out; 3a's typed stanza sits on seg 3a, so no words are lost
+#  - "then before dancing should go the clip about stone crushing", then "sorry - put the shot with stone the first one.
+#    all my other corrections are valid" -> all of 11a (pieces 1-4: the Lotus, the run, the stone, the crash) opens the film
+#  - 1:30 the moon dance: shoes too simple, flowers too romantic -> a remake waits for her yes; it stays in the cut until then
+#  - 1:43 "this shot let us exclude it temporarily - i need to think about it" -> 8a neck (vmk8a13) left out, kept on drive D
+SKIP = {('render_newlook_shot3a_pipevideo', '3a_in')}
 B = lambda r: ('PIECE', r)
 C = lambda f: f'{R}/02_CLIPS/slow/{f}'
-SEQ = [('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')),
+SEQ = [
+       ('11a piece 1', B('render_newlook_shot11a_lotus1_slow2')), ('11a piece 2', B('render_newlook_shot11a_piece2')),
+       ('11a piece 3', B('render_newlook_shot11a_piece3b_crosscut')), ('11a piece 4', B('render_11a_piece4l')),
+       ('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')),
        ('3a', B('render_newlook_shot3a_pipevideo')), ('3b', B('render_newlook_shot3b_wave')),
        ('4', B('render_newlook_shot4_throw')),
        ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c')), ('8b seductive dance', L('vmk8b4', '8b')),
        ('GLITCH', None),
-       ('8a heel', C('8a_vmk8a7_mist_S.mp4')), ('8a neck', C('8a_vmk8a13_mist_S.mp4')),
+       ('8a heel', C('8a_vmk8a7_mist_S.mp4')),
        ('8a powder', C('8a_vmk8a19_mist_S.mp4')), ('8a katana', C('8a_vmk8a18_slow2.5_S.mp4')),
-       ('11a piece 1', B('render_newlook_shot11a_lotus1_slow2')), ('11a piece 2', B('render_newlook_shot11a_piece2')),
-       ('11a piece 3', B('render_newlook_shot11a_piece3b_crosscut')), ('11a piece 4', B('render_11a_piece4l')),
        ('14b', L('vmk14b3', '14b')), ('14b ribbon', L('vmk14b4', '14b')),
        ('kept pick 018', f'{R}/03_TO_WIRE_LATER/venice-018-1796741332343.mp4')]
 
@@ -102,6 +117,8 @@ for i, (name, src) in enumerate(SEQ):
         t0 += d
         parts.extend(segs)
         continue
+    elif have(out):
+        out = have(out)
     else:
         norm(src, out)
     d = dur(out)

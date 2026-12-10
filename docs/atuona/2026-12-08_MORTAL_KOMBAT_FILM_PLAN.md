@@ -2539,3 +2539,28 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Still to come in the final cut: the typed stanzas on 8a, 8b, 8c, 14b (only the finished pieces carry them now), the narrator
   (after she approves the English), the ribbon effects on 14b, the music to this length, the cards.
 
+### 10.107 Cut v3 on her notes; two new shots asked for (10 Dec, between 17:10 and 19:30 UTC)
+
+- Her notes on v2, on three screenshots: 0:36 "we should exclude this still from one of video shots - it is integrated like a
+  photography and looks unnatural" (3a_in, still sm_mk3a3 with a camera move: left out; 3a's typed stanza sits on seg 3a, no
+  words lost); "before dancing should go the clip about stone crushing", then "sorry - put the shot with stone the first one.
+  all my other corrections are valid" (all of 11a opens the film); 1:30 the moon dance (vmk8b4): "shoes are too simple - they
+  should be sexy shoes on platform on high heels on Kira", Mila in stylish high-heeled sandals laced up the leg to the knee,
+  this season's model; "flowers too romantic ... we need underground aesthetic, not sweet dancing under the moon ... more
+  underground, more sexy, hotter, sharper" (remake waits for her yes and price; it stays in the cut until then); 1:43 "this
+  shot let us exclude it temporarily - i need to think about it" (read as the third screenshot, 8a neck vmk8a13: left out,
+  kept on drive D).
+- Cut v3 (`rough_cut.py` V=v3, pieces v2 had made are reused from v2, never remade): 11a pieces 1-4, 1a, 2, 3a, 3b, 4, the
+  club (8b dance, 8c, 8b seductive dance), glitch, the hotel room (heel, powder, katana), 14b, 14b ribbon, kept pick 018.
+  3:42.4 with the dissolves. `MORTAL_KOMBAT_ROUGH_CUT_v3_FLOW.mp4` md5 da10ef873410, phone copy md5 0f97ec71d93e, sent.
+  `check_cut.py v3`: 27 approved takes; left out on her word: sm_mk3a3, vmk8a13; missing: none; unapproved in the cut: none.
+- Two new shots she asked for (between 19:16 and 19:30 UTC), to go after the katana and before Kira leaves (14b):
+  1. **After the skeleton is broken:** "4 of them are making love together and this red ribbon flows through their bodies"
+     - "sure not porn, sure avoiding cheap striptease ... symbolically ... no Cinderella effects! it should be the hottest
+     moment". Plan: dark silk, tangled limbs and hands, faces close, no nudity shown; the one long red ribbon winds through
+     the four bodies like a thread joining them; deep shadow, one warm lamp, no gold dust, no sparkle.
+  2. **Ule alone in his private jet:** "opens his jewelry package from auction house and sees the bracelet chain with unique
+     red diamonds and his eyes are fulfilled with extreme sadness and irony". Plan: night cabin, the auction-house box, a
+     chain bracelet of red diamonds, his own face (reference), a slow push-in to his eyes.
+  Stills first ($0.12 each, Venice), shown to her; then clips (Kling $0.77; Wan $1.30 if Kling refuses). Nothing made yet.
+
