@@ -1994,3 +1994,24 @@ Proposed, nothing made, waiting for her yes (her rule 10.63: each still and each
 
 Total $0.33 for the stills, then $2.31 for the clips. Venice wallet about $24.42. Kling's provider refused 8b once (act
 one); if it refuses again, Wan on Venice.
+
+### 10.72 Mila decorated (2026 couture gold); the three stills made (10 Dec, 00:10-00:20 UTC)
+
+Her yes to the plan of 10.71, with a note (between 23:40 and 00:10 UTC): Mila needs bracelets, necklaces, earrings, and
+the gold dress "should be decorated ... dive into the latest trends as well, 2026 most luxurious night dresses".
+
+Read (10 Dec): gold as the season's defining metallic, head to toe
+([Apparel Resources, AW26](https://apparelresources.com/fashion-news/trends/gold-rush-turn-every-occasion-red-carpet-autumn-winter-2026/));
+sculptural three-dimensional embellishment back in couture
+([TheWed, Paris haute couture spring 2026](https://thewed.com/magazine/trends-from-paris-haute-couture-spring-2026));
+one big chunky statement necklace
+([Who What Wear, fall 2026 jewellery](https://www.whowhatwear.com/fashion/fall-winter-jewelry-trends-2026)).
+So Mila keeps her approved dress and gains gold bead and crystal embroidery pouring from the neckline, sculpted gold
+leaves at the straps, a sculpted gold collar, stacked bangles and a wide cuff, chandelier earrings, chains down her back.
+
+`mk_plan_v56_mila_jean_stills.py`, Venice seedream-v5-pro-edit, made one after another, $0.35 in all, SENT:
+`mk8b3` (8b: Kira and Mila spar-dance in the ruin club; refs mk8b2, mk1a3, mk11a37), `mk8c2` (8c: Kira head back inside
+the crowd's raised arms, Mila beside her; refs mk8b3, mk11a37), `mk14b5` (14b: dawn on Jean-Marc's steps, Kira rising,
+Mila and Jean-Marc coming up hand in hand, laughing; refs mk14b4, mk8b3, mk11a37). Honest notes: in 8c the raised arms
+read more as fists than as pikes; in 14b the two come UP the steps toward the camera, not down. Oracle and drive D the
+same by md5 (8f8b770f..., 00effaa6..., 8b7c26f1...). Nothing filmed: $2.31 for the three clips waits for her yes.
