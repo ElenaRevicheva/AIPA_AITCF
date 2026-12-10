@@ -2786,7 +2786,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   vulgar, no smile. Then film on Venice Kling ($0.77; Replicate is nearly spent): the camera almost still, his eyes go
   from the diamond down to the photo and stay there, never to the camera. 2x slower on the laptop, free.
 
-### 10.125 The darker jet still failed; the dance drawn fresh and filming; folders sorted (10 Dec, between 21:06 and 21:16 UTC)
+### 10.125 The darker jet still failed; the dance drawn fresh and filming; folders sorted (10 Dec, between 21:06 and 21:14 UTC)
 
 - Her yes: "Yes, make the darker jet still." `mkjet9` (`mk_plan_v101_jet_dark.py`, nano edit, refs mkjet6q + ule, $0.23): came
   back almost a copy of mkjet6q (same bright light, same framing, the face unchanged). Not sent; kept in waiting.
