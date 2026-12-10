@@ -2610,7 +2610,7 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Still open: `mk8a20` (the four entwined) has neither Ule's nor Jean-Marc's face; a remake with their portraits as references
   ($0.12) before it is filmed. Ledger total $221.15, Venice $191.17.
 
-### 10.111 The four, the jet and Mila's shoes, retaken on her notes (10 Dec, between 19:42 and 19:49 UTC)
+### 10.111 The four, the jet and Mila's shoes, retaken on her notes (10 Dec, between 19:42 and 19:48 UTC)
 
 - The four (her notes between 19:42 and 19:43 UTC: "looks like fragments of bodies ... Jean and Ule do not look like themselves
   ... make the room more luxurious ... the ash and bones are good ... the sword must be there"): `mk8a21`
