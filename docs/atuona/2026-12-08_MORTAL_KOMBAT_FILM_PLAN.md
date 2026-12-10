@@ -2271,3 +2271,16 @@ bone, diamond cufflinks, a champagne flute in its fingers, a gold chain. Her smi
 the bed. The clip from it ends with her breaking it into bones and dust. Optional `mk8a6`, the seduction in the same look
 (about $0.12). Her yes first.
 
+### 10.88 Stanza 8a: the two leather stills made (10 Dec, 13:42-13:46 UTC)
+
+Elena, between 13:39 and 13:42 UTC: "Both stills, $0.24". Text: `docs/atuona/film10_mortal_kombat/mk_plan_v64_hotel_room_leather.py`
+(refs `mk8a4`, `mk11a46`). $0.114 each, no refusal. md5 `mk8a5` 972a17cc067e, `mk8a6` d38da716d530; Oracle and drive D `01_STILLS`
+(MANIFEST 0 failures); sent. Not in the public repo.
+
+- `mk8a5`: Kira in a sculpted black leather corset with bottle-green leather panels, green leather stocking tops and garters,
+  black patent heels with green soles, emerald collar and emerald bracelets, the long red ribbon; she presents the skeleton in
+  a tuxedo, bow tie, gold chain, gold watch, champagne flute to the men; Ule smiles, Jean-Marc steps in, Mila laughs.
+- `mk8a6`: the same look, Kira standing tall by the bedpost above Mila; the tuxedo skeleton with champagne behind them.
+Flaw in both: she stands ON the bed, not on the floor beside it as asked; her legs are whole, head to heels.
+Filming: Kling $0.77 each, Wan $1.30 if Kling refuses. Waits for her word. Ledger $207.20 (Venice $178.77).
+
