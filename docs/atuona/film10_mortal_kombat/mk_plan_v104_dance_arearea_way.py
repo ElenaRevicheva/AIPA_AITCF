@@ -4,6 +4,8 @@ same." Then: "Да, вот сделай такое же видео. В нем н
 платьях, либо в сексуальном нижнем белье, либо в максимально коротких платьях. Можно даже без туфлей."
   `mk8b16`  still: image 1 = kD1 (the Arearea dance frame: the pose and the closeness), 2 = kira, 3 = mila. Our club, short
             dresses, barefoot. seedream-v5-pro-edit, $0.12.
+  Her yes for the clip (between 21:24 and 21:31 UTC): "Да, я утверждаю такой танец, только ... чтобы не были выкручены тела
+  неестественным образом, чтобы голова не оказывалась ... со стороны спины ... движения были естественными" -> anatomy line added.
   `vmk8b16` the clip: the Arearea dance motion (vkD1, which Kling filmed on 11 Oct) in our club, Kling O3 Pro on Venice, 10 s."""
 import json, shutil, sys, time
 PROMPT = ("Photoreal 35mm film still, full-body medium-wide shot, caught mid-movement, the same closeness and pose as image 1. "
@@ -21,7 +23,9 @@ MOTION = ("Continuous slow sensual dance, the bodies always moving: the dark-hai
           "hands on her waist, both swaying their hips together to a slow deep beat; they turn half around each other, the "
           "dark-haired woman's eyes find the lens again, her lips part, a slow knowing smile; the red ribbon on her arm sways. "
           "The red and cyan haze drifts across their skin and the wet concrete as they move; the crowd sways in the dark behind. "
-          "Handheld camera circling slowly with them. Seductive, intimate, never explicit; nobody undresses; no text.")
+          "Handheld camera circling slowly with them. Natural human anatomy at every moment: real joints, real weight, each head "
+          "stays facing forward on its own neck, no body twists unnaturally, no limbs bend the wrong way, every arm and leg "
+          "belongs to the right body. Seductive, intimate, never explicit; nobody undresses; no text.")
 IMAGES = {'mk8b16': {'refs': ['kD1', 'kira', 'mila'], 'prompt': PROMPT, 'vmodel': 'seedream-v5-pro-edit',
                      'note': '10 Dec 2026 MORTAL KOMBAT 8b: the underground dance the Arearea way, short dresses, barefoot'}}
 SHOTS = {'vmk8b16': {'engine': 'venice', 'duration': 10, 'start': 'mk8b16', 'motion': MOTION,
