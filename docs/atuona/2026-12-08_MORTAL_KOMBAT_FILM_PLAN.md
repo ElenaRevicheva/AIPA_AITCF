@@ -2564,3 +2564,15 @@ Ledger $213.14 (Venice $183.17 of all time).
      chain bracelet of red diamonds, his own face (reference), a slow push-in to his eyes.
   Stills first ($0.12 each, Venice), shown to her; then clips (Kling $0.77; Wan $1.30 if Kling refuses). Nothing made yet.
 
+### 10.108 The jet shot: the girl's photo in the auction box (10 Dec, between 19:29 and 19:40 UTC)
+
+- Her words: "... sees the bracelet chain with unique red diamonds and a photo of this new girl - extract this photo from the
+  still with her or make this still or make a still from the video shot so that it is clear she is his new exponate and his
+  eyes are fulfilled with extreme irony and then final scene with Kira leaving comes".
+- The photo, free: frame at 7.5 s of her kept pick `03_TO_WIRE_LATER\venice-018-1796741332343.mp4` (face clear, wet hair, the
+  red ribbon), `01_STILLS\girl018_photo_7.5s.jpg` md5 466236d29c02, sent to her.
+- Stills written, not made: `mk_plan_v83_love_jet_stills.py` (`mk8a20` the four entwined with one red ribbon, refs mk8a17,
+  mila, mk12b3; `mkjet1` Ule alone in the jet with the auction box, the red-diamond chain bracelet and the lot photo of the
+  girl, refs mk12b3, girl018; his eyes: extreme irony). $0.117 each on Venice, only after her yes.
+- Order after them: the katana, the four entwined, Ule in the jet, then 14b (Kira leaves, the ribbon flies), the girl last.
+
