@@ -2358,3 +2358,20 @@ skeleton wears only a black tuxedo, white shirt, bow tie, one champagne glass; n
 stilettos are higher, her legs longer; Mila's own face; Ule's lips at her neck. Still not fixed: the armchair stays close to the
 bed and her heels rest on its edge. Ledger $207.99 (Venice $179.56 of all time).
 
+### 10.95 Mila's legs, heels, Ule at her ear, the sheer top, the slipped strap (10 Dec, 14:22-14:30 UTC)
+
+Her notes, one after another:
+- between 14:20 and 14:23 UTC: "Mila is better now but heels should be higher and one leg should be like little bit lifted over
+  another and Ule should be touching her neack [neck] close to the ear" -> `mk8a14` (`mk_plan_v72_mila_legs_crossed.py`, ref
+  `mk8a13`, $0.114, md5 dbcc242fdb4f): Mila right, but Kira broken (her ribbon, emeralds and pose gone, Jean-Marc holding Mila's
+  ankle). Not sent.
+- between 14:23 and 14:26 UTC: "maximum transparency of mila's bust" -> `mk8a15` (`mk_plan_v73_mila_sheer.py`, refs `mk8a13`,
+  `mila`, `mk8a14` as a pose guide; Kira's half written out as untouchable), $0.117, md5 e759f7c75423: Kira whole again;
+  Mila's crossed lifted leg, higher gold heels, Ule's lips below her ear, a sheer tulle camisole.
+- between 14:24 and 14:28 UTC: "Одна бретелька должна быть спавшей с плечей Милы, практически открывая ее бюст. И бюст должен быть
+  максимально прозрачным." -> `mk8a16` (`mk_plan_v74_mila_strap.py`, refs `mk8a15`, `mila`), $0.114, md5 c093109b5a54, sent:
+  one strap slipped off her shoulder, the neckline low on that side, the tulle sheer; everything else as mk8a15.
+Lesson (verified on mk8a14 vs mk8a15): when one side of a crowded still is edited, write the other side out as untouchable,
+or the edit model redraws it too. All on drive D `01_STILLS` (MANIFEST 0 failures), not in the public repo.
+Ledger $208.34 (Venice $179.91 of all time).
+
