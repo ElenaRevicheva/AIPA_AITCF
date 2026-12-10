@@ -2052,3 +2052,19 @@ as her liked mk8b3, Mila's legs longer. SENT.
 almost the same as mk14b5, still NOT her face (rounder, a broad laugh; hers is long and narrow with a closed smile).
 Keeping image 1 exactly held the old face. Not sent. Next try: build 14b from mk14b4 (Jean-Marc's place) with Mila's
 portrait as her only face, about $0.12.
+
+### 10.75 Kira's look A chosen; 8c and 14b made again in it, Mila's own face (10 Dec, 00:54-01:05 UTC)
+
+Her words (between 00:54 and 00:55 UTC), with a screenshot of `mk8b4`: "This one". **Kira's look for the revue and the
+dawn is A, black waxed lace** (second-skin glossy black lace over a black satin corset, high lace collar, long lace gloves,
+bare back). **8b = `mk8b4`.**
+
+`mk_plan_v58_kira_lace_8c_14b.py`, Venice seedream-v5-pro-edit, $0.23 in all, SENT:
+- `mk8c3` (8c): Kira in look A in the ring of raised arms, honey-gold light, Mila beside her (refs mk8c2, mk8b4, mila).
+  Her eyes are open, not closed; the arms still read as fists more than pikes.
+- `mk14b7` (14b): built fresh from Jean-Marc's approved mk14b4 with Mila's cast portrait as her face (refs mk14b4, mk8b4,
+  mila): Mila's face is now long and narrow, pale, like her portrait; Mila and Jean-Marc come up the steps hand in hand,
+  laughing; Kira in look A sits in the foreground, her bare back to us, looking at the camera (she sits; the clip will
+  have her rise).
+Oracle and drive D the same by md5 (71f16ac3..., c898624a...). Nothing filmed: the three clips (8b from mk8b4, 8c from
+mk8c3, 14b from mk14b7) cost $2.31 on Venice and wait for her yes.
