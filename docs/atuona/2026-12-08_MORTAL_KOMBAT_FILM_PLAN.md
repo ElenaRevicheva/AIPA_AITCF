@@ -2407,3 +2407,19 @@ the tuxedo skeleton, md5 2f933288a5da) and `mk8a19` (long ribbon whole, gold pow
 `mk_plan_v79_katana_gold.py`, $0.114 each, sent. Filming them waits for her yes (still first, film second, 10.63).
 Ledger $213.14 (Venice $183.17 of all time).
 
+### 10.98 Remakes filming, surreal everywhere, vmk8a7 to Wan, the lounge score (10 Dec, 15:00-15:12 UTC)
+
+- Her yes to the stills mk8a18/mk8a19 (between 15:00 and 15:02 UTC, "yea stills super, approved"): `vmk8a18` (katana) and
+  `vmk8a19` (gold powder), `mk_plan_v80_katana_gold_film.py`, Kling $0.77 each, slow and surreal; then `vmk8a13` again.
+- Her word between 15:01 and 15:05 UTC, "all those should be fulfilled with surrealism effects": `vmk8a13` re-written slow and
+  surreal before it started (`mk_plan_v81_8a13_surreal.py`); vmk8a1 and vmk8a5 (done) get theirs free in the laptop cut.
+- `vmk8a7`: Kling timed out in gen.mjs after 20 min; asking Venice directly showed the real cause, "provider_content_policy ...
+  Credits have been refunded" ($0). To Wan ($1.30) by her standing word, confirmed between 15:06 and 15:08 UTC ("try again with
+  Wan"), re-written slow and surreal (`mk_plan_v83_8a7_wan_surreal.py`). Lesson: a gen.mjs "no video in 20 min" on Venice can be a
+  refusal; `venice_video_retrieve.mjs` (read-only) tells which.
+- Music: her yes between 15:06 and 15:08 UTC ("yes make the lounge track"): `mortal_kombat_lounge`, underground arthouse lounge
+  with a deep-house pulse, Venice ElevenLabs v2.5, 119 s, $1.38, md5 31f942b63cb6, drive D `04_MUSIC`, sent. Waits for her ear.
+- Her question "what stops us from making our own Suno?": answered with proof, nothing built (golden rule 2). The Oracle box has
+  2 CPUs, 11 GB RAM and no GPU (checked 15:10 UTC); open music models need a GPU; training a Suno-class model needs licensed
+  music at a scale no one-person lab has. Our own machinery = our briefs + our scripts + the best engines behind them.
+
