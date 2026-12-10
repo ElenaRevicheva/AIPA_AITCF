@@ -2090,3 +2090,10 @@ Proposed, nothing made, waiting for her yes: one more dance shot in 8b (the revu
 Mila (gold) dance body to body, waist up, a hand sliding down the other's waist, hips moving together, faces almost
 touching, breath, rain running down their skin, the crowd and lights soft behind. Adult arthouse, never explicit. One
 still first (about $0.12, from mk8b4, shown to her), then the clip (Kling O3 Pro on Venice, 5 s, $0.77). Total $0.89.
+
+Her next words (between 02:18 and 02:25 UTC): "And also one more with Jean and mila and we should show where Kira goes
+turning her head as she goes and looking at them". Proposed with it, in 14b after `vmk14b3`: Kira walks away along the
+old sea wall below the steps toward the bay and the city in the first light, the lace trailing; as she goes she turns her
+head and looks back up at them; behind her on her step Mila and Jean-Marc, close, his arm around her, Mila's face clearly
+seen (her portrait), laughing into each other. One still (about $0.12, from mk14b7 with Mila's portrait), then the clip
+($0.77). Both new shots: $1.78 in all; Venice about $21.06.
