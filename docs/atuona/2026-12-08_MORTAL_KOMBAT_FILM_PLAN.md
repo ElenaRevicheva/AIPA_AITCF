@@ -2284,3 +2284,20 @@ Elena, between 13:39 and 13:42 UTC: "Both stills, $0.24". Text: `docs/atuona/fil
 Flaw in both: she stands ON the bed, not on the floor beside it as asked; her legs are whole, head to heels.
 Filming: Kling $0.77 each, Wan $1.30 if Kling refuses. Waits for her word. Ledger $207.20 (Venice $178.77).
 
+### 10.89 Her top-up; she likes the stills; the showing still remade (10 Dec, 13:46-14:00 UTC)
+
+Elena, during 10.88: "i topped up with my last available portion of 22 usd credits at venice - make sure we will do our best
+surrealistic human looking sexy underground arthouse style". Her last money: one take per shot, cheapest engine that works.
+Then, with screenshots of `mk8a1` and `mk8a5`: "i like all these but on last still bust should be maximum transparent and
+pants also maximum transparent and shoes should be different, maxim open, high platform heels like from a striptease and this
+time Kira should stand near Jean in a seductive position and he should lie on the bed and Mila should stay on her knees near
+sitting Ule (remake just this one still)".
+
+`mk8a7` made, $0.114, no refusal: `docs/atuona/film10_mortal_kombat/mk_plan_v65_hotel_room_sheer.py` (refs `mk8a5`, `mk11a46`).
+md5 9d8c796d90a2; Oracle and drive D `01_STILLS` (MANIFEST 0 failures); sent. Not in the public repo. In it: the black-and-green
+leather frame with sheer tulle cups and briefs, clear open platform stilettos, emeralds, the long red ribbon; Jean-Marc lies
+back at the foot of the bed; Kira, one arm in her hair, rests her platform heel on his thigh; Mila kneels by Ule's armchair
+looking up at him; the tuxedo skeleton with champagne in the crimson wardrobe. Flaws: Kira sits on the edge of the bed rather
+than stands; Jean-Marc lies half on the floor at the foot of the bed rather than on it. Filming waits for her word.
+Ledger $207.32 (Venice $178.88 of all time; the wallet itself is about $40 after her top-up).
+
