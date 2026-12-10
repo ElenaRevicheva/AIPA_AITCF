@@ -48,7 +48,7 @@ for m in re.findall(r"[LC]\('([^']+)'", seq) + re.findall(r'venice-018', seq):
     t = take(m)
     if t: shown.add(t)
 # left out on her word, kept on drive D (10 Dec, her notes on v2)
-LEFT_OUT = {'sm_mk3a3': '3a still with a camera move, "looks unnatural"', 'vmk8a13': '8a neck shot, "exclude it temporarily"', 'vmk8b4': 'the moon dance, "too romantic, vanilla", replaced'}
+LEFT_OUT = {'sm_mk3a3': '3a still with a camera move, "looks unnatural"', 'vmk8a13': '8a neck shot, "exclude it temporarily"'}
 for t, why in LEFT_OUT.items():
     if t in approved and t not in shown: print('left out on her word:', t, '-', why)
 missing = sorted(approved - shown - set(LEFT_OUT))

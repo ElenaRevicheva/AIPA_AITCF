@@ -2950,3 +2950,19 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Cut v4 rebuilt with the Seedance dance after 8c (`rough_cut.py`).
 - APPROVED, between 22:59 and 23:00 UTC: "Yes, because we need to pivot towards finishing this project. Yeah, and the
   [Seedance] dance, I think it's super cool." -> vmk8b18 (+ its start mk8b17 and phone copy) copied into `05/07_8b`.
+
+### 10.139 Cut v5: both new dances, her stanzas typed on every new shot (10 Dec, between 23:00 and 23:31 UTC)
+
+- Her words: "Both these should be integrated into our film alongside others that are already sitting in the movie" (the
+  Seedance dance and the dark moon dance), then "compile the new version ... again with the stanzas. Stanzas should be from my
+  real content, properly translated into English. And then, when I approve the film, we should move to the music creation.
+  Music creation should be Suno style, super cool."
+- `type_stanza.mjs`: one typed stanza (.ass) per clip, made by the compiler's own `termAss` read straight out of
+  `scripts/atuona-film9.mjs` and the AREAREA design block (cut_v17), not a copy; same styles as 1a (checked by diff).
+- `rough_cut.py` V='v5': the club = 8b dance, 8c, the Seedance dance, the dark moon dance; typed: 8b dance=8b, 8c=8c,
+  katana=8a, the four=10b, jet=13b, 14b=14a, 14b ribbon=14b (stanzas_v1.json). `check_cut.py`: the moon dance is in again.
+- Cut v5: 4:30.9 of pieces, FLOW 4:13.5, 28 dissolves, 6 hard glitch edges; approved 29, MISSING none, extra none.
+  Master `render_rough_cut_v5/MORTAL_KOMBAT_ROUGH_CUT_v5_FLOW.mp4` (1.1 GB); phone copy `00_PLAN/MORTAL_KOMBAT_FILM_v5_phone.mp4`
+  (23 MB, 960 wide; the 65 MB copy is too big for her phone). Sent with the RU/EN poem page for her word on the English.
+- Next, after her approval of the film: the music.
+

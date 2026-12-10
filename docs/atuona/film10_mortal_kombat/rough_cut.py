@@ -15,12 +15,13 @@ The final cut (typed stanzas on 8a/8b/8c/14b, the narrator, the music, the ribbo
 import json, os, re, subprocess
 
 R = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
-V = 'v4'   # v4 (10 Dec, the last shots): the moon dance out (rejected), the Arearea-way dance in if filmed, the four, the bones glitch, the curly-Ule glitch and the jet after the katana   # v3 v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
+V = 'v5'   # v5 (10 Dec, her words: 'compile the new version ... again with the stanzas ... from my real content, properly translated into English'): both new dances in the club, her stanzas typed on the club, the hotel room, the jet and 14b   # v4 v4 (10 Dec, the last shots): the moon dance out (rejected), the Arearea-way dance in if filmed, the four, the bones glitch, the curly-Ule glitch and the jet after the katana   # v3 v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
 W = R + f'/render_rough_cut_{V}/work'
 W1 = R + '/render_rough_cut_v1/work'
 W2 = R + '/render_rough_cut_v2/work'   # pieces v2 already made are read from there, never made again
 W3 = R + '/render_rough_cut_v3/work'
-have = lambda o: o if os.path.exists(o) else next((o.replace(W, x) for x in (W3, W2) if os.path.exists(o.replace(W, x))), None)   # the slowed and looked short clips are reused from v1, not made again
+W4 = R + '/render_rough_cut_v4/work'
+have = lambda o: o if os.path.exists(o) else next((o.replace(W, x) for x in (W4, W3, W2) if os.path.exists(o.replace(W, x))), None)   # the slowed and looked short clips are reused from v1, not made again
 os.makedirs(W, exist_ok=True)
 
 def run(*a):
@@ -96,7 +97,7 @@ SEQ = [
        ('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')),
        ('3a', B('render_newlook_shot3a_pipevideo')), ('3b', B('render_newlook_shot3b_wave')),
        ('4', B('render_newlook_shot4_throw')),
-       ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c'))] + ([('8b arearea dance', L('vmk8b18', '8b'))] if DANCE else []) + [
+       ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c'))] + ([('8b arearea dance', L('vmk8b18', '8b'))] if DANCE else []) + [('8b moon dance dark', C('8b_vmk8b4_devil.mp4')),
        ('GLITCH', None),
        ('8a heel', C('8a_vmk8a7_mist_S.mp4')),
        ('8a powder', C('8a_vmk8a19_mist_S.mp4')), ('8a katana', C('8a_vmk8a18_slow2.5_S.mp4')),
@@ -106,6 +107,19 @@ SEQ = [
        ('jet', C('8a_vmkjet6q_mist_S.mp4')),
        ('14b', L('vmk14b3', '14b')), ('14b ribbon', L('vmk14b4', '14b')),
        ('kept pick 018', f'{R}/03_TO_WIRE_LATER/venice-018-1796741332343.mp4')]
+
+# her stanzas (stanzas_v1.json, her Russian, my English) typed on the clips that do not carry one yet, in the compiler's own
+# terminal typing (type_stanza.mjs reads termAss from scripts/atuona-film9.mjs). Piece -> stanza:
+TYPE = {'8b dance': '8b', '8c': '8c', '8a katana': '8a', '8a the four': '10b', 'jet': '13b', '14b': '14a', '14b ribbon': '14b'}
+def typed(name, src):
+    o = f"{W}/t_{re.sub(r'[^a-z0-9]+', '_', name.lower())}.mp4"
+    if os.path.exists(o): return o
+    ass = f"{W}/t_{re.sub(r'[^a-z0-9]+', '_', name.lower())}.ass"
+    if not os.path.exists(ass):
+        run('node', 'docs/atuona/film10_mortal_kombat/type_stanza.mjs', TYPE[name], f'{dur(src):.2f}', ass)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-an', '-vf', f"subtitles={os.path.basename(ass)}:fontsdir=../../fonts_term," + NORM,
+                    '-c:v', 'libx264', '-crf', '16', o], check=True, cwd=W)
+    return o
 
 parts, table, t0 = [], [], 0.0
 for i, (name, src) in enumerate(SEQ):
@@ -128,6 +142,8 @@ for i, (name, src) in enumerate(SEQ):
         out = have(out)
     else:
         norm(src, out)
+    if name in TYPE:
+        out = typed(name, out)
     d = dur(out)
     table.append((name, round(t0, 1), round(d, 1)))
     t0 += d
