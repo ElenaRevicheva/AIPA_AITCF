@@ -2862,7 +2862,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   a white shirt open at the collar, the black overcoat, a double whiskey, his gaze on the red diamond, the girl's photo in the
   box. md5 4cc39f51bfa8, sent. Seen: the cabin is still brighter than his portrait. Filming ($0.77) waits for her word.
 
-### 10.132 Jet from her pick; old-Ule glitch; a Gauguin for the poem (10 Dec, between 21:41 and 21:56 UTC)
+### 10.132 Jet from her pick; old-Ule glitch; a Gauguin for the poem (10 Dec, between 21:41 and 21:55 UTC)
 
 - `mkjet12` (`mk_plan_v107_jet_seat.py`, $0.23): the new Ule on the old sofa, the photo in front of him; `vmkjet12` filming on
   Kling ($0.77). Then her pick, with a screenshot of mkjet11: "Нет, этот лучше. Сделай на базе этого." -> `vmkjet11` from
