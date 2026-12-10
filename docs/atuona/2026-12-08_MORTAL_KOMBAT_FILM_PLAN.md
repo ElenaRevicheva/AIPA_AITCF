@@ -2445,3 +2445,23 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Her order, same message: approved stills and shots into one folder on drive D, the rest into another, nothing lost or wiped.
   Copies only; the originals in `01_STILLS` and `02_CLIPS` stay as they are (the list is being made from this plan).
 
+### 10.100 Hotel room filmed on Wan; gold powder APPROVED and made dark; the two sorted folders on drive D; music brief (10 Dec, 15:31-16:05 UTC)
+
+- Wan after the Kling refusals, $1.30 each: `vmk8a19` (gold powder) and `vmk8a13` (Ule at Mila's neck) OK, 1920x1080. All four
+  sent. Waiting for her word: `vmk8a7`, `vmk8a13`, and the first takes `vmk8a1`, `vmk8a5`.
+- **`vmk8a19` APPROVED**, her words between 15:35 and 16:00 UTC: "the shot itself is super, approved", and "now fulfill it with
+  our dark surrealistic effects because now it looks like a Cinderella children fairytale with magic powder - we all
+  understand it is a substance for adults, not Cinderella magic". Laptop, free: slow x2 interpolated, then
+  `cut_8a_gold_slow2_dark_surreal.json` (pre: the gold drained to dirty brass, crushed blacks, cold shadows, grain, vignette;
+  then the SURREAL look) -> `02_CLIPS\slow\8a_vmk8a19_slow2_dark_S.mp4` (md5 ada979e4cf76), phone copy sent.
+- **Her order: approved and not approved in separate folders, nothing lost.** `sort_approved.py` (committed) copies, never
+  moves: `05_APPROVED_FOR_THE_FILM\` (poem order 01_1a ... 13_14b, cast and looks, approved-then-replaced, her kept picks)
+  and `06_NOT_APPROVED_KEPT\` (not taken, compiled versions, music not chosen, waiting for her word). The approved list was
+  built read-only from this plan (sections 9-10.99) plus her later words. Checked: every copy md5 OK (0 failing); originals
+  in `01_STILLS` and `02_CLIPS` 0 failing; no still or clip of the originals missing from the two folders. A READ_ME in each,
+  and two rows in `READ_ME_FIRST.md`. My first pass wrote the check files with Windows line ends (md5sum could not read
+  them); those two folders, made minutes earlier by me, were redone.
+- **Music brief, her words** (10.99): `prompt_mortal_kombat_afterhours.txt`: a hand-mixed 5 a.m. after-hours moment, slow
+  deep house melted into dark chill-out, 118 BPM, minor, Rhodes and dusty pad, breathing sub, organic percussion, dub
+  delays cut by hand, a break to pad and heartbeat, never joyful. Waits for her yes and price.
+
