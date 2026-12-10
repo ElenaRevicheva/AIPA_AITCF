@@ -2016,9 +2016,9 @@ Mila and Jean-Marc coming up hand in hand, laughing; refs mk14b4, mk8b3, mk11a37
 read more as fists than as pikes; in 14b the two come UP the steps toward the camera, not down. Oracle and drive D the
 same by md5 (8f8b770f..., 00effaa6..., 8b7c26f1...). Nothing filmed: $2.31 for the three clips waits for her yes.
 
-### 10.73 Her notes on the three stills: Mila's face in 14b, her legs, a new look for Kira (10 Dec, 00:13-00:25 UTC)
+### 10.73 Her notes on the three stills: Mila's face in 14b, her legs, a new look for Kira (10 Dec, 00:13-00:47 UTC)
 
-Her words (between 00:13 and 00:22 UTC): "Yes, I like what you are doing ... but Mila's face when she's standing with
+Her words (between 00:13 and 00:47 UTC): "Yes, I like what you are doing ... but Mila's face when she's standing with
 Jean-Marc, her face is different. The rest is good, and Mila should have longer legs because she's a supermodel ... And
 as for Kira, can she wear something else? Because she always wears that ... firstly ... concentrate on Mila's face and on
 Kira's another dressing. Also super hot, super sexy, super high trendy."
