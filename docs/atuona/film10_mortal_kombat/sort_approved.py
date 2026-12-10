@@ -83,6 +83,15 @@ for t in ('vmk8a19', 'vmk8a7', 'vmk8a13'):
     for p in (f'02_CLIPS/slow/8a_{t}_mist_S.mp4', f'00_PLAN/MORTAL_KOMBAT_8a_{t}_MIST_phone.mp4'):
         put(R + '/' + p, A + '/06_8a_hotel_room', '10.105: "more white-grey, more misty colored" powder and bubbles')
 
+# her words after 10.105 (plan 10.106-10.125): the bed scene, the bones and their glitch, her picks for the four and the jet
+for p in ('01_STILLS/mk8a23.jpg', '02_CLIPS/vmk8a23__venice-wan-3-0.mp4', '02_CLIPS/slow/vmk8a23_slow2.0.mp4',
+          '02_CLIPS/slow/8a_vmk8a23_mist_S.mp4', '00_PLAN/MORTAL_KOMBAT_8a_FOUR_MIST_phone.mp4'):
+    put(R + '/' + p, A + '/06_8a_hotel_room', '10.117 "i choose this one" + 10.123 "я одобряю клип с телами ... замедленный и со спецэффектами"')
+for p in ('01_STILLS/mkbones3.jpg', '02_CLIPS/glitch/glitch_mkbones3.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GLITCH_BONES3_phone.mp4'):
+    put(R + '/' + p, A + '/06_8a_hotel_room', '10.123: "Да, вот сейчас хороший снимок с костями. Мне нравится, я утверждаю."')
+for p in ('01_STILLS/mkjet6.jpg', '01_STILLS/mkjet6q.jpg'):
+    put(R + '/' + p, A + '/06_8a_hotel_room/jet_stills_she_picked', '10.114 "all in black sneakers and this black costume is much better" + 10.118 the photo she liked; the jet clip itself still waits')
+
 # approved once, then replaced by a later take she preferred: kept apart inside the approved folder
 REPLACED = {'mk8a1.jpg', 'mk8a5.jpg', 'mk1a2.jpg', 'mk11a16.jpg', 'mk11a36.jpg', 'vmk11a47__kling.mp4',
             'take_vmk11a47_phone.mp4', 'mk3b4.jpg', 'mk11a41.jpg'}
@@ -96,8 +105,11 @@ for u in lst['uncertain']:
         put(u['path'], A + '/12_11a_piece4/picture_without_sound', u['why'])
 
 # 2. everything else she has not approved (yet), so nothing is lost
-WAITING = {'vmk8a1__venice-kling-o3-pro.mp4', 'vmk8a5__venice-kling-o3-pro.mp4'}
-pools = (glob.glob(R + '/01_STILLS/*.jpg') + glob.glob(R + '/02_CLIPS/*.mp4') + glob.glob(R + '/02_CLIPS/slow/*.mp4') +
+WAITING = {'vmk8a1__venice-kling-o3-pro.mp4', 'vmk8a5__venice-kling-o3-pro.mp4',
+           # 10.125: the jet she liked but asked to remake; the darker jet still; the dance still and its clip
+           'vmkjet6q__venice-kling-o3-pro.mp4', 'MORTAL_KOMBAT_JET_vmkjet6q_phone.mp4', 'mkjet9.jpg', 'mk8b15.jpg',
+           'vmk8b15__venice-wan-3-0.mp4'}
+pools = (glob.glob(R + '/01_STILLS/*.jpg') + glob.glob(R + '/02_CLIPS/*.mp4') + glob.glob(R + '/02_CLIPS/slow/*.mp4') + glob.glob(R + '/02_CLIPS/glitch/*.mp4') +
          glob.glob(R + '/04_STILL_MOTION/*.mp4') + glob.glob(R + '/04_MUSIC/*.mp3') + glob.glob(R + '/04_MUSIC/*/*.mp3') +
          glob.glob(R + '/03_SOUND/*.*') + glob.glob(R + '/03_TO_WIRE_LATER/*.*') + glob.glob(R + '/00_PLAN/*.mp4') +
          glob.glob(R + '/render_*/work/final*.mp4'))

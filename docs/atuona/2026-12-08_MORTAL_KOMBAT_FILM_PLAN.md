@@ -2786,3 +2786,17 @@ Ledger $213.14 (Venice $183.17 of all time).
   vulgar, no smile. Then film on Venice Kling ($0.77; Replicate is nearly spent): the camera almost still, his eyes go
   from the diamond down to the photo and stay there, never to the camera. 2x slower on the laptop, free.
 
+### 10.125 The darker jet still failed; the dance drawn fresh and filming; folders sorted (10 Dec, between 21:06 and 21:16 UTC)
+
+- Her yes: "Yes, make the darker jet still." `mkjet9` (`mk_plan_v101_jet_dark.py`, nano edit, refs mkjet6q + ule, $0.23): came
+  back almost a copy of mkjet6q (same bright light, same framing, the face unchanged). Not sent; kept in waiting.
+- Her yes: "Yes, and film the underground dance." `mk8b15` (`mk_plan_v102_dance_fresh.py`, drawn fresh, refs mila, kira,
+  shoe_crystal, seedream $0.12): checked on a crop: Mila in the gold crystal peep-toe pumps with the ankle strap on both
+  feet, Kira in black patent heels, the red ribbon on Kira's arm, the concrete club, no moon or flowers. md5 b9d198e64e4b.
+  Filming on Wan ($1.30, `mk_plan_v103_dance_film.py`, `vmk8b15`): sharp jerks, heads whipping, swinging side to side.
+- Her order: "keep all the material in separate folders. Approved in the approved, rejected in the rejected. But do not lose
+  everything." `sort_approved.py` run again (copies only): the four (still, Wan clip, slow, mist, phone), the bones
+  (mkbones3, its glitch, phone) and her jet picks (mkjet6, mkjet6q, under `06_8a_hotel_room\jet_stills_she_picked`) into
+  05_APPROVED; everything else into 06_NOT_APPROVED_KEPT, with `waiting_for_your_word` holding vmkjet6q, mkjet9, mk8b15.
+  375 files copied or confirmed; no file is in both folders; every MANIFEST.md5 checks clean.
+
