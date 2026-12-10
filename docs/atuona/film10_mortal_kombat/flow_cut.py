@@ -17,7 +17,7 @@ X = 0.6
 parts = [l.split("'")[1] for l in open(f'{D}/work/list.txt', encoding='utf-8') if l.strip()]
 dur = lambda p: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
 lens = [dur(p) for p in parts]
-glitch = [i for i, p in enumerate(parts) if os.path.basename(p) == 'p_glitch.mp4']   # the 0.8 s glitch piece
+glitch = [i for i, p in enumerate(parts) if 'glitch' in os.path.basename(p)]   # every glitch piece (club->room, the bones, the curly Ule): hard edges
 
 # join in groups: a dissolve chain inside each group, hard cuts only into and out of the glitch
 groups, cur = [], []

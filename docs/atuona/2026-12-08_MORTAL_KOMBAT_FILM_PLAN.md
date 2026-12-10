@@ -2935,3 +2935,17 @@ Ledger $213.14 (Venice $183.17 of all time).
   after the katana: the four (mist), the bones glitch, the curly-Ule glitch, the jet (mist); then 14b, the ribbon girl.
 - Her question: "But why Aria dance was not refused? Why aren't you trying C dance, for example?" Seedance 2.5 is on Venice
   (`seedance-2-5-image-to-video-basic`): quoted $2.89 for 10 s, $1.44 for 5 s (flash: $1.89 / $0.95). Waits for her yes.
+
+### 10.138 Seedance filmed the dance; the moon dance made dark; cut v4 rebuilt (10 Dec, between 22:50 and 22:59 UTC)
+
+- Her words: "Seedance i mean". `vmk8b18` (`mk_plan_v111_dance_seedance.py`): the Arearea motion from mk8b17 (her approved
+  gowns), Seedance 2.5 on Venice, 5 s, 720p, $1.44 (quoted; at 1080p it was $3.55, stopped by the cap at $0; then "does not
+  support aspect_ratio", $0). md5 87f9930c3e04, 1280x720. Natural bodies, turns, the camera circling. Sent; waits for her word.
+- Her words: "if Seedance will not work ... make this video short with dance under the moon ... make the flowers dark and
+  something devilish inside of this shot ... keep what we have. And as for jet, we will have this jet that is approved with
+  these surrealistic effects ... and the glitch of this curly hair man." -> `moon_devil.py` (free): the moon dance's pink
+  petals turned to falling ash (small specks only, skin and gowns untouched), the moon a blood moon, a slow dark pulse:
+  `02_CLIPS/slow/8b_vmk8b4_devil.mp4` (md5 55636859b299). Sent; held in reserve.
+- `flow_cut.py`: every glitch piece now keeps hard edges (the 0.6 s dissolves had eaten the 1.2 s glitches).
+- Cut v4 rebuilt with the Seedance dance after 8c (`rough_cut.py`).
+

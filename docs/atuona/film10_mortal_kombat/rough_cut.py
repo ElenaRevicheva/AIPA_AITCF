@@ -15,11 +15,12 @@ The final cut (typed stanzas on 8a/8b/8c/14b, the narrator, the music, the ribbo
 import json, os, re, subprocess
 
 R = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
-V = 'v3'   # v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
+V = 'v4'   # v4 (10 Dec, the last shots): the moon dance out (rejected), the Arearea-way dance in if filmed, the four, the bones glitch, the curly-Ule glitch and the jet after the katana   # v3 v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
 W = R + f'/render_rough_cut_{V}/work'
 W1 = R + '/render_rough_cut_v1/work'
 W2 = R + '/render_rough_cut_v2/work'   # pieces v2 already made are read from there, never made again
-have = lambda o: o if os.path.exists(o) else (o.replace(W, W2) if os.path.exists(o.replace(W, W2)) else None)   # the slowed and looked short clips are reused from v1, not made again
+W3 = R + '/render_rough_cut_v3/work'
+have = lambda o: o if os.path.exists(o) else next((o.replace(W, x) for x in (W3, W2) if os.path.exists(o.replace(W, x))), None)   # the slowed and looked short clips are reused from v1, not made again
 os.makedirs(W, exist_ok=True)
 
 def run(*a):
@@ -37,8 +38,10 @@ def norm(src, out):
 
 # 1. the five short clips: slow x2, then the look of their stanza (build_cut.py LOOK: 8b F, 8c S, 14b BL)
 SHORT = [('8b', 'vmk8b2', 'venice-kling-o3-pro', 'F'), ('8c', 'vmk8c2', 'venice-kling-o3-pro', 'S'),
-         ('8b', 'vmk8b4', 'venice-wan-3-0', 'F'), ('14b', 'vmk14b3', 'venice-kling-o3-pro', 'BL'),
+         ('14b', 'vmk14b3', 'venice-kling-o3-pro', 'BL'),
          ('14b', 'vmk14b4', 'venice-kling-o3-pro', 'BL')]
+DANCE = os.path.exists(f'{R}/02_CLIPS/vmk8b18__venice-seedance-2-5.mp4')   # the Arearea-way dance (Seedance 2.5 on Venice, 10 Dec)
+if DANCE: SHORT.insert(2, ('8b', 'vmk8b18', 'venice-seedance-2-5', 'F'))
 os.makedirs(W + '/slow', exist_ok=True)
 items = []
 for st, t, eng, look in SHORT:
@@ -93,10 +96,14 @@ SEQ = [
        ('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')),
        ('3a', B('render_newlook_shot3a_pipevideo')), ('3b', B('render_newlook_shot3b_wave')),
        ('4', B('render_newlook_shot4_throw')),
-       ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c')), ('8b seductive dance', L('vmk8b4', '8b')),
+       ('8b dance', L('vmk8b2', '8b')), ('8c', L('vmk8c2', '8c'))] + ([('8b arearea dance', L('vmk8b18', '8b'))] if DANCE else []) + [
        ('GLITCH', None),
        ('8a heel', C('8a_vmk8a7_mist_S.mp4')),
        ('8a powder', C('8a_vmk8a19_mist_S.mp4')), ('8a katana', C('8a_vmk8a18_slow2.5_S.mp4')),
+       ('8a the four', C('8a_vmk8a23_mist_S.mp4')),
+       ('8a bones glitch', f'{R}/02_CLIPS/glitch/glitch_mkbones3.mp4'),
+       ('jet curly Ule glitch', f'{R}/02_CLIPS/glitch/glitch_mkjet13.mp4'),
+       ('jet', C('8a_vmkjet6q_mist_S.mp4')),
        ('14b', L('vmk14b3', '14b')), ('14b ribbon', L('vmk14b4', '14b')),
        ('kept pick 018', f'{R}/03_TO_WIRE_LATER/venice-018-1796741332343.mp4')]
 
