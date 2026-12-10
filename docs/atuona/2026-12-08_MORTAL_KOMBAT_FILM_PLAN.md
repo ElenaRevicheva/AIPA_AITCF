@@ -2248,3 +2248,26 @@ D `01_STILLS` (MANIFEST 0 failures); sent. Not in the public repo.
   laughs. Flaw: the skeleton is smaller than a man and wears patent shoes with a heel.
 Filming: Kling $0.77 each, Wan $1.30 if Kling refuses. Waits for her word. Ledger $206.98 (Venice $178.54).
 
+### 10.87 Stanza 8a: Kira's lingerie changed again, leather black and green; the skeleton as the luxurious life to be crashed (10 Dec, between 13:34 and 13:40 UTC)
+
+Elena: "no. lingerie of Kira should be changed. look again at latest couture 2026 super sexy - this time something with leather
+color black and green and legs of Kira should be longer and she should stand on higher heels near the bed showcasing the
+skeleton to guys as the symbol of luxurious lifestyle that has to be crashed". `mk8a3` and `mk8a4` are not approved.
+
+**What the 2026 sources say (searched today):** the sculpted, moulded corset bodice is the silhouette of 2026, taken furthest by
+Schiaparelli's Fall 2026 couture (moulded surfaces, hyper-real corsetry); FW26 runways showed head-to-toe and smooth evening
+leather, latex and lace with vampy collars (Saint Laurent, Tom Ford); bottle green is one of the season's four colours. No
+source shows green leather lingerie as such: the black-and-green leather is her idea, built from those three facts.
+Sources: elle.in "The New Body-Con: Sculpted Bodices" (2026), net-a-porter.com Porter "FW26 fashion trends".
+
+**Proposed look:** a sculpted black leather corset bodice moulded to her body like couture armour, inlaid with bottle-green
+leather panels and edged in fine green crystals; high-cut black leather briefs; bottle-green leather garter straps with gold
+buckles; sheer black stockings; very high black patent stilettos (about 14 cm) with green lacquered soles; an emerald and gold
+collar, stacked emerald and gold bracelets on both wrists; the long red ribbon on her upper arm. Her long legs whole.
+
+**Proposed still `mk8a5`, the showing (about $0.12):** Kira stands on the floor beside the bed on the high heels and holds the
+skeleton up to Ule and Jean-Marc like a trophy. The skeleton is the luxurious life: a midnight tuxedo, gold watch on the wrist
+bone, diamond cufflinks, a champagne flute in its fingers, a gold chain. Her smile says it has to be crashed. Mila laughs on
+the bed. The clip from it ends with her breaking it into bones and dust. Optional `mk8a6`, the seduction in the same look
+(about $0.12). Her yes first.
+
