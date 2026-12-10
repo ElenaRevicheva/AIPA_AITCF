@@ -2445,11 +2445,11 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Her order, same message: approved stills and shots into one folder on drive D, the rest into another, nothing lost or wiped.
   Copies only; the originals in `01_STILLS` and `02_CLIPS` stay as they are (the list is being made from this plan).
 
-### 10.100 Hotel room filmed on Wan; gold powder APPROVED and made dark; the two sorted folders on drive D; music brief (10 Dec, 15:31-16:05 UTC)
+### 10.100 Hotel room filmed on Wan; gold powder APPROVED and made dark; the two sorted folders on drive D; music brief (10 Dec, 15:31-15:38 UTC)
 
 - Wan after the Kling refusals, $1.30 each: `vmk8a19` (gold powder) and `vmk8a13` (Ule at Mila's neck) OK, 1920x1080. All four
   sent. Waiting for her word: `vmk8a7`, `vmk8a13`, and the first takes `vmk8a1`, `vmk8a5`.
-- **`vmk8a19` APPROVED**, her words between 15:35 and 16:00 UTC: "the shot itself is super, approved", and "now fulfill it with
+- **`vmk8a19` APPROVED**, her words between 15:31 and 15:36 UTC: "the shot itself is super, approved", and "now fulfill it with
   our dark surrealistic effects because now it looks like a Cinderella children fairytale with magic powder - we all
   understand it is a substance for adults, not Cinderella magic". Laptop, free: slow x2 interpolated, then
   `cut_8a_gold_slow2_dark_surreal.json` (pre: the gold drained to dirty brass, crushed blacks, cold shadows, grain, vignette;
