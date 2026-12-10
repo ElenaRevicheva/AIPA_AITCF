@@ -2338,3 +2338,14 @@ Three notes from her crossed my work:
   has her sitting. Asked her to confirm.
 Both on drive D `01_STILLS` (MANIFEST 0 failures), not in the public repo. Ledger $207.76 (Venice $179.33 of all time).
 
+### 10.93 mk8a11 remade as mk8a12: Mila's own face, Ule's lips at her neck (10 Dec, 14:10-14:20 UTC)
+
+Elena, between 14:10 and 14:16 UTC: "no. remake still. Ule and Mila are sitting too close to the bed. Mila's shoes are not sexy no
+high heels, no Prada extravagance. Mila's face is not Mila's face. legs are not super model long, Ule should not open his mouth
+just lean his lips toward Mila neck with hands on her leg - correct it all".
+`mk8a12`: `docs/atuona/film10_mortal_kombat/mk_plan_v70_mila_ule_window.py` (refs `mk8a11`, `mila`, `mk12b3`). The first run was
+stopped by my cap at a rounding cent (nothing charged); then $0.117, no refusal, md5 235690b938d7, drive D (MANIFEST 0 failures);
+sent. Seen, fixed: Mila's face is now her own long narrow pale face; Ule's mouth is closed, his lips at her neck and cheek, his
+hands on her thigh and knee. Not fixed: the chair is still close to the bed (her heels rest on its edge); the gold crystal sandals
+are elegant but not very high; her legs are longer but not extraordinary. Ledger $207.88 (Venice $179.45 of all time).
+
