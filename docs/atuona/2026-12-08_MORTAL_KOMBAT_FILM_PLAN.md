@@ -2862,3 +2862,19 @@ Ledger $213.14 (Venice $183.17 of all time).
   a white shirt open at the collar, the black overcoat, a double whiskey, his gaze on the red diamond, the girl's photo in the
   box. md5 4cc39f51bfa8, sent. Seen: the cabin is still brighter than his portrait. Filming ($0.77) waits for her word.
 
+### 10.132 Jet from her pick; old-Ule glitch; a Gauguin for the poem (10 Dec, between 21:41 and 21:56 UTC)
+
+- `mkjet12` (`mk_plan_v107_jet_seat.py`, $0.23): the new Ule on the old sofa, the photo in front of him; `vmkjet12` filming on
+  Kling ($0.77). Then her pick, with a screenshot of mkjet11: "Нет, этот лучше. Сделай на базе этого." -> `vmkjet11` from
+  mkjet11 (`mk_plan_v108_jet11_film.py`), Kling, $0.77, filming. Both takes will be sent.
+- `glitch_old_ule.mp4` (`old_ule_glitch.py`, free, 1.33 s from vmkjet6q, md5 0220cff83a62): her "старый Ули ... кратковременным
+  гличем перед этим новым Уля". Sent.
+- Her words: "самое главное, мы должны ... найти какую-то работу Поля Гогена, которая соприкасается с контентом этого стиха."
+  From our verified Gauguin knowledge base (`KB_VERIFICATION_2026-10-07.md`) and her novel:
+  - *Nevermore* (1897, Courtauld): a nude on a bed, the bird Gauguin called the devil's bird watching. In her novel Ule's
+    long fingers slide across its reproduction in the Gauguin catalogue (##077 Canvas).
+  - *Manao tupapau / Spirit of the Dead Watching* (1892): a girl on a bed, the spirit of the dead behind her: the skeleton
+    watching from the wardrobe.
+  - *Vision After the Sermon* (1888): Jacob wrestling the angel on a red field: a mortal combat, red like the ribbon.
+  Proposed: *Nevermore* as the lot in Ule's auction box / the Pastorales sale. Waits for her choice.
+
