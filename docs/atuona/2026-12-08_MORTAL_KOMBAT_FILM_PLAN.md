@@ -2375,3 +2375,13 @@ Lesson (verified on mk8a14 vs mk8a15): when one side of a crowded still is edite
 or the edit model redraws it too. All on drive D `01_STILLS` (MANIFEST 0 failures), not in the public repo.
 Ledger $208.34 (Venice $179.91 of all time).
 
+### 10.96 mk8a17: Mila's pendant and bracelet; Ule stares, his own face (10 Dec, 14:30-14:34 UTC)
+
+Elena, between 14:26 and 14:30 UTC: "Mila should wear a chain with a culon [кулон, pendant] dropping down to her bust and a bracelet
+and Ule should just stare at Kira and Jean naturally obsessively, not touch Mila neck, Ule face should be Ule's".
+`mk8a17`: `docs/atuona/film10_mortal_kombat/mk_plan_v75_ule_stares.py` (refs `mk8a16`, `mk12b3` for Ule's face, `mila`; Kira's
+half written out as untouchable). $0.117, no refusal, md5 1a0eafe740ef, drive D (MANIFEST 0 failures); sent. Seen, fixed: a long
+fine gold chain with a small pendant on Mila's bust, a slim gold bracelet; Ule's own face, mouth closed, no longer at her neck, his
+hand still on her thigh; Kira and Jean-Marc unchanged. Flaw: Ule's gaze goes toward Kira's side but slightly past her, not a hard
+fixed stare; Mila's slipped strap is now subtler. Ledger $208.46 (Venice $180.02 of all time).
+
