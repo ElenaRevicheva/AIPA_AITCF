@@ -34,7 +34,19 @@ JET = ("A real film still. The man of image 1 (his face, hair and age exactly as
        "hair, a red ribbon), clearly his next acquisition, his new exhibit. He holds the red-diamond bracelet up in one hand and "
        "looks from it to the photograph; his eyes full of extreme irony, a cold tired half smile at the corner of his mouth. "
        "Warm low cabin light, deep shadows, quiet luxury, 35mm grain, photoreal, wide 16:9 frame, no text.")
+MOON = ("Keep the two women of image 1 exactly: their faces (the blonde exactly as image 2), their bodies, their pose dancing "
+        "body to body, foreheads touching, Kira's gloved hand on Mila; keep Mila's liquid-gold gown with its sculpted gold "
+        "collar and cuffs and Kira's sheer black lace gown and long lace gloves. Change everything around them: no moon, no "
+        "flowers, no petals, no vines, nothing romantic. They dance in a raw underground club in a ruined concrete basement: "
+        "wet bare concrete floor, rusted steel beams, smoke, hard red and cold cyan light cutting through the haze, a strobe "
+        "flash, sweat on their skin, a dark crowd pressed close behind them. Change their shoes: Kira wears very high black "
+        "patent platform stilettos; Mila wears gold high-heeled sandals with thin straps laced up her leg to the knee, this "
+        "season's lace-up heel. Both seen whole, head to heels, their long legs and the shoes clearly visible on the wet "
+        "concrete. Hot, sharp, sexy, underground arthouse, not sweet. A real film still, 35mm grain, photoreal, wide 16:9 "
+        "frame, no text.")
 IMAGES = {
+    'mk8b8': {'refs': ['mk8b7', 'mila'], 'prompt': MOON,
+              'note': "10 Dec 2026 MORTAL KOMBAT 8b seductive dance remade: underground club, no moon or flowers, platform heels, lace-up sandals"},
     'mk8a20': {'refs': ['mk8a17', 'mila', 'mk12b3'], 'prompt': LOVE,
                'note': "10 Dec 2026 MORTAL KOMBAT 8a after the katana: the four entwined, one red ribbon through them (symbolic)"},
     'mkjet1': {'refs': ['mk12b3', 'girl018'], 'prompt': JET,

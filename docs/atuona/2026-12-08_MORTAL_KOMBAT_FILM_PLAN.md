@@ -2564,7 +2564,7 @@ Ledger $213.14 (Venice $183.17 of all time).
      chain bracelet of red diamonds, his own face (reference), a slow push-in to his eyes.
   Stills first ($0.12 each, Venice), shown to her; then clips (Kling $0.77; Wan $1.30 if Kling refuses). Nothing made yet.
 
-### 10.108 The jet shot: the girl's photo in the auction box (10 Dec, between 19:29 and 19:40 UTC)
+### 10.108 The jet shot: the girl's photo in the auction box (10 Dec, between 19:29 and 19:32 UTC)
 
 - Her words: "... sees the bracelet chain with unique red diamonds and a photo of this new girl - extract this photo from the
   still with her or make this still or make a still from the video shot so that it is clear she is his new exponate and his
@@ -2575,4 +2575,8 @@ Ledger $213.14 (Venice $183.17 of all time).
   mila, mk12b3; `mkjet1` Ule alone in the jet with the auction box, the red-diamond chain bracelet and the lot photo of the
   girl, refs mk12b3, girl018; his eyes: extreme irony). $0.117 each on Venice, only after her yes.
 - Order after them: the katana, the four entwined, Ule in the jet, then 14b (Kira leaves, the ribbon flies), the girl last.
+- The moon dance: her yes to a remake, between 19:29 and 19:33 UTC ("yes, we need a remake with more underground atmosphere").
+  `mk8b8` written in the same script: mk8b7 without the moon and flowers, a raw concrete underground club, red and cyan haze,
+  Kira on very high black patent platform heels, Mila in gold sandals laced up to the knee, both whole. $0.117, then Wan $1.30.
+  The three stills together: about $0.35, only after her yes on that price.
 
