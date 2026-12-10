@@ -2301,3 +2301,15 @@ looking up at him; the tuxedo skeleton with champagne in the crimson wardrobe. F
 than stands; Jean-Marc lies half on the floor at the foot of the bed rather than on it. Filming waits for her word.
 Ledger $207.32 (Venice $178.88 of all time; the wallet itself is about $40 after her top-up).
 
+### 10.90 mk8a7 remade as mk8a8: the picture model ignored both changes (10 Dec, 14:00-14:05 UTC)
+
+Elena, between 13:59 and 14:01 UTC: "Super but Mila should sit on Ule like lie on him sitting in the chair and they should stare
+at this scene of Kira and Jean and Kira should weak [wear] just one ribbon". Her yes to remaking the still.
+`mk8a8`: `docs/atuona/film10_mortal_kombat/mk_plan_v66_hotel_room_lap.py` (refs `mk8a7`, `mk11a46`), $0.114, no refusal, md5
+ec88140148dd, drive D `01_STILLS`. **Failed, not sent:** the picture is almost a copy of `mk8a7`; Mila still kneels beside the chair,
+and Kira still has a red band on the arm plus a second ribbon from the strap. Cause, my judgement: the text said "keep image 1
+exactly" and seedream's edit kept it, changes included. Lesson (verified on this pair): to MOVE people, do not give the old
+still as image 1 with "keep exactly"; give the place and faces and describe the new positions in full (as mk8a5 -> mk8a7 did).
+Next take, her yes first: the same notes built that way (about $0.11), or on nano-banana-pro-edit, which follows edit
+instructions more closely ($0.23). Ledger $207.43 (Venice $179.00 of all time).
+
