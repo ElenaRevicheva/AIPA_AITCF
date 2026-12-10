@@ -2323,3 +2323,18 @@ Jean-Marc, who lies at the foot of the bed looking up; ONE red ribbon, knotted o
 the tuxedo skeleton with champagne in the crimson wardrobe. The lesson of 10.90 held. Flaw: Mila and Ule look a little past
 Kira rather than straight at her. Filming waits for her word. Ledger $207.54 (Venice $179.11 of all time).
 
+### 10.92 Mila's heels, then Mila on one knee of Ule (10 Dec, 14:07-14:12 UTC)
+
+Three notes from her crossed my work:
+- between 14:05 and 14:08 UTC: Mila across Ule's lap, "Her legs should be long and also wearing high heels but not like from a
+  striptease - like from Prada fashion carpet. Both stare at Kira and Jean-Marc. Kira wears one red ribbon only".
+  -> `mk8a10` (`mk_plan_v68_mila_heels.py`, ref `mk8a9`, $0.110, md5 86a22ff249de): mk8a9 with gold strappy red-carpet
+  stilettos on Mila. Made, not sent: her next note replaced it.
+- between 14:08 and 14:10 UTC: "no Mila should sit on one knee of Ule clearly showing her long legs in high heels - Ule is full
+  of desire and passion". -> `mk8a11` (`mk_plan_v69_mila_on_knee.py`, ref `mk8a10`, $0.110, md5 87cf910b874d), sent: Mila sits
+  upright on Ule's knee, her long legs whole down to the gold stilettos; his hand on her hip; Kira (one ribbon) over Jean-Marc,
+  the tuxedo skeleton, unchanged. Flaw: Ule's face reads as amazed (open mouth), more than desire.
+- between 14:09 and 14:12 UTC: "Kira should sit on Ule not lie". Read as Mila (the one who lay on Ule in mk8a10); mk8a11 already
+  has her sitting. Asked her to confirm.
+Both on drive D `01_STILLS` (MANIFEST 0 failures), not in the public repo. Ledger $207.76 (Venice $179.33 of all time).
+
