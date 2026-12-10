@@ -2667,3 +2667,25 @@ Ledger $213.14 (Venice $183.17 of all time).
   with the shoe as reference.
 - Ledger total $223.27, Venice $193.30.
 
+### 10.114 Her pick for the jet; the photo fix refused (10 Dec, between 20:13 and 20:19 UTC)
+
+- Her words: "Ule is super cool now, but his legs, his sneakers, they cover the photo of the girl ... the photo of the girl with
+  the red ribbon should be clearly visible"; then "all in black sneakers and this black costume is much better" -> her pick
+  is `mkjet6` (the sofa, the black silk tracksuit, the black overcoat, black sneakers).
+- `mkjet7` (`mk_plan_v94_jet_photo_clear.py`, mkjet6 with his feet away from the box and the photo upright and clear,
+  nano-banana-pro-edit): refused by Venice, 422 content policy, credits refunded, $0. A provider refusal is final: no reworded
+  retake on another engine (one was stopped before it ran).
+- Ways that remain, her choice: film mkjet6 as it is; or mkjet5 (the photo fully seen, but the cream tracksuit); or a free
+  laptop fix: lay the girl's photo frame (`girl018_photo_7.5s.jpg`) over the box lid in mkjet6 before filming.
+
+### 10.115 The four with more nudity: refused (10 Dec, between 20:16 and 20:19 UTC)
+
+- Her words: "still not enough nudity ... not porn ... I want a beautiful erotic video where it is clearly shown that they make
+  love all together ... realistic people, not painted ... clothing must be minimal ... the red ribbon must be more tangible ...
+  now it is too thin ... more visible".
+- `mk8a26` (`mk_plan_v95_four_nude_ribbon.py`, refs the four portraits + mk8a23, nano-banana-pro-edit: nude bodies intertwined,
+  lovemaking implied, genitals hidden, a hand-wide red satin ribbon): refused by Venice, 422 content policy, refunded, $0.
+  Final for this scene at this level of nudity: no reworded retake on another engine.
+- What stands: mk8a23 (the four, partly undressed, her liked wide suite), mk8a24 and mk8a25 (Mila the centre). A wider,
+  bolder ribbon could still be painted onto a chosen one free on the laptop, or asked of the engine as a ribbon-only change.
+
