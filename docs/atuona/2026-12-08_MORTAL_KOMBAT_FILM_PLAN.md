@@ -2759,7 +2759,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   reference (as Kira's take vmk11a35 on 9 Dec), $1.12, one take: the diamond turned slowly in the light, studied, then his
   eyes move to the photo and weigh her; the camera barely moves so his face holds. Then 2x slower on the laptop, free.
 
-### 10.123 The bed scene slow and surreal (approved); the jet refilmed (10 Dec, between 20:50 and 21:05 UTC)
+### 10.123 The bed scene slow and surreal (approved); the jet refilmed (10 Dec, between 20:50 and 21:03 UTC)
 
 - Her words: "Да, вот сейчас хороший снимок с костями. Мне нравится, я утверждаю." -> `mkbones3` and its glitch approved.
   "Да, я одобряю клип с телами, только он должен быть также замедленный и со спецэффектами." -> `vmk8a23` approved:
