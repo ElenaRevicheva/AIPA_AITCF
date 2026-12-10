@@ -2830,7 +2830,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   hand in her hair; Mila in a liquid-gold micro slip dress and gold collar, hands at her waist. md5 ee4f7448aad7, sent.
 - `vmk8b16` added (the Arearea dance motion, Kling O3 Pro on Venice, 10 s, about $1.54); not filmed, waits for her yes.
 
-### 10.129 Kling refused the Arearea-way dance (10 Dec, between 21:27 and 21:36 UTC)
+### 10.129 Kling refused the Arearea-way dance (10 Dec, between 21:27 and 21:34 UTC)
 
 - Her yes: "Да, я утверждаю такой танец, только ... чтобы не были выкручены тела неестественным образом ... движения были
   естественными" -> the anatomy line was added to `vmk8b16`'s motion; filmed on Kling O3 Pro, 10 s, quoted $1.54.
