@@ -2629,3 +2629,24 @@ Ledger $213.14 (Venice $183.17 of all time).
   (same script): very high gold crystal-covered T-strap stilettos, no rope. $0.114, md5 94fe4d6e9919, sent.
 - Ledger total $221.63, Venice $191.66. Filming waits for her yes on the price.
 
+### 10.112 The dance shoes, the jet on a face-holding engine, the four more erotic (10 Dec, between 19:48 and 19:56 UTC)
+
+- Dance shoes (her note on mk8b10: Kira wears two different shoes; the gold one belongs on Mila, Kira's black ones are right):
+  `mk8b11` (`mk_plan_v89_dance_shoes_fix.py`) still left a gold shoe on Kira's foot: checked on a crop, not sent ($0.114). An edit
+  keeps what it is given, so `mk8b12` (`mk_plan_v90_jet_sport_shoes2.py`) starts again from mk8b8 (Kira's black platforms right)
+  with mk8b10 as the design of Mila's shoes: Mila in gold crystal T-straps on both feet, Kira in black platforms on both.
+  $0.117, md5 3555cb4f0c72, checked on a crop, sent.
+- The jet (her notes on mkjet3, between 19:48 and 19:52 UTC: "sporty classic" from the latest trends; he looks aside, he must
+  look at the diamonds and the girl's photo; "again not Ule ... an ugly man"; sitting relaxed, vulgar): FW26 sporty tailoring
+  (a technical tracksuit with a structured overcoat). seedream drifted from his portrait three takes running, so `mkjet4` went
+  to Venice `nano-banana-pro-edit` ($0.23): refs ule, mk12b3, girl018, mkjet2; a black silk-trimmed tracksuit jacket over a
+  white T-shirt, a camel cashmere overcoat, white sneakers up on the walnut table, the red diamond dangling, the girl's photo
+  in the box. md5 3863af8bcff3, sent. His face is now clearly closer to his portrait.
+- The four (her note on mk8a21, between 19:51 and 19:53 UTC: "better, but not sexy enough ... the atmosphere is beautiful, but
+  little eroticism ... not pornography, but more erotic, beautiful bodies, not naked but partly naked ... the concept is
+  interesting"): `mk8a23` (`mk_plan_v91_four_erotic.py`, refs the four portraits + mk8a21): her liked wide suite; Kira in torn
+  black lace and stockings kneeling, kissing Ule; Mila in a slipping champagne slip across Jean-Marc's lap, his hand on her
+  thigh; the men shirtless; the ribbon over their skin; bones, ash, katana. Exactly four. Artful, nothing explicit shown.
+  $0.124, md5 8282a5d4fda1, sent.
+- Ledger total $222.22, Venice $192.24. Filming waits for her yes on the price.
+
