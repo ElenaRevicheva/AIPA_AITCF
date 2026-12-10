@@ -2473,3 +2473,11 @@ Ledger $213.14 (Venice $183.17 of all time).
   `02_CLIPS\slow\8a_vmk8a19_slow2_dark_S_v2.mp4` (md5 096544422322), phone copy sent; v1 kept. Both copied to
   `05_APPROVED_FOR_THE_FILM\06_8a_hotel_room` (the take is approved; which grade goes in the cut is her pick).
 
+### 10.102 The after-hours track (10 Dec, between 15:42 and 15:47 UTC)
+
+- Her yes on the price ($1.38) between 15:41 and 15:44 UTC: "Yes, make it". One take, Venice ElevenLabs v2.5, 120 s,
+  instrumental, brief `prompt_mortal_kombat_afterhours.txt`, made with `venice_music.mjs` (quote 1.38, cap 1.39).
+  `music/mortal_kombat_afterhours.mp3`, 119.04 s, md5 4ee98c944e68; on D `04_MUSIC` (MANIFEST 0 failing) and copied into
+  `06_NOT_APPROVED_KEPT\music_not_chosen` until she chooses. Loudness every 20 s: -15.6, -14.1, -12.2, -13.1, -13.0, -14.7 dB
+  (a filtered opening, fullest near 0:40, a quieter close). Sent; waits for her ear.
+
