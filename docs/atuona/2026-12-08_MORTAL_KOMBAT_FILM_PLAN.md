@@ -2885,3 +2885,16 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Likely cause, not confirmed: the second print in the auction box shows bare skin. Not retried; a fix (covering that print,
   free, on the laptop) waits for her word.
 
+### 10.134 The covered jet take blocked too; her Gauguin pick (10 Dec, between 22:10 and 22:19 UTC)
+
+- Her yes: "Yes, filmed the jet again." `mkjet11c` (`mk_plan_v109_jet11_covered.py`): mkjet11 with the lower print in the
+  box covered by the cream lining (PIL, free, md5 3f7a01fa4d5f); my first cover also hid the bottom of the girl's photo, so
+  I deleted it (my own file) and redid it. `vmkjet11c` on Kling: "blocked by content moderation", refunded, $0, 22:15 UTC.
+  Kept as `logs/vmkjet11c_kling_refused.part.txt`. Three jet takes blocked in a row; the lower print was not the cause.
+  What is left in the frame is the girl's photo: she looks very young, with a bare shoulder, as the "new victim" of an older
+  man. Not retried; a version where the photo clearly shows an adult woman, dressed, waits for her word.
+- Her words: "I think a spirit of the dead watching fits, but do not do anything yet about this painting of Gauguin."
+  -> *Manao tupapau / Spirit of the Dead Watching* (1892) is her pick; nothing done with it.
+- "Where is the dance final video shot?" -> the dance in the film is `vmk8b2` (approved, resent); the Arearea-way remake
+  `vmk8b16` was refused by Kling (10.129), so there is no new dance clip.
+
