@@ -2129,3 +2129,18 @@ Planned, nothing made, waiting for her yes:
   asked on 8 Dec to keep for after the film is compiled (10.47).
 - The dance clip from `mk8b7` ($0.77) as before. Both clips: $1.54; Venice about $20.83.
 
+### 10.80 The last clip filmed; Kling refused the dance (10 Dec, 11:09-11:45 UTC)
+
+Her words (between 11:06 and 11:09 UTC): "Yes, film everything. Remember- full bodies with legs on heels in the dance and
+when Jean and mila and Kira walks - sure no shoes, it is a sunrise after the night of dance. ... film it super cool sexy
+and surrealistic highest quality human". Written in `mk_plan_v61_dance_leaving_film.py`.
+
+- `vmk14b4` (from mk14b8, Kling O3 Pro on Venice, 5 s, $0.77) FILMED and sent: Kira walks barefoot down the steps and
+  looks back; Mila and Jean-Marc laugh on the wall; the red ribbon appears on Kira's arm, tears off and flies up into the
+  dawn sky with the two moons; the clip ends on the ribbon in the air (ready to pass into venice-018). Not yet approved.
+- `vmk8b3` (the seductive dance from mk8b7, Kling) REFUSED: "provider_content_policy ... Credits have been refunded",
+  $0. A refusal is final for Kling. On Wan (her standing word) as `vmk8b4` (`mk_plan_v61b_dance_wan.py`): Venice quoted
+  $1.30 (Wan 3.0 bills 10 s), above her approved $0.77, so the cap refused it before any charge. The engine Venice
+  recommends, MiniMax H3 (768p), quotes $0.17 and is untested in this film. Asked her which; nothing charged.
+Money: ledger $205.22 (+$0.77); Venice about $20.06.
+
