@@ -2910,3 +2910,15 @@ Ledger $213.14 (Venice $183.17 of all time).
 - `vmkjet13` blocked by content moderation too (22:23 UTC, refunded, $0; `logs/vmkjet13_kling_refused.part.txt`). The photo
   was not the cause. Four blocks in a row on stills drawn from mkjet11; the earlier jet take `vmkjet6q` (another face) filmed
   fine. Cause unknown; not retried. Waits for her word.
+
+### 10.136 The curly Ule as a glitch; the jet take made surreal (10 Dec, between 22:24 and 22:33 UTC)
+
+- Her words: "let us make the glitch of this photo of Uli with a diamond with a curly hair, and let this video stay that we
+  already made in the jet, but with surrealistic effects. And this dance, what's the problem with the dance?"
+- `glitch_mkjet13.mp4` (`bones_glitch.py mkjet13`, free, 1.17 s, md5 b6c451027f68): the curly Ule from the still where the box
+  photo is a grown woman, dressed. A first glitch from mkjet11 (`glitch_mkjet11.mp4`, md5 535a8b979579) is kept, not used:
+  its box shows the very young girl with a bare shoulder and the second bare print.
+- `8a_vmkjet6q_mist_S.mp4` (`cut_jet6q_mist.json`, free, 10 s, md5 bdc404b68bd4): the jet take vmkjet6q 2x slower
+  (`slow/vmkjet6q_slow2.0.mp4`, md5 a2b9b750414e), then the hotel room's misty grade and SURREAL look. Both sent.
+- Planned order after the bones glitch: glitch_mkjet13 (the curly Ule flash), then the jet take surreal.
+
