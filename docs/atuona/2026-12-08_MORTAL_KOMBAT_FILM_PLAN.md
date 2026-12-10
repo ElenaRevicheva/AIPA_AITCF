@@ -2465,3 +2465,11 @@ Ledger $213.14 (Venice $183.17 of all time).
   deep house melted into dark chill-out, 118 BPM, minor, Rhodes and dusty pad, breathing sub, organic percussion, dub
   delays cut by hand, a break to pad and heartbeat, never joyful. Waits for her yes and price.
 
+### 10.101 Gold powder v2: lighter (10 Dec, between 15:38 and 15:45 UTC)
+
+- Her word on v1: "now the shot is too dark - Ule and Jean and skeleton are not visible". v2, free on the laptop
+  (`cut_8a_gold_slow2_dark_surreal_v2.json`): the same drained gold, cold shadows, grain and SURREAL afterimage, but the shadows
+  lifted, no crushed blacks, a softer vignette. Checked side by side (original, v1, v2): Ule, Jean-Marc and the skeleton seen.
+  `02_CLIPS\slow\8a_vmk8a19_slow2_dark_S_v2.mp4` (md5 096544422322), phone copy sent; v1 kept. Both copied to
+  `05_APPROVED_FOR_THE_FILM\06_8a_hotel_room` (the take is approved; which grade goes in the cut is her pick).
+

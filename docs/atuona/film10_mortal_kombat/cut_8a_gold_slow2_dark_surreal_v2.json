@@ -1,0 +1,8 @@
+{
+ "title": "MORTAL KOMBAT",
+ "_note": "10 Dec 2026, stanza 8a, gold powder v2: her word on v1 'now the shot is too dark - Ule and Jean and skeleton are not visible'. Same idea (the gold drained, cold shadows, grain, SURREAL afterimage) but the shadows lifted, no crushed blacks, a softer vignette, so the watchers and the skeleton stay seen. Plan 10.101.",
+ "items": [
+  { "sid": "8a_vmk8a19_slow2_dark_S_v2", "take": "vmk8a19", "look": "S", "file": "slow/vmk8a19_slow2.0.mp4",
+    "pre": "eq=saturation=0.66:contrast=1.02:brightness=0.05:gamma=1.22,curves=all='0/0.04 0.12/0.16 0.5/0.56 1/0.96',colorbalance=rs=-0.05:bs=0.08:rm=-0.03:bm=0.04:rh=0.02:bh=-0.03,noise=alls=8:allf=t,vignette=PI/6" }
+ ]
+}

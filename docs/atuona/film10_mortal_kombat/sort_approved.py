@@ -72,7 +72,8 @@ for p in ('02_CLIPS/vmk8a18__venice-kling-o3-pro.mp4', '02_CLIPS/slow/vmk8a18_sl
           '02_CLIPS/slow/8a_vmk8a18_slow2.5_S.mp4', '00_PLAN/MORTAL_KOMBAT_8a_KATANA_SLOW_SURREAL_phone.mp4'):
     put(R + '/' + p, A + '/06_8a_hotel_room', '10.99: "katana is super, make it slower" + "fulfill it with surrealistic effects"')
 for p in ('02_CLIPS/vmk8a19__venice-wan-3-0.mp4', '02_CLIPS/slow/vmk8a19_slow2.0.mp4',
-          '02_CLIPS/slow/8a_vmk8a19_slow2_dark_S.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GOLD_SLOW_DARK_SURREAL_phone.mp4'):
+          '02_CLIPS/slow/8a_vmk8a19_slow2_dark_S.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GOLD_SLOW_DARK_SURREAL_phone.mp4',
+          '02_CLIPS/slow/8a_vmk8a19_slow2_dark_S_v2.mp4', '00_PLAN/MORTAL_KOMBAT_8a_GOLD_SLOW_DARK_SURREAL_v2_phone.mp4'):
     put(R + '/' + p, A + '/06_8a_hotel_room', '10.100: "the shot itself is super, approved" + dark surreal, "not Cinderella magic"')
 
 # approved once, then replaced by a later take she preferred: kept apart inside the approved folder
