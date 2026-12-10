@@ -2015,3 +2015,28 @@ the crowd's raised arms, Mila beside her; refs mk8b3, mk11a37), `mk14b5` (14b: d
 Mila and Jean-Marc coming up hand in hand, laughing; refs mk14b4, mk8b3, mk11a37). Honest notes: in 8c the raised arms
 read more as fists than as pikes; in 14b the two come UP the steps toward the camera, not down. Oracle and drive D the
 same by md5 (8f8b770f..., 00effaa6..., 8b7c26f1...). Nothing filmed: $2.31 for the three clips waits for her yes.
+
+### 10.73 Her notes on the three stills: Mila's face in 14b, her legs, a new look for Kira (10 Dec, 00:13-00:25 UTC)
+
+Her words (between 00:13 and 00:22 UTC): "Yes, I like what you are doing ... but Mila's face when she's standing with
+Jean-Marc, her face is different. The rest is good, and Mila should have longer legs because she's a supermodel ... And
+as for Kira, can she wear something else? Because she always wears that ... firstly ... concentrate on Mila's face and on
+Kira's another dressing. Also super hot, super sexy, super high trendy."
+
+The fix for Mila: in 14b her own cast portrait `mila` goes in as her face reference (mk8b3 only for the dress), and in all
+three stills she has a supermodel's long legs.
+
+Read for Kira (10 Dec): FW26 evening is second-skin and sensual, in an inky palette, latex, lace and evening dresses with
+vampy collars (Gucci, Saint Laurent, Tom Ford;
+[Net-a-Porter FW26](https://www.net-a-porter.com/en-us/porter/article-c99dca08ba956cfc/fashion/art-of-style/fw26-fashion-trends));
+Saint Laurent FW26 sent body-forward looks in barely-there glossy waxed lace
+([The Star, sheer dressing](https://www.thestar.com.my/lifestyle/style/2026/06/13/barely-there-endlessly-fashionable-sheer-dressings-latest-runway-evolution));
+the FW26 colours are bottle green, ochre, scarlet and purple, in lace, velvet and leather
+([W, fall 2026](https://wmagazine.com/fashion/fall-2026-fashion-trends)). Mila is gold and Jean-Marc is bottle green, so
+Kira's options, each the dark answer to Mila's gold:
+- **A, black waxed lace:** a second-skin floor-length gown of glossy black lace over a black satin corset, a high vampy
+  collar, long lace gloves, bare back.
+- **B, scarlet velvet:** a scarlet silk-velvet corset gown, plunging, slit to the hip, one long black lace opera glove.
+- **C, black latex and lace:** a glossy black latex corset bodice with a sheer black lace skirt slit to the hip, black
+  sheer gloves.
+Waiting for her pick; then the three stills again (about $0.35), then the three clips ($2.31).
