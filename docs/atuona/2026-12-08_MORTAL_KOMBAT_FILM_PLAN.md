@@ -2481,7 +2481,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   `06_NOT_APPROVED_KEPT\music_not_chosen` until she chooses. Loudness every 20 s: -15.6, -14.1, -12.2, -13.1, -13.0, -14.7 dB
   (a filtered opening, fullest near 0:40, a quieter close). Sent; waits for her ear.
 
-### 10.103 The music must travel with the poem (10 Dec, between 15:46 and 15:52 UTC)
+### 10.103 The music must travel with the poem (10 Dec, between 15:46 and 15:49 UTC)
 
 - Her word on the after-hours track: "yes the track is better but it is very boring - the track should have its own journey as
   well - reread my poem - feel it". Reread all 26 stanzas (`00_PLAN\MORTAL_KOMBAT_poem101_RU_EN_for_approval.html`).
@@ -2490,5 +2490,5 @@ Ledger $213.14 (Venice $183.17 of all time).
   with an ironic flash of cheap pop (7), breaking the skeletons, the darkest and sexiest (8a-8c), the closed door and the
   hissing receiver at dawn (9-10), fossils on the run with the engine and the crash at the peak (11-12), the last reverse in
   half-time (13), silence, the sea, a heartbeat and one note flying up like the ribbon (14).
-- Venice quotes read 15:51 UTC: ElevenLabs v2.5 3 min $2.08, 4 min $2.76. Nothing made; waits for her yes and length.
+- Venice quotes read before 15:49 UTC: ElevenLabs v2.5 3 min $2.08, 4 min $2.76. Nothing made; waits for her yes and length.
 
