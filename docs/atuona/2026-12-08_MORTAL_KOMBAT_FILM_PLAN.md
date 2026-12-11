@@ -3220,3 +3220,15 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   (1b L1 4.29, 3a L3 4.17, 6a L2 4.97, 6b L2 4.31) are slowed with atempo (pitch kept: x0.84, 0.86, 0.75, 0.84) in
   `04_VOICE/vo_mk_v12b_lines` (the 0.85 originals stay in `vo_mk_v12_lines` = Oracle), joined to `vo_mk_v12b_paced` (214.1 s).
   A 55 s voice sample went to her phone.
+
+### 10.153 v15 APPROVED and delivered; v16 started (11 Dec)
+
+- Her word after the phone copy: "Yes, I like this version of the film. I approve it ... this version is ironclad approved."
+- FINAL (`render_film_v15/FINAL`, `MANIFEST.md5`), every copy ALL PASS in `quality_check.py` (10,373 frames = master, -14.1 LUFS):
+  PHONE 960x540 Main 3.1, 29.3 MB, SSIM 0.9514, peak -1.6 dBTP (md5 5276fd1a...); TABLET 1080p High 4.1 crf 15, 1.09 GB,
+  SSIM 0.9774 (d644ddd0...); TV_LAPTOP 1080p High 4.1 crf 13, 1.50 GB, SSIM 0.9853 (11259699...). Takes that failed and were
+  redone: true peak -0.9 dBTP (limiter 0.63 -> 0.6), tablet SSIM 0.9558 / 0.9690 and TV 0.9695 (the grain and glitches need
+  more bits: crf 21/16 and a 20 Mbit cap were not enough).
+- v16, her words: the Russian poem "should appear exactly like you've made appear the Gauguin painting description all over the
+  screen" -> `ending_v5.py` (6 full-screen pages, whole stanzas, all 62 lines asserted); and "another version of the soundtrack
+  ... more interesting, richer, smoky, underground ... deep house, electro" -> three samples for her pick before any build.
