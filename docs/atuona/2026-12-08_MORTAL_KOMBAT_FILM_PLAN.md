@@ -3025,4 +3025,9 @@ Ledger $213.14 (Venice $183.17 of all time).
   `venice_music.mjs`: seconds 0 = no length sent, MUSIC_NO_INSTRUMENTAL, MUSIC_EXT (backup kept).
 - The full-film join of the opening and cut v5 kept coming out 40 s short (3:43 instead of 4:23) with xfade in one graph;
   now joined as three separately rendered parts (opening, 1.2 s dissolve, the rest), each frame-counted, then concatenated.
+- The three-part join came out short too (part c had 5082 of 6055 frames: ffmpeg's trim re-times cut v5's frames). `join_frames.py`:
+  every frame read in order with cv2, the 1.2 s dissolve blended by hand, raw frames to the encoder; count checked: 276 + 6084 -
+  29 = 6331 written = expected. Preview v6 = torchlight opening + cut v5 + music v2 (faded over the last 6 s, -14 LUFS):
+  `render_film_v6/MORTAL_KOMBAT_v6_LIGHT_MUSIC.mp4` (4:23.8, md5 2863a621f9e5), phone `00_PLAN/MORTAL_KOMBAT_FILM_v6_LIGHT_MUSIC_phone_small.mp4`
+  (24 MB). The v5 phone copy sent earlier is whole (253.5 s). Waiting for her word on the opening and the music.
 
