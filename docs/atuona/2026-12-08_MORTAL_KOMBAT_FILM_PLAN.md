@@ -3108,3 +3108,13 @@ Ledger $213.14 (Venice $183.17 of all time).
   Drive D: `render_film_v9/MORTAL_KOMBAT_v9_TV_LAPTOP_1080p.mp4` (crf 17, 739 MB, md5 4f33c00c),
   `..._TABLET_1080p.mp4` (306 MB, be8203fc), `00_PLAN/MORTAL_KOMBAT_FILM_v9_FINAL_phone.mp4` (31 MB, acb9afd0, sent),
   mix `03_MUSIC/own_track/MORTAL_KOMBAT_v9_MIX_track_ONYX.wav` (d9bbe907). Frame 0 = the MORTAL KOMBAT card (checked).
+
+### 10.146 The whole poem in the narrator's voice (11 Dec)
+
+Her words while watching v9: "We need to add more stanzas to cover with voice. Phrase with Fossils are in several shots
+already. It is plenty time to pronounce more stanzas. The poem is big". v9 read 13 of 26 stanzas; the 66 s Lotus/fossils
+prologue had one line of voice. The other 13 recorded in the same real onyx (`vo_mk_v10_onyx.json`, 1,453 characters, about
+2 cents; Oracle `~/atuona-film9/vo_mk_v10_onyx` = drive D `04_VOICE/vo_mk_v10_onyx` by md5). `mix_voice.py ... whole` places
+them by what is on screen: the prologue reads 11b, 12a, 12b, 13a; 1b follows 1a; 5 on the striped-shirt still (mk2); the
+dances 6a, 6b, 7a; the heel 7b; the powder 9a; 10a after 10b on the four (its tail on the receiver still mk10a2); 9b on the
+broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 files).

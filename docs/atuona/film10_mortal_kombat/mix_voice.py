@@ -23,9 +23,19 @@ def at(key, nth=0):
 CUE = [('11a', at('lotus1')), ('1a', at('shot1a')), ('2', at('shot2_')), ('3a', at('shot3a_pipevideo', 1)), ('3b', at('shot3b')),
        ('4', at('shot4_')), ('8b', at('t_8b_dance')), ('8c', at('t_8c')), ('8a', at('t_8a_katana')), ('10b', at('t_8a_the_four')),
        ('13b', at('t_14b.mp4')), ('14a', at('t_14b_ribbon')), ('14b', at('t_jet'))]
+if len(sys.argv) > 5 and sys.argv[5] == 'whole':   # v10 (11 Dec, her word: "We need to add more stanzas to cover with voice ...
+    # Phrase with Fossils are in several shots already. It is plenty time to pronounce more stanzas. The poem is big"):
+    # all 26 stanzas; the 13 new ones fill the silences, by what is on screen (the Lotus prologue reads 11b-13a, the striped
+    # shirt still reads 5, the dances read 6a-7a, the heel 7b, the powder 9a, the receiver 10a, the broken light 9b). Time order.
+    CUE = [('11a', at('lotus1')), ('11b', at('shot11a_piece2')), ('12a', at('piece3b_crosscut__1')), ('12b', at('piece4l__0')),
+           ('13a', at('piece4l__4')), ('1a', at('shot1a')), ('1b', at('shot1a')), ('2', at('shot2_')), ('5', at('still_glitch_mk2')),
+           ('3a', at('shot3a_pipevideo', 1)), ('3b', at('shot3b')), ('4', at('shot4_')), ('8b', at('t_8b_dance')), ('8c', at('t_8c')),
+           ('6a', at('arearea_dance')), ('6b', at('arearea_dance')), ('7a', at('moon_dance')), ('7b', at('8a_heel')),
+           ('9a', at('8a_powder')), ('8a', at('t_8a_katana')), ('10b', at('t_8a_the_four')), ('10a', at('t_8a_the_four')),
+           ('13b', at('t_14b.mp4')), ('14a', at('t_14b_ribbon')), ('9b', at('broken_light')), ('14b', at('t_jet'))]
 end, plan = 0.0, []
 for k, s in CUE:
-    f = f'{VO}/mk_{k}.mp3'
+    f = next(x for x in (f'{d}/mk_{k}.mp3' for d in VO.split(',')) if os.path.exists(x))   # VO: one dir or several, comma-separated
     a = max(s + 0.7, end + 0.6); end = a + dur(f)
     plan.append((k, round(a, 2), round(end, 2), f))
     print(f'{k:>4} piece {s:7.2f}  voice {a:7.2f} - {end:7.2f}')
