@@ -37,7 +37,7 @@ if len(sys.argv) > 4:                # v9: the clock read from the cut itself (a
     C.update(car=at('lotus1'), stanzas=at('shot1a'), club=at('t_8b_dance'), glitch2=at('p_glitch.mp4'), room=at('8a_heel'),
              katana=at('t_8a_katana'), bones=at('8a_bones_glitch'), after=at('t_14b.mp4'), jet=at('t_jet'),
              glitch3=at('curly_ule_glitch_closing'), never=at('nevermore'))
-    STILLS = [t for b, t in ST if 'still_glitch' in b]
+    STILLS = [t for b, t in ST if any(k in b for k in ('still_glitch', 'melt_glitch', 'print_glitch'))]
     FILM = _t; N = int((FILM + 1.0) * SR)
     print('clock', {k: round(v, 2) for k, v in C.items()}, 'stills', [round(t, 1) for t in STILLS], 'film', round(FILM, 2))
 NV = lambda s: C['never'] + s        # Nevermore's own clock: bloom 1.2-5, flashes 5.05 / 9.65, breath 14.6-29.6, last bloom 30.5

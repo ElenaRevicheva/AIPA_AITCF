@@ -3134,3 +3134,17 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - **The ending** (`ending_v3.py`, free): the torchlight with the story typed screen by screen in the stanza style, then the
   canvas at a low light level drifting, the rest of the story and the whole poem in Russian, 15 screens of 7 s. Facts checked
   11 Dec (Courtauld record, Smarthistory, Wikipedia, Frommer's, Lonely Planet); unverified ones left out (in the script).
+
+### 10.148 Two new glitch languages, her pick, v12 = the final cut for her evaluation (11 Dec)
+
+- From the 58 never-filmed stills sent to her phone (her rule: none of the 11 already in, none that became a clip) she
+  picked mkbones2, mk9b, mk8a20: "bones should be put somewhere close to the end of the film together with people standing.
+  Make these glitch stills glitch in a different way - make them super stylish, arthouse, surrealistic", then "make another
+  version of melt, another super arthouse trendy approach to compare".
+- `still_melt.py` (the melt): a silver black-and-white print where only red survives; the picture's light runs down the frame
+  like wax (pixel sorting), one negative frame, melts into black. `still_print.py` (the print): a two-ink risograph (black
+  45 degrees, fluorescent pink 15 degrees, warm paper), printed by a scan bar, inks out of register, flooding to black.
+  Side-by-side preview `00_PLAN/MELT_vs_PRINT_side_by_side_phone.mp4`. Both free.
+- Her pick: "print for people standing and bones, melt for people on the bed". v12: print mk9b + print mkbones2 after the jet,
+  before the closing glitch; melt mk8a20 after the four in the hotel room. Then "go make final version of the movie - my
+  last final evaluation will come and we will publish". Publishing waits for that word.
