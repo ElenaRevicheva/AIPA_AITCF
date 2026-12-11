@@ -3148,3 +3148,18 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Her pick: "print for people standing and bones, melt for people on the bed". v12: print mk9b + print mkbones2 after the jet,
   before the closing glitch; melt mk8a20 after the four in the hotel room. Then "go make final version of the movie - my
   last final evaluation will come and we will publish". Publishing waits for that word.
+
+### 10.149 v13: the voice clear over the music, every stanza typed when it is spoken (11 Dec)
+
+- Her word on the v12 phone copy: "The music is too loud and the music covers the voice ... the stanzas are not on each video
+  shot. For example, in the beginning, when Kira is running, there is no stanza ... Voice should be understandable, matching
+  the stanzas, and loud enough."
+- Measured, not guessed (`voice_vs_music`, RMS while each stanza is spoken): in v12 the voice sat **15.4 dB under** the music
+  (worst 17.3 dB under). Each shot carried its own burnt-in stanza while the voice ran on its own clock, so words on screen and
+  words heard drifted up to 16 s apart, and the bridge run (0:33-1:22) had voice and no text.
+- Fix with the same tools: `rough_cut.py` NOTEXT builds the shots clean; `mix_voice.py ... clear` (1.0 s between stanzas, voice
+  +2.2 dB, the music turned down 18 dB under every stanza with 0.3 s fades, a light side-chain on top): voice **+10.5 dB over the
+  music on average, worst +7.9 dB**; `stanza_overlay.py` types each stanza (the compiler's own terminal typing) 0.4 s before its
+  voice and clears it before the next. Delivery sound: +3.5 dB into a limiter at 0.63 -> -14 LUFS, true peak under -1 dB.
+- `quality_check.py`: every copy against the master (decode, device profile, frames, SSIM, -14 LUFS, true peak). It caught a
+  +1.0 dBTP overshoot on the v11 phone AAC; fixed by the limiter.

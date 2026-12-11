@@ -15,7 +15,7 @@ The final cut (typed stanzas on 8a/8b/8c/14b, the narrator, the music, the ribbo
 import json, os, re, subprocess
 
 R = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
-V = 'v12'   # v12 (11 Dec, her pick: 'print for people standing and bones, melt for people on the bed') -> 3 more kept stills in the two new glitch languages (still_print.py, still_melt.py); nothing else changed   # v11 v11 (11 Dec, her word on v10: the Nevermore story 'truthful with facts ... juicy', then 'my poem in Russian ... the same typing style like stanzas') -> the ending in two typed pieces (ending_v3.py), nothing else changed   # v9 v9 (11 Dec, her last correction): 'add all those stills with glitches in appropriate places of the film ... do not shorten or wipe other parts' -> 11 kept stills as 1.5 s glitches (still_glitch.py), each by its stanza, nothing taken out   # v8 v8 (11 Dec, her notes on v7): the still at 2:11-2:15 (3a_out, the girl holding her shoe) 'is like a photo' -> cut; the hand wave at 0:16 (11a piece 1) 'a little bit shorter' -> its first 2.5 s cut, the stanza typed again; the sparkling dots (dust) gone from both Gauguin paintings   # v7 v7 (11 Dec): the ribbon girl in BROKEN LIGHT ('should be touched by special effects too') and, after the closing glitch, the Nevermore ending she chose (torchlight on the red spot by the feet, the painting's story and her Russian stanzas streaming in the terminal)   # v6 v6 (11 Dec, her words: 'This video shot in jet should be the last, not the girl with ribbon. And glitch with curly Ule should go straight after gauguin painting. After the last video shot with Jet should again go the glitch with curly Ule'): the curly-Ule glitch opens (after the Gauguin opening, joined later) and closes, the jet last; stanzas re-laid in poem order on the new ending (14b=13b, ribbon=14a, jet=14b)   # v5 v5 (10 Dec, her words: 'compile the new version ... again with the stanzas ... from my real content, properly translated into English'): both new dances in the club, her stanzas typed on the club, the hotel room, the jet and 14b   # v4 v4 (10 Dec, the last shots): the moon dance out (rejected), the Arearea-way dance in if filmed, the four, the bones glitch, the curly-Ule glitch and the jet after the katana   # v3 v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
+V = 'v13'   # v13 (11 Dec, her word on v12: 'the stanzas are not on each video shot ... Voice should be understandable, matching the stanzas, and loud enough') -> NOTEXT: every shot without its own burnt-in stanza; stanza_overlay.py types each stanza over the film when the narrator starts it, so text and voice never part   # v12 v12 (11 Dec, her pick: 'print for people standing and bones, melt for people on the bed') -> 3 more kept stills in the two new glitch languages (still_print.py, still_melt.py); nothing else changed   # v11 v11 (11 Dec, her word on v10: the Nevermore story 'truthful with facts ... juicy', then 'my poem in Russian ... the same typing style like stanzas') -> the ending in two typed pieces (ending_v3.py), nothing else changed   # v9 v9 (11 Dec, her last correction): 'add all those stills with glitches in appropriate places of the film ... do not shorten or wipe other parts' -> 11 kept stills as 1.5 s glitches (still_glitch.py), each by its stanza, nothing taken out   # v8 v8 (11 Dec, her notes on v7): the still at 2:11-2:15 (3a_out, the girl holding her shoe) 'is like a photo' -> cut; the hand wave at 0:16 (11a piece 1) 'a little bit shorter' -> its first 2.5 s cut, the stanza typed again; the sparkling dots (dust) gone from both Gauguin paintings   # v7 v7 (11 Dec): the ribbon girl in BROKEN LIGHT ('should be touched by special effects too') and, after the closing glitch, the Nevermore ending she chose (torchlight on the red spot by the feet, the painting's story and her Russian stanzas streaming in the terminal)   # v6 v6 (11 Dec, her words: 'This video shot in jet should be the last, not the girl with ribbon. And glitch with curly Ule should go straight after gauguin painting. After the last video shot with Jet should again go the glitch with curly Ule'): the curly-Ule glitch opens (after the Gauguin opening, joined later) and closes, the jet last; stanzas re-laid in poem order on the new ending (14b=13b, ribbon=14a, jet=14b)   # v5 v5 (10 Dec, her words: 'compile the new version ... again with the stanzas ... from my real content, properly translated into English'): both new dances in the club, her stanzas typed on the club, the hotel room, the jet and 14b   # v4 v4 (10 Dec, the last shots): the moon dance out (rejected), the Arearea-way dance in if filmed, the four, the bones glitch, the curly-Ule glitch and the jet after the katana   # v3 v3 (10 Dec, her notes on v2): the 3a still out, 11a before the club, the 8a neck shot out for now   # v1 (10 Dec) carried each piece's own title cards at its start and end: v2 takes the pure shots
 W = R + f'/render_rough_cut_{V}/work'
 W1 = R + '/render_rough_cut_v1/work'
 W2 = R + '/render_rough_cut_v2/work'   # pieces v2 already made are read from there, never made again
@@ -27,7 +27,9 @@ W7 = R + '/render_rough_cut_v7/work'
 W8 = R + '/render_rough_cut_v8/work'
 W9 = R + '/render_rough_cut_v9/work'
 W11 = R + '/render_rough_cut_v11/work'
-have = lambda o: o if os.path.exists(o) else next((o.replace(W, x) for x in (W11, W9, W8, W7, W6, W5, W4, W3, W2) if os.path.exists(o.replace(W, x))), None)   # the slowed and looked short clips are reused from v1, not made again
+W12 = R + '/render_rough_cut_v12/work'
+NOTEXT = True   # v13
+have = lambda o: o if os.path.exists(o) else next((o.replace(W, x) for x in (W12, W11, W9, W8, W7, W6, W5, W4, W3, W2) if os.path.exists(o.replace(W, x))), None)   # the slowed and looked short clips are reused from v1, not made again
 os.makedirs(W, exist_ok=True)
 
 def run(*a):
@@ -75,6 +77,13 @@ def piece(r):
         if (r, x['shot']) in SKIP:
             continue
         seg, ass, o = f"seg_{x['shot']}.mp4", f"flow_{x['shot']}.ass", f'{W}/{r}__{i}.mp4'
+        if NOTEXT:   # v13: the shot alone; its stanza is typed later over the film, in time with the voice
+            cut = TRIM[(r, x['shot'])][0] if (r, x['shot']) in TRIM else None
+            o = f'{W}/{r}__{i}' + (f'_trim{cut}' if cut else '') + '_nt.mp4'
+            if not os.path.exists(o):
+                subprocess.run(['ffmpeg', '-v', 'error', '-y'] + (['-ss', str(cut)] if cut else []) + ['-i', seg, '-an', '-vf', NORM,
+                                '-c:v', 'libx264', '-crf', '16', o], check=True, cwd=w)
+            out.append(o); continue
         if (r, x['shot']) in TRIM:
             cut, txt = TRIM[(r, x['shot'])]
             o = f'{W}/{r}__{i}_trim{cut}.mp4'
@@ -136,6 +145,7 @@ SEQ = [
 # terminal typing (type_stanza.mjs reads termAss from scripts/atuona-film9.mjs). Piece -> stanza:
 TYPE = {'8b dance': '8b', '8c': '8c', '8a katana': '8a', '8a the four': '10b', '14b': '13b', '14b ribbon': '14a', 'jet': '14b'}
 def typed(name, src):
+    if NOTEXT: return src   # v13: typed later, over the film
     o = f"{W}/t_{re.sub(r'[^a-z0-9]+', '_', name.lower())}.mp4"
     if os.path.exists(o): return o
     ass = f"{W}/t_{re.sub(r'[^a-z0-9]+', '_', name.lower())}.ass"
