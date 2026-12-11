@@ -15,6 +15,9 @@ VO = os.environ.get("FILM9_VO", "vo")
 VOICES = {
     "onyx": ("onyx", None, "tts-1", 0.9),
     "am_onyx": ("am_onyx", None, "tts-kokoro", 0.9),
+    # 11 Dec (MORTAL KOMBAT, her word: "pronouncing the poem gradually, not rushing so that pausas are present"): the same onyx a
+    # little slower, one line per file, so the pauses between lines are real silence laid by the mixer.
+    "onyx85": ("onyx", None, "tts-1", 0.85),
     "kira": ("marin", "A Russian woman in her thirties, speaking English with a slight Russian accent. Low, husky, unhurried, "
                       "very close to the microphone, almost a whisper that could break. Raw emotion held back by pride; a poet "
                       "saying her own lines, not performing them. Never sweet, never theatrical, never cheerful. Let each line "

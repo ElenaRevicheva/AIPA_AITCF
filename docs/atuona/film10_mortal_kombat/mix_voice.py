@@ -23,6 +23,18 @@ def at(key, nth=0):
 CUE = [('11a', at('lotus1')), ('1a', at('shot1a')), ('2', at('shot2_')), ('3a', at('shot3a_pipevideo', 1)), ('3b', at('shot3b')),
        ('4', at('shot4_')), ('8b', at('t_8b_dance')), ('8c', at('t_8c')), ('8a', at('t_8a_katana')), ('10b', at('t_8a_the_four')),
        ('13b', at('t_14b.mp4')), ('14a', at('t_14b_ribbon')), ('14b', at('t_jet'))]
+GAP = 0.6
+if len(sys.argv) > 5 and sys.argv[5] == 'paced':   # v11 (11 Dec, her word: "pronouncing the poem gradually, not rushing so that
+    # pausas are present"): the stanzas from pace_voice.py (each line apart, 0.8 s of silence between lines), 1.3 s between
+    # stanzas; the Lotus prologue reads tighter and 1a starts on the last stone shot, so the middle has room; the last stanza
+    # ("... other fanatical lovers of Hiva Oa") ends over the first seconds of Nevermore, before its story is typed.
+    GAP = 1.3
+    CUE = [('11a', at('lotus1')), ('11b', at('shot11a_piece2')), ('12a', at('piece3b_crosscut__0')), ('12b', at('piece3b_crosscut__3')),
+           ('13a', at('piece4l__2')), ('1a', at('piece4l__6')), ('1b', at('shot1a')), ('2', at('shot2_')), ('5', at('still_glitch_mk2')),
+           ('3a', at('shot3a_pipevideo', 1)), ('3b', at('shot3b')), ('4', at('shot4_')), ('8b', at('t_8b_dance')), ('8c', at('t_8c')),
+           ('6a', at('arearea_dance')), ('6b', at('arearea_dance')), ('7a', at('moon_dance')), ('7b', at('8a_heel')),
+           ('9a', at('8a_powder')), ('8a', at('t_8a_katana')), ('10b', at('t_8a_the_four')), ('10a', at('t_8a_the_four')),
+           ('13b', at('t_14b.mp4')), ('14a', at('t_14b_ribbon')), ('9b', at('broken_light')), ('14b', at('t_jet'))]
 if len(sys.argv) > 5 and sys.argv[5] == 'whole':   # v10 (11 Dec, her word: "We need to add more stanzas to cover with voice ...
     # Phrase with Fossils are in several shots already. It is plenty time to pronounce more stanzas. The poem is big"):
     # all 26 stanzas; the 13 new ones fill the silences, by what is on screen (the Lotus prologue reads 11b-13a, the striped
@@ -36,7 +48,7 @@ if len(sys.argv) > 5 and sys.argv[5] == 'whole':   # v10 (11 Dec, her word: "We 
 end, plan = 0.0, []
 for k, s in CUE:
     f = next(x for x in (f'{d}/mk_{k}.mp3' for d in VO.split(',')) if os.path.exists(x))   # VO: one dir or several, comma-separated
-    a = max(s + 0.7, end + 0.6); end = a + dur(f)
+    a = max(s + (0.5 if GAP > 1 else 0.7), end + GAP); end = a + dur(f)
     plan.append((k, round(a, 2), round(end, 2), f))
     print(f'{k:>4} piece {s:7.2f}  voice {a:7.2f} - {end:7.2f}')
 json.dump({'film': FILM, 'voice': plan}, open(OUT + '.plan.json', 'w'), indent=1)

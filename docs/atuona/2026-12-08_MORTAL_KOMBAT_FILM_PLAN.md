@@ -3118,3 +3118,19 @@ prologue had one line of voice. The other 13 recorded in the same real onyx (`vo
 them by what is on screen: the prologue reads 11b, 12a, 12b, 13a; 1b follows 1a; 5 on the striped-shirt still (mk2); the
 dances 6a, 6b, 7a; the heel 7b; the powder 9a; 10a after 10b on the four (its tail on the receiver still mk10a2); 9b on the
 broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 files).
+
+### 10.147 v11: the narrator paced, the Nevermore story told with facts, the poem in Russian typed (11 Dec)
+
+- Her words on v10: "Make sure voice over is pronouncing the poem gradually, not rushing so that pausas are present otherwise
+  the watcher will not understand anything", the Nevermore story "truthful with facts, but iron claf ... juicy ... find some
+  parallel with a poem ... cite only facts, no imaginacion", "maybe ... another painting you suggested about lovers by
+  Gauguin, should not we?", "After that yeah, my poem in Russian should appear but the same typing style like stanzas."
+- **The painting stays Nevermore** (her own pick; no lovers painting was ever among the suggestions: the "kombat" one was
+  The Vision after the Sermon). It holds the truest link to the poem: Gauguin died in Atuona on Hiva Oa and lies there;
+  Jacques Brel was buried near him in 1978; the poem ends on "other fanatical lovers of Hiva Oa"; Atuona is the gallery.
+- **The voice**: all 62 lines recorded one by one (`vo_mk_v11_lines.json`, onyx at 0.85, 2,683 characters, about 4 cents;
+  Oracle = drive D by md5), joined by `pace_voice.py` with 0.8 s of silence between lines (219.5 s in all), laid by
+  `mix_voice.py ... paced` 1.3 s apart; the last stanza ends over Nevermore's first seconds, before its story types.
+- **The ending** (`ending_v3.py`, free): the torchlight with the story typed screen by screen in the stanza style, then the
+  canvas at a low light level drifting, the rest of the story and the whole poem in Russian, 15 screens of 7 s. Facts checked
+  11 Dec (Courtauld record, Smarthistory, Wikipedia, Frommer's, Lonely Planet); unverified ones left out (in the script).
