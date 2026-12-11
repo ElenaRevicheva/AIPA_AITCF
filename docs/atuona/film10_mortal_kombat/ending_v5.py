@@ -31,7 +31,7 @@ pages.append(cur)
 got = [l for p in pages for l in p if l]
 assert got == [l for s in ST for l in s] and len(got) == 62, 'a line of the poem is missing or out of order'
 assert max(len(l) for l in got) <= 64, 'a line is wider than the screen'   # 64 x ~27.6 px + 110 < 1920
-PER_CHAR, HOLD, GAP0 = 0.045, 3.2, 1.2       # ~22 characters a second, the page held 3.2 s, 1.2 s in
+PER_CHAR, HOLD, GAP0 = 0.036, 3.2, 1.2       # ~28 characters a second (0.045 made the ending 146.6 s; the page stays, so typing may run ahead of reading), the page held 3.2 s, 1.2 s in
 def at(x):
     v = int(round(x * 100)); return f'{v // 360000}:{v // 6000 % 60:02d}:{v // 100 % 60:02d}.{v % 100:02d}'
 def esc(ch): return B + 'h' if ch == ' ' else ch.replace('{', '').replace('}', '')

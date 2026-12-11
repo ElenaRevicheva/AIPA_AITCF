@@ -1,0 +1,226 @@
+"""11 Dec 2026, MORTAL KOMBAT v16: three new soundtrack directions, 45 s samples for her ear first (plan 10.153). Her words on
+the v15 track: "очень монотонный ... другой вариант, более интересный, такой же атмосферный, такой же для взрослых, такой же
+андерграундный, артхаусный, дипхаус, электро ... более насыщенную, дымную". She picks one; then it is laid on the film's clock.
+Made the same way as own_track.py (her pick of 11 Dec: our own track, never a generated one): the same 14 CC0 human recordings
+(stems/SOURCES.txt) + machines synthesized here (kick, bass, hats, claps, keys), D minor, free, laptop, numpy + ffmpeg.
+  A  SMOKE ROOM   - deep house, 120 BPM: a warm rolling bass that breathes with the kick, minor-ninth keys, shuffled hats, the
+                    humming cut into chops, dub echoes, tape hiss and vinyl dust: a club at 4 a.m.
+  B  IRON NERVE   - dark electro, 124 BPM: a squelching acid bassline whose filter opens and closes, the metal stems as percussion,
+                    claps, a gated drone: tension, danger.
+  C  OPIUM DUB    - smoky downtempo dub, 90 BPM: a broken swung groove of the hand drums, a deep dub bass, the duduk and the
+                    chant floating in long echoes: slow, heavy, hypnotic.
+    python music_styles.py <stems dir> <out dir>     -> MK_v16_music_A_smoke_room.mp3, _B_iron_nerve.mp3, _C_opium_dub.mp3"""
+import sys, os, subprocess, json, re
+import numpy as np
+STEMS, OUT = sys.argv[1], sys.argv[2]
+SR, LEN = 48000, 45.0
+N = int(LEN * SR)
+rng = np.random.default_rng(1611)
+D3 = 146.83
+
+def ff(name, extra=''):
+    p = next(os.path.join(STEMS, f) for f in os.listdir(STEMS) if f.startswith(name) and f.endswith('.mp3'))
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p] + (['-af', extra] if extra else []) + ['-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'])
+    x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    return x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.1
+semis = lambda k: f'rubberband=pitch={2 ** (k / 12):.6f}'
+
+def bandnoise(n, lo, hi, seed):
+    w = np.random.default_rng(seed).standard_normal(n); F = np.fft.rfft(w); f = np.fft.rfftfreq(n, 1 / SR)
+    F[(f < lo) | (f > hi)] = 0; y = np.fft.irfft(F, n); return y / (np.abs(y).max() + 1e-9)
+def env(n, a, d):
+    t = np.arange(n) / SR; return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+def lowpass(x, fc):                          # FFT brick-ish low-pass with a soft knee (offline, whole buffer)
+    F = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR)
+    F *= (1 / np.sqrt(1 + (f / fc) ** 4))[:, None] if x.ndim == 2 else 1 / np.sqrt(1 + (f / fc) ** 4)
+    return np.fft.irfft(F, len(x), axis=0)
+
+class Mix:
+    def __init__(s):
+        s.DRY = np.zeros((N, 2)); s.PAD = np.zeros((N, 2)); s.VERB = np.zeros((N, 2)); s.DUB = np.zeros((N, 2)); s.K = np.zeros(N)
+    def put(s, bus, x, t, g=1.0, pan=0.0):
+        i = int(t * SR)
+        if i >= N or i + len(x) <= 0 or i < 0: return
+        x = x[: N - i] if x.ndim == 2 else np.repeat(x[: N - i, None], 2, 1)
+        L, R = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
+        getattr(s, bus)[i:i + len(x)] += g * x * np.array([L, R]) * np.sqrt(2)
+    def duck(s, t, depth=0.8, rel=0.3):     # the club pump: pads and bass breathe with the kick
+        i = int(t * SR); n = int(rel * SR)
+        s.K[i:i + n] = np.maximum(s.K[i:i + n], depth * np.linspace(1, 0, len(s.K[i:i + n])) ** 1.6)
+    def render(s, dub_time, dub_fb, verb_g, hiss=0.0, dust=0.0, warm=9000):
+        pump = (1 - s.K)[:, None]
+        L = int(3.2 * SR); tt = np.arange(L) / SR
+        IR = rng.standard_normal((L, 2)) * np.exp(-tt * 1.9)[:, None]; IR /= np.sqrt((IR ** 2).sum(0))
+        nf = 1 << int(np.ceil(np.log2(N + L)))
+        WET = np.stack([np.fft.irfft(np.fft.rfft(s.VERB[:, c], nf) * np.fft.rfft(IR[:, c], nf), nf)[:N] for c in range(2)], 1)
+        D = np.zeros((N, 2)); d = int(dub_time * SR); src = s.DUB.copy()
+        for k in range(1, 7):                # dub echoes: each repeat darker, ping-pong
+            src = lowpass(src, 2600 / k ** 0.5) * dub_fb
+            sh = np.zeros((N, 2)); sh[d * k:] = src[: N - d * k]
+            D += sh[:, ::-1] if k % 2 else sh
+        M = s.DRY + s.PAD * pump + verb_g * WET * (0.6 + 0.4 * pump) + D * (0.7 + 0.3 * pump) + s.DUB
+        if hiss: M += hiss * lowpass(np.stack([bandnoise(N, 300, 12000, 7), bandnoise(N, 300, 12000, 8)], 1), 6000) * 0.02
+        if dust:
+            clicks = (rng.random((N, 2)) > 0.99965) * rng.standard_normal((N, 2)); M += dust * lowpass(clicks, 5000) * 0.6
+        M = lowpass(M, warm)
+        M = np.tanh(1.4 * M / (np.abs(M).max() + 1e-9)) / np.tanh(1.4) * 0.8
+        fade = np.minimum(1, np.arange(N) / (1.5 * SR)) * np.minimum(1, (N - np.arange(N)) / (2.5 * SR))
+        return M * fade[:, None]
+
+def keys_note(f, d, bright=1.0):            # a Rhodes-like electric piano: body, bell, slow tremolo
+    n = int(d * SR); t = np.arange(n) / SR
+    y = (np.sin(2 * np.pi * f * t) * np.exp(-t * 0.9) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 2.5)
+         + 0.12 * bright * np.sin(2 * np.pi * 7.1 * f * t) * np.exp(-t * 9))
+    return y * (1 + 0.18 * np.sin(2 * np.pi * 4.6 * t)) * np.minimum(1, t / 0.006) * np.minimum(1, (d - t) / 0.08)
+def chord(notes, d, g=0.12, bright=1.0):
+    return sum(keys_note(D3 * 2 ** (k / 12), d, bright) for k in notes) * g
+def pad(notes, d, cut=1400):                # detuned saws through a soft low-pass: the smoke under everything
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for k in notes:
+        f = D3 * 2 ** (k / 12) / 2
+        for det in (-0.07, 0.0, 0.08):
+            ff_ = f * 2 ** (det / 12)
+            y += sum(np.sin(2 * np.pi * h * ff_ * t + h) / h / np.sqrt(1 + (h * ff_ / cut) ** 4) for h in range(1, 14))
+    e = np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.0)
+    return y * e / (np.abs(y).max() + 1e-9) * 0.5
+def kick(kind):
+    t = np.arange(int(0.45 * SR)) / SR
+    if kind == 'house': f = 48 + 90 * np.exp(-t * 26); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6.0); y = np.tanh(1.5 * y)
+    elif kind == 'electro': f = 52 + 160 * np.exp(-t * 40); y = np.tanh(3.2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 8)) + 0.3 * bandnoise(len(t), 1500, 9000, 3) * np.exp(-t * 300)
+    else: f = 44 + 70 * np.exp(-t * 18); y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4.2)
+    return y / np.abs(y).max()
+HAT_C = bandnoise(int(0.06 * SR), 7000, 16000, 11) * env(int(0.06 * SR), 0.001, 0.018)
+HAT_O = bandnoise(int(0.30 * SR), 6000, 15000, 12) * env(int(0.30 * SR), 0.002, 0.11)
+SHAK = bandnoise(int(0.05 * SR), 4000, 11000, 13) * env(int(0.05 * SR), 0.006, 0.02)
+def clap():
+    n = int(0.3 * SR); y = np.zeros(n); b = bandnoise(n, 900, 4200, 14)
+    for k, g in ((0, 0.7), (0.011, 0.8), (0.022, 1.0)):
+        i = int(k * SR); y[i:] += g * b[: n - i] * env(n - i, 0.001, 0.012 if g < 1 else 0.11)
+    return y / np.abs(y).max()
+def bass(f, d, kind):
+    n = int(d * SR); t = np.arange(n) / SR
+    if kind == 'deep':                      # round, warm, a touch of growl
+        y = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t) + 0.1 * np.sin(2 * np.pi * 3 * f * t)
+        y = np.tanh(1.8 * y) * np.minimum(1, t / 0.005) * np.minimum(1, (d - t) / 0.03) * np.exp(-t * 1.5)
+    else:                                   # dub: a long round sub that swells
+        y = np.sin(2 * np.pi * f * t) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.06)
+        y += 0.15 * np.tanh(3 * np.sin(2 * np.pi * f * t)) * np.exp(-t * 4)
+    return y
+def acid(f, d, cut, res=0.9, accent=False):  # the squelch: a saw whose harmonics near the cutoff are lifted (resonance)
+    n = int(d * SR); t = np.arange(n) / SR; fc = cut * (1 + (2.2 if accent else 1.2) * np.exp(-t * 14))
+    y = np.zeros(n)
+    for k in range(1, 40):
+        hk = k * f
+        if hk > 16000: break
+        g = 1 / k / np.sqrt(1 + (hk / fc) ** 6) * (1 + res * 5 * np.exp(-((hk - fc) / (0.18 * fc)) ** 2))
+        y += g * np.sin(2 * np.pi * hk * t)
+    y = np.tanh(2.6 * y) * np.minimum(1, t / 0.003) * np.minimum(1, (d - t) / 0.01)
+    return y / (np.abs(y).max() + 1e-9)
+def chops(src, n_, dur_, seed):             # the humming cut into short slices: the vocal chops of a house record
+    r = np.random.default_rng(seed); out = []
+    for _ in range(n_):
+        a = int(r.uniform(2, max(3, len(src) / SR - 2)) * SR); s = src[a:a + int(dur_ * SR)].copy()
+        s *= (np.minimum(1, np.arange(len(s)) / (0.01 * SR)) * np.minimum(1, (len(s) - np.arange(len(s))) / (0.05 * SR)))[:, None]
+        out.append(s / (np.abs(s).max() + 1e-9))
+    return out
+def save(M, name):
+    raw = M.astype(np.float32).tobytes(); tmp = os.path.join(OUT, name + '.tmp.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', 'pipe:0', tmp], input=raw, check=True)
+    m = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af',
+        'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr).group(0))
+    out = os.path.join(OUT, name + '.mp3')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}:"
+                    f"measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']},aresample=48000",
+                    '-c:a', 'libmp3lame', '-b:a', '256k', out], check=True)
+    os.remove(tmp); print('OK', out)
+
+os.makedirs(OUT, exist_ok=True)
+hum = ff('voice_humming'); humc = ff('voice_humming_cathedral'); cellos = ff('drone_cellos', semis(-7)); duduk = ff('duduk')
+chant = ff('voice_chant', semis(3)); metal = ff('metal_hit_echo'); tam = ff('metal_tamtam'); scrape = ff('drone_cello_scrapes')
+darb = ff('drum_darbuka'); frame = ff('drum_frame_18inch'); bendir = ff('drum_bass_bendir')
+def slice_hits(x, k=8, low=True):            # human drum hits at their onsets (as own_track.py's hits)
+    m = x.mean(1); h = 240; e = np.sqrt(np.convolve(m ** 2, np.ones(h) / h, 'same')[::h] + 1e-12)
+    thr = np.median(e) * 3 + 0.02; on = [i for i in range(1, len(e)) if e[i] > thr and e[i - 1] <= thr]
+    out = []
+    for o in on:
+        a = max(0, o * h - 96); s = x[a:a + int(0.3 * SR)].copy()
+        if len(s) < int(0.3 * SR): continue
+        s *= np.linspace(1, 0, len(s))[:, None] ** 1.5
+        sp = np.abs(np.fft.rfft(s.mean(1))); fr = np.fft.rfftfreq(len(s), 1 / SR); cen = (sp * fr).sum() / (sp.sum() + 1e-9)
+        out.append((np.abs(s).max(), cen, s / (np.abs(s).max() + 1e-9)))
+    sel = [o for o in out if (o[1] < 900) == low] or out
+    sel.sort(key=lambda o: -o[0]); return [o[2] for o in sel[:k]]
+DOUM, TAK = slice_hits(darb, 6, True), slice_hits(frame, 8, False) + slice_hits(darb, 6, False)
+
+# ---------------- A  SMOKE ROOM: deep house, 120 BPM
+m = Mix(); BPM = 120; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); CL = clap()
+PROG = [[0, 3, 7, 10, 14], [-4, 0, 3, 7, 10], [-7, -2, 2, 5, 9], [-5, -1, 2, 7, 10]]       # Dm9  Bbmaj9  Gm9  A7sus-ish
+BASSL = [[0, None, 0, 12], [-4, None, -4, -2], [-7, None, -7, -5], [-5, None, -5, -3]]        # off-beat, rolling
+CH = chops(hum, 6, 0.42, 5)
+for b in range(int(LEN / BAR)):
+    t0 = b * BAR; ch = b % 4; full = 4 <= b < 18 and not (12 <= b < 14)
+    m.put('PAD', pad(PROG[ch], BAR + 0.3), t0, 0.55)
+    if b >= 2: m.put('PAD', chord(PROG[ch], BAR * 0.9, 0.10), t0 + 0.5 * B_, 2.2, -0.15); m.put('VERB', chord(PROG[ch], BAR * 0.9, 0.05), t0 + 0.5 * B_)
+    for q in range(4):
+        tb = t0 + q * B_
+        if b >= 4 and not (12 <= b < 14): m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.75, 0.32)
+        if b >= 2: m.put('DRY', HAT_O, tb + B_ / 2, 0.5 if full else 0.28, 0.3)
+        for s in range(4):
+            sw = 0.035 if s % 2 else 0.0      # the shuffle
+            if b >= 1: m.put('DRY', SHAK, tb + s * B_ / 4 + sw, (0.3 if s % 2 else 0.16) * (1 if full else 0.6), -0.4)
+        if full and q in (1, 3): m.put('DRY', CL, tb, 0.42); m.put('VERB', CL, tb, 0.25)
+        if b >= 4:
+            k = BASSL[ch][q]
+            if k is not None: m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), B_ * 0.42, 'deep'), tb + B_ / 2, 0.22)
+    if full and b % 2 == 1:
+        c = CH[b % len(CH)]; m.put('DUB', c, t0 + 2.5 * B_, 0.5, 0.4); m.put('DUB', CH[(b + 3) % len(CH)], t0 + 3.75 * B_, 0.38, -0.4)
+m.put('PAD', humc[int(10 * SR):int(19 * SR)] * np.linspace(0, 1, int(9 * SR))[:, None] ** 2, 23.5, 0.5); m.put('VERB', humc[int(10 * SR):int(19 * SR)], 23.5, 0.25)
+save(m.render(0.75 * B_, 0.45, 0.6, hiss=1.0, dust=1.0, warm=15000), 'MK_v16_music_A_smoke_room')
+
+# ---------------- B  IRON NERVE: dark electro, 124 BPM
+m = Mix(); BPM = 124; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('electro'); CL = clap()
+ACID = [0, 0, 12, 0, 1, 0, 10, 0, 0, 13, 0, 12, 3, 0, 1, -2]   # 16 steps, D Phrygian (the flat second = the danger)
+ACC = {2, 6, 9, 12}
+MH = slice_hits(metal, 6, False) + slice_hits(tam, 4, True)
+for b in range(int(LEN / BAR)):
+    t0 = b * BAR; full = 2 <= b < 20 and not (13 <= b < 15)
+    cut = 300 + 1700 * (0.5 - 0.5 * np.cos(2 * np.pi * b / 8))      # the filter breathes over 8 bars
+    m.put('PAD', cellos[int(b * BAR * SR) % (len(cellos) - int(BAR * SR)):][: int(BAR * SR)], t0, 0.2)
+    for q in range(4):
+        tb = t0 + q * B_
+        if full or b >= 15: m.put('DRY', KK, tb, 0.55); m.duck(tb, 0.6, 0.22)
+        if full and q in (1, 3): m.put('DRY', CL, tb, 0.5); m.put('VERB', CL, tb, 0.3)
+        for s in range(4):
+            if b >= 1: m.put('DRY', HAT_C, tb + s * B_ / 4, 0.38 if s == 2 else 0.2, 0.25)
+    if b >= 3:
+        for st in range(16):
+            k = ACID[st]
+            if (b >= 13 and b < 15) and st % 2: continue
+            m.put('DRY', acid(D3 / 2 * 2 ** (k / 12), B_ / 4 * 0.9, cut, 0.95, st in ACC), t0 + st * B_ / 4, 0.32 if st in ACC else 0.24, 0.1)
+    if b % 2 == 0 and b >= 2:
+        m.put('DUB', MH[b % len(MH)], t0 + 3.5 * B_, 0.35, -0.5); m.put('VERB', MH[(b + 1) % len(MH)], t0 + 1.75 * B_, 0.3)
+    if b in (12, 13): m.put('PAD', scrape[int(4 * SR):int(4 * SR + BAR * SR)], t0, 0.6)
+save(m.render(0.375 * B_, 0.4, 0.55, hiss=0.4, dust=0.0, warm=16000), 'MK_v16_music_B_iron_nerve')
+
+# ---------------- C  OPIUM DUB: smoky downtempo dub, 90 BPM
+m = Mix(); BPM = 90; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('dub'); CL = clap()
+DUBL = [(0, 0.0, 1.4), (0, 1.5, 0.4), (-2, 2.0, 0.9), (3, 3.0, 0.5), (-4, 3.5, 0.45)]   # (semitone, beat, length in beats)
+for b in range(int(LEN / BAR)):
+    t0 = b * BAR; full = 1 <= b < 15 and b != 9
+    m.put('PAD', pad([0, 3, 7] if b % 2 == 0 else [-4, 0, 3], BAR + 0.4, 900), t0, 0.45)
+    if full:
+        m.put('DRY', KK, t0, 0.5); m.put('DRY', KK, t0 + 2.5 * B_, 0.38); m.duck(t0, 0.5, 0.4); m.duck(t0 + 2.5 * B_, 0.4, 0.4)
+        m.put('DRY', CL * 0.0 + DOUM[b % len(DOUM)].mean(1), t0 + 2 * B_, 0.6)                  # the backbeat on the darbuka's doum
+        m.put('DUB', DOUM[(b + 2) % len(DOUM)].mean(1), t0 + 2 * B_, 0.18)
+        for s in range(8):
+            sw = 0.06 if s % 2 else 0.0         # the heavy swing
+            m.put('DRY', TAK[(b * 8 + s) % len(TAK)].mean(1), t0 + s * B_ / 2 + sw, 0.5 if s % 2 else 0.32, 0.35 if s % 2 else -0.35)
+        for k, bt, ln in DUBL:
+            m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), ln * B_, 'dub'), t0 + bt * B_, 0.2)
+    if b in (2, 6, 10, 13):
+        a = {2: 3, 6: 14, 10: 25, 13: 36}[b]
+        m.put('DUB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 1.3, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 0.3)
+    if b in (4, 11):
+        m.put('DUB', chant[int(5 * SR):int(10 * SR)], t0, 0.9, -0.3)
+    if b in (0, 9): m.put('VERB', tam[: int(5 * SR)], t0, 0.25)
+save(m.render(0.75 * B_, 0.55, 0.7, hiss=1.2, dust=1.4, warm=11000), 'MK_v16_music_C_opium_dub')

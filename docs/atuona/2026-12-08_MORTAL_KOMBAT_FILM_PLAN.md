@@ -3232,3 +3232,8 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - v16, her words: the Russian poem "should appear exactly like you've made appear the Gauguin painting description all over the
   screen" -> `ending_v5.py` (6 full-screen pages, whole stanzas, all 62 lines asserted); and "another version of the soundtrack
   ... more interesting, richer, smoky, underground ... deep house, electro" -> three samples for her pick before any build.
+- v16 made so far: `ending_v5.py` -> `07_GAUGUIN/nevermore_poem_ru_fullscreen_B.mp4` (122.2 s, 6 full-screen pages of 13/12/11/
+  11/11/4 lines, all 62 asserted; v4's B was 108.5 s). `music_styles.py` -> `03_MUSIC/v16_samples/` three 45 s samples from the
+  same CC0 stems plus synthesized machines, each -14 LUFS: A Smoke Room (deep house 120), B Iron Nerve (dark electro 124, acid),
+  C Opium Dub (downtempo dub 90). Measured, not heard: the first take was 95-99 % energy under 150 Hz (keys, chops and duduk
+  buried); kick and bass lowered, keys, chops, duduk, chant and hats raised, the top opened. Sent to her phone for her pick.
