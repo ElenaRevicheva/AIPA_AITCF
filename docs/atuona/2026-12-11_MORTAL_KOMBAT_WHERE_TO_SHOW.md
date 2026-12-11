@@ -1,0 +1,40 @@
+# MORTAL KOMBAT (7:31): where an adult arthouse AI film-poem can be shown — checked 11 Dec 2026
+
+Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
+read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
+
+## Ranked: do first
+1. **EMAF 2027, Osnabrück** — FREE, any length, completed 2026 or later, no premiere needed, AI policy not stated.
+   **Deadline 15 Dec 2026** (or earlier at 2,200 entries). Festival 21–25 Apr 2027. Form: https://emaf.filmchief.com/entry-forms ·
+   https://expcinema.org/site/en/call/emaf-2027-call-entries
+2. **Vimeo, Free plan, public, rated Mature, "AI-generated content" box ticked.** Policy (22 Sep 2025) bans porn and
+   "sexualized nudity" but "may allow videos that depict sexuality that serve a clear creative, artistic, aesthetic, or narrative
+   purpose", rated Mature. Free plan can host it. Viewer age checks (UK/EU/Brazil) do NOT apply to embeds on our own site.
+   Real removal risk (2020, 2022, 2023 cases): the home stays atuona.xyz. Vimeo On Demand closed 20 Nov 2026. Indie Program:
+   90% off Professional for filmmakers who own their films. https://vimeo.com/legal/policies/community-guidelines ·
+   https://help.vimeo.com/hc/en-us/articles/38597306882193 · https://vimeo.com/indie-program
+3. **Underneath the Floorboards Video Art Festival, London** (deadline 31 Dec 2026, fee not stated; exhibition 16 Jan–13 Feb 2027)
+   and **DELETE TV, London** (deadline 31 Dec 2026; broadcasts and livestreams).
+   https://expcinema.org/site/en/call/extended-deadline-underneath-floorboards-0 ·
+   https://expcinema.org/site/en/call/delete-tv-experimental-filmmakers-wanted
+4. **Voyage in Time, NYC edition, Millennium Film Workshop** — invites "poetic" work; deadline 15 Feb 2027; screening 24 Feb.
+   https://expcinema.org/site/en/call/voyage-time-film-festival-2027-nyc-edition-call-entries
+5. **VAEFF New York** — up to 20 min, all genres; 2026 ran "Beauty, Sex & Shame" (10 films on desire, beauty, the female body).
+   2027 call not out yet; 2026 early fee $55 (unverified); AI stance not stated — ask before paying.
+   https://videoart.net/submission-guidelines/ · https://videoart.net/?p=18725
+
+## More open calls that fit
+- Experimental Superstars 13, Novi Sad — 31 Dec 2026 / final 30 Apr 2027; under 30 min preferred.
+  https://expcinema.org/site/en/call/experimental-superstars-13-call-entries
+- FRACTO 2027, Berlin — 1 Mar 2027; completed after 1 Jan 2025. https://expcinema.org/site/en/call/fracto-2027-call-entries
+- art+film+vienna — 15 Feb / late 15 Mar 2027. https://expcinema.org/site/en/call/artfilmvienna-2027
+- Altered Images 2027, London — 27 Aug 2027. https://expcinema.org/site/en/call/altered-images-2027-open-call-submissions
+- International Video Poetry Festival, Athens — 20 May 2027 (unverified). https://filmfreeway.com/festivals/55769
+- Cadence Video Poetry Festival, Seattle — pays selected artists; 2027 deadline 15 Dec (unverified).
+  https://filmfreeway.com/CadenceVideoPoetryFestival
+- Berlin AI Film Festival — 31 Dec 2026, $10–40 (unverified). https://filmfreeway.com/AIBerlin
+
+## Not a fit
+- **Seattle Erotic Art Festival / Pan Eros Film Festival: "SEAF DOES NOT accept art in any medium made with the use of
+  Generative AI."** https://www.seaf.art/callforart/
+- OMNI AI Film Festival (3 min max, bars "gratuitous" nudity); MicroActs (6 min max); Zebra Poetry Film (12 min limit, no 2027 call yet).
