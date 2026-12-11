@@ -3255,3 +3255,7 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   Live-checked: page 200 with its title, the studio list says "Ten short films" and links the sheet.
 - Her ear on v16 music: A Smoke Room "too joyful" -> D Smoke Noir; the film sample hid the music under the voice (the duck),
   so the music alone was sent.
+- Her ear on D music-only: "Smoke noir okay, but noise of falling rain there is too loud." Three sources, found by measuring
+  the steady high band: tape hiss 1.3 -> 0.25, vinyl crackle 1.2 -> 0.3, shaker 0.09 -> 0.06, and the `drone_cellos` stem,
+  which carries ~30x the steady hiss of the other stems (0.82 % vs 0.01-0.08 % of its energy above 4 kHz) and runs under the
+  whole style: low-passed at 1300 Hz. Steady noise above 3 kHz (quietest 10 %): -16.5 -> -25.9 dB. Sent `..._66s_v2.mp3`.

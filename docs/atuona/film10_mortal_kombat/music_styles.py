@@ -238,7 +238,7 @@ if 'D' in STYLES:
   PROGD = [[0, 3, 7], [1, 5, 8], [0, 3, 7], [-2, 1, 5]]                     # Dm  Eb  Dm  Bbm/C: the flat second = unease
   BASSD = [[0, None, 0, 1], [1, None, 1, 0], [0, None, 0, 3], [-2, None, -2, 0]]
   CHD = chops(humc, 6, 1.1, 9)
-  fl = np.concatenate([cellos] * (int(np.ceil(N / len(cellos))) + 1))[:N]; m.put('PAD', fl, 0, 0.3)   # the floor
+  fl = lowpass(np.concatenate([cellos] * (int(np.ceil(N / len(cellos))) + 1))[:N], 1300); m.put('PAD', fl, 0, 0.3)   # the floor; low-passed: the cello recording's own hiss read as rain (her ear, 11 Dec)
   for b in range(NB):
       t0 = b * BAR; ch = (b // 2) % 4; brk = 12 <= b % 16 < 14; full = 4 <= b < NB - 4 and not brk
       m.put('PAD', pad(PROGD[ch], BAR + 0.3, 650), t0, 0.5)
@@ -248,7 +248,7 @@ if 'D' in STYLES:
           if 4 <= b < NB - 3 and not brk: m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.7, 0.34)
           if b >= 2: m.put('DRY', HAT_C, tb + B_ / 2, 0.28 if full else 0.12, 0.3)
           for s in (1, 3):
-              if full: m.put('DRY', SHAK, tb + s * B_ / 4, 0.09, -0.4)
+              if full: m.put('DRY', SHAK, tb + s * B_ / 4, 0.06, -0.4)
           if full and q == 3 and b % 2: m.put('DRY', TAK[b % len(TAK)].mean(1), tb, 0.3, 0.2); m.put('VERB', TAK[b % len(TAK)].mean(1), tb, 0.3)
           if b >= 4 and not brk:
               k = BASSD[ch][q]
@@ -257,4 +257,4 @@ if 'D' in STYLES:
       if full and b % 4 == 2: m.put('DUB', metal[: int(1.5 * SR)], t0 + 3.5 * B_, 0.25, -0.5)
       if brk and b % 16 == 12: m.put('PAD', scrape[int(4 * SR):int(4 * SR + 2 * BAR * SR)], t0, 0.6); m.put('VERB', tam[: int(5 * SR)], t0, 0.3)
       if b % 16 == 8: m.put('DUB', chant[int(5 * SR):int(10 * SR)], t0, 0.45, -0.3)
-  save(m.render(0.75 * B_, 0.6, 0.95, hiss=1.3, dust=1.2, warm=7500), 'MK_v16_music_D_smoke_noir' + TAG)
+  save(m.render(0.75 * B_, 0.6, 0.95, hiss=0.25, dust=0.3, warm=7500), 'MK_v16_music_D_smoke_noir' + TAG)   # her ear: the hiss + dust "rain" was too loud (1.3 / 1.2)
