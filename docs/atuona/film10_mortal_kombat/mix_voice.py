@@ -46,6 +46,13 @@ if len(sys.argv) > 5 and sys.argv[5] == 'whole':   # v10 (11 Dec, her word: "We 
            ('6a', at('arearea_dance')), ('6b', at('arearea_dance')), ('7a', at('moon_dance')), ('7b', at('8a_heel')),
            ('9a', at('8a_powder')), ('8a', at('t_8a_katana')), ('10b', at('t_8a_the_four')), ('10a', at('t_8a_the_four')),
            ('13b', at('t_14b.mp4')), ('14a', at('t_14b_ribbon')), ('9b', at('broken_light')), ('14b', at('t_jet'))]
+IMP = at('piece4l__6') + 3.46   # v15: the frame where the car hits the stone lovers and the screen breaks (biggest frame change)
+if MODE == 'clear':   # v15 (11 Dec, her words: "The stanza with Mama should not be present there on this video shot. Definitely
+    # not" (the heel on the body), and the crash must be heard: the voice waited 0.5 s into the crash shot and spoke over the hit).
+    # Now 1a starts 2.2 s after the impact, and 7a (mama) is read over the dances, BEFORE 6a/6b, so the heel gets 6b; guarded below.
+    CUE = [(k, IMP + 1.7) if k == '1a' else (k, s) for k, s in CUE]
+    i6 = [k for k, _ in CUE].index('6a')
+    CUE = CUE[:i6] + [('7a', at('arearea_dance')), ('6a', at('arearea_dance')), ('6b', at('moon_dance'))] + [c for c in CUE[i6:] if c[0] not in ('6a', '6b', '7a')]
 if MODE == 'clear':   # v13 (11 Dec, her word on v12: 'The music is too loud and the music covers the voice ... Voice should be
     # understandable, matching the stanzas, and loud enough'): 1.0 s between stanzas; each stanza is then TYPED when its voice starts
     # (stanza_overlay.py), so words on screen and words heard are always the same stanza; the music ducks deep under the voice
@@ -56,7 +63,13 @@ for k, s in CUE:
     a = max(s + (0.5 if GAP > 1 else 0.7), end + GAP); end = a + dur(f)
     plan.append((k, round(a, 2), round(end, 2), f))
     print(f'{k:>4} piece {s:7.2f}  voice {a:7.2f} - {end:7.2f}')
-json.dump({'film': FILM, 'voice': plan, 'starts': starts}, open(OUT + '.plan.json', 'w'), indent=1)
+if MODE == 'clear':   # v15 guard: no stanza with "mama" over the heel shot, ever (her "Definitely not")
+    MAMA = {sid.split('_')[1] for sid, st in ((x['sid'], x['stanza']) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vo_mk_v11_lines.json'), encoding='utf-8'))['items']) if 'mama' in st.lower()}
+    hi = next(i for i, (b, _) in enumerate(starts) if '8a_heel' in b); h0, h1 = starts[hi][1], starts[hi + 1][1]
+    bad = [(k, a_, e_) for k, a_, e_, _ in plan if k in MAMA and a_ - 0.4 < h1 and e_ > h0]
+    if bad: sys.exit(f'STOP: a mama stanza over the heel shot {h0:.1f}-{h1:.1f}: {bad}')
+    print(f'guard: no mama stanza ({sorted(MAMA)}) over the heel shot {h0:.1f}-{h1:.1f}; impact at {IMP:.2f}')
+json.dump({'film': FILM, 'voice': plan, 'starts': starts, 'impact': IMP}, open(OUT + '.plan.json', 'w'), indent=1)
 if MODE == 'clear':   # v13: the music is turned down 18 dB under every stanza (soft 0.3 s fades; stanzas closer than 2 s share one
     # dip) and comes back up between them and in the painting part: measured 11 Dec, the side-chain alone left the voice 2 dB UNDER
     # the music, and v12 had it 15 dB under (her ear: "the music covers the voice")
@@ -74,11 +87,16 @@ if MODE == 'clear':   # v13: the music is turned down 18 dB under every stanza (
     for lo, hi in win:   # 1 -> DUCK over RAMP before lo, back over RAMP after hi
         x = np.clip(np.minimum((tt - (lo - RAMP)) / RAMP, ((hi + RAMP) - tt) / RAMP), 0, 1)
         g = np.minimum(g, 1 - (1 - DUCK) * x)
+    # v15: the music sinks for 4 s before the crash (-12 dB, then -30 dB at the hit), stays low under the glass and the broken
+    # screen (-16 dB), and returns over 2.5 s: the hit lands out of near-silence; the crash sound itself (crash_sfx.py) goes in below, at full strength
+    suck = np.interp(tt, [IMP - 4.0, IMP - 1.5, IMP - 0.3, IMP + 3.0, IMP + 5.5], [1, 10 ** (-12 / 20), 10 ** (-30 / 20), 10 ** (-16 / 20), 1], left=1, right=1)
+    g = np.minimum(g, suck)
     TRACK = OUT + '.music_ducked.wav'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', '48000', '-i', 'pipe:0', '-c:a', 'pcm_f32le', TRACK],
                    input=(mus * g[:, None]).astype(np.float32).tobytes(), check=True)
     print('music dips', len(win), 'times, under', f'{sum(h - l for l, h in win):.0f} s of voice')
 ins, fc = ['-i', TRACK], []
+SFX = f'{R}/03_MUSIC/sfx/crash_screen_v1.wav'   # v15 (crash_sfx.py; its 0 s = 1.2 s before the impact)
 for i, (k, a, e, f) in enumerate(plan, 1):
     ins += ['-i', f]
     fc.append(f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={int(a * 1000)}|{int(a * 1000)}[v{i}]')
@@ -89,7 +107,12 @@ fc.append(''.join(f'[v{i}]' for i in range(1, n + 1)) + f'amix=inputs={n}:normal
 fc.append('[vo]asplit=2[vsc][vmix]')
 fc.append('[0:a]aresample=48000[mu];[mu][vsc]sidechaincompress=' +
           ('threshold=0.02:ratio=4:attack=25:release=500:makeup=1' if MODE == 'clear' else 'threshold=0.03:ratio=6:attack=40:release=450:makeup=1') + '[duck]')
-fc.append(f'[duck][vmix]amix=inputs=2:normalize=0,atrim=0:{FILM:.3f}[mix]')
+if MODE == 'clear':
+    ins += ['-i', SFX]; d_ = int((IMP - 1.2) * 1000)
+    fc.append(f'[{n + 1}:a]aresample=48000,adelay={d_}|{d_},volume=3.2,alimiter=limit=0.95:attack=1:release=60:level=false[sfx]')
+    fc.append(f'[duck][vmix][sfx]amix=inputs=3:normalize=0,atrim=0:{FILM:.3f}[mix]')
+else:
+    fc.append(f'[duck][vmix]amix=inputs=2:normalize=0,atrim=0:{FILM:.3f}[mix]')
 base = ['ffmpeg', '-hide_banner'] + ins + ['-filter_complex', ';'.join(fc), '-map', '[mix]']
 tmp = OUT + '.pre.wav'
 subprocess.run(base[:1] + ['-v', 'error', '-y'] + base[2:] + ['-c:a', 'pcm_f32le', tmp], check=True)

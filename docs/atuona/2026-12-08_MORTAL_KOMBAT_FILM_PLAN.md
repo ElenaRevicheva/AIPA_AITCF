@@ -3173,3 +3173,20 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   over the whole painting, 17 lines typed one after another and left, the stanzas' own font (JetBrains Mono from fonts_term),
   size 46 and colours; the Russian poem screens kept, now burnt with fonts_term too (v3 had fallen back to a system font).
 - A 74 s sample of voice, music and text went to her BEFORE the long build (her ask); encodes wait for her word.
+
+### 10.151 v15: really clean shots, the stone shot faster, a crash you feel, no "mama" on the heel (11 Dec)
+
+- Found while checking her stone shots: nine approved shots still carried their old typed stanza, because the compiler burns it
+  INTO `seg_<shot>.mp4` (its own log: `...,ass=flow_<shot>.ass`). v13/v14 would have shown two texts at once. `clean_segs.py`
+  replays the compiler's own logged command for each without the `ass=` part: same clip, look, slow motion, framing. v14 stopped.
+- Her ask on the stone shot ("not cut ... speed it up ... so that it looks shorter"): `rough_cut.py` SPEED, the shot of the two
+  reaching for each other plays x1.4 (10 s -> 7.1 s), every frame kept.
+- Her ask on the crash ("drastically more solid, more fearful ... like the watcher feels something is flowing inside his own
+  screen"): `crash_sfx.py` makes the sound from numbers (free, no download): rising dread, a sub-bass hit, stone and metal, glass,
+  then a broken-monitor buzz in wide stereo. `mix_voice.py` places it on the frame where the car hits (biggest frame change,
+  3.46 s into the crash shot), sinks the music for 4 s before it (-30 dB at the hit) and moves the next stanza to 2.2 s after it.
+  Measured: the music falls from -5.5 to -17 dB, then the hit at -4.5 dB.
+- Her word: "The stanza with Mama should not be present there on this video shot. Definitely not." Cause: each stanza waits for
+  the one before, so 7a ("... kind word, mama") had drifted onto the heel shot. 7a is now read over the dances, before 6a/6b, and
+  `mix_voice.py` STOPS the build if any stanza with "mama" overlaps the heel shot (guard printed: none).
+- A 16 s sample of the crash went to her before the build.
