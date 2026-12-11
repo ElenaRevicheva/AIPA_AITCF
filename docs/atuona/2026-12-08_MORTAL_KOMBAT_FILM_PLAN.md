@@ -3190,3 +3190,7 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   the one before, so 7a ("... kind word, mama") had drifted onto the heel shot. 7a is now read over the dances, before 6a/6b, and
   `mix_voice.py` STOPS the build if any stanza with "mama" overlaps the heel shot (guard printed: none).
 - A 16 s sample of the crash went to her before the build.
+- Her ear on the crash sample: "I like the sound of crash, but ... its sound is partly eaten by the next shot with Kira start walking
+  ... they should be visibly separated". Now after the crash shot: 2.2 s where the broken screen flickers twice and dies to black
+  (`02_CLIPS/glitch/glitch_black_after_crash.mp4`, hard cuts both sides), the crash sound ends in the dark, the music comes back
+  and the next stanza starts with Kira.

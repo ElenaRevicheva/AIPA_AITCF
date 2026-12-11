@@ -132,6 +132,7 @@ SEQ = [
        ('curly Ule glitch, opening', f'{R}/02_CLIPS/glitch/glitch_mkjet13.mp4'),
        ('11a piece 1', B('render_newlook_shot11a_lotus1_slow2')), ('11a piece 2', B('render_newlook_shot11a_piece2')),
        ('11a piece 3', B('render_newlook_shot11a_piece3b_crosscut')), ('11a piece 4', B('render_11a_piece4l')),
+       ('black glitch after the crash', f'{R}/02_CLIPS/glitch/glitch_black_after_crash.mp4'),   # v15: her word 'the sound of crash is partly eaten by the next shot ... they should be visibly separated': the broken screen flickers and dies to black, 2.2 s, hard cuts both sides; the crash sound ends in the dark
        ('1a', B('render_newlook_shot1a_whole')), ('2', B('render_newlook_shot2_slow15')), SG('mk2'),   # 2: 'In Panama you swim' - she floats in the rain
        ('3a', B('render_newlook_shot3a_pipevideo')), ('3b', B('render_newlook_shot3b_wave')),
        ('4', B('render_newlook_shot4_throw')),

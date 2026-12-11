@@ -50,7 +50,7 @@ IMP = at('piece4l__6') + 3.46   # v15: the frame where the car hits the stone lo
 if MODE == 'clear':   # v15 (11 Dec, her words: "The stanza with Mama should not be present there on this video shot. Definitely
     # not" (the heel on the body), and the crash must be heard: the voice waited 0.5 s into the crash shot and spoke over the hit).
     # Now 1a starts 2.2 s after the impact, and 7a (mama) is read over the dances, BEFORE 6a/6b, so the heel gets 6b; guarded below.
-    CUE = [(k, IMP + 1.7) if k == '1a' else (k, s) for k, s in CUE]
+    CUE = [(k, at('shot1a')) if k == '1a' else (k, s) for k, s in CUE]   # v15b: 1a when Kira appears, after the black hold (the crash ends in the dark)
     i6 = [k for k, _ in CUE].index('6a')
     CUE = CUE[:i6] + [('7a', at('arearea_dance')), ('6a', at('arearea_dance')), ('6b', at('moon_dance'))] + [c for c in CUE[i6:] if c[0] not in ('6a', '6b', '7a')]
 if MODE == 'clear':   # v13 (11 Dec, her word on v12: 'The music is too loud and the music covers the voice ... Voice should be
