@@ -3088,3 +3088,19 @@ Ledger $213.14 (Venice $183.17 of all time).
   when its words begin to type (never over the one before), the music ducks under the voice, -14 LUFS linear.
   The real onyx swaps in after an OpenAI top-up (her decision): the same script, voice `onyx` in `vo_mk_v8.json`.
 - **Versions** (`render_film_v8/`): TV/laptop 1080p (crf 17, AAC 256k), tablet 1080p (crf 21, 8 Mbit/s cap), phone 960x540.
+
+### 10.145 The real onyx, the studio's cards, her kept stills as glitches: v9 (11 Dec, between 02:53 and 03:25 UTC)
+
+- **Onyx**: her top-up ("I topped up open ai give original your tech co founder onyx", OpenAI balance $6.98 on her screenshot)
+  -> the 13 stanzas in the real onyx (`vo_mk_v8_onyx.json`, tts-1, speed 0.9, about 2 cents); the am_onyx takes stay on D.
+- **The studio's cards** ("the film should sit on my film studio with Mortal kombat name on the initial first screen"):
+  `title_cards.py`, the compiler's own design: M O R T A L   K O M B A T over the darkened Manao tupapau, subtitle
+  11.12.2026 · ATUONA.XYZ GALLERY · FRAGMENTS #101, no fade-in (frame 0 = the gallery poster); end card A T U O N A,
+  atuona.xyz // Paradise.js · by Kira Velerevich.
+- **Her last correction**: "add all those stills with glitches in appropriate places of the film. this is my last correction.
+  do not shorten or wipe other parts of the film already made". `still_glitch.py`: each still a 1.5 s glitch in the curly
+  Ule glitch's language (a slow push, torn, red/cyan, dark flicker, a flash), hard cuts. Placed by stanza: mk2 after 2 (she
+  floats in the rain), mk8b after the 8b dance, mk8c after 8c, mk8a3 after the heel, mk8a6 after the powder, mk8a14 and
+  mk8a21 after the katana, mk8a24 and mk8a25 after the four, mk10a2 after the bones glitch (10a: "towards morning I switch
+  off this hissing receiver"), mk13b after 14b (it types 13b). Nothing removed. The stills stay on D only.
+- Our track now reads the film's clock from the cut (`own_track.py ... 0 v9`) and strikes the metal on every still glitch.

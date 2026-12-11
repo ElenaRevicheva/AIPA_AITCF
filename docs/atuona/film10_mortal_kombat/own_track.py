@@ -9,7 +9,7 @@ So nothing pretty goes in. The voices, drums, metal, cellos and duduk are 14 CC0
 (the eastern minor with the flat second: D Eb F G A Bb C), cut to the film's own clock: the tam-tam on the Gauguin flashes,
 the groove in on the glitch, the club at full force, the hotel room heavier, a breakdown to the lament, the jet at full
 force, silence on the closing glitch, the lament and a heartbeat on Nevermore's red spot. Free, laptop, numpy + ffmpeg.
-    python own_track.py <stems dir> <out.wav> [film seconds]"""
+    python own_track.py <stems dir> <out.wav> [film seconds] [cut version: reads the film's own clock, v9+]"""
 import sys, os, subprocess, numpy as np
 STEMS, OUT = sys.argv[1], sys.argv[2]
 FILM = float(sys.argv[3]) if len(sys.argv) > 3 else 291.66
@@ -22,6 +22,24 @@ rng = np.random.default_rng(101)
 # the film's clock (v8): opening, glitches, pieces (seconds)
 C = dict(flash1=3.45, flash2=6.25, glitch1=11.5, car=12.67, stanzas=82.58, club=139.69, glitch2=177.84, room=178.64,
          katana=197.35, bones=219.13, after=220.29, jet=248.49, glitch3=258.49, never=259.66)
+STILLS = []
+if len(sys.argv) > 4:                # v9: the clock read from the cut itself (as mix_voice.py does), so every cue follows the film
+    import re as _r
+    RR = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
+    _d = lambda p: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
+    _parts = [l.split("'")[1] for l in open(f'{RR}/render_rough_cut_{sys.argv[4]}/work/list.txt', encoding='utf-8') if l.strip()]
+    _t, _pg, ST = 11.5, True, []
+    for _p in _parts:
+        _g = 'glitch' in os.path.basename(_p)
+        if not _pg and not _g: _t -= 0.6
+        ST.append((os.path.basename(_p), _t)); _t += _d(_p); _pg = _g
+    at = lambda k: next(t for b, t in ST if k in b)
+    C.update(car=at('lotus1'), stanzas=at('shot1a'), club=at('t_8b_dance'), glitch2=at('p_glitch.mp4'), room=at('8a_heel'),
+             katana=at('t_8a_katana'), bones=at('8a_bones_glitch'), after=at('t_14b.mp4'), jet=at('t_jet'),
+             glitch3=at('curly_ule_glitch_closing'), never=at('nevermore'))
+    STILLS = [t for b, t in ST if 'still_glitch' in b]
+    FILM = _t; N = int((FILM + 1.0) * SR)
+    print('clock', {k: round(v, 2) for k, v in C.items()}, 'stills', [round(t, 1) for t in STILLS], 'film', round(FILM, 2))
 NV = lambda s: C['never'] + s        # Nevermore's own clock: bloom 1.2-5, flashes 5.05 / 9.65, breath 14.6-29.6, last bloom 30.5
 
 def ff(name, extra='', peak=False):
@@ -182,6 +200,8 @@ bed(hum_c, 30, NV(24), FILM - NV(24), 0.5, 3, 4, 0.0, verb=0.9)
 for k in range(8):                                     # the red spot's heartbeat (its bloom breathes 2.4 s): doum-doum
     put(DRY, BENDIR[0], NV(1.2 + k * 2.4 * 0.5), 0.55 if k % 2 == 0 else 0.4)
 boom(NV(5.05), 0.8); boom(NV(9.65), 0.8)
+for t in STILLS:                                       # v9: each still glitch struck by the metal
+    boom(t, 0.75, m=True)
 
 # ---- mix: the pads duck under the kick (the club pump), a long dark reverb, glue, out
 PAD *= (1 - 0.45 * KENV)[:, None]
