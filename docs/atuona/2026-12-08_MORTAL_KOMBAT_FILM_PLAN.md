@@ -3214,3 +3214,9 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   (26 stanzas, 212.2 s). `stanza_overlay.py` and `mix_voice.py` now read `vo_mk_v12_lines.json`, so typed = spoken.
 - Caught in the v15 build: the cut reused v11's old ending by its name (131.5 s, the fallback font); the new ending pieces now
   carry new names (`Nevermore story v4`, `Nevermore poem ru v4`, 108.5 s). Film 7:04.5 before the cards.
+- Her word: "Make sure that pronouncing of these corrected stanzas are fine, gradual, that nothing is eaten, nothing is too speedy,
+  nothing is too slowly". Measured all 62 lines (speech start to end): no line cut off (every file ends in silence); the kept
+  lines she approved run 1.58-3.80 words/s (median 2.98), the new 2.55-4.97 (median 3.22). The four above her approved range
+  (1b L1 4.29, 3a L3 4.17, 6a L2 4.97, 6b L2 4.31) are slowed with atempo (pitch kept: x0.84, 0.86, 0.75, 0.84) in
+  `04_VOICE/vo_mk_v12b_lines` (the 0.85 originals stay in `vo_mk_v12_lines` = Oracle), joined to `vo_mk_v12b_paced` (214.1 s).
+  A 55 s voice sample went to her phone.
