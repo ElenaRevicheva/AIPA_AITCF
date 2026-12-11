@@ -13,7 +13,8 @@ Made the same way as own_track.py (her pick of 11 Dec: our own track, never a ge
 import sys, os, subprocess, json, re
 import numpy as np
 STEMS, OUT = sys.argv[1], sys.argv[2]
-SR, LEN = 48000, 45.0
+SR, LEN = 48000, float(os.environ.get('MS_LEN', 45.0))   # MS_LEN / MS_STYLES / MS_TAG: one style, any length (v16 film sample)
+STYLES, TAG = os.environ.get('MS_STYLES', 'ABC'), os.environ.get('MS_TAG', '')
 N = int(LEN * SR)
 rng = np.random.default_rng(1611)
 D3 = 146.83
@@ -153,74 +154,77 @@ def slice_hits(x, k=8, low=True):            # human drum hits at their onsets (
 DOUM, TAK = slice_hits(darb, 6, True), slice_hits(frame, 8, False) + slice_hits(darb, 6, False)
 
 # ---------------- A  SMOKE ROOM: deep house, 120 BPM
-m = Mix(); BPM = 120; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); CL = clap()
-PROG = [[0, 3, 7, 10, 14], [-4, 0, 3, 7, 10], [-7, -2, 2, 5, 9], [-5, -1, 2, 7, 10]]       # Dm9  Bbmaj9  Gm9  A7sus-ish
-BASSL = [[0, None, 0, 12], [-4, None, -4, -2], [-7, None, -7, -5], [-5, None, -5, -3]]        # off-beat, rolling
-CH = chops(hum, 6, 0.42, 5)
-for b in range(int(LEN / BAR)):
-    t0 = b * BAR; ch = b % 4; full = 4 <= b < 18 and not (12 <= b < 14)
-    m.put('PAD', pad(PROG[ch], BAR + 0.3), t0, 0.55)
-    if b >= 2: m.put('PAD', chord(PROG[ch], BAR * 0.9, 0.10), t0 + 0.5 * B_, 2.2, -0.15); m.put('VERB', chord(PROG[ch], BAR * 0.9, 0.05), t0 + 0.5 * B_)
-    for q in range(4):
-        tb = t0 + q * B_
-        if b >= 4 and not (12 <= b < 14): m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.75, 0.32)
-        if b >= 2: m.put('DRY', HAT_O, tb + B_ / 2, 0.5 if full else 0.28, 0.3)
-        for s in range(4):
-            sw = 0.035 if s % 2 else 0.0      # the shuffle
-            if b >= 1: m.put('DRY', SHAK, tb + s * B_ / 4 + sw, (0.3 if s % 2 else 0.16) * (1 if full else 0.6), -0.4)
-        if full and q in (1, 3): m.put('DRY', CL, tb, 0.42); m.put('VERB', CL, tb, 0.25)
-        if b >= 4:
-            k = BASSL[ch][q]
-            if k is not None: m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), B_ * 0.42, 'deep'), tb + B_ / 2, 0.22)
-    if full and b % 2 == 1:
-        c = CH[b % len(CH)]; m.put('DUB', c, t0 + 2.5 * B_, 0.5, 0.4); m.put('DUB', CH[(b + 3) % len(CH)], t0 + 3.75 * B_, 0.38, -0.4)
-m.put('PAD', humc[int(10 * SR):int(19 * SR)] * np.linspace(0, 1, int(9 * SR))[:, None] ** 2, 23.5, 0.5); m.put('VERB', humc[int(10 * SR):int(19 * SR)], 23.5, 0.25)
-save(m.render(0.75 * B_, 0.45, 0.6, hiss=1.0, dust=1.0, warm=15000), 'MK_v16_music_A_smoke_room')
+if 'A' in STYLES:
+  m = Mix(); BPM = 120; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); CL = clap()
+  PROG = [[0, 3, 7, 10, 14], [-4, 0, 3, 7, 10], [-7, -2, 2, 5, 9], [-5, -1, 2, 7, 10]]       # Dm9  Bbmaj9  Gm9  A7sus-ish
+  BASSL = [[0, None, 0, 12], [-4, None, -4, -2], [-7, None, -7, -5], [-5, None, -5, -3]]        # off-beat, rolling
+  CH = chops(hum, 6, 0.42, 5)
+  for b in range(int(LEN / BAR)):
+      t0 = b * BAR; ch = b % 4; full = 4 <= b < int(LEN / BAR) - 4 and not (12 <= b % 16 < 14)   # breakdown every 16 bars
+      m.put('PAD', pad(PROG[ch], BAR + 0.3), t0, 0.55)
+      if b >= 2: m.put('PAD', chord(PROG[ch], BAR * 0.9, 0.10), t0 + 0.5 * B_, 2.2, -0.15); m.put('VERB', chord(PROG[ch], BAR * 0.9, 0.05), t0 + 0.5 * B_)
+      for q in range(4):
+          tb = t0 + q * B_
+          if 4 <= b < int(LEN / BAR) - 3 and not (12 <= b % 16 < 14): m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.75, 0.32)
+          if b >= 2: m.put('DRY', HAT_O, tb + B_ / 2, 0.5 if full else 0.28, 0.3)
+          for s in range(4):
+              sw = 0.035 if s % 2 else 0.0      # the shuffle
+              if b >= 1: m.put('DRY', SHAK, tb + s * B_ / 4 + sw, (0.3 if s % 2 else 0.16) * (1 if full else 0.6), -0.4)
+          if full and q in (1, 3): m.put('DRY', CL, tb, 0.42); m.put('VERB', CL, tb, 0.25)
+          if b >= 4:
+              k = BASSL[ch][q]
+              if k is not None: m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), B_ * 0.42, 'deep'), tb + B_ / 2, 0.22)
+      if full and b % 2 == 1:
+          c = CH[b % len(CH)]; m.put('DUB', c, t0 + 2.5 * B_, 0.5, 0.4); m.put('DUB', CH[(b + 3) % len(CH)], t0 + 3.75 * B_, 0.38, -0.4)
+  m.put('PAD', humc[int(10 * SR):int(19 * SR)] * np.linspace(0, 1, int(9 * SR))[:, None] ** 2, 23.5, 0.5); m.put('VERB', humc[int(10 * SR):int(19 * SR)], 23.5, 0.25)
+  save(m.render(0.75 * B_, 0.45, 0.6, hiss=1.0, dust=1.0, warm=15000), 'MK_v16_music_A_smoke_room' + TAG)
 
 # ---------------- B  IRON NERVE: dark electro, 124 BPM
-m = Mix(); BPM = 124; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('electro'); CL = clap()
-ACID = [0, 0, 12, 0, 1, 0, 10, 0, 0, 13, 0, 12, 3, 0, 1, -2]   # 16 steps, D Phrygian (the flat second = the danger)
-ACC = {2, 6, 9, 12}
-MH = slice_hits(metal, 6, False) + slice_hits(tam, 4, True)
-for b in range(int(LEN / BAR)):
-    t0 = b * BAR; full = 2 <= b < 20 and not (13 <= b < 15)
-    cut = 300 + 1700 * (0.5 - 0.5 * np.cos(2 * np.pi * b / 8))      # the filter breathes over 8 bars
-    m.put('PAD', cellos[int(b * BAR * SR) % (len(cellos) - int(BAR * SR)):][: int(BAR * SR)], t0, 0.2)
-    for q in range(4):
-        tb = t0 + q * B_
-        if full or b >= 15: m.put('DRY', KK, tb, 0.55); m.duck(tb, 0.6, 0.22)
-        if full and q in (1, 3): m.put('DRY', CL, tb, 0.5); m.put('VERB', CL, tb, 0.3)
-        for s in range(4):
-            if b >= 1: m.put('DRY', HAT_C, tb + s * B_ / 4, 0.38 if s == 2 else 0.2, 0.25)
-    if b >= 3:
-        for st in range(16):
-            k = ACID[st]
-            if (b >= 13 and b < 15) and st % 2: continue
-            m.put('DRY', acid(D3 / 2 * 2 ** (k / 12), B_ / 4 * 0.9, cut, 0.95, st in ACC), t0 + st * B_ / 4, 0.32 if st in ACC else 0.24, 0.1)
-    if b % 2 == 0 and b >= 2:
-        m.put('DUB', MH[b % len(MH)], t0 + 3.5 * B_, 0.35, -0.5); m.put('VERB', MH[(b + 1) % len(MH)], t0 + 1.75 * B_, 0.3)
-    if b in (12, 13): m.put('PAD', scrape[int(4 * SR):int(4 * SR + BAR * SR)], t0, 0.6)
-save(m.render(0.375 * B_, 0.4, 0.55, hiss=0.4, dust=0.0, warm=16000), 'MK_v16_music_B_iron_nerve')
+if 'B' in STYLES:
+  m = Mix(); BPM = 124; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('electro'); CL = clap()
+  ACID = [0, 0, 12, 0, 1, 0, 10, 0, 0, 13, 0, 12, 3, 0, 1, -2]   # 16 steps, D Phrygian (the flat second = the danger)
+  ACC = {2, 6, 9, 12}
+  MH = slice_hits(metal, 6, False) + slice_hits(tam, 4, True)
+  for b in range(int(LEN / BAR)):
+      t0 = b * BAR; full = 2 <= b < 20 and not (13 <= b < 15)
+      cut = 300 + 1700 * (0.5 - 0.5 * np.cos(2 * np.pi * b / 8))      # the filter breathes over 8 bars
+      m.put('PAD', cellos[int(b * BAR * SR) % (len(cellos) - int(BAR * SR)):][: int(BAR * SR)], t0, 0.2)
+      for q in range(4):
+          tb = t0 + q * B_
+          if full or b >= 15: m.put('DRY', KK, tb, 0.55); m.duck(tb, 0.6, 0.22)
+          if full and q in (1, 3): m.put('DRY', CL, tb, 0.5); m.put('VERB', CL, tb, 0.3)
+          for s in range(4):
+              if b >= 1: m.put('DRY', HAT_C, tb + s * B_ / 4, 0.38 if s == 2 else 0.2, 0.25)
+      if b >= 3:
+          for st in range(16):
+              k = ACID[st]
+              if (b >= 13 and b < 15) and st % 2: continue
+              m.put('DRY', acid(D3 / 2 * 2 ** (k / 12), B_ / 4 * 0.9, cut, 0.95, st in ACC), t0 + st * B_ / 4, 0.32 if st in ACC else 0.24, 0.1)
+      if b % 2 == 0 and b >= 2:
+          m.put('DUB', MH[b % len(MH)], t0 + 3.5 * B_, 0.35, -0.5); m.put('VERB', MH[(b + 1) % len(MH)], t0 + 1.75 * B_, 0.3)
+      if b in (12, 13): m.put('PAD', scrape[int(4 * SR):int(4 * SR + BAR * SR)], t0, 0.6)
+  save(m.render(0.375 * B_, 0.4, 0.55, hiss=0.4, dust=0.0, warm=16000), 'MK_v16_music_B_iron_nerve')
 
 # ---------------- C  OPIUM DUB: smoky downtempo dub, 90 BPM
-m = Mix(); BPM = 90; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('dub'); CL = clap()
-DUBL = [(0, 0.0, 1.4), (0, 1.5, 0.4), (-2, 2.0, 0.9), (3, 3.0, 0.5), (-4, 3.5, 0.45)]   # (semitone, beat, length in beats)
-for b in range(int(LEN / BAR)):
-    t0 = b * BAR; full = 1 <= b < 15 and b != 9
-    m.put('PAD', pad([0, 3, 7] if b % 2 == 0 else [-4, 0, 3], BAR + 0.4, 900), t0, 0.45)
-    if full:
-        m.put('DRY', KK, t0, 0.5); m.put('DRY', KK, t0 + 2.5 * B_, 0.38); m.duck(t0, 0.5, 0.4); m.duck(t0 + 2.5 * B_, 0.4, 0.4)
-        m.put('DRY', CL * 0.0 + DOUM[b % len(DOUM)].mean(1), t0 + 2 * B_, 0.6)                  # the backbeat on the darbuka's doum
-        m.put('DUB', DOUM[(b + 2) % len(DOUM)].mean(1), t0 + 2 * B_, 0.18)
-        for s in range(8):
-            sw = 0.06 if s % 2 else 0.0         # the heavy swing
-            m.put('DRY', TAK[(b * 8 + s) % len(TAK)].mean(1), t0 + s * B_ / 2 + sw, 0.5 if s % 2 else 0.32, 0.35 if s % 2 else -0.35)
-        for k, bt, ln in DUBL:
-            m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), ln * B_, 'dub'), t0 + bt * B_, 0.2)
-    if b in (2, 6, 10, 13):
-        a = {2: 3, 6: 14, 10: 25, 13: 36}[b]
-        m.put('DUB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 1.3, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 0.3)
-    if b in (4, 11):
-        m.put('DUB', chant[int(5 * SR):int(10 * SR)], t0, 0.9, -0.3)
-    if b in (0, 9): m.put('VERB', tam[: int(5 * SR)], t0, 0.25)
-save(m.render(0.75 * B_, 0.55, 0.7, hiss=1.2, dust=1.4, warm=11000), 'MK_v16_music_C_opium_dub')
+if 'C' in STYLES:
+  m = Mix(); BPM = 90; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('dub'); CL = clap()
+  DUBL = [(0, 0.0, 1.4), (0, 1.5, 0.4), (-2, 2.0, 0.9), (3, 3.0, 0.5), (-4, 3.5, 0.45)]   # (semitone, beat, length in beats)
+  for b in range(int(LEN / BAR)):
+      t0 = b * BAR; full = 1 <= b < 15 and b != 9
+      m.put('PAD', pad([0, 3, 7] if b % 2 == 0 else [-4, 0, 3], BAR + 0.4, 900), t0, 0.45)
+      if full:
+          m.put('DRY', KK, t0, 0.5); m.put('DRY', KK, t0 + 2.5 * B_, 0.38); m.duck(t0, 0.5, 0.4); m.duck(t0 + 2.5 * B_, 0.4, 0.4)
+          m.put('DRY', CL * 0.0 + DOUM[b % len(DOUM)].mean(1), t0 + 2 * B_, 0.6)                  # the backbeat on the darbuka's doum
+          m.put('DUB', DOUM[(b + 2) % len(DOUM)].mean(1), t0 + 2 * B_, 0.18)
+          for s in range(8):
+              sw = 0.06 if s % 2 else 0.0         # the heavy swing
+              m.put('DRY', TAK[(b * 8 + s) % len(TAK)].mean(1), t0 + s * B_ / 2 + sw, 0.5 if s % 2 else 0.32, 0.35 if s % 2 else -0.35)
+          for k, bt, ln in DUBL:
+              m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), ln * B_, 'dub'), t0 + bt * B_, 0.2)
+      if b in (2, 6, 10, 13):
+          a = {2: 3, 6: 14, 10: 25, 13: 36}[b]
+          m.put('DUB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 1.3, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.5) * SR)], t0 + 0.5 * B_, 0.3)
+      if b in (4, 11):
+          m.put('DUB', chant[int(5 * SR):int(10 * SR)], t0, 0.9, -0.3)
+      if b in (0, 9): m.put('VERB', tam[: int(5 * SR)], t0, 0.25)
+  save(m.render(0.75 * B_, 0.55, 0.7, hiss=1.2, dust=1.4, warm=11000), 'MK_v16_music_C_opium_dub')
