@@ -16,7 +16,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 if os.path.exists(OUT): sys.exit(f'{OUT} exists, nothing written')
 plan = json.load(open(PLAN))['voice']
 lines = {}
-for it in json.load(open(os.path.join(HERE, 'vo_mk_v11_lines.json'), encoding='utf-8'))['items']:
+for it in json.load(open(os.path.join(HERE, 'vo_mk_v12_lines.json'), encoding='utf-8'))['items']:
     k, n = it['sid'][3:].rsplit('_L', 1)
     lines.setdefault(k, []).append((int(n), it['stanza'].strip()))
 work = os.path.splitext(OUT)[0] + '_ass'

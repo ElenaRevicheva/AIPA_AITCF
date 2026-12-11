@@ -1,0 +1,414 @@
+{
+ "title": "MORTAL KOMBAT narrator, paced, English second pass as literature (11 Dec; plan 10.152). Same onyx at 0.85; only the changed lines are recorded again, the rest are v11's files copied.",
+ "changed": [
+  "mk_1b_L1",
+  "mk_1b_L2",
+  "mk_2_L2",
+  "mk_2_L3",
+  "mk_2_L4",
+  "mk_3a_L2",
+  "mk_3a_L3",
+  "mk_3b_L1",
+  "mk_3b_L2",
+  "mk_4_L4",
+  "mk_5_L4",
+  "mk_6a_L1",
+  "mk_6a_L2",
+  "mk_6b_L1",
+  "mk_6b_L2",
+  "mk_7a_L2",
+  "mk_7b_L1",
+  "mk_8b_L1",
+  "mk_8b_L2",
+  "mk_8c_L1",
+  "mk_9a_L1",
+  "mk_9a_L2",
+  "mk_9b_L1",
+  "mk_10a_L2",
+  "mk_10b_L1",
+  "mk_10b_L2",
+  "mk_11b_L2",
+  "mk_12a_L2",
+  "mk_12b_L1",
+  "mk_12b_L2",
+  "mk_13a_L1",
+  "mk_13b_L1",
+  "mk_13b_L2",
+  "mk_14a_L1",
+  "mk_14b_L1"
+ ],
+ "items": [
+  {
+   "sid": "mk_1a_L1",
+   "stanza": "You're out walking in a Panama downpour.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_1a_L2",
+   "stanza": "Obviously, it's freedom you're after.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_1b_L1",
+   "stanza": "And you just want to be carried in mama's arms,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_1b_L2",
+   "stanza": "lost little thing, forty-one years on this earth.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_2_L1",
+   "stanza": "You want to drown your birthday,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_2_L2",
+   "stanza": "forget it, switch it off.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_2_L3",
+   "stanza": "Rain, rain... In Panama, you swim.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_2_L4",
+   "stanza": "Whisky, coffee. And you'll live.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_3a_L1",
+   "stanza": "The downpour, a backhand out of nowhere,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_3a_L2",
+   "stanza": "lashes straight into the swamp,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_3a_L3",
+   "stanza": "no shame at all.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_3b_L1",
+   "stanza": "So many times the bastards hit like this,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_3b_L2",
+   "stanza": "like you were their own; even strangers flinched.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_4_L1",
+   "stanza": "All inside out, wide open,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_4_L2",
+   "stanza": "you stride, now swimming, now wading.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_4_L3",
+   "stanza": "And doesn't it weary you that nothing wearies you:",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_4_L4",
+   "stanza": "back to port, and back on board?",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_5_L1",
+   "stanza": "You strut along, little lost one,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_5_L2",
+   "stanza": "so funny; humour heals the nerves.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_5_L3",
+   "stanza": "Obviously, the sailor's striped shirt",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_5_L4",
+   "stanza": "doesn't fit you anymore.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_6a_L1",
+   "stanza": "I'll make the flight, it's just that",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_6a_L2",
+   "stanza": "I need to catch my breath a little.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_6b_L1",
+   "stanza": "How much longer, how long, how long,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_6b_L2",
+   "stanza": "till I spin the top with all I've got?",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_7a_L1",
+   "stanza": "For your smile and one kind word, mama,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_7a_L2",
+   "stanza": "I'll cross the pass where the others are long gone to ash and dust.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_7b_L1",
+   "stanza": "Played to holes in my ears: Artik and Asti and their \"Karma\".",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_7b_L2",
+   "stanza": "\"Trendy pop\": all of it my irony, a Woman's True Tale.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8a_L1",
+   "stanza": "I break the skeletons in the closet,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8a_L2",
+   "stanza": "drag them out and break them again,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8a_L3",
+   "stanza": "break them, break them.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8b_L1",
+   "stanza": "But my strength is running out",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8b_L2",
+   "stanza": "in this unhinged revue.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8c_L1",
+   "stanza": "They drive bones like pikes into the Meat of a rich memory,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_8c_L2",
+   "stanza": "so my harmless déjà vu won't taste like honey.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_9a_L1",
+   "stanza": "I stand at a closed door, playing the silence game with it.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_9a_L2",
+   "stanza": "I wait for the machine to grudgingly spit a ticket at me.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_9b_L1",
+   "stanza": "And I spit on getting up again before first light.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_9b_L2",
+   "stanza": "I stand, and Stoically I follow Etiquette.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_10a_L1",
+   "stanza": "Towards morning I switch off this hissing receiver",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_10a_L2",
+   "stanza": "of thoughts that shoot their current straight through my Gut.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_10b_L1",
+   "stanza": "It's like a good old lover, my favourite one,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_10b_L2",
+   "stanza": "who with one uneven glance",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_10b_L3",
+   "stanza": "breaks the bone beneath the skin.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_11a_L1",
+   "stanza": "We are such funny antagonisms,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_11a_L2",
+   "stanza": "fossils on the run.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_11b_L1",
+   "stanza": "We look into our own eyes: the cream in there soured long ago,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_11b_L2",
+   "stanza": "and all that filth goes swinging again, a sledgehammer in the sick brain.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_12a_L1",
+   "stanza": "Two non-contradictions:",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_12a_L2",
+   "stanza": "tonight your Lotus has taken every bridge on the embankment.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_12b_L1",
+   "stanza": "And it's not how far from flawless you are, Boy.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_12b_L2",
+   "stanza": "It's where you came from, head-on in the wrong lane, so drunk and so devout.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_13a_L1",
+   "stanza": "This, baby, is our Last Reverse, you and me.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_13a_L2",
+   "stanza": "We circle slower and slower,",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_13a_L3",
+   "stanza": "gliding down into discount service.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_13b_L1",
+   "stanza": "A conveyor of pit stops... we know their grey weekdays too.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_13b_L2",
+   "stanza": "We're so dead-set alive, you and I, it's like we croaked long ago.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_14a_L1",
+   "stanza": "Silence comes when you're ready to leave.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_14a_L2",
+   "stanza": "No more voices, and no apnoeas at all.",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_14b_L1",
+   "stanza": "You rise, you simply, silently rise, to make room",
+   "voice": "onyx85",
+   "edit": 0
+  },
+  {
+   "sid": "mk_14b_L2",
+   "stanza": "for other fanatical lovers of Hiva Oa.",
+   "voice": "onyx85",
+   "edit": 0
+  }
+ ]
+}

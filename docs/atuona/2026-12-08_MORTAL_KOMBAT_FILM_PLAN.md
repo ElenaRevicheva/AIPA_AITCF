@@ -3207,3 +3207,10 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   from flawless you are, Boy. / It's where you came from, head-on in the wrong lane, so drunk and so devout." | 13b "A conveyor
   of pit stops... we know their grey weekdays too. / We're so dead-set alive, you and I, it's like we croaked long ago." |
   14b "...to make room / for other fanatical lovers of Hiva Oa."
+- Her yes (11 Dec, "Yes, and I'm asking about stanzas ... high quality translation, not generic word for word ... fits my
+  underground aesthetic, symbolism"): a second literary pass over ALL 26 stanzas (`stanzas_en_v2.py` -> `stanzas_v1.json` "en",
+  `vo_mk_v12_lines.json`): 35 of 62 lines changed, 1,579 characters re-recorded in the same onyx at 0.85 on Oracle (about 2.4
+  cents, OpenAI tts-1), 27 lines kept as recorded; 62 files on drive D = Oracle by md5; `pace_voice.py` -> `04_VOICE/vo_mk_v12_paced`
+  (26 stanzas, 212.2 s). `stanza_overlay.py` and `mix_voice.py` now read `vo_mk_v12_lines.json`, so typed = spoken.
+- Caught in the v15 build: the cut reused v11's old ending by its name (131.5 s, the fallback font); the new ending pieces now
+  carry new names (`Nevermore story v4`, `Nevermore poem ru v4`, 108.5 s). Film 7:04.5 before the cards.

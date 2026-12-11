@@ -64,7 +64,7 @@ for k, s in CUE:
     plan.append((k, round(a, 2), round(end, 2), f))
     print(f'{k:>4} piece {s:7.2f}  voice {a:7.2f} - {end:7.2f}')
 if MODE == 'clear':   # v15 guard: no stanza with "mama" over the heel shot, ever (her "Definitely not")
-    MAMA = {sid.split('_')[1] for sid, st in ((x['sid'], x['stanza']) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vo_mk_v11_lines.json'), encoding='utf-8'))['items']) if 'mama' in st.lower()}
+    MAMA = {sid.split('_')[1] for sid, st in ((x['sid'], x['stanza']) for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vo_mk_v12_lines.json'), encoding='utf-8'))['items']) if 'mama' in st.lower()}
     hi = next(i for i, (b, _) in enumerate(starts) if '8a_heel' in b); h0, h1 = starts[hi][1], starts[hi + 1][1]
     bad = [(k, a_, e_) for k, a_, e_, _ in plan if k in MAMA and a_ - 0.4 < h1 and e_ > h0]
     if bad: sys.exit(f'STOP: a mama stanza over the heel shot {h0:.1f}-{h1:.1f}: {bad}')
