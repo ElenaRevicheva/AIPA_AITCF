@@ -3104,3 +3104,7 @@ Ledger $213.14 (Venice $183.17 of all time).
   mk8a21 after the katana, mk8a24 and mk8a25 after the four, mk10a2 after the bones glitch (10a: "towards morning I switch
   off this hissing receiver"), mk13b after 14b (it types 13b). Nothing removed. The stills stay on D only.
 - Our track now reads the film's clock from the cut (`own_track.py ... 0 v9`) and strikes the metal on every still glitch.
+- **v9 built (11 Dec 05:14 UTC)**: check_cut: missing none. Film 312.46 s; with the cards 321.08 s (7706 frames), -14.0 LUFS.
+  Drive D: `render_film_v9/MORTAL_KOMBAT_v9_TV_LAPTOP_1080p.mp4` (crf 17, 739 MB, md5 4f33c00c),
+  `..._TABLET_1080p.mp4` (306 MB, be8203fc), `00_PLAN/MORTAL_KOMBAT_FILM_v9_FINAL_phone.mp4` (31 MB, acb9afd0, sent),
+  mix `03_MUSIC/own_track/MORTAL_KOMBAT_v9_MIX_track_ONYX.wav` (d9bbe907). Frame 0 = the MORTAL KOMBAT card (checked).
