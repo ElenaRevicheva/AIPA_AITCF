@@ -3163,3 +3163,13 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   voice and clears it before the next. Delivery sound: +3.5 dB into a limiter at 0.63 -> -14 LUFS, true peak under -1 dB.
 - `quality_check.py`: every copy against the master (decode, device profile, frames, SSIM, -14 LUFS, true peak). It caught a
   +1.0 dBTP overshoot on the v11 phone AAC; fixed by the limiter.
+
+### 10.150 v14: text on every shot, the jet shorter, the Gauguin story full-screen (11 Dec)
+
+- Her notes: "stanza should be present on absolutely each shot ... I always see the text" -> `stanza_overlay.py` holds each
+  stanza until the next one types (the last one until the painting). "cut a little bit this video in a jet ... I do not like this
+  smiling Uli" -> `rough_cut.py` KEEP: the jet's first 6.5 s of 10 (the broad grin starts at ~6 s). The Gauguin story "should go
+  all over the screen ... typed and left on the screen" and "the same style like all the stanzas" -> `ending_v4.py`: one terminal
+  over the whole painting, 17 lines typed one after another and left, the stanzas' own font (JetBrains Mono from fonts_term),
+  size 46 and colours; the Russian poem screens kept, now burnt with fonts_term too (v3 had fallen back to a system font).
+- A 74 s sample of voice, music and text went to her BEFORE the long build (her ask); encodes wait for her word.

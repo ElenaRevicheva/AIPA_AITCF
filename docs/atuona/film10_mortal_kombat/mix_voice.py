@@ -17,7 +17,7 @@ for p in parts:                                           # each piece on the fi
     starts.append((os.path.basename(p), t)); t += dur(p); prev_g = g
 FILM = t
 def at(key, nth=0):
-    hits = [s for b, s in starts if key in b]
+    hits = [s for b, s in starts if key in b] or [s for b, s in starts if key.replace('t_', 'p_', 1) in b]   # v13+: clean pieces are p_
     return hits[nth]
 # stanza -> the piece whose words it is (the typed text on screen)
 CUE = [('11a', at('lotus1')), ('1a', at('shot1a')), ('2', at('shot2_')), ('3a', at('shot3a_pipevideo', 1)), ('3b', at('shot3b')),
@@ -56,7 +56,7 @@ for k, s in CUE:
     a = max(s + (0.5 if GAP > 1 else 0.7), end + GAP); end = a + dur(f)
     plan.append((k, round(a, 2), round(end, 2), f))
     print(f'{k:>4} piece {s:7.2f}  voice {a:7.2f} - {end:7.2f}')
-json.dump({'film': FILM, 'voice': plan}, open(OUT + '.plan.json', 'w'), indent=1)
+json.dump({'film': FILM, 'voice': plan, 'starts': starts}, open(OUT + '.plan.json', 'w'), indent=1)
 if MODE == 'clear':   # v13: the music is turned down 18 dB under every stanza (soft 0.3 s fades; stanzas closer than 2 s share one
     # dip) and comes back up between them and in the painting part: measured 11 Dec, the side-chain alone left the voice 2 dB UNDER
     # the music, and v12 had it 15 dB under (her ear: "the music covers the voice")

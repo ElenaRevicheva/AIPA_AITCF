@@ -33,7 +33,7 @@ if len(sys.argv) > 4:                # v9: the clock read from the cut itself (a
         _g = 'glitch' in os.path.basename(_p)
         if not _pg and not _g: _t -= 0.6
         ST.append((os.path.basename(_p), _t)); _t += _d(_p); _pg = _g
-    at = lambda k: next(t for b, t in ST if k in b)
+    at = lambda k: next((t for b, t in ST if k in b), None) or next(t for b, t in ST if k.replace('t_', 'p_', 1) in b)   # v13+: clean pieces are p_
     C.update(car=at('lotus1'), stanzas=at('shot1a'), club=at('t_8b_dance'), glitch2=at('p_glitch.mp4'), room=at('8a_heel'),
              katana=at('t_8a_katana'), bones=at('8a_bones_glitch'), after=at('t_14b.mp4'), jet=at('t_jet'),
              glitch3=at('curly_ule_glitch_closing'), never=at('nevermore'))
