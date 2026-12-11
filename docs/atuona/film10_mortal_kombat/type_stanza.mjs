@@ -18,11 +18,20 @@ const a = src.indexOf('const FLOW_SIZE'), b = src.indexOf('\nfunction flowAss(')
 const tdBlock = src.slice(a, b).replace(/^function assTime[^\n]*\n/m, '');   // FLOW_SIZE, flowLines, TD (assTime comes from fn())
 const v17 = JSON.parse(fs.readFileSync('docs/atuona/film9_stanza_work/cut_v17_2026-10-12.json', 'utf8'));
 const stanzas = JSON.parse(fs.readFileSync('docs/atuona/film10_mortal_kombat/stanzas_v1.json', 'utf8'));
-const st = stanzas.find(s => (s.id || s.shot) === sid); if (!st) throw new Error('no stanza ' + sid);
+// 11 Dec: `text:<words>` types those words instead of a stanza (the Gauguin opening's credit); FILE_NAME sets the file in the
+// typed command (default 101 = .\fragments\101.txt); SHIFT moves every line later by that many seconds.
+const st = sid.startsWith('text:') ? { en: sid.slice(5).split('|').join('\n') } : stanzas.find(s => (s.id || s.shot) === sid);
+if (!st) throw new Error('no stanza ' + sid);
 const en = Array.isArray(st.en) ? st.en.join('\n') : st.en;
 if (fs.existsSync(out)) throw new Error(out + ' exists, nothing written');
 const body = `const VW = 1920, VH = 1080; const CUT = { text_design: v17.text_design };\n${fn('wrap')}\n${fn('balanced')}\n${fn('assTime')}\n${tdBlock}\n${fn('termAss')}\nreturn termAss;`;
 const termAss = new Function('fs', 'v17', body)(fs, v17);
 fs.mkdirSync(path.dirname(out), { recursive: true });
-termAss(en, '101', Number(dsec), 0, 0, out);
+termAss(en, process.env.FILE_NAME || '101', Number(dsec), 0, 0, out);
+const SHIFT = Number(process.env.SHIFT || 0);
+if (SHIFT) {   // every Dialogue start and end moved later by SHIFT seconds
+  const tt = x => { const [h, m, sc] = x.split(':'); const v = Math.round((+h * 3600 + +m * 60 + +sc + SHIFT) * 100);
+    return `${Math.floor(v / 360000)}:${String(Math.floor(v / 6000) % 60).padStart(2, '0')}:${String(Math.floor(v / 100) % 60).padStart(2, '0')}.${String(v % 100).padStart(2, '0')}`; };
+  fs.writeFileSync(out, fs.readFileSync(out, 'utf8').replace(/^(Dialogue: \d+,)([^,]+),([^,]+),/gm, (_, p, a, b) => `${p}${tt(a)},${tt(b)},`));
+}
 console.log('OK', sid, out);

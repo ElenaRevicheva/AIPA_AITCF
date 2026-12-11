@@ -3005,3 +3005,24 @@ Ledger $213.14 (Venice $183.17 of all time).
 - My join of the opening, cut v5 and that music came out 40 s short (3:43, the settb/fps timestamps dropped frames); my own
   file, removed; rejoined picture only (`render_film_v6/`).
 
+### 10.142 The opening in torchlight, no rectangles; the music v2 made (11 Dec, between 00:04 and 00:32 UTC)
+
+- Her words on take 3: "I do not like the Gauguin opening ... Make it super stylish. Now you just put quadratic parts of the
+  painting ... Play with it. Be creative", then "Please avoid this quadratic approach. Like it's looking like a cut from the
+  paper." On the music brief v2: "Yes, make the music. I approve. Just make it super cool. Use Suno, use 11 Labs, use whatever."
+- `gauguin_opening_light.py` (take 4, free): no rectangle ever; the camera never leaves the canvas (zoom >= 1.02 x the width
+  fit). Only light moves: a soft torch with smoky edges and dust in the beam finds the spirit's face; a glitch flash (the whole
+  canvas, the signal shaking by a sine wave, colour channels split, no slices); the torch finds the girl's eyes, drifts up to the
+  flowers; a second flash; the light spreads like breath across the canvas while the camera pulls back; it breathes out to the
+  spirit. Every pixel = the painting times a light level; nothing recoloured. 11.5 s, `gauguin_opening_v5_light.mp4` md5
+  207b52a09b7a. Typed credit in the film's terminal style from 6.6 s: "Paul Gauguin, 1892. / Manao tupapau. / The spirit of the
+  dead is watching." (`type_stanza.mjs` now takes `text:` lines, FILE_NAME and SHIFT) -> `gauguin_opening_v5_light_titled.mp4`
+  md5 562b3047e69e. Phone: `00_PLAN/GAUGUIN_OPENING_v5_LIGHT_with_music_phone.mp4` (the new music's first 11 s under it).
+- Music v2, brief `prompt_mortal_kombat_journey_v2.txt`: Sonilo v1.1 on Venice, 265 s, $0.77, md5 54cc06cc83fd (Oracle =
+  laptop), `03_MUSIC/mk_journey_v2_sonilo.m4a` + mp3 for her phone. Loudness per 10 s: quiet opening (-25 dB), the race and
+  rain (-17..-14), the club and the hotel room (-12..-14), a drop at about 2:50 (-25), the peak again, a softer end (-18..-14).
+  Lyria 3 Pro ($0.10 quoted): REFUSED by the provider's content policy (422) on the same brief; not reworded, not retried.
+  `venice_music.mjs`: seconds 0 = no length sent, MUSIC_NO_INSTRUMENTAL, MUSIC_EXT (backup kept).
+- The full-film join of the opening and cut v5 kept coming out 40 s short (3:43 instead of 4:23) with xfade in one graph;
+  now joined as three separately rendered parts (opening, 1.2 s dissolve, the rest), each frame-counted, then concatenated.
+
