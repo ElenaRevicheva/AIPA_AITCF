@@ -147,7 +147,7 @@ SEQ = [
        # venice-018 in the BROKEN LIGHT look of the 14b ribbon shots (cut_018_mist.json); it keeps her ribbon red
        ('jet', C('8a_vmkjet6q_mist_S.mp4')), XG('print', 'mk9b'), XG('print', 'mkbones2'),   # v12: the people standing in the rain, the bones, printed
        ('curly Ule glitch, closing', f'{R}/02_CLIPS/glitch/glitch_mkjet13.mp4'),
-       ('Nevermore story', f'{R}/07_GAUGUIN/nevermore_story_full_A.mp4'), ('Nevermore poem ru', f'{R}/07_GAUGUIN/nevermore_poem_ru_only_B.mp4')]   # v14 (ending_v4.py); v11-v13 nevermore_story_A / nevermore_poem_ru_B   # v11 (ending_v3.py); v9 had ('Nevermore ending v2', nevermore_ending_v2_titled.mp4)   # v2: no dust dots (her note on v7)   # her pick (11 Dec): 'Nevermore - i choose it - put special accent on this red spot near the leg'
+       ('Nevermore story v4', f'{R}/07_GAUGUIN/nevermore_story_full_A.mp4'), ('Nevermore poem ru v4', f'{R}/07_GAUGUIN/nevermore_poem_ru_only_B.mp4')]   # v15: new names, or have() takes v11's old p_nevermore_*.mp4 (caught 11 Dec: 131.5 s, the old font)   # v14 (ending_v4.py); v11-v13 nevermore_story_A / nevermore_poem_ru_B   # v11 (ending_v3.py); v9 had ('Nevermore ending v2', nevermore_ending_v2_titled.mp4)   # v2: no dust dots (her note on v7)   # her pick (11 Dec): 'Nevermore - i choose it - put special accent on this red spot near the leg'
 
 # her stanzas (stanzas_v1.json, her Russian, my English) typed on the clips that do not carry one yet, in the compiler's own
 # terminal typing (type_stanza.mjs reads termAss from scripts/atuona-film9.mjs). Piece -> stanza:
