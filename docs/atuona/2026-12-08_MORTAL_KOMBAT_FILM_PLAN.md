@@ -3194,3 +3194,16 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   ... they should be visibly separated". Now after the crash shot: 2.2 s where the broken screen flickers twice and dies to black
   (`02_CLIPS/glitch/glitch_black_after_crash.mp4`, hard cuts both sides), the crash sound ends in the dark, the music comes back
   and the next stanza starts with Kira.
+
+### 10.152 The poem, checked whole (11 Dec, her word: "make ironclad sure that all my poem ... will be present ... nothing is eaten")
+
+- Present: 26 stanzas, 62 lines in `stanzas_v1.json` = her poem (10.57); all 62 English lines recorded word for word
+  (`vo_mk_v11_lines.json`, 0 differences); all 26 in the v15 voice plan; the Russian ending carries all 62 lines (0 missing).
+- Literary read of the English, line by line: most of it stands; 8b had a plain error ("review" for ривью, a revue) and a
+  few lines read word for word. PROPOSED to her (needs her yes; changing them = re-recording those stanzas, under $0.01):
+  1b "And you just want to be carried in mama's arms," | 3b "So many times the bastards hit like this - / like one of their
+  own, till even strangers flinched." | 5 "...the sailor's striped shirt / doesn't fit you anymore." | 8b "But my strength is
+  running out / in this unhinged revue." | 9b "And I spit on getting up again before first light." | 12b "And it's not how far
+  from flawless you are, Boy. / It's where you came from, head-on in the wrong lane, so drunk and so devout." | 13b "A conveyor
+  of pit stops... we know their grey weekdays too. / We're so dead-set alive, you and I, it's like we croaked long ago." |
+  14b "...to make room / for other fanatical lovers of Hiva Oa."
