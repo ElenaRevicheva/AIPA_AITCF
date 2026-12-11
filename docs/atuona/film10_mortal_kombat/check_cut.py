@@ -29,7 +29,7 @@ for p in parts:
     b = os.path.basename(p)
     if '__' in b and b.startswith('render_'):
         r, i = b.rsplit('__', 1)
-        tl = json.load(open(f'{R}/{r}/work/timeline.json', encoding='utf-8'))[int(i.split('.')[0])]
+        tl = json.load(open(f'{R}/{r}/work/timeline.json', encoding='utf-8'))[int(re.match(r'\d+', i).group())]   # '0.mp4' or '0_trim2.5.mp4' (v8: a trimmed segment)
         clip = tl.get('clip', '')
         t = take(clip) or take(tl.get('shot', ''))
         if not t:   # a piece named by its stanza (e.g. '4.mp4'): the take is in build_cut.py NEW_TAKE / PRE_VIDEO / STILL_MOTION
@@ -48,7 +48,8 @@ for m in re.findall(r"[LC]\('([^']+)'", seq) + re.findall(r'venice-018', seq):
     t = take(m)
     if t: shown.add(t)
 # left out on her word, kept on drive D (10 Dec, her notes on v2)
-LEFT_OUT = {'sm_mk3a3': '3a still with a camera move, "looks unnatural"', 'vmk8a13': '8a neck shot, "exclude it temporarily"'}
+LEFT_OUT = {'sm_mk3a3': '3a still with a camera move, "looks unnatural"', 'vmk8a13': '8a neck shot, "exclude it temporarily"',
+            'sm_mk3a2': '3a_out, the girl holding her shoe, "we should cut one more still from it - it is like a photo" (11 Dec, v7)'}
 for t, why in LEFT_OUT.items():
     if t in approved and t not in shown: print('left out on her word:', t, '-', why)
 missing = sorted(approved - shown - set(LEFT_OUT))

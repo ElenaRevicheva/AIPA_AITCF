@@ -1,0 +1,19 @@
+{
+ "title": "MORTAL KOMBAT",
+ "_note": "11 Dec 2026, her kept pick 018 (the woman with the red ribbon): her words 'video shot with ribbon girl should be touched by special effects too.' The same misty grade and SURREAL look as the jet (cut_jet6q_mist.json), at real speed. Plan 10.144. Also the BROKEN LIGHT look of the two 14b ribbon shots, without the mist (the mist takes the red out of her ribbon), to compare.",
+ "items": [
+  {
+   "sid": "14b_018_mist_S",
+   "take": "venice-018",
+   "look": "S",
+   "file": "venice-018-1796741332343.mp4",
+   "pre": "format=gbrp,split=3[mb][m0][k0];[m0]hue=s=0,eq=brightness=0.06:contrast=0.92,colorbalance=bs=0.05:bm=0.04:bh=0.03,gblur=sigma=1.6[mist];[k0]colorchannelmixer=rr=0.5:rg=0.5:rb=-1:gr=0.5:gg=0.5:gb=-1:br=0.5:bg=0.5:bb=-1,format=gray,curves=all='0/0 0.15/0 0.30/1 1/1',gblur=sigma=2,format=gbrp[mk];[mb][mist][mk]maskedmerge,format=yuv420p,selectivecolor=yellows='0.15 0.05 -0.55 0.05':whites='0 0 -0.2 0',eq=saturation=0.68:contrast=1.03:brightness=0.04:gamma=1.18,curves=all='0/0.04 0.12/0.15 0.5/0.55 1/0.95',colorbalance=rs=-0.05:bs=0.09:rm=-0.03:bm=0.05:rh=0.0:bh=0.02,noise=alls=9:allf=t,vignette=PI/6"
+  },
+  {
+   "sid": "14b_018_BL",
+   "take": "venice-018",
+   "look": "BL",
+   "file": "venice-018-1796741332343.mp4"
+  }
+ ]
+}

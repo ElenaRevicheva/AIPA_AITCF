@@ -3056,3 +3056,35 @@ Ledger $213.14 (Venice $183.17 of all time).
   (1902, Essen; dark, a devil-footed man behind two women), The Loss of Virginity (1891, Norfolk VA; a red-orange field, a fox),
   Christ in the Garden of Olives (1889, West Palm Beach; dark, red hair). Nevermore (1897, London; black and brown, a raven).
 
+
+### 10.144 Nevermore ending, v7 and v8, our own track, the narrator (11 Dec, between 01:16 and 02:53 UTC)
+
+- **Nevermore ending** (her pick: "Nevermore - i choose it - put special accent on this red spot near the leg of a painted
+  woman on bed"). Commons "File:Paul Gauguin 091.jpg" at full size (3224x1655, public domain, The Courtauld; md5 26654d6aeea3)
+  in `07_GAUGUIN/`. `gauguin_opening_light.py ... nevermore` (32 s): the torch finds the red spot by her feet first, and the
+  spot breathes its own red light (its own red pixels, blurred, laid over in screen mode, paint untouched), then her eyes, the
+  raven, the painted word NEVERMORE, the breath of light over the whole canvas, the red spot last before the dark. The text is
+  the AREAREA ending's streaming terminal (`termStreamAss` through `type_stanza.mjs`, `STREAM_JSON=nevermore_stream.json`):
+  the painting's story (Tahiti, February 1897; the bird of the devil keeping watch, not Poe's raven; Delius bought it, 500
+  francs, his music room at Grez-sur-Loing; The Courtauld, 1932), then the Russian lines of the 13 stanzas the film types.
+- **v7** (her order of 10.143; the ribbon girl in BROKEN LIGHT, `cut_018_mist.json`): 4:58, 7156 of 7156 frames, sent.
+- **Her notes on v7** -> **v8**: "we should cut one more still from it - it is like a photo" (2:14, 3a_out `sm_mk3a2`, the girl
+  holding her shoe: SKIP, and `check_cut.py` lists it as left out on her word); "make this part of waving hand a little bit
+  shorter" (0:16, 11a piece 1: `TRIM` cuts its first 2.5 s and types its stanza again over the new length); "delete these
+  sparkling dots from the painting show" (the dust in the torch beam: off, `DUST=1` brings it back; both paintings rendered
+  again, `gauguin_opening_v6_light_titled.mp4`, `nevermore_ending_v2_titled.mp4`). v8 = 4:51.7.
+- **Music.** Sketches from Venice (Sonilo $0.35, Stable Audio $0.19, MiniMax $0.18 + $0.18, ACE-Step $0.08 + $0.08): her
+  verdicts "Sketch a is bad", "B is bad also. They are all too sweet", "C is also bad. We need to find a good way to produce
+  our own track". Her pick of the two ways: "Option 1 that you recommend" -> **our own track**, `own_track.py`: 14 CC0
+  recordings by real musicians from Freesound (voices, frame drums, darbuka, tam-tam, cellos, duduk; `own_track_SOURCES.txt`),
+  a synthesized kick and growling bass, 118 BPM, D Phrygian, cut to the film's clock (tam-tam on the Gauguin flashes, the
+  groove on the glitch, the club at full force, the room heavier, the breakdown to the lament, the jet, silence on the closing
+  glitch, a heartbeat on Nevermore's red spot). $0. Sent as v1 (`MORTAL_KOMBAT_own_track_v3.mp3`, render v3: v1's one-pass
+  loudnorm lifted the quiet scenes, v2's bass was a wall).
+- **Narrator**: "cover the track with onyx tech co founder voice reading stanzas". OpenAI answered "You have no credits remaining"
+  (twice, nothing spent); her next word "I am waiting for the full version of the final movie with track and onyx voice" ->
+  the waterfall's next step, Venice Kokoro `am_onyx` (a voice modelled on onyx, not the same engine) through the existing
+  `scripts/atuona-film9-vo.py` (voice `am_onyx` goes to Venice), 13 stanzas, about $0.005. `mix_voice.py` places each stanza
+  when its words begin to type (never over the one before), the music ducks under the voice, -14 LUFS linear.
+  The real onyx swaps in after an OpenAI top-up (her decision): the same script, voice `onyx` in `vo_mk_v8.json`.
+- **Versions** (`render_film_v8/`): TV/laptop 1080p (crf 17, AAC 256k), tablet 1080p (crf 21, 8 Mbit/s cap), phone 960x540.

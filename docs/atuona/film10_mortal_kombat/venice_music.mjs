@@ -20,7 +20,8 @@ const q = await (await fetch(`${B}/audio/quote`, { method: 'POST', headers: H, b
 const quote = q.quote ?? q.price ?? q.usd ?? q.total;
 console.log('quote', JSON.stringify(q).slice(0, 200));
 if (!(Number(quote) > 0) || Number(quote) > Number(maxUsd)) { console.log(`REFUSED: quote ${quote} vs cap ${maxUsd}`); process.exit(2); }
-const r = await fetch(`${B}/audio/queue`, { method: 'POST', headers: H, body: JSON.stringify(Object.assign({ model, prompt }, Number(secs) > 0 ? { duration_seconds: Number(secs) } : {}, process.env.MUSIC_NO_INSTRUMENTAL ? {} : { force_instrumental: true })) });
+const r = await fetch(`${B}/audio/queue`, { method: 'POST', headers: H, body: JSON.stringify(Object.assign({ model, prompt }, Number(secs) > 0 ? { duration_seconds: Number(secs) } : {}, process.env.MUSIC_NO_INSTRUMENTAL ? {} : { force_instrumental: true },
+  process.env.MUSIC_LYRICS_FILE ? { lyrics_prompt: fs.readFileSync(process.env.MUSIC_LYRICS_FILE, 'utf8').trim() } : {})) });   // 11 Dec: MiniMax needs lyrics_prompt for a voice
 const j = await r.json();
 console.log('queue', r.status, JSON.stringify(j).slice(0, 200));
 if (!j.queue_id) process.exit(3);

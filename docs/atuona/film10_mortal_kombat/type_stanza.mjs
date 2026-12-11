@@ -20,14 +20,18 @@ const v17 = JSON.parse(fs.readFileSync('docs/atuona/film9_stanza_work/cut_v17_20
 const stanzas = JSON.parse(fs.readFileSync('docs/atuona/film10_mortal_kombat/stanzas_v1.json', 'utf8'));
 // 11 Dec: `text:<words>` types those words instead of a stanza (the Gauguin opening's credit); FILE_NAME sets the file in the
 // typed command (default 101 = .\fragments\101.txt); SHIFT moves every line later by that many seconds.
-const st = sid.startsWith('text:') ? { en: sid.slice(5).split('|').join('\n') } : stanzas.find(s => (s.id || s.shot) === sid);
+const st = sid === 'stream' ? { en: '' } : sid.startsWith('text:') ? { en: sid.slice(5).split('|').join('\n') } : stanzas.find(s => (s.id || s.shot) === sid);
 if (!st) throw new Error('no stanza ' + sid);
 const en = Array.isArray(st.en) ? st.en.join('\n') : st.en;
 if (fs.existsSync(out)) throw new Error(out + ' exists, nothing written');
-const body = `const VW = 1920, VH = 1080; const CUT = { text_design: v17.text_design };\n${fn('wrap')}\n${fn('balanced')}\n${fn('assTime')}\n${tdBlock}\n${fn('termAss')}\nreturn termAss;`;
-const termAss = new Function('fs', 'v17', body)(fs, v17);
+const body = `const VW = 1920, VH = 1080; const CUT = { text_design: v17.text_design };\n${fn('wrap')}\n${fn('balanced')}\n${fn('assTime')}\n${tdBlock}\n${fn('termAss')}\n${fn('termStreamAss')}\nreturn [termAss, termStreamAss];`;
+const [termAss, termStreamAss] = new Function('fs', 'v17', body)(fs, v17);
+// 11 Dec: STREAM_JSON = {poem, lines, voiced: [a, b], lead, vd}: the AREAREA ending's streaming terminal (termStreamAss, the
+// whole text printing and scrolling, the voiced lines typed by hand) instead of one typed stanza (the Nevermore ending).
+const STREAM = process.env.STREAM_JSON ? JSON.parse(fs.readFileSync(process.env.STREAM_JSON, 'utf8')) : null;
 fs.mkdirSync(path.dirname(out), { recursive: true });
-termAss(en, process.env.FILE_NAME || '101', Number(dsec), 0, 0, out);
+if (STREAM) termStreamAss({ poem: STREAM.poem, term_stream: { lines: STREAM.lines, voiced: STREAM.voiced } }, Number(dsec), STREAM.lead, STREAM.vd, out);
+else termAss(en, process.env.FILE_NAME || '101', Number(dsec), 0, 0, out);
 const SHIFT = Number(process.env.SHIFT || 0);
 if (SHIFT) {   // every Dialogue start and end moved later by SHIFT seconds
   const tt = x => { const [h, m, sc] = x.split(':'); const v = Math.round((+h * 3600 + +m * 60 + +sc + SHIFT) * 100);

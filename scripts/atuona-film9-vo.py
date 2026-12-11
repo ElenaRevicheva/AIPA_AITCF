@@ -5,12 +5,16 @@ import json, os, re, subprocess
 
 ENV = open(os.environ.get("FILM9_ENV", "/home/ubuntu/cto-aipa/.env"), encoding="utf-8").read()   # laptop: another repo's .env
 KEY = re.search(r"^OPENAI_API_KEY=(.*)$", ENV, re.M).group(1).strip().strip('"')
+# 11 Dec 2026 (MORTAL KOMBAT): OpenAI answered "no credits remaining" for onyx; the waterfall's next step is Venice's Kokoro
+# "am_onyx" (a deep male voice modelled on onyx, $3.5 per million characters). Voice "am_onyx" goes to Venice; onyx stays OpenAI.
+VKEY = (re.search(r"^VENICE_API_KEY=(.*)$", ENV, re.M) or re.search(r"(.*)", "")).group(1).strip().strip('"')
 CUT = json.load(open(os.environ.get("FILM9_CUT", "cut.json"), encoding="utf-8"))
 VO = os.environ.get("FILM9_VO", "vo")
 # v6 (Elena, 10 Oct: "voice should be one like in other movies"): "onyx" = the narrator of the Atuona films #1-#7, OpenAI tts-1,
 # voice onyx, speed 0.9, no acting direction (FILM_COMPILATION_GUIDE). An entry is (voice, instructions[, model, speed]).
 VOICES = {
     "onyx": ("onyx", None, "tts-1", 0.9),
+    "am_onyx": ("am_onyx", None, "tts-kokoro", 0.9),
     "kira": ("marin", "A Russian woman in her thirties, speaking English with a slight Russian accent. Low, husky, unhurried, "
                       "very close to the microphone, almost a whisper that could break. Raw emotion held back by pride; a poet "
                       "saying her own lines, not performing them. Never sweet, never theatrical, never cheerful. Let each line "
@@ -29,8 +33,10 @@ for it in CUT["items"]:
         if instr: req["instructions"] = instr
         if speed: req["speed"] = speed
         body = json.dumps(req)
-        r = subprocess.run(["curl", "-s", "-m", "90", "-o", out, "-w", "%{http_code}", "https://api.openai.com/v1/audio/speech",
-                            "-H", f"Authorization: Bearer {KEY}", "-H", "Content-Type: application/json", "--data-binary", "@-"],
+        url, key = (("https://api.venice.ai/api/v1/audio/speech", VKEY) if model.startswith("tts-kokoro")
+                    else ("https://api.openai.com/v1/audio/speech", KEY))
+        r = subprocess.run(["curl", "-s", "-m", "90", "-o", out, "-w", "%{http_code}", url,
+                            "-H", f"Authorization: Bearer {key}", "-H", "Content-Type: application/json", "--data-binary", "@-"],
                            input=body, capture_output=True, text=True)
         if r.stdout != "200":
             print(it["sid"], "HTTP", r.stdout, open(out, errors="replace").read()[:200])
