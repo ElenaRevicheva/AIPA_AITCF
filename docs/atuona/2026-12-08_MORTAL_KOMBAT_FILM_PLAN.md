@@ -3242,3 +3242,16 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   shuffle), Dm / Eb Phrygian shadow, the cello floor, low keys only inside the reverb, cathedral-humming chops in the echo.
   Measured: brightness centre 255 Hz (A) -> 88 Hz (D); presence -20 -> -31 dB. Voice over it in the sample: 7.4-9.9 dB.
   Sample `00_PLAN/MORTAL_KOMBAT_v16_SAMPLE_soundtrack_D_noir.mp4` sent for her ear.
+
+### 10.154 v15 published in her studio (11 Dec)
+
+- Her word: "publish highest quality latest version of already approved film at my studio". The existing route only:
+  the TV/laptop copy (1080p High 4.1, 27.7 Mbit/s, moov at the front) copied to Oracle's studio `out/` as
+  `mortal-kombat-2026-12-11T21-40-19.mp4` (uploaded as `.part`, md5 equal to the laptop's 1125969973..., then renamed, so the
+  feed never listed a half file); `/cto/films.json` lists it first, HTTP 200, 1,496,698,710 bytes, range requests on.
+- Site (atuona `cb2e5b251`): a `FILMS` entry in `scripts/build-film-sheets.mjs` -> sheet `/aifilmstudio/mortal-kombat/`
+  (facts from this plan: Seedream v5 Pro stills, Kling O3 Pro + a few Wan 3.0 shots, onyx voice, our own CC0 track; no stills,
+  so nothing explicit is public), `atuona-add-film-to-site.py` (llms.txt, JSON-LD, noscript, nine -> ten), the SHEETS link.
+  Live-checked: page 200 with its title, the studio list says "Ten short films" and links the sheet.
+- Her ear on v16 music: A Smoke Room "too joyful" -> D Smoke Noir; the film sample hid the music under the voice (the duck),
+  so the music alone was sent.
