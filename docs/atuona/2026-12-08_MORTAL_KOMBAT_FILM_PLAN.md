@@ -3237,3 +3237,8 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   same CC0 stems plus synthesized machines, each -14 LUFS: A Smoke Room (deep house 120), B Iron Nerve (dark electro 124, acid),
   C Opium Dub (downtempo dub 90). Measured, not heard: the first take was 95-99 % energy under 150 Hz (keys, chops and duduk
   buried); kick and bass lowered, keys, chops, duduk, chant and hats raised, the top opened. Sent to her phone for her pick.
+- Her ear on A's film sample (1:25-2:30): "option A is too joyful. Make it darker, more atmospheric." -> style D SMOKE NOIR in
+  `music_styles.py`: the same deep-house body at 118 without anything bright (no Rhodes bell, no ninth chords, no claps, no
+  shuffle), Dm / Eb Phrygian shadow, the cello floor, low keys only inside the reverb, cathedral-humming chops in the echo.
+  Measured: brightness centre 255 Hz (A) -> 88 Hz (D); presence -20 -> -31 dB. Voice over it in the sample: 7.4-9.9 dB.
+  Sample `00_PLAN/MORTAL_KOMBAT_v16_SAMPLE_soundtrack_D_noir.mp4` sent for her ear.
