@@ -2980,3 +2980,28 @@ Ledger $213.14 (Venice $183.17 of all time).
 - Music: the journey brief on Venice ElevenLabs v2.5 was refused by my own cap at $0: Venice quotes by the started minute,
   4:25 = $3.45 (cap $3.10). Waiting for her choice: 5 min $3.45 or 4 min $2.76.
 
+### 10.141 The opening glitches far and near; the music refused; a new brief for her word (10 Dec 23:51 to 11 Dec 00:04 UTC)
+
+- Her words on the opening: "we should make this glitching, making it far away, making it closer. Look at the experience of
+  Arearea ... without destroying any Gauguin's ... I do not want to even touch Gauguin's talent or anything connected to his
+  Holy Spirit." `gauguin_opening_glitch.py`: only the camera moves and the signal tears; the painting is never recoloured (take
+  2's cold glow on the spirit is gone). Far (small at the end of a dark hall), glitch, close on the spirit, far, nearer, close,
+  pulled away into the dark; 3-frame tears between; Arearea post (ghost.sh): light halation, the underground grade, vignette.
+  Take 3a used the Arearea afterimage (lagfun): it smeared the painting into streaks, so take 3b (`gauguin_opening_v4_glitch.mp4`,
+  11.2 s, md5 dea251e0676c) has none.
+- The music (ElevenLabs v2.5 on Venice, the v1 journey brief, 300 s asked, 289 s given, $3.45, md5 7bf66a100e72, on D in
+  `03_MUSIC/`). Her verdict: "No, I don't like the music ... This music you made is joyful ... it's generic ... we should make
+  stylish deep house or even trance ... mindful ... the latest human DJ trance ... I don't need generic AI generated soundtrack."
+  Kept, not used.
+- Why it missed: the v1 brief followed the POEM's order, while the film runs in its own order (the stone first), and it asked
+  for "a sly swing, a flicker of dark humour" and "a cheap pop hook", which read as joy.
+- `prompt_mortal_kombat_journey_v2.txt`: what the poem is first, then the sound of 2026's human DJs (dark melodic house and
+  techno with hypnotic progressive trance, 122 BPM, minor, analog, no major chords, no drops, no plucks), mapped to the FILM's
+  own timeline (opening, the race, the rain and the slap, the club, the hotel room, the glitch, dawn and the red ribbon).
+  Waiting for her word on the brief before any paid take.
+- Venice music engines now (11 Dec): Lyria 3 Pro (Google, full length, 5000-char prompt, $0.10 a take), Sonilo v1.1 (up to
+  10 min, $0.0029 a second: 265 s = $0.76), MiniMax v2.6 ($0.18, 300-char prompt), Stable Audio 2.5 ($0.19, 190 s max),
+  ACE-Step 1.5 ($0.03, 210 s max), ElevenLabs v2.5 ($0.69 a started minute).
+- My join of the opening, cut v5 and that music came out 40 s short (3:43, the settb/fps timestamps dropped frames); my own
+  file, removed; rejoined picture only (`render_film_v6/`).
+
