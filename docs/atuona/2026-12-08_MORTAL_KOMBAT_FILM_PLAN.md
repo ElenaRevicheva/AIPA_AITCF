@@ -3031,3 +3031,28 @@ Ledger $213.14 (Venice $183.17 of all time).
   `render_film_v6/MORTAL_KOMBAT_v6_LIGHT_MUSIC.mp4` (4:23.8, md5 2863a621f9e5), phone `00_PLAN/MORTAL_KOMBAT_FILM_v6_LIGHT_MUSIC_phone_small.mp4`
   (24 MB). The v5 phone copy sent earlier is whole (253.5 s). Waiting for her word on the opening and the music.
 
+### 10.143 New order, the ending, a red or black Gauguin, the music by ear (11 Dec, between 00:32 and 01:16 UTC)
+
+- Her words: "This video shot in jet should be the last, not the girl with ribbon. And glitch with curly Ule should go straight
+  after gauguin painting. After the last video shot with Jet should again go the glitch with curly Ule that opens the film and
+  should follow the story of the painting like in Arearea then words of Russian poem used in stanzas."
+- `rough_cut.py` V='v6': the curly-Ule glitch first and last; the order ends 14b, 14b ribbon, kept pick 018, jet, the glitch.
+  Stanzas re-laid in poem order on the new ending: 14b = 13b, ribbon = 14a, jet = 14b ("You rise ... to free the place for
+  other fanatical lovers of Hiva Oa"). The torchlight opening joins with a hard cut into the glitch (`join_frames.py` 0 frames).
+- Still to build (waits for her pick of the painting): after the closing glitch, the painting again with its STORY printed in
+  the terminal (the AREAREA ending: `termStreamAss`, the whole text printing and scrolling, like fragment #087), then the
+  Russian words of the stanzas used in the film.
+- Music: her verdict on v2 (Sonilo): "Music is not approved. Bad job. We need a dark soundtrack like human DJ opened for
+  arthouse adult club. This music you made fits Cruise ships lounge bars relaxation on yachts." Six AI takes are now refused
+  (techno noir, deep house, lounge, journey v1, journey v2; Lyria refused the brief). Back to the path that worked on film 02
+  (memory feedback_promo_films_carry_own_sound): HUMAN-made Pixabay tracks, filter Authentic only, at least 4 min, free;
+  she picks by ear. Shortlist (not downloaded, she listens on the page): dark melodic techno "Night Trains" (Saturn-3-Music,
+  155050), "Dark Melodic Techno" (Bransboynd, 405047), "Enter the Void (Dark Techno)" (TelevisedFella, 258579), "Cold Veil
+  (Minimal Dark Deep Tech)" (593208), "Iron (Dark Deep House)" (639788), "Heavy (Dark Deep House)" (531760). Content ID shield
+  and vocals to be checked on the one she picks before download.
+- Her ask: "search for another painting of Gauguin where red or black color is dominant except Arearea". Public domain on
+  Commons (metadata only, nothing downloaded): The Vision after the Sermon (1888, Edinburgh; a field of pure vermilion, Jacob
+  WRESTLING the angel: a kombat), Self-Portrait with Halo and Snake (1889, Washington; red and yellow, black), Contes barbares
+  (1902, Essen; dark, a devil-footed man behind two women), The Loss of Virginity (1891, Norfolk VA; a red-orange field, a fox),
+  Christ in the Garden of Olives (1889, West Palm Beach; dark, red hair). Nevermore (1897, London; black and brown, a raven).
+

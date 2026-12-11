@@ -17,7 +17,7 @@ A = list(frames(a))
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
                         '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 n = 0
-for f in A[:-nd]: enc.stdin.write(f.tobytes()); n += 1
+for f in A[:len(A) - nd]: enc.stdin.write(f.tobytes()); n += 1
 nb = 0
 for k, f in enumerate(frames(b)):
     nb += 1
