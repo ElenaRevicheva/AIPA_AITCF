@@ -5,7 +5,7 @@ Status 12 Dec 17:33 UTC: **PAID AND SUBMITTED; status "In Consideration" (all re
 DELETE TV, Experimental Shorts, tracking 3193, $20.00 + $1.25 service fee = $21.25. Answer due 14 March 2027; events 18 April to
 31 August 2027. Sent: v17 film file (1080p), synopsis, biography, director's statement version 2, six stills, credits, cover letter =
 the content note. Added on her yes of 12 Dec. Public project page, film file for festivals only ("Limited"):
-https://filmfreeway.com/MORTALKOMBAT133 . FilmFreeway was still processing the player at 17:33; playback there not yet checked.
+https://filmfreeway.com/MORTALKOMBAT133 . Playback there checked 12 Dec 17:41 UTC at 3 moments: 1920x1080, 447 s, with sound.
 Marks: **[ELENA]** = only she can supply or confirm it. This repository is public: no contact data, no erotic stills here.
 
 ## 1. DELETE TV: the facts (read 12 Dec 2026)
