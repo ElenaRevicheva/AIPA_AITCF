@@ -3,6 +3,29 @@
 Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
 read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
 
+## Market dive, 12 Dec 2026 about 19:40-20:00 UTC: which platform fits her STYLE (Elena's question)
+**Verdict: the film-poem (video poetry) circuit, starting with Cadence.** Her signature is her own poem, heard and typed on the screen;
+that circuit judges exactly this, it is small, and Cadence pays. The big AI prizes are built for general audiences and mostly bar nudity.
+
+| Place | For her style | Against | Money | Dates |
+|---|---|---|---|---|
+| Cadence, Seattle | made for film-poems; AI allowed if disclosed | prefers under 5 min | pays every selected artist | 15 Dec 2026; in her cart, unpaid |
+| ZEBRA, Berlin | poem-based films up to 12 min (2026 rules) | 2027 call not published; AI rule not found | not checked | 2026 call ran 1 Dec 2025 - 1 Feb 2026: watch |
+| objkt.com (art market, Tezos) | anyone can publish; "AI art is allowed"; mature-content setting; MP4, 250 MB | no proof her work sells there; needs a crypto wallet; AI must be disclosed | 5% fee on sales (page summary, not read word for word) + network fee | always open |
+| WAIFF, Cannes, 6-7 Apr 2027 | 5-15 min; bars pornography but not "clearly contextualized artistic" work | wants a story with beginning, middle, end; its page: ~3,500 entries, 60 selected; needs 3+ AI tools and a production journal | no cash | EUR 30 to 31 Jan, EUR 60 to 15 Feb |
+| SHAIKE, La Ciotat | AI and camera films judged together; search result: artistic nudity possible at its discretion | 2026 closed 6 Sep; 2027 not announced | Grand Prix min $5,000 announced for 2026 | watch from summer 2027 |
+| Bogota erotic showcase | ~30 of ~70 chosen | LGBTIQ+ focus; unpaid | none | $5 to 15 Jan |
+
+**Not for MORTAL KOMBAT (nudity/alcohol):** Runway AI Festival (free, 3-10 min, $50,000 top prize, to 5 Apr 2027, but must be "appropriate
+for the general public", no "lewd", nothing that "promotes alcohol"): possible only with a covered film. CIFRA (its award bars "sexually
+explicit ... or otherwise NSFW"; last call closed 1 Nov). **Dead or closed doors:** Foundation is offline since 27 Apr 2026; SuperRare
+is invite-only; Jouissance NYC ("Pleasure, Pressure, Release") was Feb 2026. **Unclear:** Chroma Awards (to 7 Jan 2027, Experimental film
+$2,000 / $1,000 / $500, min 2 min; fee and nudity rule not found). Not readable: cifra.com, seditionart.com, superrare guidelines.
+**Her own NFTs:** 45 on Polygon already exist (memory project_atuona_nft_metadata_onchain); no sales record was found in our notes.
+
+Sources: aif.runwayml.com/terms-film; worldaifilmfestival.com rules PDF Dec 2026; filmfreeway.com/WAIFF; filmfreeway.com/shaikefilmfestival;
+opencall.cifra.com/terms; objkt.com/guidelines and /faq; foundation.app; help.superrare.com; chromaawards.com; hausfuerpoesie.org (search).
+
 ## Next step after DELETE TV, checked 12 Dec 2026 about 18:40 UTC (read this first)
 DELETE TV (row 4 below) is done: paid, submitted, In Consideration. **Recommended next: Cadence Video Poetry Festival, Seattle.**
 Elena said yes 12 Dec. **The entry is in her FilmFreeway cart: $18.00 + $1.25 service fee = $19.25. NOT paid, so NOT submitted.**
