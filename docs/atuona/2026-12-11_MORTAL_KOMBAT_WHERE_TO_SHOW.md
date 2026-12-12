@@ -9,7 +9,7 @@ that circuit judges exactly this, it is small, and Cadence pays. The big AI priz
 
 | Place | For her style | Against | Money | Dates |
 |---|---|---|---|---|
-| Cadence, Seattle | made for film-poems; AI allowed if disclosed | prefers under 5 min | pays every selected artist | 15 Dec 2026; in her cart, unpaid |
+| Cadence, Seattle | made for film-poems; AI allowed if disclosed | prefers under 5 min | pays every selected artist | PAID AND SUBMITTED 12 Dec 2026; answer by 15 Mar 2027 |
 | ZEBRA, Berlin | poem-based films up to 12 min (2026 rules) | 2027 call not published; AI rule not found | not checked | 2026 call ran 1 Dec 2025 - 1 Feb 2026: watch |
 | objkt.com (art market, Tezos) | anyone can publish; "AI art is allowed"; mature-content setting; MP4, 250 MB | no proof her work sells there; needs a crypto wallet; AI must be disclosed | 5% fee on sales (page summary, not read word for word) + network fee | always open |
 | WAIFF, Cannes, 6-7 Apr 2027 | 5-15 min; bars pornography but not "clearly contextualized artistic" work | wants a story with beginning, middle, end; its page: ~3,500 entries, 60 selected; needs 3+ AI tools and a production journal | no cash | EUR 30 to 31 Jan, EUR 60 to 15 Feb |
@@ -28,7 +28,9 @@ opencall.cifra.com/terms; objkt.com/guidelines and /faq; foundation.app; help.su
 
 ## Next step after DELETE TV, checked 12 Dec 2026 about 18:40 UTC (read this first)
 DELETE TV (row 4 below) is done: paid, submitted, In Consideration. **Recommended next: Cadence Video Poetry Festival, Seattle.**
-Elena said yes 12 Dec. **The entry is in her FilmFreeway cart: $18.00 + $1.25 service fee = $19.25. NOT paid, so NOT submitted.**
+**PAID AND SUBMITTED by Elena 12 Dec 2026, 20:04 UTC: $18.00 + $1.25 service fee = $19.25, order 31539758, tracking 3216, Video Poetry (< 10 min).**
+Checked 20:05 UTC on her Submissions page: "In Consideration", judging "Undecided", cover letter attached. Say "submitted", never "selected".
+**corrects:** "in her cart, not paid" - was true until 20:04 UTC, now paid (source: FilmFreeway receipt email + Submissions page).
 Form filled: one-line synopsis and AI statement from the DELETE TV entry kit, plus "WHY: She is a poet who directs her poems as films, with AI as the
 camera and her own verse on the screen."; not a premiere; captions = hardcoded English text; co-directors N/A; personal questions
 "Prefer not to answer". Cover letter = the content note + "Previous showings: online only, since 11 December 2026, on atuona.xyz and Vimeo."
