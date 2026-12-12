@@ -62,4 +62,12 @@ for f in FILES:
     lufs, peak = (float(i[-1]) if i else 0), (float(tp[-1]) if tp else 0)
     say(-15.0 <= lufs <= -13.0, f'loudness {lufs:.1f} LUFS (streaming standard -14)')
     say(peak <= -1.0, f'true peak {peak:.1f} dBTP (no clipping; need -1.0 or lower)')
+    # 11 Dec (v16): v8-v15 shipped with 2.5 silent minutes at the end (the mixer's duck ended with the last voice line) and
+    # every check above passed: loudness is an AVERAGE. So the sound is measured in 10 s windows from start to end.
+    import numpy as _np
+    _a = _np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vn', '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'],
+                                       capture_output=True).stdout, _np.float32)
+    _lv = [20 * _np.log10(_np.sqrt((_a[t:t + 80000] ** 2).mean()) + 1e-9) for t in range(0, len(_a) - 80000, 80000)]
+    _sil = [round(i * 10) for i, v in enumerate(_lv) if v < -50]
+    say(not _sil, 'sound from start to end, no silent 10 s stretch' + (f': silent at {_sil} s' if _sil else ''))
 print(f'\nRESULT: {"ALL PASS" if not bad else f"{bad} FAIL"} ({len(FILES)} files)')

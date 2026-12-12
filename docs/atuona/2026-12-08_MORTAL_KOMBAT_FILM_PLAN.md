@@ -3274,3 +3274,18 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Her ear on the misty woman's voice: "different accents, different words ... cloudy, misty". `murmur()` strings syllables cut
   from four human recordings (humming, cathedral humming, chant, wails), re-pitched, some reversed: 64 phrases, never repeated.
 - Sample `00_PLAN/MORTAL_KOMBAT_v16_SAMPLE_glitches_reload_voices.mp4` (2:48-3:50) sent before the master is made.
+- Her ear on the reload: "I do not like glitches sounds ... bring here ... glitches sounds from our approved movie and make them
+  sound a little different ... not irritated with 19 glitches sounding equally." `glitch_hits.py` third take: v15's own boom()
+  (the CC0 metal hit and tam-tam, squared fade, reverb send), each glitch a variation (pitch x0.84-1.33, 1.3-7 s, side,
+  tam-tam or metal, some with a reversed swell into the cut); 4 big at full weight, 14 small at 0.75 (v15's ratio); the black
+  hold after the crash silent.
+- **Found and fixed: v8-v15 had a silent ending.** `sidechaincompress` ends when its sidechain ends, so the ducked music stopped
+  with the last voice line: the mix WAV was 279.29 s for a 437 s film (ffprobe), and the delivered v15 decodes at -180 dB from
+  ~284 s to the end (the Nevermore story and the Russian poem, ~2.5 min), the published studio copy included. Every check
+  passed: loudness is an average. Fix in `mix_voice.py`: the voice is `apad`ded to the film's length before the split. New test
+  in `quality_check.py`: the sound in 10 s windows, FAIL on any window under -50 dB; run on the v15 phone copy it FAILS (silent
+  290-420 s), on v16 it PASSES.
+- v16 FINAL (`render_film_v16/FINAL`, `MANIFEST.md5`), ALL PASS, 10,701 frames = master, 7:25.9, -13.5 LUFS, sound to the end:
+  PHONE 28.6 MB crf 30 SSIM 0.9487 (crf 29 was 30.3 MiB, over the 30 MiB chat limit); TABLET 1080p SSIM 0.9781; TV_LAPTOP
+  1080p SSIM 0.9858. The pictures were encoded once and the final sound laid in by stream copy. Sent to her phone.
+- Waiting on her: which film the studio shows (v16 instead of v15, or v15 with its ending repaired). The published v15 is untouched.
