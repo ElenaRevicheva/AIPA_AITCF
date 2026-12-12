@@ -60,6 +60,14 @@ MORTAL KOMBAT is a woman-and-man story, so the fit is possible, not certain.
 - Privacy: the FilmFreeway page names Elena Revicheva and AIdeazz AI Lab; Elena decides if that stays for an erotic showcase.
 - Not found: past film list; AI rule. cambiocolombia.com (May 2025 article) refused our reader.
 
+**Bogota entry, checked on the form itself 12 Dec 21:00 UTC (nothing submitted, nothing in the cart):** Short Film $5 (+ FilmFreeway's service
+fee) until 15 Jan 2027; one question, "Your Film is": Fiction; answer 15 Feb 2027; event 21-28 Mar 2027 (7th edition). The rules text on the
+page is still last year's. Needed before entering: Spanish subtitles. Press kit (poster, banner, 5 stills, director's photo, trailer), file
+link and signed right-to-show document: sent by email; the rules do not say clearly if only after selection.
+- Spanish subtitles READY, wait for Elena's yes on the text: `film10_mortal_kombat/subtitles/` (.srt, .vtt, reading page, script). 72 subtitles;
+  timing measured against the film's sound (26 of 26 stanzas, same shift). The film file is not changed.
+- They go into FilmFreeway: project page, Project File, "Subtitles and Captions", Spanish.
+
 ## Re-checked 12 Dec 2026 (read this first; it replaces the ranking below where they differ)
 **corrects:** "EMAF first, deadline 15 Dec, or earlier at 2,200 entries" - was open in our note, is CLOSED: emaf.de says (19 Nov 2026)
 "We have received 2200 entries and have closed the call now." We recommended it on 11 Dec from a third-party listing without opening
