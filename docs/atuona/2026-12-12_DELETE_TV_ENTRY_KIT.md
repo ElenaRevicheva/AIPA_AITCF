@@ -136,7 +136,7 @@ the oncoming lane = "Апокалипсис" (LITPROM, 15 Nov 2020). Dropped fro
 > with AI. Those same tools became her film studio: she directs her poems as films, with AI as the camera and her own verse on
 > the screen. MORTAL KOMBAT (2026) is her tenth film.
 
-### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). DRAFT: not on FilmFreeway until she says yes
+### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). LIVE on FilmFreeway since 12 Dec about 20:43 UTC, on her yes, pen name only
 
 Elena, 12 Dec: "present me as an author of my content first, and only then apply the AI engineer with that created a machinery.
 Otherwise nobody will appreciate me, because they will just think that I sit and prompt and bots created the content."
@@ -174,6 +174,10 @@ Otherwise nobody will appreciate me, because they will just think that I sit and
 
 > MORTAL KOMBAT is my own poem, written in Russian and published before the film was begun. I have been publishing poetry since 2019;
 > I directed this film from my own text, with AI as the camera.
+
+**Live check, 12 Dec, logged-out visitor:** new biography, statement and six stills shown; director, writer and producer = Kira Velerevich
+(producer was "Elena Revicheva", changed with the same yes); her real name and AIdeazz are no longer on the page. Cadence cover letter saved,
+re-read after reload. The DELETE TV cover letter is unchanged. Versions 1 and 2 stay above and in git.
 
 **Where each fact comes from (checked 12 Dec 2026):**
 - 46 texts, first 11 Mar 2019, last 11 Oct 2025, each marked "accepted for publication at LITPROM": `atuona/content/poems.json`. 34 of the 46
