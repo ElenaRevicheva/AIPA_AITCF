@@ -31,6 +31,14 @@ Status: **nothing uploaded.** The film file is over the 10 MB limit of the brows
 - Ways on: (1) ask Vimeo support to apply their own rule (free, "usually within 24 hours"), RECOMMENDED; (2) paid plan from $9/month billed
   yearly; (3) deleting about 250 old clips: no, never without backups and her yes. A second account: the rules do not clearly allow it.
 
+### Clean-up started on her word, PAUSED 12 Dec 15:15 UTC (nothing lost)
+- The 273 items are only 50 different clips + Paradise.js: the April batch was uploaded about seven times. Only 2 of the 50 were found on
+  the laptop by name, so **never delete the last copy of a clip before it is saved**. Lists: drive D, film 10 `00_PLAN/vimeo_*_2026-12-12.json`.
+- 97 extra copies moved to Vimeo's Recently deleted (restorable until about 11 Jan 2027); library now 176, 125 extra copies left.
+  **The trash still counts:** after the first 25 the account still said 273 used. So only permanent deletion would lower the count.
+- **Vimeo support answered 10:12 Panama:** a public, non-embeddable video "should not be blocked by the Free plan's managed storage limit";
+  they ask for file size, browser, device and a screenshot. Hence the pause: their fix may make deleting unnecessary.
+
 ### Message to Vimeo support: SENT 12 Dec 2026, 9:46 Panama, on her "Do it!" (ticket open; the answer comes to her Gmail and to Vimeo Help Center > My requests)
 > Hello,
 >
