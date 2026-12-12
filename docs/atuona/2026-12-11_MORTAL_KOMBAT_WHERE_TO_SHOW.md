@@ -64,9 +64,16 @@ MORTAL KOMBAT is a woman-and-man story, so the fit is possible, not certain.
 fee) until 15 Jan 2027; one question, "Your Film is": Fiction; answer 15 Feb 2027; event 21-28 Mar 2027 (7th edition). The rules text on the
 page is still last year's. Needed before entering: Spanish subtitles. Press kit (poster, banner, 5 stills, director's photo, trailer), file
 link and signed right-to-show document: sent by email; the rules do not say clearly if only after selection.
-- Spanish subtitles READY, wait for Elena's yes on the text: `film10_mortal_kombat/subtitles/` (.srt, .vtt, reading page, script). 72 subtitles;
+- Spanish subtitles READY: `film10_mortal_kombat/subtitles/` (.srt, .vtt, reading page, script). 72 subtitles;
   timing measured against the film's sound (26 of 26 stanzas, same shift). The film file is not changed.
-- They go into FilmFreeway: project page, Project File, "Subtitles and Captions", Spanish.
+- On her word ("Let us do the Bogota", 12 Dec): the .vtt is UPLOADED to FilmFreeway (Spanish, 72 lines load, off by default, so the other
+  festivals see the film as before; video still 1920x1080, 447.375 s). Entry IN HER CART: Short Film $5, Fiction. She pays herself at
+  https://filmfreeway.com/cart; NOT submitted until paid. Cover letter in the cart (Spanish of the Cadence note plus the CC button line):
+  > Me llamo Elena Revicheva. Kira Velerevich es mi seudónimo, y ATUONA es mi galería y mi estudio de cine. MORTAL KOMBAT es un poema mío,
+  > escrito en ruso y publicado antes de empezar la película. Publico poesía desde 2019; dirigí esta película a partir de mi propio texto,
+  > con la IA como cámara. / Los subtítulos en español están en el reproductor: se activan con el botón CC. / Para adultos. Desnudez artística
+  > y escenas eróticas, sin sexo explícito. Un choque de autos, esqueletos, alcohol. Imágenes intermitentes. Exhibiciones anteriores: solo en
+  > línea, desde el 11 de diciembre de 2026, en atuona.xyz y Vimeo.
 
 ## Re-checked 12 Dec 2026 (read this first; it replaces the ranking below where they differ)
 **corrects:** "EMAF first, deadline 15 Dec, or earlier at 2,200 entries" - was open in our note, is CLOSED: emaf.de says (19 Nov 2026)
