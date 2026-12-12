@@ -104,7 +104,8 @@ n = len(plan)
 fc.append(''.join(f'[v{i}]' for i in range(1, n + 1)) + f'amix=inputs={n}:normalize=0,'
           'highpass=f=90,acompressor=threshold=0.15:ratio=3:attack=5:release=120,'
           'aecho=0.8:0.5:60|110:0.18|0.10,volume=' + ('4.0' if MODE == 'clear' else '2.2') + '[vo]')
-fc.append('[vo]asplit=2[vsc][vmix]')
+fc.append(f'[vo]apad=whole_dur={FILM:.3f},asplit=2[vsc][vmix]')   # 11 Dec (v16): sidechaincompress stops at the END OF ITS SIDECHAIN, so the
+# music died with the last voice line (279.3 s): v8-v15 had a silent Nevermore + poem. The voice is padded to the film's length.
 fc.append('[0:a]aresample=48000[mu];[mu][vsc]sidechaincompress=' +
           ('threshold=0.02:ratio=4:attack=25:release=500:makeup=1' if MODE == 'clear' else 'threshold=0.03:ratio=6:attack=40:release=450:makeup=1') + '[duck]')
 if MODE == 'clear':
