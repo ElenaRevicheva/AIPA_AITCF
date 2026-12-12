@@ -16,7 +16,14 @@ Status: **nothing uploaded.** The film file is over the 10 MB limit of the brows
 - **Risk:** the dance, hotel-room and jet scenes are the ones a moderator could call too explicit. Artistic films were removed there before
   (2020, 2022, 2023). atuona.xyz stays the home.
 
-- **Her account is over its storage (5.2 of 3 GB, 273 old private / unlisted clips), and that does not block this film:** the upload
+- **CORRECTED 12 Dec 14:05 UTC: the full storage DOES block the upload.** Tried with the real film, Public + Embeddable off: Vimeo
+  answered "You've reached the video limit. To get more videos, upgrade your account" (cheapest plan $9/month, billed annually). Nothing
+  was uploaded or bought. Cause seen in the library: the public "Atuona.xyz//Paradise.js" counts 3.9 GB of the 5.2 GB (12 saved versions,
+  the current one is 344.9 MB) because its embedding is ON. Free fix to try, ONLY on her yes: switch its embedding off (stays public,
+  nothing deleted, can be switched back); counted storage should fall to about 1.3 GB. Not proven until tried. No page in her repos embeds it.
+- How to hand Vimeo the 1.6 GB file without her: in the upload page, fetch the film from webhook.aideazz.xyz/cto/films/ (CORS open,
+  ~50 s) and give it to the page's file input. The Mature rating resets when the privacy panel is closed: set it again and leave it open.
+- Earlier note, kept (was: "does not block"): her account is over its storage (5.2 of 3 GB, 273 items), and the help pages say it should not matter: the upload
   panel says "This video doesn't count towards your Managed storage limit. All public, non-embeddable videos are unlimited." So:
   Public + Embeddable OFF. The film on atuona.xyz plays from our own server, so no Vimeo embed is needed.
 - Her old clips over the limit are frozen: nobody else can see them, and she can play or download them for 9 months after freezing;
