@@ -25,6 +25,16 @@ camera and her own verse on the screen."; not a premiere; captions = hardcoded E
 **Then Bogota** (erotic, $5 until 15 Jan 2027; 21-28 Mar 2027): its own page says no screening fees are paid, films also go on the
 IndyOn.TV platform, and it needs Spanish subtitles, poster, 5 stills, banner, director's photo, trailer. AI rule not stated.
 
+**corrects (12 Dec, full rules read on Festhome and https://filmfreeway.com/MCEPPB):** Bogota was listed only as "erotic". It is an
+"Erotic and Post-Porn" showcase whose call speaks to the LGBTIQ+ community first; the rules stay open to films from all over the world.
+MORTAL KOMBAT is a woman-and-man story, so the fit is possible, not certain.
+- Its own FilmFreeway numbers: about 70 entries, 30 selected, audience 350, 7 years; National Library of Colombia + 2 more venues.
+  Director Ricardo Coral, chief curator Marco Antonio Alfonso Ortiz.
+- No new account needed (FilmFreeway works); $5 until 15 Jan; not competitive, pays nothing; premieres get priority (ours is online).
+- If selected: film on IndyOn.TV during the showcase, kept in its archive; needs a signed document giving the right to show it.
+- Privacy: the FilmFreeway page names Elena Revicheva and AIdeazz AI Lab; Elena decides if that stays for an erotic showcase.
+- Not found: past film list; AI rule. cambiocolombia.com (May 2025 article) refused our reader.
+
 ## Re-checked 12 Dec 2026 (read this first; it replaces the ranking below where they differ)
 **corrects:** "EMAF first, deadline 15 Dec, or earlier at 2,200 entries" - was open in our note, is CLOSED: emaf.de says (19 Nov 2026)
 "We have received 2200 entries and have closed the call now." We recommended it on 11 Dec from a third-party listing without opening
