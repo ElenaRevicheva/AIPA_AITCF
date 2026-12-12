@@ -91,4 +91,44 @@ def ending():
     lv = lambda q: round(float(20 * np.log10(np.sqrt((out[int(q * SR):int((q + 10) * SR)] ** 2).mean()) + 1e-9)), 1)
     print(f'OK {out_} {n / SR:.2f} s, peak {np.abs(tail).max():.2f}, dB per 10 s from 265 s', [lv(q) for q in range(265, 428, 10)])
 
-{'picture': picture, 'sound': sound, 'ending': ending}[sys.argv[1]]()
+def closing():
+    """Elena, 12 Dec: the ending stays silent, but the last glitch (Ule and the diamond) must say "the film is over": "something
+    spectacular, maybe the strong sound within this glitch ... and then starts this silent Gauguin and my poem". Sound only:
+      280.79-284.00  the 3 s of jet music the old mixer cut off (it died before the glitch, so the glitch had no sound at all)
+      284.00         the glitch: music stops dead, the film's own metal strike, short stutters on the glitch's own flickers
+      284.2-285.17   the tam-tam played backwards, sucking into the cut
+      285.17         the cut to black: tam-tam + metal + stone thump + a falling sub, ringing out ~7 s, then real silence"""
+    out_ = MIX.replace('_clear.wav', '_clear_FINAL_STRIKE.wav')
+    if os.path.exists(out_): sys.exit(f'{out_} exists, nothing written')
+    G, B, TAIL = 284.0, 285.167, 7.5
+    z, duck = ld(MIX), ld(V15 + '.music_ducked.wav'); s = int(X * SR); e = len(z); n = int((B + TAIL) * SR); t = np.arange(n) / SR
+    jet = np.concatenate([np.zeros((s, 2)), duck])[:n]
+    i = e - int(.25 * SR); g0 = float((jet[i:e] * z[i:e]).sum() / (jet[i:e] ** 2).sum()); print(f'music gain where it was cut: x{g0:.2f}')
+    out = np.zeros((n, 2)); out[:e] = z
+    g = np.interp(t, [e / SR, e / SR + 1.2], [g0, 1.0]); out[e:] += (jet * (g * (t < G + .004))[:, None])[e:]
+    stem = lambda k: (lambda x: x / np.abs(x).max())(ld(f'{M3}/stems/{k}.mp3'))
+    tam, met = stem('metal_tamtam_423475'), stem('metal_hit_echo_413503')
+    def put(x, at, gain):
+        k = int(at * SR); m = min(len(x), n - k); out[k:k + m] += gain * x[:m]
+    onset = lambda x: x[max(0, int(np.argmax(np.abs(x).max(1) > .25)) - 48):]
+    tam, met = onset(tam), onset(met)
+    ring = lambda x, d: x[: int(d * SR)] * (np.linspace(1, 0, min(len(x), int(d * SR))) ** 1.6)[:, None]
+    put(np.tanh(3 * ring(met, 1.1)), G, .8); put(ring(tam, 1.1), G, .6)
+    for q in (284.292, 284.375, 284.458, 284.583, 284.792, 284.875): put(np.tanh(3 * ring(met, .09)), q, .7)     # the flickers seen in the picture
+    k = int((B - 284.2) * SR); rev = tam[:k][::-1] * (np.linspace(0, 1, k) ** 2)[:, None]; put(np.tanh(2.5 * rev), 284.2, .75)
+    out[int((B - .035) * SR): int(B * SR)] *= .1                                                    # a breath of nothing: the hit sounds bigger
+    m = int(TAIL * SR); u = np.arange(m) / SR; rng = np.random.default_rng(1011)
+    sub = np.minimum(u / .004, 1) * np.exp(-u / 1.5) * np.sin(2 * np.pi * np.cumsum(27 + 45 * np.exp(-u / .22)) / SR)
+    body = np.tanh(4 * np.exp(-u / .16) * np.sin(2 * np.pi * 66 * u)) * .8
+    w = np.fft.rfft(rng.standard_normal((m, 2)), axis=0); f = np.fft.rfftfreq(m, 1 / SR); w[(f < 180) | (f > 2600)] = 0
+    st = np.fft.irfft(w, m, axis=0); st = st / np.abs(st).max() * np.exp(-u / .28)[:, None]          # stone, no glass: not the crash again
+    hit = (1.0 * sub + .7 * body)[:, None] + .8 * st
+    for x, gg in ((ring(tam, TAIL), 1.1), (ring(met, 5.0), .7)): hit[: len(x)] += gg * x[:m]
+    hit = np.tanh(1.5 * hit) * .9 * np.interp(u, [0, TAIL - 2.5, TAIL], [1, 1, 0])[:, None]
+    put(hit, B, 1.0)
+    assert np.array_equal(out[:e], np.r_[z])
+    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', 'pipe:0', '-c:a', 'pcm_f32le', out_], input=out.astype(np.float32).tobytes(), check=True)
+    lv = lambda q: round(float(20 * np.log10(np.sqrt((out[int(q * SR):int((q + .5) * SR)] ** 2).mean()) + 1e-9)))
+    print('OK', out_, f'{n / SR:.2f} s', [(round(float(q), 1), lv(q)) for q in np.arange(279.5, B + TAIL - .5, .5)])
+
+{'picture': picture, 'sound': sound, 'ending': ending, 'closing': closing}[sys.argv[1]]()
