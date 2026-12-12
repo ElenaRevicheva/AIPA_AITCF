@@ -13,7 +13,7 @@ the festival's own news page. Source: https://www.emaf.de/en/ (read directly 12 
 | 1 | Muestra de Cine Erotico de Bogota, 21-28 Mar 2027 (erotic) | open to 15 Jan; late to 5 Feb | $5; late $8 | 1-30 min; **Spanish subtitles**; poster, 5 stills, banner, director photo, trailer; no AI rule found | festival page on Festhome |
 | 2 | Vimeo, rated Mature + AI label | always | free | allows sexuality with "a clear creative, artistic, aesthetic, or narrative purpose"; free plan 3 GB for embeds | Vimeo's own pages |
 | 3 | Cadence Video Poetry Festival, Seattle, Apr 2027 (film-poems, pays selected artists) | 15 Dec 2026 | fee not seen | AI / nudity rules not seen | search result of its FilmFreeway page only |
-| 4 | DELETE TV, London (wants work from "humans and machines") | 31 Dec 2026 | fee, amount not seen | AI / nudity rules not stated | expcinema call |
+| 4 | DELETE TV, London (wants work from "humans and machines") | 31 Dec 2026 (late: 17 Feb) | $20 (late $35) | AI films welcome; no nudity rule stated | their open call, see the entry kit |
 | 5 | Underneath the Floorboards, London, 16 Jan-13 Feb 2027 | 31 Dec 2026, 12:00 | fee, amount not seen | not stated | expcinema call |
 | 6 | Voyage in Time, New York, 24 Feb 2027 | 15 Feb 2027 | fee, amount not seen | no premiere rule | expcinema call |
 

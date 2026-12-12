@@ -6,7 +6,7 @@ downloads); full size; the same length and frame count as the master; the pictur
 frame a second, 1.0 = identical); the sound at -14 LUFS, true peak at most -1 dBTP, AAC 48 kHz stereo. Prints PASS/FAIL per
 line and one RESULT. Free, laptop.
     python quality_check.py <master_picture.mp4> <file.mp4> [...]"""
-import subprocess, json, sys, re
+import subprocess, json, sys, re, os
 MASTER, FILES = sys.argv[1], sys.argv[2:]
 LEVELS_OK = {'Main': 31, 'High': 41}          # phone preview: Main 3.1 at most; tablet / TV / laptop: High 4.1 at most
 bad = 0
@@ -68,6 +68,11 @@ for f in FILES:
     _a = _np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vn', '-ac', '1', '-ar', '8000', '-f', 'f32le', '-'],
                                        capture_output=True).stdout, _np.float32)
     _lv = [20 * _np.log10(_np.sqrt((_a[t:t + 80000] ** 2).mean()) + 1e-9) for t in range(0, len(_a) - 80000, 80000)]
-    _sil = [round(i * 10) for i, v in enumerate(_lv) if v < -50]
+    # 12 Dec (v17): Elena chose a silent ending ("silence, that the watcher can read ... the story of the painting and my poem"):
+    # QC_SILENT_FROM=<s> says where the chosen silence begins; before it the sound must still be unbroken, and after it truly silent.
+    _from = float(os.environ.get('QC_SILENT_FROM', 1e9))
+    _sil = [round(i * 10) for i, v in enumerate(_lv) if v < -50 and i * 10 < _from]
+    if _from < 1e9:
+        say(all(v < -50 for i, v in enumerate(_lv) if i * 10 >= _from), f'silent from {_from:.0f} s to the end (her choice)')
     say(not _sil, 'sound from start to end, no silent 10 s stretch' + (f': silent at {_sil} s' if _sil else ''))
 print(f'\nRESULT: {"ALL PASS" if not bad else f"{bad} FAIL"} ({len(FILES)} files)')

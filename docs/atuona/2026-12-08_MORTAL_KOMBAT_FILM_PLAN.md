@@ -3289,3 +3289,22 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   PHONE 28.6 MB crf 30 SSIM 0.9487 (crf 29 was 30.3 MiB, over the 30 MiB chat limit); TABLET 1080p SSIM 0.9781; TV_LAPTOP
   1080p SSIM 0.9858. The pictures were encoded once and the final sound laid in by stream copy. Sent to her phone.
 - Waiting on her: which film the studio shows (v16 instead of v15, or v15 with its ending repaired). The published v15 is untouched.
+
+### 10.156 v17 = the published v15 + her edits, approved and published (12 Dec)
+
+- Her word on v16: "music is not good" (Smoke Noir refused, kept). Then: edit "already published version": the Russian poem full-screen,
+  the pause between the broken screen and Kira "a little bit longer", "do not touch anything else". `pause_v17.py picture`: the v16 master
+  (measured bit-identical to v15 outside the poem) + 36 frames = 10,737 frames, 7:27.4. `sound`: v15's own mix, sample for sample
+  before the pause and 1.5 s later after it (max diff 0.0); in the pause the music stays down until Kira.
+- The ending: she chose silence ("that the watcher can read in silence the story of the painting and my poem") and asked for "something
+  spectacular" on the last glitch. Found: the old mixer bug had also cut the last 3 s of the jet's music, so that glitch had no sound.
+  `closing`: the jet music restored, the metal on the glitch and its flickers, a reversed tam-tam, one hit on the cut to black (tam-tam,
+  metal, stone, falling sub), ~7 s ring, silence from ~5:00. Her word: "I like this final glitch. Super cool work ... publish".
+- `quality_check.py` QC_SILENT_FROM=300: the chosen silence must be silent, everything before it must not. All three copies ALL PASS:
+  PHONE 26.8 MB SSIM 0.9482, TABLET 1.14 GB 0.9784, TV_LAPTOP 1.60 GB 0.9866, -14.0 LUFS. `render_film_v17/FINAL`, `MANIFEST.md5`.
+- Published 12 Dec 13:20 UTC: studio file `mortal-kombat-2026-12-12T12-45-00.mp4` (md5 22f6c3de... laptop = Oracle, HTTP 200; a new name
+  because the old one is cached for a day), atuona `11a54a0a0`; live page 7:27, the studio lists it once. v15 moved to `films/archive/`.
+  Page facts corrected: Seedance and Nano Banana credited, the English "revised with AI help and approved by the poet".
+- Every soundtrack kept on her word ("nothing should be lost"): `keep_music.py`, 58 files with her verdicts, md5 checked, in
+  `06_NOT_APPROVED_KEPT/music_not_chosen/` and `05_APPROVED_FOR_THE_FILM/SOUNDTRACK_approved/`. A new soundtrack is postponed by her.
+- Next: Vimeo (`2026-12-12_VIMEO_UPLOAD.md`), then DELETE TV (`2026-12-12_DELETE_TV_ENTRY_KIT.md`).
