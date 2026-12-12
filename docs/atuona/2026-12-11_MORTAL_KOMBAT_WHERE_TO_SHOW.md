@@ -67,8 +67,8 @@ link and signed right-to-show document: sent by email; the rules do not say clea
 - Spanish subtitles READY: `film10_mortal_kombat/subtitles/` (.srt, .vtt, reading page, script). 72 subtitles;
   timing measured against the film's sound (26 of 26 stanzas, same shift). The film file is not changed.
 - On her word ("Let us do the Bogota", 12 Dec): the .vtt is UPLOADED to FilmFreeway (Spanish, 72 lines load, off by default, so the other
-  festivals see the film as before; video still 1920x1080, 447.375 s). Entry IN HER CART: Short Film $5, Fiction. She pays herself at
-  https://filmfreeway.com/cart; NOT submitted until paid. Cover letter in the cart (Spanish of the Cadence note plus the CC button line):
+  festivals see the film as before; video still 1920x1080, 447.375 s). Entry: Short Film, Fiction. **PAID BY HER AND SUBMITTED 12 Dec 21:14 UTC:**
+  $6.25 ($5 + $1.25), order 31540669, tracking MCEPPB7072, status "In Consideration", answer by 15 Feb 2027, event 21 Mar 2027. Cover letter in the cart (Spanish of the Cadence note plus the CC button line):
   > Me llamo Elena Revicheva. Kira Velerevich es mi seudónimo, y ATUONA es mi galería y mi estudio de cine. MORTAL KOMBAT es un poema mío,
   > escrito en ruso y publicado antes de empezar la película. Publico poesía desde 2019; dirigí esta película a partir de mi propio texto,
   > con la IA como cámara. / Los subtítulos en español están en el reproductor: se activan con el botón CC. / Para adultos. Desnudez artística
