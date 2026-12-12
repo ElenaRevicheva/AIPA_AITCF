@@ -17,18 +17,31 @@ Sources: [open call](https://delete-tv.com/open-call-2027) (A), [FilmFreeway pag
 | Nudity | No rule on A or B. B says the programme offers "strong, wild and uncensored works" | probably fits; ask if unsure |
 | Language | B: "All entries must be in English or subtitled in English." | English voice and text. The Russian poem at the end is the same poem already heard and typed in English; say so in the entry |
 | Where it is shown | A: "broadcast in Austria on OKTO TV and livestreamed across the world", events 18 Apr to 31 Aug 2027 | |
-| Online afterwards | B: "Authorization to include the film in the non-commercial Delete TV online archive." Public or not, and for how long: **not stated**. The Season 12 page shows stills and artist names, no embedded films | |
+| Online afterwards | B: "Authorization to include the film in the non-commercial Delete TV online archive." How long: **not stated**. In practice: public, see "What they really broadcast" | treat it as public and permanent |
 | Other rights | B: stills for promotion; excerpts up to "10% of the total length" on television; screenings "at film festivals from Delete TV partner networks" | exclusivity, end date, payment: **not stated** |
 | Premiere | A: "The submission terms do not set a premiere requirement." | already online at atuona.xyz: fine |
 | File format, resolution | **not stated** | 1080p H.264 master |
 | Answer | Notification 14 March 2027 | |
 | Prize | A: the overall winner receives the DELETE TV Award; no money is mentioned | |
-| Categories | Experimental Video Art / Experimental Shorts / Narrative Shorts | suggested: **Experimental Shorts** |
+| Categories | B, Experimental Shorts: "Art films that use an outstanding visual technic and follow a narrative storyline". Experimental Video Art is for films that "follow no narrative line" | suggested: **Experimental Shorts** |
+
+**What they really broadcast (watched in part and sampled, 12 Dec).** The station OKTO keeps a public library of the series:
+[full list](https://www.okto.tv/de/sendereihe/delete/folgen).
+- The 2026 episode, [Dancing on bits and bytes](https://www.okto.tv/de/sendereihe/delete/video/6a5ffc1088060/dancing-on-bits-and-bytes):
+  its poster says 1 July 2026, 9.35 PM on OKTO.TV. It plays in full for anyone, no account: 25:00, 640×360.
+- 36 frames, one every 42 s: films with their own end credits (about 14:50-19:04 and 19:40-23:16), so they seem to run whole, not
+  cut to excerpts. Several look AI-made (our reading of the pictures; the page itself speaks of "machine hallucination").
+- In those 36 frames: swimwear and showgirls, **no nudity seen**. That proves nothing about a ban; it means there is no precedent.
+- An episode from 18 Nov 2011 is still listed and opens its player: nothing there suggests films are taken down.
+- The list shows only **one** episode dated after 2020, though the site names seasons for 2021 to 2025. Either those were not
+  uploaded or they were shown elsewhere; not known. The 2026 season page names 14 artists.
+- FilmFreeway: 10 reviews, the ones read are positive; the newest is from November 2022.
 
 **Risks, in order.**
 1. Nudity on television: the film has artistic nudity and a group bed scene. No rule is published, so it can be declined with the
    fee lost. OKTO's own [guidelines](https://www.okto.tv/download/okto_richtlinien.pdf) were searched: no line on nudity or hours.
-2. The online archive has no stated end date, and the partner-festival right has no list of partners.
+2. Once broadcast, the film is likely to stay public at OKTO for years, without an age gate seen. No end date is stated, and the
+   partner-festival right has no list of partners.
 3. Flashing: the film has glitches and flashes. It was never tested against broadcast flash limits; a broadcaster may ask.
 4. The title is also a registered game trademark. It is the poem's own title and the film shows nothing from the game.
 
@@ -138,7 +151,47 @@ for her to check:
 
 **Vimeo:** rating Mature (nudity), AI label on. Description = one line + short synopsis + AI statement + film page link.
 
-## 4. DELETE TV form, what is ready
+## 4. The FilmFreeway form: field by field
 
-Entry goes through FilmFreeway only. Ready: all texts above, six stills. Waiting: her FilmFreeway sign-in, her approval of v17 and of
-the director's statement, her contact details, the $20 payment, her yes to the terms, her yes to submit.
+List from FilmFreeway's own help page ([what it collects](https://filmfreeway.com/help/article/16082/what-information-does-filmfreeway-collect-from-submitters)).
+The help page does not say which fields are required. DELETE TV may add its own questions; they show only after sign-in (not opened).
+
+| Field | Ready? |
+|---|---|
+| Title, synopsis (English), website, production credits, project type, genres, run time, completion date | yes, section 2 |
+| Title and synopsis in the original language | title yes; Russian synopsis not written |
+| Country of origin, country of filming | **[ELENA]** Panama? Nothing was filmed with a camera |
+| Language, aspect ratio, film colour | yes: English and Russian, 16:9, colour |
+| Shooting format | "Digital, AI-generated" |
+| Director's biography, director's statement | yes; the statement needs her yes |
+| Production photos | yes, six stills |
+| Trailer, poster, director's photo | none exists in the film folder; **[ELENA]** photo |
+| Student project | no **[ELENA confirm]** |
+| First-time filmmaker | **[ELENA]**: this is her tenth film, so "no" |
+| Past screenings, awards, distribution | online at atuona.xyz since 11 Dec 2026; awards **[ELENA]** |
+| Production budget | **[ELENA]**, or leave empty |
+| Submitter's name, email, phone, address, birth date, gender | **[ELENA]** types them; never in this file |
+| Film file | v17, only after her approval |
+
+**Only Elena:** sign in to FilmFreeway (mail from it suggests an account exists; not checked), approve the film and the statement,
+accept the terms, pay $20 by card, say yes to submit.
+
+## 5. Recommendation (12 Dec)
+
+**Enter, but ask them about nudity first.** It is a real fit: they name AI films, the length is right, films seem to run whole, on
+television, in the evening. It costs $20 and pays nothing that they state, so it is a credit for her name, not income. The one thing
+that could waste the fee is nudity on TV, and an email to them (address on their [open call page](https://delete-tv.com/open-call-2027)) settles it for free. There is time until 31 December.
+For the film as an erotic work, Bogota ($5, open to 15 January) is the closer match; the two do not exclude each other here, since
+DELETE TV sets no premiere rule (Bogota's own premiere rule still has to be read).
+
+**The email, not sent; it waits for Elena's yes:**
+
+> Subject: Question before I submit: artistic nudity
+>
+> Hello,
+> I would like to enter my short film MORTAL KOMBAT (7:27, a film-poem made with AI, in English) in your 2027 open call. It contains
+> artistic nudity and a group bed scene, with no explicit sex. Is this acceptable for your broadcast on OKTO TV and the livestream?
+> If it is selected, would it be shown in full, and would it stay online afterwards?
+> I can send a link if you would like to see it first.
+> Thank you,
+> Kira Velerevich (Elena Revicheva)
