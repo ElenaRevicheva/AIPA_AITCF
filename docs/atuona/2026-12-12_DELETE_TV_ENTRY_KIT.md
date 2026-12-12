@@ -284,3 +284,20 @@ DELETE TV sets no premiere rule (Bogota's own premiere rule still has to be read
 > I can send a link if you would like to see it first.
 > Thank you,
 > Kira Velerevich (Elena Revicheva)
+
+### THE STUDIO AND ITS MACHINERY, described (12 Dec 2026, her words: "AI is my camera. It's too simple... my own created machinery")
+
+Never again "AI as the camera" or "script by LLM" alone: name the poet, then the machinery she built. Live on atuona.xyz/aifilmstudio
+(search description, link preview, page data) since 12 Dec 22:26 UTC, commit b4957795. Reuse these:
+
+**Short (154 characters):**
+> Films by poet Elena Revicheva (pen name Kira Velerevich), grown from the poems of ATUONA in a film studio she engineered herself, from verse to final cut.
+
+**Medium:**
+> Ten short films grown from the poems of ATUONA. Elena Revicheva (pen name Kira Velerevich) is the poet and the director, and the studio is her own build: it turns stanzas into scenes, commands several video engines, voices the verse, mixes the score and cuts the film. Watch them free.
+
+**Full:**
+> ATUONA Arthouse Studio is the film studio of poet Elena Revicheva (pen name Kira Velerevich). Her films grow out of the poems of her ATUONA gallery; she directs them and has the final cut. Behind them stands machinery she designed and built herself: a creative engine that reads each poem, draws on its own library of art history and turns stanzas into scenes; a chain of video engines from several makers, directed shot by shot; narration and score mixed under the verse; and her own film compiler, which assembles the finished work for the gallery. AI is one instrument in that studio. The eye, the choices and the last word are hers. Ten finished films, free to watch.
+
+Facts behind it: `src/atuona-creative-ai.ts` (engine), `src/atuona-fact-engine.ts` (610-fact library, art history first),
+`src/atuona-video-pins.ts` (video engine chain), `src/atuona-film-compiler.ts` (voice, score, cut, gallery).
