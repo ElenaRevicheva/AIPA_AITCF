@@ -1,7 +1,10 @@
 # MORTAL KOMBAT on Vimeo: what to set, what to paste (12 Dec 2026)
 
 Texts come from the one entry kit, `2026-12-12_DELETE_TV_ENTRY_KIT.md` (section 2). This file holds only what is Vimeo's own.
-Status: **nothing uploaded.** The film file is over the 10 MB limit of the browser tool, so Elena drags it in herself.
+Status (12 Dec 2026, 16:40 UTC): **PUBLISHED, https://vimeo.com/1254814644**. Checked as a stranger (logged out): plays, 1920x1080,
+7:27, sound decoded, "Mature" and "Includes AI" shown, full description, cover mk11a17. Viewer downloads switched OFF (Vimeo's default is on).
+Tags save only when the field is left by a click elsewhere, with a few seconds before a reload. The file was accepted, after the clean-up below made room (24 of 25).
+corrects: "nothing uploaded, Elena drags it in herself" -> the file was handed over in the upload page (see "How to hand Vimeo").
 
 ## The rules (Vimeo's own pages, read 12 Dec 2026)
 - Allowed: "Depictions of nudity and sexuality that serve a clear creative, artistic, aesthetic, or narrative purpose". Not allowed:
@@ -31,7 +34,19 @@ Status: **nothing uploaded.** The film file is over the 10 MB limit of the brows
 - Ways on: (1) ask Vimeo support to apply their own rule (free, "usually within 24 hours"), RECOMMENDED; (2) paid plan from $9/month billed
   yearly; (3) deleting about 250 old clips: no, never without backups and her yes. A second account: the rules do not clearly allow it.
 
-### Clean-up started on her word, PAUSED 12 Dec 15:15 UTC (nothing lost)
+### Clean-up DONE, 12 Dec 16:00 UTC, on her word ("I asked you to clean up vimeo... They seem to be trash")
+- 273 items -> 24. Deleted for good: 222 extra copies (same name, size and length as a kept one), 12 more that were the same clip under a
+  second name (compared frame by frame), and 15 single clips, chosen because the saved copy is closest to the original.
+- **Saved first, every one plays:** 48 clips in `D:/aideazz/04.04.2026_Atuona Gallery materials/vimeo_clips_saved_2026-12-12/` (MANIFEST.md5),
+  second copy on Oracle `~/cto-aipa/data/atuona/films/archive/vimeo_clips_saved_2026-12-12/` (md5 all match). They are Vimeo's 720p versions
+  (one is 1080p), a little smaller than what was uploaded; Vimeo's free plan does not hand back the original file.
+- Not saved, so NOT deleted: 1178633571 and 1178634485 (Vimeo never finished processing them, nothing to download).
+- Proof of the counter: upload_quota.space {"free":1,"max":25,"used":24}. The trash counts; only emptying it lowers the number.
+- What they are: the April picture clips around Paradise.js (beach, laptop, eye, dog of light, corridors). No page in her repos or on
+  atuona.xyz uses Vimeo.
+- **The account is at 25 of 25 with this film.** The next film needs one more old clip removed first (all others are saved), or Vimeo's fix.
+
+### History: the first pause, 12 Dec 15:15 UTC
 - The 273 items are only 50 different clips + Paradise.js: the April batch was uploaded about seven times. Only 2 of the 50 were found on
   the laptop by name, so **never delete the last copy of a clip before it is saved**. Lists: drive D, film 10 `00_PLAN/vimeo_*_2026-12-12.json`.
 - 97 extra copies moved to Vimeo's Recently deleted (restorable until about 11 Jan 2027); library now 176, 125 extra copies left.
