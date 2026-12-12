@@ -3259,3 +3259,18 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   the steady high band: tape hiss 1.3 -> 0.25, vinyl crackle 1.2 -> 0.3, shaker 0.09 -> 0.06, and the `drone_cellos` stem,
   which carries ~30x the steady hiss of the other stems (0.82 % vs 0.01-0.08 % of its energy above 4 kHz) and runs under the
   whole style: low-passed at 1300 Hz. Steady noise above 3 kHz (quietest 10 %): -16.5 -> -25.9 dB. Sent `..._66s_v2.mp3`.
+
+### 10.155 v16 built on her pick: D Smoke Noir v2 (11 Dec)
+
+- Her word: "Good, approved ... I like the melody. Make the version with this soundtrack", the crash spectacular with a pause
+  after it, and the Russian poem full-screen. Cut v16 (`rough_cut.py` V='v16', W15 reused): 7:05.8 before cards, the poem
+  piece `nevermore_poem_ru_fullscreen_B.mp4`, nothing missing. Smoke Noir on the film's own clock (`music_styles.py` MS_CUT):
+  calm (no drums, no bass) in the Gauguin opening, the cut to the room, after the bones until the jet, and Nevermore + poem;
+  the grid starts on the car. Mix (`mix_voice.py` v16, unchanged crash and its silence at 77.30 s): voice over music mean
+  10.5 dB, worst 7.9 dB; the mama guard holds.
+- Her ear on glitches: "remember the glitches ... like splashing", then her worry "19 glitches ... noisy and irritating", then
+  "like gun reloading". `glitch_hits.py`: the 4 big glitches get a synthesized reload (slide back, steel hiss, slammed home), the
+  14 small ones one cocking click 12 dB lower, the black hold after the crash silent. 18 glitches sounded.
+- Her ear on the misty woman's voice: "different accents, different words ... cloudy, misty". `murmur()` strings syllables cut
+  from four human recordings (humming, cathedral humming, chant, wails), re-pitched, some reversed: 64 phrases, never repeated.
+- Sample `00_PLAN/MORTAL_KOMBAT_v16_SAMPLE_glitches_reload_voices.mp4` (2:48-3:50) sent before the master is made.

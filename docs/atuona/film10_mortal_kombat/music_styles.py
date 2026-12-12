@@ -15,6 +15,25 @@ import numpy as np
 STEMS, OUT = sys.argv[1], sys.argv[2]
 SR, LEN = 48000, float(os.environ.get('MS_LEN', 45.0))   # MS_LEN / MS_STYLES / MS_TAG: one style, any length (v16 film sample)
 STYLES, TAG = os.environ.get('MS_STYLES', 'ABC'), os.environ.get('MS_TAG', '')
+CALM, HITS, OFF = [], [], 0.0
+if os.environ.get('MS_CUT'):            # v16 (her pick D, 11 Dec): the whole film, on the film's own clock (as own_track.py reads it)
+    RR = 'D:/ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08'
+    _d = lambda p: float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
+    _parts = [l.split("'")[1] for l in open(f"{RR}/render_rough_cut_{os.environ['MS_CUT']}/work/list.txt", encoding='utf-8') if l.strip()]
+    _t, _pg, ST = 11.5, True, []
+    for _p in _parts:
+        _g = 'glitch' in os.path.basename(_p)
+        if not _pg and not _g: _t -= 0.6
+        ST.append((os.path.basename(_p), _t)); _t += _d(_p); _pg = _g
+    at = lambda k: next((t for b, t in ST if k in b), None) or next(t for b, t in ST if k.replace('t_', 'p_', 1) in b)
+    CK = dict(car=at('lotus1'), glitch2=at('p_glitch.mp4'), room=at('8a_heel'), bones=at('8a_bones_glitch'), after=at('t_14b.mp4'),
+              jet=at('t_jet'), glitch3=at('curly_ule_glitch_closing'), never=at('nevermore'))
+    LEN = _t + 1.0
+    # calm = no kick, no hats, no bass: the painting opening, the cut to the room, the breath after the bones, Nevermore and her poem
+    CALM = [(0, CK['car'] - 0.3), (CK['glitch2'], CK['room']), (CK['after'], CK['jet'] - 4.0), (CK['glitch3'], LEN)]
+    HITS = [(3.45, 'tam'), (6.25, 'tam'), (11.5, 'metal'), (CK['glitch2'], 'metal'), (CK['bones'], 'tam'), (CK['glitch3'], 'metal')]
+    OFF = CK['car']                      # the grid: a bar starts exactly on the car
+    print('clock', {k: round(v, 2) for k, v in CK.items()}, 'film', round(_t, 2), 'calm', [(round(x, 1), round(y, 1)) for x, y in CALM])
 N = int(LEN * SR)
 rng = np.random.default_rng(1611)
 D3 = 146.83
@@ -124,6 +143,19 @@ def chops(src, n_, dur_, seed):             # the humming cut into short slices:
         s *= (np.minimum(1, np.arange(len(s)) / (0.01 * SR)) * np.minimum(1, (len(s) - np.arange(len(s))) / (0.05 * SR)))[:, None]
         out.append(s / (np.abs(s).max() + 1e-9))
     return out
+def murmur(srcs, seed, n_syl=(3, 7)):   # v16, her ear: the misty woman's voice "with different accents, different words": syllables
+    # cut from several human recordings, each re-pitched (resampled), some backwards, strung into a phrase with breaths between:
+    # an almost-language, a different one every time, then fogged (low-passed) by the caller's echo and reverb
+    r = np.random.default_rng(seed); out = []
+    for _ in range(r.integers(*n_syl)):
+        x = srcs[r.integers(len(srcs))]; dur = r.uniform(0.11, 0.42); a = int(r.uniform(1, len(x) / SR - 1.5) * SR)
+        sy = x[a:a + int(dur * SR * 1.3)].copy(); ratio = r.uniform(0.82, 1.22)
+        idx = np.arange(0, len(sy) - 1, ratio); sy = np.stack([np.interp(idx, np.arange(len(sy)), sy[:, c]) for c in range(2)], 1)
+        if r.random() < 0.3: sy = sy[::-1]
+        e = np.sin(np.pi * np.linspace(0, 1, len(sy))) ** 0.6; sy = sy * e[:, None] / (np.abs(sy).max() + 1e-9)
+        out.append(sy * r.uniform(0.6, 1.0)); out.append(np.zeros((int(r.uniform(0.02, 0.16) * SR), 2)))
+    y = np.concatenate(out); return lowpass(y, 3400)
+
 def save(M, name):
     raw = M.astype(np.float32).tobytes(); tmp = os.path.join(OUT, name + '.tmp.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', 'pipe:0', tmp], input=raw, check=True)
@@ -138,7 +170,7 @@ def save(M, name):
 os.makedirs(OUT, exist_ok=True)
 hum = ff('voice_humming'); humc = ff('voice_humming_cathedral'); cellos = ff('drone_cellos', semis(-7)); duduk = ff('duduk')
 chant = ff('voice_chant', semis(3)); metal = ff('metal_hit_echo'); tam = ff('metal_tamtam'); scrape = ff('drone_cello_scrapes')
-darb = ff('drum_darbuka'); frame = ff('drum_frame_18inch'); bendir = ff('drum_bass_bendir')
+wails = ff('voice_wails'); darb = ff('drum_darbuka'); frame = ff('drum_frame_18inch'); bendir = ff('drum_bass_bendir')
 def slice_hits(x, k=8, low=True):            # human drum hits at their onsets (as own_track.py's hits)
     m = x.mean(1); h = 240; e = np.sqrt(np.convolve(m ** 2, np.ones(h) / h, 'same')[::h] + 1e-12)
     thr = np.median(e) * 3 + 0.02; on = [i for i in range(1, len(e)) if e[i] > thr and e[i - 1] <= thr]
@@ -234,27 +266,29 @@ if 'C' in STYLES:
 #                  claps, no shuffle. A D-minor / E-flat Phrygian shadow, the cello floor under everything, a ghost of low keys
 #                  only inside the reverb, the cathedral humming cut into slow chops in the echo, metal far away, long dark tail.
 if 'D' in STYLES:
-  m = Mix(); BPM = 118; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); NB = int(LEN / BAR)
+  m = Mix(); BPM = 118; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); OFF = OFF % BAR if OFF else 0.0; NB = int((LEN - OFF) / BAR)
   PROGD = [[0, 3, 7], [1, 5, 8], [0, 3, 7], [-2, 1, 5]]                     # Dm  Eb  Dm  Bbm/C: the flat second = unease
   BASSD = [[0, None, 0, 1], [1, None, 1, 0], [0, None, 0, 3], [-2, None, -2, 0]]
-  CHD = chops(humc, 6, 1.1, 9)
+  CHD = [murmur([humc, hum, chant, wails], 700 + k) for k in range(64)]   # v16: murmured phrases, never the same twice
   fl = lowpass(np.concatenate([cellos] * (int(np.ceil(N / len(cellos))) + 1))[:N], 1300); m.put('PAD', fl, 0, 0.3)   # the floor; low-passed: the cello recording's own hiss read as rain (her ear, 11 Dec)
   for b in range(NB):
-      t0 = b * BAR; ch = (b // 2) % 4; brk = 12 <= b % 16 < 14; full = 4 <= b < NB - 4 and not brk
+      t0 = OFF + b * BAR; ch = (b // 2) % 4; brk = 12 <= b % 16 < 14; calm = any(x <= t0 + 0.05 < y for x, y in CALM); full = 4 <= b < NB - 4 and not brk and not calm
       m.put('PAD', pad(PROGD[ch], BAR + 0.3, 650), t0, 0.5)
       if b >= 2 and b % 2 == 0: m.put('VERB', chord([k - 12 for k in PROGD[ch]], BAR * 1.8, 0.10, 0.0), t0 + 0.5 * B_, 1.6)
       for q in range(4):
           tb = t0 + q * B_
-          if 4 <= b < NB - 3 and not brk: m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.7, 0.34)
-          if b >= 2: m.put('DRY', HAT_C, tb + B_ / 2, 0.28 if full else 0.12, 0.3)
+          if 4 <= b < NB - 3 and not brk and not calm: m.put('DRY', KK, tb, 0.5); m.duck(tb, 0.7, 0.34)
+          if b >= 2 and not calm: m.put('DRY', HAT_C, tb + B_ / 2, 0.28 if full else 0.12, 0.3)
           for s in (1, 3):
               if full: m.put('DRY', SHAK, tb + s * B_ / 4, 0.06, -0.4)
           if full and q == 3 and b % 2: m.put('DRY', TAK[b % len(TAK)].mean(1), tb, 0.3, 0.2); m.put('VERB', TAK[b % len(TAK)].mean(1), tb, 0.3)
-          if b >= 4 and not brk:
+          if b >= 4 and not brk and not calm:
               k = BASSD[ch][q]
               if k is not None: m.put('PAD', bass(D3 / 4 * 2 ** (k / 12), B_ * 0.45, 'deep'), tb + B_ / 2, 0.24)
-      if full and b % 4 == 0: m.put('DUB', CHD[(b // 4) % len(CHD)], t0 + 1.5 * B_, 0.4, 0.3); m.put('VERB', CHD[(b // 4) % len(CHD)], t0 + 1.5 * B_, 0.3)
+      if full and b % 4 == 0: m.put('DUB', CHD[(b // 4) % len(CHD)], t0 + 1.5 * B_, 0.42, 0.3 - 0.6 * ((b // 4) % 2)); m.put('VERB', CHD[(b // 4) % len(CHD)], t0 + 1.5 * B_, 0.35)
       if full and b % 4 == 2: m.put('DUB', metal[: int(1.5 * SR)], t0 + 3.5 * B_, 0.25, -0.5)
       if brk and b % 16 == 12: m.put('PAD', scrape[int(4 * SR):int(4 * SR + 2 * BAR * SR)], t0, 0.6); m.put('VERB', tam[: int(5 * SR)], t0, 0.3)
       if b % 16 == 8: m.put('DUB', chant[int(5 * SR):int(10 * SR)], t0, 0.45, -0.3)
+      if calm and b % 4 == 1: m.put('VERB', CHD[(b // 4 + 32) % len(CHD)], t0, 0.38, 0.3); m.put('DUB', CHD[(b // 4 + 40) % len(CHD)], t0 + 2 * B_, 0.28, -0.3)   # the humming, far away
+  for th, kind in HITS: m.put('DRY', (tam if kind == 'tam' else metal)[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', (tam if kind == 'tam' else metal)[: int(3 * SR)], th, 0.3)
   save(m.render(0.75 * B_, 0.6, 0.95, hiss=0.25, dust=0.3, warm=7500), 'MK_v16_music_D_smoke_noir' + TAG)   # her ear: the hiss + dust "rain" was too loud (1.3 / 1.2)
