@@ -1,7 +1,10 @@
 # MORTAL KOMBAT: entry kit (DELETE TV first, then Bogota and Vimeo), 12 Dec 2026
 
 One kit for every entry. Paste from section 2; section 1 is DELETE TV only, section 3 the changes for the other places.
-Status: **nothing is submitted.** The film file to send is v17, and only after Elena approves it.
+Status 12 Dec 16:55 UTC: **nothing is submitted or paid.** v17 is approved. On FilmFreeway (her existing account) the project
+MORTAL KOMBAT is created: texts, credits, specifications, six stills, biography; the v17 master is uploading (end not yet checked).
+DELETE TV, Experimental Shorts, is in the cart: $20.00 + $1.25 service fee = **$21.25**; no payment method is saved there.
+Not added, waiting for her yes: director's statement, a cover letter with the content note. Vimeo is not linked there (embedding is off).
 Marks: **[ELENA]** = only she can supply or confirm it. This repository is public: no contact data, no erotic stills here.
 
 ## 1. DELETE TV: the facts (read 12 Dec 2026)
