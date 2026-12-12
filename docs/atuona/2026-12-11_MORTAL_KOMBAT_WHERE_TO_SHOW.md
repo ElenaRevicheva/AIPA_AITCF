@@ -5,7 +5,10 @@ read via its own mirror). "Unverified" = seen only in a search snippet or third-
 
 ## Next step after DELETE TV, checked 12 Dec 2026 about 18:40 UTC (read this first)
 DELETE TV (row 4 below) is done: paid, submitted, In Consideration. **Recommended next: Cadence Video Poetry Festival, Seattle.**
-Waits for Elena's yes and her payment. Nothing entered yet.
+Elena said yes 12 Dec. **The entry is in her FilmFreeway cart: $18.00 + $1.25 service fee = $19.25. NOT paid, so NOT submitted.**
+Form filled: one-line synopsis and AI statement from the DELETE TV entry kit, plus "WHY: She is a poet who directs her poems as films, with AI as the
+camera and her own verse on the screen."; not a premiere; captions = hardcoded English text; co-directors N/A; personal questions
+"Prefer not to answer". Cover letter = the content note + "Previous showings: online only, since 11 December 2026, on atuona.xyz and Vimeo."
 
 **corrects:** row 3 below "fee not seen, AI / nudity rules not seen" - now read on its FilmFreeway page and entry form:
 - Final deadline **15 Dec 2026**. Answer by 15 Mar 2027. Festival 23-25 Apr 2027, Northwest Film Forum, 10th year, 51 reviews.
