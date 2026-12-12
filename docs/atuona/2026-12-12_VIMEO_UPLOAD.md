@@ -31,7 +31,7 @@ Status: **nothing uploaded.** The film file is over the 10 MB limit of the brows
 - Ways on: (1) ask Vimeo support to apply their own rule (free, "usually within 24 hours"), RECOMMENDED; (2) paid plan from $9/month billed
   yearly; (3) deleting about 250 old clips: no, never without backups and her yes. A second account: the rules do not clearly allow it.
 
-### Message to Vimeo support (NOT SENT, waits for her yes)
+### Message to Vimeo support: SENT 12 Dec 2026, 9:46 Panama, on her "Do it!" (ticket open; the answer comes to her Gmail and to Vimeo Help Center > My requests)
 > Hello,
 >
 > I have a free account and cannot upload a new public video. The upload page says "You've reached the video limit. To get more videos, upgrade your account."
