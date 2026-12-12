@@ -152,7 +152,7 @@ of the gallery. Otherwise they will think that Elena Revicheva steals something 
 - **Cadence cover letter now starts:** "My name is Elena Revicheva. Kira Velerevich is my pen name, and ATUONA is my gallery and film studio."
 - **atuona.xyz** (commit 7eddb2d22): four film sheets, the DNA page ("I am Elena Revicheva. Kira Velerevich is my pen name, and ATUONA is my gallery."),
   llms.txt, page data for search engines.
-- **Not changed:** the title card inside the film says "by Kira Velerevich"; the DELETE TV cover letter names nobody.
+- **Not changed:** the closing card inside the film says "by Kira Velerevich" (her word, 8 Dec: "Not Elena anywhere, just Kira Velerevich!", about the film itself; no re-upload needed, the texts explain the name); the DELETE TV cover letter names nobody.
 
 ### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). LIVE on FilmFreeway since 12 Dec about 20:43 UTC, on her yes; names replaced the same evening by version 4 above
 
