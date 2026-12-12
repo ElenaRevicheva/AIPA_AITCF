@@ -136,7 +136,25 @@ the oncoming lane = "Апокалипсис" (LITPROM, 15 Nov 2020). Dropped fro
 > with AI. Those same tools became her film studio: she directs her poems as films, with AI as the camera and her own verse on
 > the screen. MORTAL KOMBAT (2026) is her tenth film.
 
-### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). LIVE on FilmFreeway since 12 Dec about 20:43 UTC, on her yes, pen name only
+### NAMES, version 4 (12 Dec 2026, her correction). LIVE everywhere; replaces "pen name only"
+Her words: "Everybody should clearly understand that my true name is Elena Revicheva. Kira Velerevich is my pen name. Atuona is the name
+of the gallery. Otherwise they will think that Elena Revicheva steals something from Kira Velerevich or vice versa."
+
+- **Credits everywhere:** Elena Revicheva (pen name Kira Velerevich). FilmFreeway director, writer, producer; Vimeo; atuona.xyz film sheets.
+- **Biography, paragraph 1:** "Elena Revicheva is a poet. Kira Velerevich is her pen name, and ATUONA is the name of her gallery and film studio.
+  She writes in Russian, and the earliest dated poem in her archive is from June 2001. Between 2019 and 2025 the editors of LITPROM, the underground
+  literary collective founded in Moscow in 2002, accepted 46 of her texts. Her verse puts prayer next to street slang, Brodsky next to pop songs, and
+  tenderness next to a curse." Paragraph 2 as in version 3.
+- **Statement, paragraph 1:** "My name is Elena Revicheva. Kira Velerevich is my pen name: one person, two names. Atuona is my gallery, named after the
+  village in the Marquesas where Gauguin is buried, the far edge a painter went to when there was nowhere further to go. I was a poet long before I
+  touched AI. The oldest dated poem in my archive is from 2001. The editors of LITPROM accepted 46 of my texts, most of them before ChatGPT existed."
+  The rest as in version 3.
+- **Cadence cover letter now starts:** "My name is Elena Revicheva. Kira Velerevich is my pen name, and ATUONA is my gallery and film studio."
+- **atuona.xyz** (commit 7eddb2d22): four film sheets, the DNA page ("I am Elena Revicheva. Kira Velerevich is my pen name, and ATUONA is my gallery."),
+  llms.txt, page data for search engines.
+- **Not changed:** the title card inside the film says "by Kira Velerevich"; the DELETE TV cover letter names nobody.
+
+### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). LIVE on FilmFreeway since 12 Dec about 20:43 UTC, on her yes; names replaced the same evening by version 4 above
 
 Elena, 12 Dec: "present me as an author of my content first, and only then apply the AI engineer with that created a machinery.
 Otherwise nobody will appreciate me, because they will just think that I sit and prompt and bots created the content."
