@@ -3,6 +3,26 @@
 Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
 read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
 
+## Re-checked 12 Dec 2026 (read this first; it replaces the ranking below where they differ)
+**corrects:** "EMAF first, deadline 15 Dec, or earlier at 2,200 entries" - was open in our note, is CLOSED: emaf.de says (19 Nov 2026)
+"We have received 2200 entries and have closed the call now." We recommended it on 11 Dec from a third-party listing without opening
+the festival's own news page. Source: https://www.emaf.de/en/ (read directly 12 Dec).
+
+| # | Where | Open? | Cost | What it needs | Verified |
+|---|---|---|---|---|---|
+| 1 | Muestra de Cine Erotico de Bogota, 21-28 Mar 2027 (erotic) | open to 15 Jan; late to 5 Feb | $5; late $8 | 1-30 min; **Spanish subtitles**; poster, 5 stills, banner, director photo, trailer; no AI rule found | festival page on Festhome |
+| 2 | Vimeo, rated Mature + AI label | always | free | allows sexuality with "a clear creative, artistic, aesthetic, or narrative purpose"; free plan 3 GB for embeds | Vimeo's own pages |
+| 3 | Cadence Video Poetry Festival, Seattle, Apr 2027 (film-poems, pays selected artists) | 15 Dec 2026 | fee not seen | AI / nudity rules not seen | search result of its FilmFreeway page only |
+| 4 | DELETE TV, London (wants work from "humans and machines") | 31 Dec 2026 | fee, amount not seen | AI / nudity rules not stated | expcinema call |
+| 5 | Underneath the Floorboards, London, 16 Jan-13 Feb 2027 | 31 Dec 2026, 12:00 | fee, amount not seen | not stated | expcinema call |
+| 6 | Voyage in Time, New York, 24 Feb 2027 | 15 Feb 2027 | fee, amount not seen | no premiere rule | expcinema call |
+
+Adult festivals with no open film call today: Porn Film Festival Vienna (free to enter, regular deadline was 1 Oct 2026, festival 14-20 Apr
+2027), Pornfilmfestival Berlin (2026 edition over, no 2027 call yet), Erotic Film Festival London and Cinema Erotica LA (only their
+2025 editions listed). Not a fit: Seattle Erotic Art Festival / Pan Eros (bans generative AI). Not verified: X's adult-content page
+(refused our reader). Adult video sites: reported to demand ID of the people on screen, which an AI character cannot give (search result only).
+Bogota: https://filmmakers.festhome.com/festival/muestra-de-cine-erotico-de-bogota
+
 ## Ranked: do first
 1. **EMAF 2027, Osnabrück** — FREE, any length, completed 2026 or later, no premiere needed, AI policy not stated.
    **Deadline 15 Dec 2026** (or earlier at 2,200 entries). Festival 21–25 Apr 2027. Form: https://emaf.filmchief.com/entry-forms ·
