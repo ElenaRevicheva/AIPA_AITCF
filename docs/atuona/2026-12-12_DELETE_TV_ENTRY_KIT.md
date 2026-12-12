@@ -1,0 +1,144 @@
+# MORTAL KOMBAT: entry kit (DELETE TV first, then Bogota and Vimeo), 12 Dec 2026
+
+One kit for every entry. Paste from section 2; section 1 is DELETE TV only, section 3 the changes for the other places.
+Status: **nothing is submitted.** The film file to send is v17, and only after Elena approves it.
+Marks: **[ELENA]** = only she can supply or confirm it. This repository is public: no contact data, no erotic stills here.
+
+## 1. DELETE TV: the facts (read 12 Dec 2026)
+
+Sources: [open call](https://delete-tv.com/open-call-2027) (A), [FilmFreeway page](https://filmfreeway.com/DeleteTV) (B).
+
+| Question | What the official page says | For this film |
+|---|---|---|
+| Deadline | A: "31 December 2026, 11:59 PM London time" = 18:59 in Panama. Extended: 17 Feb 2027 | open |
+| Fee | A: "$20 at the regular deadline, $35 at the extended deadline (USD, non-refundable)", same in all three categories | $20 |
+| Length | B: "No films longer than 10 minutes are accepted." | 7:27, fits |
+| AI-made work | A: "AI-assisted and AI-generated films are welcome alongside video art and experimental shorts." | fits |
+| Nudity | No rule on A or B. B says the programme offers "strong, wild and uncensored works" | probably fits; ask if unsure |
+| Language | B: "All entries must be in English or subtitled in English." | English voice and text. The Russian poem at the end is the same poem already heard and typed in English; say so in the entry |
+| Where it is shown | A: "broadcast in Austria on OKTO TV and livestreamed across the world", events 18 Apr to 31 Aug 2027 | |
+| Online afterwards | B: "Authorization to include the film in the non-commercial Delete TV online archive." Public or not, and for how long: **not stated**. The Season 12 page shows stills and artist names, no embedded films | |
+| Other rights | B: stills for promotion; excerpts up to "10% of the total length" on television; screenings "at film festivals from Delete TV partner networks" | exclusivity, end date, payment: **not stated** |
+| Premiere | A: "The submission terms do not set a premiere requirement." | already online at atuona.xyz: fine |
+| File format, resolution | **not stated** | 1080p H.264 master |
+| Answer | Notification 14 March 2027 | |
+| Prize | A: the overall winner receives the DELETE TV Award; no money is mentioned | |
+| Categories | Experimental Video Art / Experimental Shorts / Narrative Shorts | suggested: **Experimental Shorts** |
+
+**Risks, in order.**
+1. Nudity on television: the film has artistic nudity and a group bed scene. No rule is published, so it can be declined with the
+   fee lost. OKTO's own [guidelines](https://www.okto.tv/download/okto_richtlinien.pdf) were searched: no line on nudity or hours.
+2. The online archive has no stated end date, and the partner-festival right has no list of partners.
+3. Flashing: the film has glitches and flashes. It was never tested against broadcast flash limits; a broadcaster may ask.
+4. The title is also a registered game trademark. It is the poem's own title and the film shows nothing from the game.
+
+## 2. The kit
+
+**Title:** MORTAL KOMBAT (poem and film share it; original Russian title: МОРТАЛ КОМБАТ)
+**Length:** 7:27 (447 s, measured on the v17 phone copy; check again on the approved file)
+**Completed:** December 2026 · **Country:** Panama **[ELENA confirm]** · **Language:** English (voice, text); Russian (closing text)
+**Picture:** colour, 16:9, 1920×1080, 24 fps, stereo · **Type:** short, experimental, poetry film, video art, AI cinema
+**First public showing:** 11 Dec 2026, online, https://atuona.xyz/aifilmstudio/ · **Film page:** https://atuona.xyz/aifilmstudio/mortal-kombat/
+**Student film:** no **[ELENA confirm]** · **Budget:** **[ELENA]** (leave empty if the form allows)
+**Content note:** For adults. Artistic nudity and erotic scenes, no explicit sex. A car crash, skeletons, alcohol. Flashing images.
+
+**One line:** A birthday in a Panama downpour: a woman at war with herself, with memory and with one man, until she simply rises.
+
+**Short synopsis (68 words, 365 characters):**
+
+> It is her birthday, and Kira walks through a downpour in Panama, wanting only to be carried in her mother's arms again. The
+> night takes her through the flooded city, a club, a hotel room with skeletons in the closet, and a man driving towards her
+> in the wrong lane. A crash breaks the screen itself. Then comes silence, and she simply rises to make room for others.
+
+**Long synopsis:**
+
+> MORTAL KOMBAT is a film-poem. One poem by Kira Velerevich is heard and typed on the screen in full, as if a computer were
+> reading it out of her archive.
+>
+> It opens by torchlight on a Gauguin painting. On a wet road above the bay, Kira and Ule, a Norwegian collector, run towards
+> each other. They turn to stone an instant before the crash, and the viewer's own screen breaks.
+>
+> The poem begins again in the rain. It is Kira's birthday. She drinks whisky and coffee in the flooded old town and wades back
+> to port. She dances in a club. In a hotel room high above the city she drags the skeletons out of the closet and breaks them,
+> while her lovers and death in a tuxedo look on. The voice moves from "you" to "I" to "we", and slows like a spinning top.
+> At dawn a red ribbon flies from her arm into another woman's story.
+>
+> The kombat is with herself, with memory and with one man. The film ends on Gauguin's Nevermore: the painting's story, then the
+> whole poem once more in its original Russian. Its last words are Hiva Oa, the island where Gauguin is buried, in Atuona, the
+> village that gave the poet's gallery its name.
+
+**Director's statement (draft in her voice, built from her own Niio statement of 12 Oct; [ELENA] must approve it):**
+
+> I write poems and build the systems in which they live. My archive, ATUONA, holds my fragments in Russian and English, and I
+> turn them into films through an AI pipeline I designed and direct.
+>
+> MORTAL KOMBAT is fragment 101. The fight in the title is never shown as a game. It is a woman against the rain, a closed door,
+> a glance, a man in the wrong lane. I wanted real bodies, real weight, real wet light, and then the moment when the picture
+> itself cracks. My stanzas appear inside a PowerShell terminal as the narrator reads, because in my work code and verse share
+> one screen. The music is built from recordings of human musicians.
+>
+> AI is not my author; it is my medium. I own the architecture. The revelation belongs to no one.
+
+**AI statement:**
+
+> The poem is human: written by Kira Velerevich in Russian. The English version was made with AI help and approved by her. She
+> directed the film and chose the shots; AI tools made the images and the movement, and AI coding agents ran the edit under her
+> direction. No cameras or actors were used, and the characters are fictional adults. Images: Seedream v5 Pro, with some edits
+> by Nano Banana. Movement: Kling O3 Pro, with shots by Seedance and Wan 3.0. Narrator: an OpenAI synthetic voice (onyx).
+> Music: not AI-generated; an original track assembled in code from public-domain (CC0) recordings of human musicians and
+> synthesized drums and bass. The two paintings by Paul Gauguin, Manao tupapau and Nevermore, are in the public domain.
+
+**Credits:**
+
+| Role | Name |
+|---|---|
+| Poem, direction, edit | Kira Velerevich (Elena Revicheva) |
+| Production | ATUONA Arthouse Studio, a project of AIdeazz AI Lab |
+| Characters (AI-made, no actors) | Kira, Ule, Mila, Jean-Marc |
+| Narration | OpenAI tts-1, voice onyx |
+| Music | ATUONA Arthouse Studio, from CC0 recordings on Freesound; source list: `film10_mortal_kombat/own_track_SOURCES.txt` |
+| Paintings | Paul Gauguin, Manao tupapau (1892) and Nevermore (1897) |
+
+**Short biography (from her own Niio texts of 12 Oct; film count updated):**
+
+> Kira Velerevich is the pen name of Elena Revicheva, a poet and AI filmmaker based in Panama. Her gallery and film studio,
+> ATUONA, is named after the village in the Marquesas where Gauguin is buried. LITPROM, the underground literary collective
+> founded in Moscow in 2002, published 46 of her texts. She is also the founder of AIdeazz AI Lab, where she builds products
+> with AI. Those same tools became her film studio: she directs her poems as films, with AI as the camera and her own verse on
+> the screen. MORTAL KOMBAT (2026) is her tenth film.
+
+**Tags:** film-poem, poetry film, video art, experimental, AI cinema, erotic arthouse, Panama, Gauguin, Nevermore, ATUONA
+
+**Stills (nobody undressed; all 2560×1440; laptop only, `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\01_STILLS\`):**
+
+| Use | File | What it shows |
+|---|---|---|
+| Main image | `mk11a17.jpg` | Kira on the night road, the red ribbon flying |
+| 2 | `mk11a35.jpg` | the two lovers as statues, reaching for each other |
+| 3 | `mk4v2.jpg` | Kira wading by the ship, shoes in her hand |
+| 4 | `mk2v5.jpg` | whisky in the flooded old town |
+| 5 | `mk8b7.jpg` | the dance under the moon |
+| 6 | `mk14b7.jpg` | dawn, Kira looks back |
+
+These are the stills the shots were made from; the film adds its own grade, typed text and glitches.
+Poster, banner, director's photo: none found in the film folder. **[ELENA]** photo; poster and banner only if a form requires them.
+
+**Film file:** `render_film_v17/FINAL/MORTAL_KOMBAT_v17_TV_LAPTOP_1080p.mp4`, **only after her word "v17 approved"**. Never send v8 to v15: their
+endings are silent (plan 10.155).
+
+## 3. What changes for the other two
+
+**Muestra de Cine Erotico de Bogota** (open to 15 Jan 2027, $5; facts in `2026-12-11_MORTAL_KOMBAT_WHERE_TO_SHOW.md`): needs
+**Spanish subtitles** (not made yet), a poster, 5 stills, a banner, a director's photo and a trailer. Spanish short synopsis,
+for her to check:
+
+> Es su cumpleaños, y Kira camina bajo un aguacero en Panamá; solo quiere volver a los brazos de su madre. La noche la lleva por
+> la ciudad inundada, un club, una habitación de hotel con esqueletos en el armario y un hombre que viene hacia ella en sentido
+> contrario. Un choque rompe la pantalla misma. Luego llega el silencio, y ella simplemente se levanta para dejar lugar a otros.
+
+**Vimeo:** rating Mature (nudity), AI label on. Description = one line + short synopsis + AI statement + film page link.
+
+## 4. DELETE TV form, what is ready
+
+Entry goes through FilmFreeway only. Ready: all texts above, six stills. Waiting: her FilmFreeway sign-in, her approval of v17 and of
+the director's statement, her contact details, the $20 payment, her yes to the terms, her yes to submit.
