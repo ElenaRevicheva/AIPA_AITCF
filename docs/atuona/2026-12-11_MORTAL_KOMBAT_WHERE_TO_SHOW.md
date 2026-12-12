@@ -3,6 +3,25 @@
 Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
 read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
 
+## Next step after DELETE TV, checked 12 Dec 2026 about 18:40 UTC (read this first)
+DELETE TV (row 4 below) is done: paid, submitted, In Consideration. **Recommended next: Cadence Video Poetry Festival, Seattle.**
+Waits for Elena's yes and her payment. Nothing entered yet.
+
+**corrects:** row 3 below "fee not seen, AI / nudity rules not seen" - now read on its FilmFreeway page and entry form:
+- Final deadline **15 Dec 2026**. Answer by 15 Mar 2027. Festival 23-25 Apr 2027, Northwest Film Forum, 10th year, 51 reviews.
+- Fee **$18** (Video Poetry under 10 min), plus FilmFreeway's service fee at checkout (DELETE TV's was $1.25).
+- "Each selected video poem will receive an artist payment" (amount not stated; paid by PayPal or Venmo).
+- Generative AI allowed, must be disclosed: how and why it was used. Nudity rule: not stated anywhere read.
+- "we tend to encourage submissions under 5 minutes ... always open to considering longer works"; ours is 7:27.
+- No premiere needed. If selected: .srt/.vtt captions, 1-2 stills, synopsis, 1080p file. Rights: screenings, online, touring
+  packages (withdrawable in writing), excerpts up to 60 s. https://www.cadencevideopoetry.org/certification-of-entry/
+- Form also asks: one-sentence synopsis, premiere status, co-directors/poets, Pacific Northwest, captions, AI disclosure, and personal
+  questions (racial identity, disability, LGBTQIA+): Elena answers those herself or chooses not to answer.
+- Pages: https://filmfreeway.com/CadenceVideoPoetryFestival and https://www.cadencevideopoetry.org/festival/2027-cadence-video-poetry-festival/
+
+**Then Bogota** (erotic, $5 until 15 Jan 2027; 21-28 Mar 2027): its own page says no screening fees are paid, films also go on the
+IndyOn.TV platform, and it needs Spanish subtitles, poster, 5 stills, banner, director's photo, trailer. AI rule not stated.
+
 ## Re-checked 12 Dec 2026 (read this first; it replaces the ranking below where they differ)
 **corrects:** "EMAF first, deadline 15 Dec, or earlier at 2,200 entries" - was open in our note, is CLOSED: emaf.de says (19 Nov 2026)
 "We have received 2200 entries and have closed the call now." We recommended it on 11 Dec from a third-party listing without opening
