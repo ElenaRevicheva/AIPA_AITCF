@@ -83,17 +83,29 @@ Sources: [open call](https://delete-tv.com/open-call-2027) (A), [FilmFreeway pag
 > whole poem once more in its original Russian. Its last words are Hiva Oa, the island where Gauguin is buried, in Atuona, the
 > village that gave the poet's gallery its name.
 
-**Director's statement (draft in her voice, built from her own Niio statement of 12 Oct; [ELENA] must approve it):**
+**Director's statement (version 2, 12 Dec, rewritten at her request after reading all of atuona.xyz; [ELENA] must approve it;
+version 1 is in git, commit 1806e492):**
 
-> I write poems and build the systems in which they live. My archive, ATUONA, holds my fragments in Russian and English, and I
-> turn them into films through an AI pipeline I designed and direct.
+> I am Kira Velerevich. I write the poems, and I build the gallery they live in. Atuona is the village in the Marquesas where
+> Gauguin is buried, the far edge a painter went to when there was nowhere further to go. I took the name for a poem first. The
+> gallery came after, and kept it.
 >
-> MORTAL KOMBAT is fragment 101. The fight in the title is never shown as a game. It is a woman against the rain, a closed door,
-> a glance, a man in the wrong lane. I wanted real bodies, real weight, real wet light, and then the moment when the picture
-> itself cracks. My stanzas appear inside a PowerShell terminal as the narrator reads, because in my work code and verse share
-> one screen. The music is built from recordings of human musicians.
+> MORTAL KOMBAT is fragment 101. Its images have followed me for years: the birthday, the rains of Panama, feelings turned into
+> statues. In a poem of 2020 the voice longs for the oncoming lane, and for the crash. Here the crash comes, it breaks the
+> screen itself, and it is not the end.
 >
-> AI is not my author; it is my medium. I own the architecture. The revelation belongs to no one.
+> The kombat is not a game. A woman fights the rain, a closed door, the skeletons in her closet, a man in the wrong lane, and
+> most of all herself. The poem moves from "you" to "I" to "we". Then comes silence, and she simply rises, to make room for
+> others. That is her whole victory.
+>
+> There was no camera, and there were no actors. AI made the images; the poem and the choices are mine. The film speaks English
+> and gives the Russian back at the end, over Gauguin's Nevermore. As in my gallery, you cannot choose your revelations. The
+> fragment chooses you.
+
+Where it comes from: paragraph 1 and "you cannot choose your revelations" = her DNA page; "the fragment chooses you" = her
+Manifesto; birthday = "Atuona" (LITPROM, 7 Mar 2025); rains of Panama = LITPROM, 11 Oct 2025; statues = "Paralysis of the Soul";
+the oncoming lane = "Апокалипсис" (LITPROM, 15 Nov 2020). Dropped from version 1: "real bodies, real weight" (nothing was filmed),
+"AI pipeline" and "PowerShell" (builder's words), "I own the architecture".
 
 **AI statement:**
 
