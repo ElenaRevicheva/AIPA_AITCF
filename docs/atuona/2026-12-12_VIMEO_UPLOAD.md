@@ -21,6 +21,28 @@ Status: **nothing uploaded.** The film file is over the 10 MB limit of the brows
   was uploaded or bought. Cause seen in the library: the public "Atuona.xyz//Paradise.js" counts 3.9 GB of the 5.2 GB (12 saved versions,
   the current one is 344.9 MB) because its embedding is ON. Free fix to try, ONLY on her yes: switch its embedding off (stays public,
   nothing deleted, can be switched back); counted storage should fall to about 1.3 GB. Not proven until tried. No page in her repos embeds it.
+- **14:40 UTC, with her yes: embedding switched OFF on Paradise.js** (still public, all versions kept). Counted storage 5.2 -> 1.3 GB, the
+  "storage limit" banner gone, her frozen clips opened again. Side effect by Vimeo itself: old Unlisted clips are now Private ("Your free
+  plan allows only public and private videos"); while frozen nobody else could open them either. To undo on Paradise.js: Share > Embeddable on.
+- **Still refused, and the true reason is a COUNT limit.** The upload page's own account data: lifetime max 25 videos, used 273, free 0;
+  monthly max 2, used 0; managed storage 1.39 of 3.22 GB. corrects: "the storage is why" was X, now: storage was one block, the old
+  25-video limit is the second. source: viewer-bootstrap.user.upload_quota on vimeo.com/upload/videos, 12 Dec 2026.
+  Vimeo's Free plan page promises "an unlimited amount of public and non-embeddable video content", so the account looks stuck on old limits.
+- Ways on: (1) ask Vimeo support to apply their own rule (free, "usually within 24 hours"), RECOMMENDED; (2) paid plan from $9/month billed
+  yearly; (3) deleting about 250 old clips: no, never without backups and her yes. A second account: the rules do not clearly allow it.
+
+### Message to Vimeo support (NOT SENT, waits for her yes)
+> Hello,
+>
+> I have a free account and cannot upload a new public video. The upload page says "You've reached the video limit. To get more videos, upgrade your account."
+>
+> Your help page "About the Vimeo Free plan" says a free account may upload "an unlimited amount of public and non-embeddable video content". My new video is set to Public with embedding turned off, and the upload page itself says it doesn't count towards my managed storage. I am using 1.3 GB of 3 GB.
+>
+> It seems my account still has an older limit of 25 videos in total (I have 273 older ones). Could you please apply the current Free plan rules to my account so that I can upload this film?
+>
+> Thank you,
+> Elena Revicheva
+
 - How to hand Vimeo the 1.6 GB file without her: in the upload page, fetch the film from webhook.aideazz.xyz/cto/films/ (CORS open,
   ~50 s) and give it to the page's file input. The Mature rating resets when the privacy panel is closed: set it again and leave it open.
 - Earlier note, kept (was: "does not block"): her account is over its storage (5.2 of 3 GB, 273 items), and the help pages say it should not matter: the upload
