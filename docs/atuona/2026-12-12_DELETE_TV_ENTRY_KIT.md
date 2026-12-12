@@ -136,6 +136,57 @@ the oncoming lane = "Апокалипсис" (LITPROM, 15 Nov 2020). Dropped fro
 > with AI. Those same tools became her film studio: she directs her poems as films, with AI as the camera and her own verse on
 > the screen. MORTAL KOMBAT (2026) is her tenth film.
 
+### AUTHOR-FIRST TEXTS, version 3 (12 Dec 2026, her request). DRAFT: not on FilmFreeway until she says yes
+
+Elena, 12 Dec: "present me as an author of my content first, and only then apply the AI engineer with that created a machinery.
+Otherwise nobody will appreciate me, because they will just think that I sit and prompt and bots created the content."
+
+**Biography, version 3 (pen name only; with both names, sentence 1 becomes "Kira Velerevich is the pen name of Elena Revicheva, a poet."):**
+
+> Kira Velerevich is a poet. She writes in Russian, and the earliest dated poem in her archive is from June 2001. Between 2019 and
+> 2025 the editors of LITPROM, the underground literary collective founded in Moscow in 2002, accepted 46 of her texts, which she
+> signed Atuona. Her verse puts prayer next to street slang, Brodsky next to pop songs, and tenderness next to a curse. Kira
+> Velerevich is also the heroine of ATUONA, her novel in fragments about the hunt for a lost Gauguin.
+>
+> Her films grow out of her poems. To make them she became her own engineer and built ATUONA Arthouse Studio, where her verse is the
+> script, she directs, and AI serves as the camera. MORTAL KOMBAT (2026) is her tenth film. She lives in Panama.
+
+**Director's statement, version 3:**
+
+> I was a poet long before I touched AI. The oldest dated poem in my archive is from 2001. The editors of LITPROM accepted 46 of my
+> texts, most of them before ChatGPT existed. I signed them Atuona, after the village in the Marquesas where Gauguin is buried, the
+> far edge a painter went to when there was nowhere further to go.
+>
+> MORTAL KOMBAT is a poem of fourteen stanzas. I wrote it in Russian, and it was finished and published before the first image of
+> this film was made. It has been coming for years. In a poem of 2020 I longed for the oncoming lane, and for the crash. In a poem
+> of 2025 the rains were already falling on Panama. Here they meet. The crash breaks the screen itself, and it is not the end.
+>
+> The kombat is inside one woman. She fights the rain, a closed door, the skeletons in her closet, a man in the wrong lane, and most
+> of all herself. The poem moves from "you" to "I" to "we". Then comes silence, and she simply rises, to make room for others. That
+> is her whole victory.
+>
+> The machine came last. I am also an engineer, and I built the studio that films my verse. There was no camera, and there were no
+> actors: AI made the images, helped with the English version and speaks it. The poem is mine, the direction is mine, and the film
+> carries the poem from its first line to its last. At the end it gives the Russian back, over Gauguin's Nevermore. As in my
+> gallery, the fragment chooses you.
+
+**Cover letter for Cadence (editable after submission), two sentences placed before the content note already there:**
+
+> MORTAL KOMBAT is my own poem, written in Russian and published before the film was begun. I have been publishing poetry since 2019;
+> I directed this film from my own text, with AI as the camera.
+
+**Where each fact comes from (checked 12 Dec 2026):**
+- 46 texts, first 11 Mar 2019, last 11 Oct 2025, each marked "accepted for publication at LITPROM": `atuona/content/poems.json`. 34 of the 46
+  are dated before 30 Nov 2022, the day ChatGPT was released. litprom.ru did not open on 12 Dec (our reader, her browser), so the dates
+  are from her own archive, NOT checked on LITPROM's site.
+- June 2001: "The Eternity" (#047) ends with her own date, 22.06.2001. Signed Atuona on LITPROM; LITPROM's history: her DNA page.
+- Prayer and slang, Brodsky and pop songs, tenderness and a curse: all 46 LITPROM poems re-read today; examples #003, #004, #009, #018, #001, #026.
+- Oncoming lane = "Апокалипсис", 15 Nov 2020. Rains of Panama = "X CENSORED", 11 Oct 2025.
+- Finished before the film: the whole Russian text went live 7 Dec 2026 21:46 Panama time (atuona commit dbf09b6db). The bot had titled it
+  "Ливень в Панаме"; her own title was restored at 21:50 (9508d2c07). The film plan and first stills are of 8 Dec.
+- **Deliberately NOT claimed: "101 poems written by her alone".** The ATUONA bot has a /create command that writes pages, and from #063 an AI
+  voice speaks inside the novel. Her proof of authorship is LITPROM and the poem itself; a false total would destroy it.
+
 **Tags:** film-poem, poetry film, video art, experimental, AI cinema, erotic arthouse, Panama, Gauguin, Nevermore, ATUONA
 
 **Stills (nobody undressed; all 2560×1440; laptop only, `D:\ATUONA_FILM10_MORTAL_KOMBAT_2026-12-08\01_STILLS\`):**
