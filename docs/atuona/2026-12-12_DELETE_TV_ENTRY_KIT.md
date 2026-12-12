@@ -1,11 +1,11 @@
 # MORTAL KOMBAT: entry kit (DELETE TV first, then Bogota and Vimeo), 12 Dec 2026
 
 One kit for every entry. Paste from section 2; section 1 is DELETE TV only, section 3 the changes for the other places.
-Status 12 Dec 17:10 UTC: **PAID AND SUBMITTED by Elena from her phone**: DELETE TV, Experimental Shorts, tracking number 3193,
-$20.00 + $1.25 service fee = $21.25. Answer due 14 March 2027; events from 18 April 2027. FilmFreeway showed "Incomplete" because
-the film file was still uploading; state of the file: uploaded whole 12 Dec 17:17 UTC, FilmFreeway still processing it, status still "Incomplete" at 17:18 (re-check).
-Not added, waiting for her yes: director's statement (version 2 below) and a cover letter with the content note; both can still be
-added after submission. The Vimeo film is not linked there (embedding is off).
+Status 12 Dec 17:33 UTC: **PAID AND SUBMITTED; status "In Consideration" (all requirements satisfied).** Elena paid from her phone:
+DELETE TV, Experimental Shorts, tracking 3193, $20.00 + $1.25 service fee = $21.25. Answer due 14 March 2027; events 18 April to
+31 August 2027. Sent: v17 film file (1080p), synopsis, biography, director's statement version 2, six stills, credits, cover letter =
+the content note. Added on her yes of 12 Dec. Public project page, film file for festivals only ("Limited"):
+https://filmfreeway.com/MORTALKOMBAT133 . FilmFreeway was still processing the player at 17:33; playback there not yet checked.
 Marks: **[ELENA]** = only she can supply or confirm it. This repository is public: no contact data, no erotic stills here.
 
 ## 1. DELETE TV: the facts (read 12 Dec 2026)
@@ -84,7 +84,7 @@ Sources: [open call](https://delete-tv.com/open-call-2027) (A), [FilmFreeway pag
 > whole poem once more in its original Russian. Its last words are Hiva Oa, the island where Gauguin is buried, in Atuona, the
 > village that gave the poet's gallery its name.
 
-**Director's statement (version 2, 12 Dec, rewritten at her request after reading atuona.xyz: DNA, Manifesto, film pages, nearly all 101 fragments; [ELENA] must approve it;
+**Director's statement (version 2, 12 Dec, rewritten at her request after reading atuona.xyz: DNA, Manifesto, film pages, nearly all 101 fragments; APPROVED by her 12 Dec and on FilmFreeway;
 version 1 is in git, commit 1806e492):**
 
 > I am Kira Velerevich. I write the poems, and I build the gallery they live in. Atuona is the village in the Marquesas where
