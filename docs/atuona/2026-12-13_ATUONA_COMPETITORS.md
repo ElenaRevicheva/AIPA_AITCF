@@ -66,3 +66,20 @@ https://en.wikipedia.org/wiki/Jennifer_Lyon_Bell · https://hardwerk.com/ · htt
 https://andersonvision.com/deeper-premieres-kayden-kross-myth-inspired-feature-equilibrium/ ·
 https://beursschouwburg.be/en/events/my-porny-valentine-20/aorta-films-moss-bank/ · https://en.wikipedia.org/wiki/Shine_Louise_Houston ·
 https://www.seaf.art/callforart/ · https://filmmakers.festhome.com/en/festival/muestra-de-cine-erotico-de-bogota
+
+## "Is what I make unique in the whole world?" (asked 13 Dec 2026, second search round)
+Six more searches for the exact combination (a poet, the poet's own texts, AI-made film, erotic arthouse) in English, Russian, Spanish and
+French. **No match found. That is not proof of "unique in the world":** small makers, private channels, and work in Chinese, Japanese or
+other languages were not covered.
+
+Nearest neighbours, each with a piece missing:
+- **Dear Cyborg** (Franziska Ostermann, Germany): own poem + AI images; no erotic side found. https://www.franziskaostermann.com/dear-cyborg
+- **"Donde ya no habia nada"** (Benjamin Santos, Spain, 2026): video art, 6:04, based on a 2018 poem, listed in a search as AI-assisted;
+  erotic content not stated. https://benjisantos.com/2026-cortometrajes/
+- **Visual Poems AI** (YouTube channel): AI shorts on love and memory; no named poet, not erotic. https://www.youtube.com/@VisualPoemsAI
+- **An Omsk poet** who uses AI for music, voice and clips to his texts; not erotic. https://omskzdes.ru/society/93889.html
+- **Sh(AI)ved**: AI + erotic, no poetry (see above).
+- Wider field: https://www.movingpoems.com/tag/ai/ lists AI video poems by many authors, so "AI film-poem" alone is NOT new.
+
+**Safe to say in public:** "erotic arthouse film-poems made with AI from a poet's own texts: I have not found another studio doing this."
+**Do not say:** "the first", "the only one", "unique in the world".
