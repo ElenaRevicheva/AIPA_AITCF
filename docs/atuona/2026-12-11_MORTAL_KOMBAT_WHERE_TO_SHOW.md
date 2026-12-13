@@ -131,3 +131,10 @@ Bogota: https://filmmakers.festhome.com/festival/muestra-de-cine-erotico-de-bogo
 - **Seattle Erotic Art Festival / Pan Eros Film Festival: "SEAF DOES NOT accept art in any medium made with the use of
   Generative AI."** https://www.seaf.art/callforart/
 - OMNI AI Film Festival (3 min max, bars "gratuitous" nudity); MicroActs (6 min max); Zebra Poetry Film (12 min limit, no 2027 call yet).
+
+## DCP (cinema copy): checked 13 Dec 2026, not needed now
+A DCP (Digital Cinema Package) is the copy a cinema projector plays. The FilmFreeway mail "Create a DCP" is an advert for a paid service (CineSend), not a request from a festival.
+- **None of the three festivals' FilmFreeway pages asks for one** (read live 13 Dec). Bogotá: .MOV/.MP4, H.264 or ProRes 422. Cadence: "1920x1080 h.264 film exhibition copy". DELETE TV: online event and TV broadcast, no DCP named. ZEBRA's last call (2026): MP4 or MOV (web search, re-read the 2027 call).
+- **FilmFreeway's price: $290** for 8 minutes (their calculator, 13 Dec), +$50 with subtitles. FilmFreeway itself: a DCP is "generally required for theatrical screenings or if specifically requested by a film festival".
+- **Free way:** DCP-o-matic (open source, dcpomatic.com, stable 2.18.53). The film fits without conversion of speed or size: 24 fps, 1920x1080, 48 kHz stereo. Source = `render_film_v17/FINAL/MORTAL_KOMBAT_v17_TV_LAPTOP_1080p.mp4`. Installing it needs her yes. Test in a real cinema before relying on it.
+- **Trigger to make it:** a festival selects the film AND asks for a DCP.
