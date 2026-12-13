@@ -169,3 +169,58 @@ closing date. Submit **AREAREA only**: it is the one film delivered at 1080p (th
 **Niio: "Are you represented by a Gallery?"**
 
 > No, I am not represented by a gallery. I run my own independent online gallery and film studio, ATUONA (atuona.xyz), from Panama.
+
+## Niio, checked live 13 Dec 2026 (Elena: "they still did not respond... we can submit there too")
+
+**Where it stands:** AREAREA is still "Submitted" (12 Oct). No decision mail in Zoho (all folders) or Gmail. Niio's open call page promises
+a message only "if your works have been selected"; no review time is stated anywhere read. So silence is not a no.
+
+**corrects:** "NIIO SUBMITTED 12 Oct" was true, but the artwork card was never filled. Curators see the "full meta data" (Event Terms 4.3), and it says:
+title = the raw file name "AREAREA_2026_1080p_MASTER_for_Niio_YouTube.mp4", **description empty (0/3000)**, no genre, no keywords, terms
+"Work in progress", age rating "E, for everyone, including children". The open call page asks for "a full artwork description" to be included in
+the selection. Source: the Edit Artwork page in her account, read 13 Dec, nothing saved.
+
+**The call is still open to changes:** the same entry takes up to 10 films and shows a "Submit Changes" button. Free.
+
+**Rules read:** Event Terms 6.3(g): Niio may end participation for "pornographic or sexually explicit material of any kind". Terms 19.6: art on the
+platform "may include nudity". Ratings offered: E, T 13+, M 17+, AO 18+ adults only. Non-exclusive (festivals stay fine). Files up to 5 GB. Selected
+works share 30% of net programme revenue. Section 3.2: a submission cannot be withdrawn while the event runs.
+
+**NOT DONE, waits for her yes. AREAREA card:** title `AREAREA` · genre Narrative · rating M 17+ · keywords `film-poem, poetry film, video art, AI cinema,
+Gauguin, Panama, ATUONA` · description:
+
+> AREAREA, 2026. Single-channel video, 2:49, 1920×1080, 24 fps, stereo, English.
+>
+> A woman who will not whiten, a witness who is not a lover, and an island that sells everything, even a tear, by the lot.
+>
+> Kira and Ule stand apart before a gallery wall where Gauguin's Arearea surfaces like a ghost. She kisses the frost on a window, floats on black
+> water and goes under, wakes, and finds her reflection living a different hour in the mirror. A storm, an emerald clasp, a cage built for two, a
+> tear that falls and becomes an auction lot. It ends on black volcanic sand: "I will not whiten."
+>
+> Every line on screen is a whole stanza from ATUONA, the poet's gallery of fragments at atuona.xyz, typed under the number of the fragment it comes
+> from as the narrator reads it. The title is Paul Gauguin's Arearea (1892, Musée d'Orsay), the canvas Paris mocked as "Le Chien rouge" in 1893 and
+> that Gauguin bought back himself in 1895.
+>
+> Direction and final cut: Elena Revicheva (pen name Kira Velerevich), in a film studio she engineered herself, from verse to final cut. Images,
+> movement, narration and score were made with AI tools under her direction. Adult in mood, never explicit.
+
+**NOT DONE, waits for her yes. MORTAL KOMBAT added to the same entry:** file `render_film_v17/FINAL/MORTAL_KOMBAT_v17_TV_LAPTOP_1080p.mp4` (1.6 GB, unchanged) ·
+title `MORTAL KOMBAT` · 2026 · Moving Image · genre Narrative · rating AO 18+ · landscape · keywords as above plus `Nevermore` · description:
+
+> MORTAL KOMBAT, 2026. Single-channel video, 7:27, 1920×1080, stereo. English voice and text; the poem returns at the end in its original Russian.
+>
+> A birthday in a Panama downpour: a woman at war with herself, with memory and with one man, until she simply rises.
+>
+> MORTAL KOMBAT is a film-poem. One poem by Elena Revicheva (pen name Kira Velerevich) is heard and typed on the screen in full. It opens by
+> torchlight on Gauguin's Manao tupapau. On a wet road two people run towards each other and turn to stone an instant before the crash, and the
+> viewer's own screen breaks. Then the poem begins again in the rain: the flooded old town, a club, a hotel room with skeletons in the closet. The voice
+> moves from "you" to "I" to "we". The film ends on Gauguin's Nevermore, and then in silence.
+>
+> The poem was written by the poet in Russian and published before the film. She directed the film in a studio she engineered herself, from verse
+> to final cut; AI tools made the images, the movement and the narrator's voice. No cameras or actors were used, and the characters are fictional
+> adults. The music is an original track built from public-domain recordings of human musicians.
+>
+> For adults. Artistic nudity and erotic scenes, no explicit sex. A car crash, skeletons, alcohol. Flashing images.
+
+**If Niio answers:** since 13 Dec 11:30 UTC the VJH mail watch alerts her Telegram on any Niio mail about the submission (commit 0d36c0f; dry run on the
+14 real mails: 1 alert, the human reply of 5 Oct; promotions and receipts silent). Before that a decision from Niio's robot sender would have been lost.
