@@ -242,3 +242,5 @@ Goes from her Zoho address to the reply address of the 12 Oct receipt, as a repl
 > Kind regards,
 > Elena Revicheva (pen name Kira Velerevich)
 > ATUONA · https://atuona.xyz
+
+**Done 13 Dec 2026:** both cards saved and re-read after a reload (AREAREA "M" 17+, MORTAL KOMBAT "AO" 18+, artwork 70559), entry resubmitted, summary page lists both films and says "Submitted" (Niio keeps showing the first date, 12 Oct). Niio mail 13:06 UTC: MORTAL KOMBAT ready for preview. Letter sent 13:06:37 UTC to the Niio support address as a reply to the 12 Oct receipt; copy in Zoho Sent, no bounce a minute later.
