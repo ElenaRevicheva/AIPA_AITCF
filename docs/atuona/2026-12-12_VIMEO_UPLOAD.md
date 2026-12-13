@@ -96,3 +96,10 @@ corrects: "nothing uploaded, Elena drags it in herself" -> the file was handed o
 > Images and movement made with AI: Seedream, Nano Banana, Kling, Seedance, Wan. Narrator: a synthetic voice. Music: an original track built from public-domain recordings of human musicians. No actors were filmed; all characters are fictional adults.
 >
 > Film page: https://atuona.xyz/aifilmstudio/mortal-kombat/
+
+## Done 13 Dec 2026 (on her yes)
+- Cover changed from walking Kira to the title over Gauguin (the Kira picture is kept as the second thumbnail).
+- Spanish subtitles added: `film10_mortal_kombat/subtitles/MORTAL_KOMBAT_v17_es_literary.vtt`. Read back from Vimeo: 72 cues, same SHA-256 of times + text as our file.
+- Film not replaced: still 447.375 s. Checked in a signed-out browser: opens without login, cover right, Spanish in the CC menu and on screen.
+- Known limit: Vimeo ignores the `line:6%` position and always draws subtitles at the bottom, so the Spanish partly covers the English typed into the film. Empty padding lines were tested in the browser only: they draw a black strip over the picture, so not used.
+- Vimeo made its own English track by listening ("English (auto-generated)"). It mishears: "Artik and Asti" -> "arctic and nasty", "revue" -> "review", "Hiva Oa" -> "Eva OA". Off by default. Hiding it waits for her yes.
