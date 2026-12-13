@@ -6,6 +6,7 @@ DELETE TV, Experimental Shorts, tracking 3193, $20.00 + $1.25 service fee = $21.
 31 August 2027. Sent: v17 film file (1080p), synopsis, biography, director's statement version 2, six stills, credits, cover letter =
 the content note. Added on her yes of 12 Dec. Public project page, film file for festivals only ("Limited"):
 https://filmfreeway.com/MORTALKOMBAT133 . Playback there checked 12 Dec 17:41 UTC at 3 moments: 1920x1080, 447 s, with sound.
+**corrects (13 Dec 18:53 UTC):** visibility was "Limited" (film for festivals only; set by Claude on 12 Dec without asking her), now **Public** on her "Yes, make it public". Checked signed out: the film plays on that page, 1920x1080, 447 s. FilmFreeway terms: no nudity rule found, only a general line against "vulgar, obscene" content. "Browse Films" listing stays off; festivals still ask before downloading.
 Marks: **[ELENA]** = only she can supply or confirm it. This repository is public: no contact data, no erotic stills here.
 
 ## 1. DELETE TV: the facts (read 12 Dec 2026)
