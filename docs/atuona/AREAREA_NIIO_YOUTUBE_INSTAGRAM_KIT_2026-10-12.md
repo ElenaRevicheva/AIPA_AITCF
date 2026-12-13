@@ -224,3 +224,21 @@ title `MORTAL KOMBAT` · 2026 · Moving Image · genre Narrative · rating AO 18
 
 **If Niio answers:** since 13 Dec 11:30 UTC the VJH mail watch alerts her Telegram on any Niio mail about the submission (commit 0d36c0f; dry run on the
 14 real mails: 1 alert, the human reply of 5 Oct; promotions and receipts silent). Before that a decision from Niio's robot sender would have been lost.
+
+### Follow-up letter to Niio (Elena asked for it 13 Dec 2026)
+
+Goes from her Zoho address to the reply address of the 12 Oct receipt, as a reply in that thread, **only after** the updated entry is submitted.
+
+> Dear Niio team,
+>
+> I submitted to the Niio Open Call, Art Program S1, on 12 October 2026 and received your confirmation the same day. May I ask where the selection stands, and when you expect to write to the artists?
+>
+> Today I completed my entry. It now holds two film-poems: AREAREA (2026), with its full description, and a new one, MORTAL KOMBAT (2026, 7:27).
+>
+> Both begin as my poems, written in Russian. I direct and edit the films in a studio I built myself. MORTAL KOMBAT is for adult audiences and is marked 18+ in the entry.
+>
+> If anything is missing for the curators, please tell me and I will send it.
+>
+> Kind regards,
+> Elena Revicheva (pen name Kira Velerevich)
+> ATUONA · https://atuona.xyz

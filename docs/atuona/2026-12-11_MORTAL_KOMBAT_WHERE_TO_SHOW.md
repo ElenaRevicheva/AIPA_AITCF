@@ -64,6 +64,7 @@ MORTAL KOMBAT is a woman-and-man story, so the fit is possible, not certain.
 fee) until 15 Jan 2027; one question, "Your Film is": Fiction; answer 15 Feb 2027; event 21-28 Mar 2027 (7th edition). The rules text on the
 page is still last year's. Needed before entering: Spanish subtitles. Press kit (poster, banner, 5 stills, director's photo, trailer), file
 link and signed right-to-show document: sent by email; the rules do not say clearly if only after selection.
+- **13 Dec: the Spanish is now a literary version made from her Russian** (`subtitles/es_literary_v2.json` + `make_es_literary.py` -> `MORTAL_KOMBAT_v17_es_literary.srt/.vtt`, same 72 time slots). It replaced the first one on FilmFreeway (one track serves all three festivals). The film was not touched.
 - Spanish subtitles READY: `film10_mortal_kombat/subtitles/` (.srt, .vtt, reading page, script). 72 subtitles;
   timing measured against the film's sound (26 of 26 stanzas, same shift). The film file is not changed.
 - On her word ("Let us do the Bogota", 12 Dec): the .vtt is UPLOADED to FilmFreeway (Spanish, 72 lines load, off by default, so the other
