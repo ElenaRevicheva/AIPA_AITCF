@@ -61,6 +61,30 @@ https://filmfreeway.com/IndyFilmLibraryAwards · https://li-ma.nl/article/distri
 https://www.theoneminutes.org/participate · https://www.curacaoiff.com/watapana-and-caribbean-focus-call-for-entry/ ·
 https://on-the-move.org/news/wintertuin-curacao-international-literary-residency-2026-curacao · https://filmfreeway.com/KRIOYOFILMFESTIVALCURACAO
 
+## The whole Netherlands, checked 14 Dec 2026 about 14:50-15:20 UTC (Elena: "I mean, connected to Netherlands")
+Read only; nothing submitted.
+
+| Place | Why | Against / open question | Dates and cost |
+|---|---|---|---|
+| **Nederlands Poeziefilm Festival (Dutch Poetry Film Festival), Zutphen**: THE Dutch fit | only films made from poems (up to 15 min per the NPO Doc guide); 5th edition 6-8 Nov 2026; best films tour Dutch cinemas; curator Helmie Stil won the Weimar audience prize 2021 and a Cadence award | the competition is for "the best Dutch poetry films"; foreign films were seen in guest programmes: "Best of Zebra" I-III in 2026 (booklet read), Motionpoems and Poetryfilmtage Weimar in 2024 (local paper). Entry conditions, AI, nudity, fee: not stated: ask | 2026 entries closed; next edition expected Nov 2027, not announced; guide says deadlines fall in Sep/Oct; info on poeziefilmfestival.nl |
+| Leiden Shorts | international, experimental welcome, money prizes | "Films that are freely available to the public online are not eligible": ours is on Vimeo and atuona.xyz. Possible only for a FUTURE film kept offline first | EUR 22 to 11 Jan 2027; Jun 2027 |
+| Go Short, Nijmegen | Oscar-qualifying | only films (co-)produced in Europe | closes 15 Dec 2026 |
+| IFFR Rotterdam | no AI rule found (third-party guide) | European premiere or better needed; its PDF refused our reader | closed 15 Sep 2026 |
+| Playgrounds "Saucy Selection" (erotic + artistic, female / queer view) | exactly the mood | "AI generated films are not eligible." | closed |
+| WORM Underground Kino Club, Rotterdam | erotica and video art welcome | maker must attend the screening | closed 17 Mar 2026 |
+| Kapish, Rotterdam | free, pays EUR 15-250 | queer-feminist themes on set topics; AI rule unclear | closed 31 May 2026 |
+| Movies that Matter, The Hague | - | human rights only; no films already online (guide) | not a fit |
+| Aimeega, an AI film site partly in Dutch | - | the site is gone (404, checked in the browser) | dead |
+| A Dutch-run online platform open to all and fitting this film | none found | | |
+
+**Verdict:** the road into the Netherlands for a film-poem goes through the poetry-film circuit. Weimar (2024) and ZEBRA (2026) were guests in Zutphen, so a place there can
+open the Dutch door; not a promise. This strengthens Weimar as the next paid entry, and ZEBRA when its call opens.
+**Lesson:** a film that is free online is refused by Leiden Shorts, and possibly by others. For the NEXT film: decide festivals first, publish after.
+Sources: https://poeziefilmfestival.nl/ (+ /organisatie/, /on-tour/, 2026 booklet PDF) · https://www.contactzutphen.nl/nieuws/cultuur/500719/nederlands-poeziefilm-festival-in-binnenstad-zutphen ·
+https://www.npodoc.nl/info/naar-welke-nederlandse-filmfestivals-kun-je-eigen-werk-insturen · https://leidenshorts.filmchief.com/ (regulations PDF 2027) ·
+https://www.goshort.nl/media/sghjttzm/regulations-go-short-2027-short-film-competition.pdf · https://www.screenweaver.ai/iffr-ai-films · https://weareplaygrounds.nl/?p=27141 ·
+https://worm.org/2026/02/23/open-call-worms-underground-kino-club/ · https://filmmakers.festhome.com/en/festival/kapish
+
 ## Market dive, 12 Dec 2026 about 19:40-20:00 UTC: which platform fits her STYLE (Elena's question)
 **Verdict: the film-poem (video poetry) circuit, starting with Cadence.** Her signature is her own poem, heard and typed on the screen;
 that circuit judges exactly this, it is small, and Cadence pays. The big AI prizes are built for general audiences and mostly bar nudity.
