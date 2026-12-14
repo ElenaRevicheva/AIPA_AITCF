@@ -3347,3 +3347,12 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
   A blade (a slash flying left to right, then the deep hit), B drums (ta-ta-BOOM at 118 BPM), C storm (thunder, growling low D, the far wail).
   First 0.6 s now -7.6 / -7.8 / -8.3 dB; the black stays silent; the hit steps 6 dB or more under the voice.
 - Three 26 s clips sent (drive D `render_film_v20_opening_hits/`). Waits for her pick; then the full film v20 in all sizes. v17 untouched, nothing published.
+
+### 10.160 A chosen (blade); v21 = the blade leaves the first word free (14 Dec)
+
+- Her word: "I choose blade, option A", all sizes in separate folders, "republish film in my Atuona XYZ film studio"; festival films and Vimeo not touched.
+- v20 phone copy sent; her ear: the blade "partly eats the word you". Measured: "You're" begins very softly 0.7 s after Kira, where v20's ring was 7 dB
+  over the film (-26 against -33 dB, 300-6000 Hz). `opening_hit_v21.py`: the slash starts 4 frames earlier (last 0.17 s of the black), so the deep hit
+  lands on Kira's first frame; the ring is gone before the word (-42 dB), glows again between the lines; only the deep bass rings on.
+- `build_v20.sh` encodes the pictures, `finish_v21.sh` lays the v21 sound in by stream copy. v21 PHONE: ALL PASS, sent. Folder `render_film_v21/FINAL/`
+  (PHONE, TABLET, LAPTOP_AND_TV). NEXT: big copies, then the studio on her yes to v21 (v17 goes to `films/archive/`, as v15 did).
