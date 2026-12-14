@@ -3,7 +3,10 @@
 Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
 read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
 
-## WEIMAR ENTRY PREPARED, 14 Dec 2026 15:33 UTC (Elena: "Yes, prepare Weimar"): IN HER CART, NOT PAID, NOT SUBMITTED
+## WEIMAR ENTRY PREPARED, 14 Dec 2026 15:33 UTC (Elena: "Yes, prepare Weimar"): then PAID BY HER AND SUBMITTED the same day
+**corrects:** "in her cart, not paid" - was true until about 15:36 UTC, now submitted. Checked 15:38 UTC on her Submissions page: order 31540971, tracking
+WEIMAR6227, "In Consideration", judging "Undecided", cover letter attached; answer 28 Mar 2027, festival 20-22 May 2027. Four entries now: Weimar, Bogota,
+Cadence, DELETE TV, all "In Consideration". FilmFreeway privacy = **Public** (read on the setting itself); Vimeo and atuona.xyz open signed out.
 https://filmfreeway.com/cart : 12th Weimar Poetry Film Award, Earlybird, Standard $8.00 + $1.25 service fee = **$9.25**. Earlybird ends 31 Dec 2026.
 - Cover letter saved with the entry and re-read after a reload: `2026-12-14_WEIMAR_COVER_LETTER.txt` (AI use, content note, showings, the whole
   English poem = 62 lines as typed in v17, writer's publication list, ten films). It can still be edited after payment. The film and its FilmFreeway page: not changed.
