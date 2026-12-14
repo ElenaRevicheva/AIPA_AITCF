@@ -3334,3 +3334,6 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Picture: v17's master + 36 frames in the black (one cursor blink + 12 still): black 1.8 s -> 3.3 s; every checked frame outside it identical.
   10,773 frames, 448.9 s. Same encoding settings as v17, phone sound 144k (at 112k the AAC encoder overshot to -0.2 dBTP in the final strike).
 - PHONE: `quality_check.py` ALL PASS, sent to her. Folder drive D `render_film_v19/FINAL/`. Published nowhere.
+- TABLET (1,142 MB, SSIM 0.9782, -14.1 LUFS, -1.2 dBTP) and TV_LAPTOP (1,598 MB, SSIM 0.9861, -14.1 LUFS, -2.1 dBTP): ALL PASS 14 Dec 19:36 UTC,
+  same folder, `MANIFEST.md5` written. Phone copy + manifest also on Oracle, private: `~/atuona-film9/mk_v19_private/` (not the studio feed).
+- v17 rechecked after this work: its 3 files = manifest; studio file on Oracle md5 22f6c3de... unchanged. Waits for her verdict on v19.
