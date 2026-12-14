@@ -3337,3 +3337,13 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - TABLET (1,142 MB, SSIM 0.9782, -14.1 LUFS, -1.2 dBTP) and TV_LAPTOP (1,598 MB, SSIM 0.9861, -14.1 LUFS, -2.1 dBTP): ALL PASS 14 Dec 19:36 UTC,
   same folder, `MANIFEST.md5` written. Phone copy + manifest also on Oracle, private: `~/atuona-film9/mk_v19_private/` (not the studio feed).
 - v17 rechecked after this work: its 3 files = manifest; studio file on Oracle md5 22f6c3de... unchanged. Waits for her verdict on v19.
+
+### 10.159 v20: an opening hit for the second part, three to choose from (14 Dec)
+
+- Her verdict on v19: Smoke Noir "ends well", the pause "is set well". New: the second part "starts with a very neutral, mild beginning"; keep the
+  soundtrack, make Kira's first moment in the rain impressive, "like slashing, absolutely juicy, cool".
+- Measured: v19's first 0.6 s with Kira = -34.8 dB (the crash is -7.4), her voice starts 0.72 s after Kira.
+- `opening_hit_v20.py A|B|C preview|full`: the hit is laid on v19's mix, all the rest sample for sample; from our own CC0 stems and synthesis, free.
+  A blade (a slash flying left to right, then the deep hit), B drums (ta-ta-BOOM at 118 BPM), C storm (thunder, growling low D, the far wail).
+  First 0.6 s now -7.6 / -7.8 / -8.3 dB; the black stays silent; the hit steps 6 dB or more under the voice.
+- Three 26 s clips sent (drive D `render_film_v20_opening_hits/`). Waits for her pick; then the full film v20 in all sizes. v17 untouched, nothing published.
