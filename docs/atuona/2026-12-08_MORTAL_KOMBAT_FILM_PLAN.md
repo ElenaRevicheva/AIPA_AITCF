@@ -3322,3 +3322,15 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - 14 Dec 17:46 UTC, her word: "Give me a cell version of this part of the film till screen crash covered with smoke noir - if i approve it, you
   will make new version of full film". `MORTAL_KOMBAT_v18_OPENING_ONLY_PHONE.mp4` (720p, 88.25 s, ends in the black before Kira), same folder.
   On her yes: phone (made), tablet and TV copies of v18 by stream copy of v17's picture + the v18 sound. Publishing is a separate yes.
+
+### 10.158 v19 = v18 after her ear: no old music in the black, a longer pause (14 Dec)
+
+- Her word on the opening clip: "Yeah smoke noir fits this first part of the movie. But when it finishes, the tiny part of other soundtrack
+  ... appears - it should not. And pause ... in this Black screen should be little bit longer ... all versions ... Do not touch already
+  published movie". An additional version; v17 stays the only public and submitted film.
+- Measured cause: the old track's hit (-7 dB) fell 0.25 s BEFORE Kira's first frame (83.8 s on the sound clock), so it is in the published v17
+  too; and its quiet bed ran under the crash. `smoke_open_v19.py`: Smoke Noir sinks to nothing at the hit; the crash alone, at v17's own gain;
+  real silence; the old music fades in over 0.6 s from Kira's first frame, then v17 sample for sample, 1.5 s later (max diff 0).
+- Picture: v17's master + 36 frames in the black (one cursor blink + 12 still): black 1.8 s -> 3.3 s; every checked frame outside it identical.
+  10,773 frames, 448.9 s. Same encoding settings as v17, phone sound 144k (at 112k the AAC encoder overshot to -0.2 dBTP in the final strike).
+- PHONE: `quality_check.py` ALL PASS, sent to her. Folder drive D `render_film_v19/FINAL/`. Published nowhere.
