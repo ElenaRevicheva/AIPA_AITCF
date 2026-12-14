@@ -567,6 +567,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (laptop, review page) | 14 Dec 15:36 | VJH Get on Board sections (Elena: "yes, Get on Board live") | VJH `src/scrapers/getonbrd_jobs.py`, restart `vibejobhunter` | VJH `86fa670` |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
