@@ -21,7 +21,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const BANK = path.join(ROOT, 'docs', 'applications', 'cv-bank.json');
-const { norm, describesHerAlone, stripLoneSurrogates } = require(path.join(ROOT, 'dist', 'cover-letter.js'));
+const { norm, describesHerAlone, stripLoneSurrogates, postingExtras } = require(path.join(ROOT, 'dist', 'cover-letter.js'));
 
 const MIN_JD = 200;
 // Professional Outlook text — it lives in the Outlook, never in a role's CV (Elena, 11 Oct 2026).
@@ -131,7 +131,12 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   if (posting.length < MIN_JD) return { spec: null, reason: `posting too short (${posting.length} chars)` };
   try { bank = bank || loadBank(); } catch (e) { return { spec: null, reason: `cv-bank.json unreadable: ${String(e.message).slice(0, 80)}` }; }
   if (bankProblem(bank)) return { spec: null, reason: bankProblem(bank) };
-  const byId = Object.fromEntries(bank.bullets.map((b) => [b.id, b]));
+  // 14 Dec 2026 (Elena): lines from her work record and Professional Outlook, offered only to a posting that asks for
+  // that work (cv-bank.json `extras`). None matched → the prompt and the pool are exactly what they were.
+  const extras = postingExtras(title, posting, bank);
+  if (extras.length) log(`  ⓘ compose: ${extras.length} extra line(s) fit this posting: ${extras.map((x) => x.id).join(', ')}`);
+  const bullets = [...bank.bullets, ...extras];
+  const byId = Object.fromEntries(bullets.map((b) => [b.id, b]));
   const pool = (list) => Object.fromEntries((list || []).map((x) => [x.id, x]));
   const P = {
     summary: pool(bank.summary), chips: pool(bank.chips), tagline: pool(bank.tagline), live: pool(bank.live),
@@ -140,7 +145,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   };
   const list = (o) => Object.values(o).map((x) => `${x.id}: ${x.text || x.title}`).join('\n');
   const catalog = [
-    'BULLETS (for the sections):', bank.bullets.map((b) => `${b.id}: ${b.text}`).join('\n'),
+    'BULLETS (for the sections):', bullets.map((b) => `${b.id}: ${b.text}`).join('\n'),
     '', 'SUMMARY:', list(Object.fromEntries(Object.entries(P.summary).filter(([id]) => !OUTLOOK_ONLY.has(id)))), '', 'CHIPS:', list(P.chips),
     '', 'AIDEAZZ INTRO (pick one):', list(P.intro),
     '', 'LIVE WORK:', list(P.live), '', 'OMNIBAZAAR:', list(P.omnibazaar), '', 'E-GOV:', list(P.egov),
@@ -164,6 +169,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     `JOB: ${title} at ${company}`, '', 'POSTING:', posting, '', 'BANK:', catalog, '',
     ...(lessons.length ? ['LESSONS — the independent reviewer said these earlier CVs for this kind of role did NOT read as the job. Do not repeat the pattern:',
       ...lessons.map((l) => `- ${l}`), ''] : []),
+    ...(extras.length ? [`THIS posting asks for the work these lines show: ${extras.map((x) => x.id).join(', ')}. Use each one that shows a duty you chose as a heading; leave out any that does not.`, ''] : []),
     'Return {"sections":[{"heading":"verbatim piece of a posting duty line","ids":["b-…"]}],"summary":[],"chips":[],"intro":"","live":[],"omnibazaar":[],"egov":[]}',
   ].join('\n');
 

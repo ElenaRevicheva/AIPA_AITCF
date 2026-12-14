@@ -56,7 +56,7 @@ check('no answer says "solo"', bank.entries.every((e) => !/\bsolo\b/i.test(`${e.
 check('the frame is her approved sentence, word for word', bank.frame === OPERATING_MODEL);
 const d = t.pickDefense({ title: 'AI Operations & Growth Lead', jd: NIURO }, bank);
 check('"Who writes the code?" always comes first', d[0].id === 'code');
-check('at most five answers (one screen)', d.length <= 5);
+check('at most five usual answers, plus one extra at most (one screen)', d.filter((e) => !String(e.id).startsWith('x-')).length <= 5 && d.length <= 6);
 check('Niuro posting pulls evals, memory and MCP', ['evals', 'memory', 'mcp'].every((id) => d.some((e) => e.id === id)));
 const g = t.pickDefense({ title: 'Specialist', jd: '' }, bank);
 check('a posting with no signal still gets the core set', g.map((e) => e.id).join(',') === 'code,evals,rules,bottleneck');

@@ -468,6 +468,43 @@
       "text_es": "15 servicios de producción de larga duración y 20 tareas programadas en una sola VM en la nube, todos con reinicio automático, con una cadena de respaldo de 5 proveedores de LLM para que la falla de un proveedor degrade el servicio en lugar de detenerlo."
     }
   ],
+  "_extras_note": "14 Dec 2026, Elena: each new kit may also use extracts of her own work record (19 months of AI sessions, measured on disk 8-14 Dec 2026) and of her Professional Outlook (live PDF, 11 Oct 2026) — 'not blindly, but for positions that may appreciate that', without touching the rest of the kit. So they live apart from `bullets`: a line is offered only when the posting matches `must` and at least `min` of the `when` patterns, and the job title does not match `not_title` (postingExtras in src/cover-letter.ts). A posting that does not match gets exactly the kit it got before. Any new line needs a measured source and Elena's OK.",
+  "extras": [
+    {
+      "id": "b-x-work-record",
+      "src": "work-record",
+      "text": "**AI agents directed on the record.** I keep 177 of my AI working sessions, May 2025 to December 2026, as a record in which every message is labelled by who produced it: me, a tool or the model. The 70 coding-agent sessions on my live products trace to 1,400+ code commits.",
+      "not_title": "film|video|social media|designer|writer",
+      "must": "agentic|\\bai agents?\\b|multi-?agent|coding agents?|claude code|\\bcursor\\b|llmops|agentops|\\bai (operations|ops|adoption|enablement|transformation|governance)\\b|ai[- ]native|training data|rlhf",
+      "min": 2,
+      "when": ["agentic|\\bai agents?\\b|multi-?agent|agent orchestration", "observab|audit trail|traceab|\\btrac(es|ing)\\b|provenance", "claude code|\\bcursor\\b|coding agents?|copilot|codex", "ai[- ]native|\\bai (adoption|enablement|transformation|governance)\\b", "llmops|agentops|\\bai (operations|ops)\\b", "training data|data annotation|rlhf|human feedback|\\bevals?\\b|evaluation (framework|pipeline|harness)"]
+    },
+    {
+      "id": "b-x-privacy-maker-checker",
+      "src": "work-record",
+      "text": "**Privacy by rule, checked twice.** Before a record of 177 AI sessions and copies of 10 of my code repositories could be used outside, I set the rule: replace who it is about, keep what happened. One AI model replaced names, contacts and private details, a second one reviewed the result, and its findings were fixed before I approved it.",
+      "must": "\\bprivacy\\b(?! (policy|notice|statement))|\\bpii\\b|gdpr|hipaa|personal data|de-?identif|anonymi[sz]|redact|training data|data annotation|data (governance|readiness)|ai governance|responsible ai",
+      "min": 2,
+      "when": ["\\bprivacy\\b(?! (policy|notice|statement))|\\bpii\\b|gdpr|hipaa|personal data", "de-?identif|anonymi[sz]|redact", "data (governance|readiness)|ai governance|responsible ai|ai risk|\\bcompliance\\b", "training data|data annotation|\\bdatasets?\\b|data quality|labell?ing", "human[- ]in[- ]the[- ]loop|quality assurance|\\bguardrails?\\b|\\bevals?\\b|evaluation"]
+    },
+    {
+      "id": "b-x-agent-crm-records",
+      "src": "outlook",
+      "text": "My agents wrote 3,000+ records into HubSpot, 800+ of them business prospects: they research, qualify and draft, and one human tap sends.",
+      "must": "\\bcrm\\b|hubspot|salesforce|revops|revenue operations",
+      "min": 2,
+      "when": ["\\bcrm\\b|hubspot|salesforce", "revops|revenue operations|sales op|go-to-market|\\bgtm\\b", "lead (gen|qualif|scor|rout)|prospect|outbound|outreach|sales pipeline", "automat", "\\bai agents?\\b|agentic"]
+    },
+    {
+      "id": "b-x-problem-to-system",
+      "src": "outlook",
+      "text": "**From an ambiguous problem to a working system.** I define the outcome and the number that must move, map the handoffs and failure points, choose the tools and where a human must approve, direct the build, reject changes that test worse, and improve it from production evidence.",
+      "must": "\\bai\\b|artificial intelligence|automation",
+      "not_title": "support|film|video|customer|sales rep|designer|writer",
+      "min": 2,
+      "when": ["ambigu|undefined problem|unclear|zero to one", "\\bdiscovery\\b|ai strateg|\\b(consulting|consultant|advisory|advising)\\b|solutions? architect", "\\b(ai|digital|business|process|operational) transformation|\\bai (adoption|enablement|implementation)\\b|change management", "process (re)?design|(map|redesign|document)\\w* (the |existing |current |business )?(workflows?|process)|workflow (mapping|design|discovery)", "pain points?|inefficienc|bottleneck"]
+    }
+  ],
   "roles": {
     "aideazz": {
       "line": "Founder & AI Product and Operations Lead — AIdeazz AI Lab  ·  Panama / Remote  ·  2025–Present",

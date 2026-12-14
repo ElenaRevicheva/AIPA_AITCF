@@ -9,6 +9,40 @@
     "rules",
     "bottleneck"
   ],
+  "extras": [
+    {
+      "id": "x-work-record",
+      "q": "How do you direct AI agents, and can you prove it?",
+      "a": "I keep the record. I have 177 of my AI working sessions, from May 2025 to December 2026, and every message is labelled by who produced it: me, a tool or the model. The 70 coding-agent sessions on my live products trace to more than 1,400 code commits. I set the goal and the rules, the agents do the implementation, and I accept a change only on evidence.",
+      "push": "Would you record our work like this? — Only if you want it and under your rules. This record is of my own products, never an employer's.",
+      "not_title": "film|video|social media|designer|writer",
+      "must": "agentic|\\bai agents?\\b|multi-?agent|coding agents?|claude code|\\bcursor\\b|llmops|agentops|\\bai (operations|ops|adoption|enablement|transformation|governance)\\b|ai[- ]native|training data|rlhf",
+      "min": 2,
+      "when": [
+        "agentic|\\bai agents?\\b|multi-?agent|agent orchestration",
+        "observab|audit trail|traceab|\\btrac(es|ing)\\b|provenance",
+        "claude code|\\bcursor\\b|coding agents?|copilot|codex",
+        "ai[- ]native|\\bai (adoption|enablement|transformation|governance)\\b",
+        "llmops|agentops|\\bai (operations|ops)\\b",
+        "training data|data annotation|rlhf|human feedback|\\bevals?\\b|evaluation (framework|pipeline|harness)"
+      ]
+    },
+    {
+      "id": "x-privacy-maker-checker",
+      "q": "How do you handle private data when AI is involved?",
+      "a": "I set the rule first, then let AI do the work under it. Before a record of 177 of my AI sessions could be used outside, my rule was: replace who it is about, keep what happened. One model replaced names, contacts and private details. A second one reviewed the result, its findings were fixed, and then I approved it. Having one do the work and another check it is called maker-checker.",
+      "push": "Is an automatic check enough? — No. Lists and patterns catch names and numbers, not a sentence that retells a private story. That is why a second reviewer and my own decision come after the tool.",
+      "must": "\\bprivacy\\b(?! (policy|notice|statement))|\\bpii\\b|gdpr|hipaa|personal data|de-?identif|anonymi[sz]|redact|training data|data annotation|data (governance|readiness)|ai governance|responsible ai",
+      "min": 2,
+      "when": [
+        "\\bprivacy\\b(?! (policy|notice|statement))|\\bpii\\b|gdpr|hipaa|personal data",
+        "de-?identif|anonymi[sz]|redact",
+        "data (governance|readiness)|ai governance|responsible ai|ai risk|\\bcompliance\\b",
+        "training data|data annotation|\\bdatasets?\\b|data quality|labell?ing",
+        "human[- ]in[- ]the[- ]loop|quality assurance|\\bguardrails?\\b|\\bevals?\\b|evaluation"
+      ]
+    }
+  ],
   "entries": [
     {
       "id": "code",

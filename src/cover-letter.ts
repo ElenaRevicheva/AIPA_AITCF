@@ -76,6 +76,31 @@ function bankFacts(): string {
   }
 }
 
+/**
+ * Extra lines for the postings that would value them (14 Dec 2026, Elena: extracts of her work record and of her
+ * Professional Outlook, "not blindly, but for positions that may appreciate that"). They live in cv-bank.json
+ * `extras`, apart from the lines every kit reads. A line is returned only when the posting matches `must` and at
+ * least `min` of its `when` patterns; a posting that matches nothing gets exactly the kit it got before.
+ */
+export interface GatedLine { id: string; text: string; must?: string; min?: number; when?: string[]; not_title?: string }
+export function matchesPosting(line: Pick<GatedLine, 'must' | 'min' | 'when' | 'not_title'>, title: string, jd: string): boolean {
+  const posting = `${title || ''}\n${jd || ''}`;
+  try {
+    if (!line.must || !new RegExp(line.must, 'i').test(posting)) return false;
+    if (line.not_title && new RegExp(line.not_title, 'i').test(title || '')) return false;
+    return (line.when || []).filter((w) => new RegExp(w, 'i').test(posting)).length >= (line.min ?? 1);
+  } catch { return false; } // a broken pattern never blocks a kit: the line is simply not offered
+}
+export function postingExtras(title: string, jd: string, bank?: { extras?: GatedLine[] }): GatedLine[] {
+  try {
+    const b = bank || JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'applications', 'cv-bank.json'), 'utf8')) as { extras?: GatedLine[] };
+    return (b.extras || []).filter((x) => matchesPosting(x, title, jd));
+  } catch { return []; }
+}
+function extraFacts(title: string, jd: string): string {
+  return postingExtras(title, jd).map((x) => `\n- ${x.text.replace(/^\*\*[^*]+\*\*\s*/, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()}`).join(''); // the bold lead is a CV label, not a sentence
+}
+
 const FALLBACK_FACTS = `
 - That environment runs 15 long-running production services (8 under PM2, 7 under systemd) on one cloud VM, every one set to restart automatically. Counted on the server 28 Sep 2026.
 - Designs multi-provider LLM fallback chains (five providers) so a single vendor outage or an exhausted balance cannot take a product down.
@@ -293,7 +318,7 @@ export function ensureOperatingModel(letter: string): string {
  * all, the draft ships as it was gated mechanically (logged, never silent) — the note must not be blocked by a
  * reviewer outage, and a retry every ten minutes would pay for a new draft each time.
  */
-async function reviewLetterSentences(draft: string): Promise<{ letter: string; reviewer: string; dropped: string[] }> {
+async function reviewLetterSentences(draft: string, extra = ''): Promise<{ letter: string; reviewer: string; dropped: string[] }> {
   // The sign-off gets its own paragraph even when the model glued it to the closing line.
   const paras = draft.replace(/[ \t]*(Best regards,)/i, '\n\n$1').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const signAt = paras.findIndex((p) => /^best regards/i.test(p));
@@ -304,7 +329,7 @@ async function reviewLetterSentences(draft: string): Promise<{ letter: string; r
     for (const piece of p.split(/(?<=[.!?])\s+(?=["“A-Z])/)) { const t = piece.trim(); if (t) sentences.push({ p: pi, s: t }); }
   });
   if (!sentences.length) return { letter: draft, reviewer: '', dropped: [] };
-  const evidence = `${VERIFIED_FACTS}\n${ROLE_PROFILE}`;
+  const evidence = `${VERIFIED_FACTS}${extra}\n${ROLE_PROFILE}`;
   const revSys = [
     'You are a strict reviewer protecting a job candidate from writing anything untrue in a cover letter.',
     'For EACH sentence: supported=true only if every claim about her (actions, results, years, titles, tools, availability, dates) is stated in the EVIDENCE. A posting duty rewritten as her experience ("I understand how client organizations operate") is unsupported. A number of years attached to a field she never held it in is unsupported.',
@@ -393,6 +418,7 @@ export async function generateCoverLetter(input: {
     'Sign off exactly as: Best regards,\\nElena Revicheva\\nhttps://linkedin.com/in/elenarevicheva',
   ].join('\n');
 
+  const extra = extraFacts(input.jobTitle, context);
   const userPrompt = [
     `ROLE: ${input.jobTitle}`,
     `COMPANY: ${input.company}`,
@@ -402,8 +428,9 @@ export async function generateCoverLetter(input: {
     context.slice(0, MAX_JD_CHARS),
     '',
     'VERIFIED FACTS ABOUT THE CANDIDATE (the only source you may draw on):',
-    VERIFIED_FACTS,
+    `${VERIFIED_FACTS}${extra}`,
     '',
+    extra ? `THIS posting asks for the work these facts show. Use one or two of them, in their own words and with their numbers, where they answer a duty the posting names:${extra}` : '',
     'Write the letter body only. No subject line, no preamble, no commentary.',
   ].filter(Boolean).join('\n');
 
@@ -430,7 +457,7 @@ export async function generateCoverLetter(input: {
     // does not state is removed ("I understand how client organizations operate…", "available to start within two
     // weeks" on the SPACE44 deal); the sign-off and the operating-model sentence are kept. If the review itself cannot
     // run, the mechanically gated draft ships — logged, never silent.
-    const reviewed = await reviewLetterSentences(draft);
+    const reviewed = await reviewLetterSentences(draft, extra);
     return { letter: employerSafe(ensureOperatingModel(reviewed.letter)), tailored: true,
       provider: reviewed.reviewer ? `${provider} + review ${reviewed.reviewer}` : provider, jdChars };
   } catch (e) {
@@ -528,7 +555,7 @@ export async function generateRoleDefense(input: {
   // ROLE_PROFILE: plain facts about HER (not projects) that the reviewer otherwise cannot see, so it turned
   // them into false "gaps" ("I haven't committed to overlapping Mountain Time", "I haven't handled JSON").
   // Only the role defense gets them; the letter never volunteers them.
-  const evidence = `${VERIFIED_FACTS.replace(/^- CREATIVE[^:]*:\s*/gm, '- ')}\n${ROLE_PROFILE}\n\n${input.bank}`;
+  const evidence = `${VERIFIED_FACTS.replace(/^- CREATIVE[^:]*:\s*/gm, '- ')}${extraFacts(input.jobTitle, input.jd)}\n${ROLE_PROFILE}\n\n${input.bank}`;
 
   const system = [
     'You prepare a candidate for an interview for ONE specific job. Truth beats polish.',

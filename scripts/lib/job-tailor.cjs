@@ -161,7 +161,10 @@ function pickDefense({ title, jd }, bank = loadBank(), max = 5) {
     .sort((a, b) => b.score - a.score || a.i - b.i);
   for (const r of ranked) if (chosen.length < max) chosen.push(r.id);
   for (const id of bank.fill || []) if (chosen.length < max && byId[id] && !chosen.includes(id)) chosen.push(id);
-  return chosen.map((id) => byId[id]);
+  // 14 Dec 2026: one `extras` answer at most is ADDED after the usual ones, only for a posting that matches it — none
+  // is displaced, and the note still fits one phone screen.
+  const { matchesPosting } = require(path.join(__dirname, '..', '..', 'dist', 'cover-letter.js'));
+  return [...chosen.map((id) => byId[id]), ...(bank.extras || []).filter((e) => matchesPosting(e, title, jd)).slice(0, 1)];
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
