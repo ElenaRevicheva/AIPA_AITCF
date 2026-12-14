@@ -3,6 +3,17 @@
 Web research, read-only, official pages where reachable (FilmFreeway and expcinema.org main pages refused the fetcher; expcinema
 read via its own mirror). "Unverified" = seen only in a search snippet or third-party page. Nothing was submitted anywhere.
 
+## WEIMAR ENTRY PREPARED, 14 Dec 2026 15:33 UTC (Elena: "Yes, prepare Weimar"): IN HER CART, NOT PAID, NOT SUBMITTED
+https://filmfreeway.com/cart : 12th Weimar Poetry Film Award, Earlybird, Standard $8.00 + $1.25 service fee = **$9.25**. Earlybird ends 31 Dec 2026.
+- Cover letter saved with the entry and re-read after a reload: `2026-12-14_WEIMAR_COVER_LETTER.txt` (AI use, content note, showings, the whole
+  English poem = 62 lines as typed in v17, writer's publication list, ten films). It can still be edited after payment. The film and its FilmFreeway page: not changed.
+- Everything the call asks for is covered: viewing copy, stills, synopsis, director's biography on the page; poem text, publications, filmography in
+  the letter. The signed PDF form is only for entries by e-mail. English is in the film, so its English-subtitle rule is met.
+- **Rules she accepts by submitting** (read on FilmFreeway and in the PDF): she is responsible for the rights, "particularly when using AI tools", and
+  exempts the organizer; clips may be used for PR, showreels, TV and the Internet; the film may also run in the additional programme; material stays in their archive.
+- **Open risk:** the rule says AI is made transparent "during submission and in the credits". The film's closing card has no AI credit; the letter says so
+  openly and asks them to say if they need it on screen. Nudity: no rule stated.
+
 ## Other places to showcase, checked 14 Dec 2026 about 11:10-11:30 UTC (Elena: "Which other platforms may make a fit for me"); read this first
 Nothing was submitted, no account opened. Rules read on each place's own page unless marked.
 
