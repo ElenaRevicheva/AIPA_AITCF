@@ -3319,3 +3319,6 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Picture stream copied from v17 PHONE (same md5). `quality_check.py` (QC_SILENT_FROM=300) ALL PASS, -14.1 LUFS, peak -1.0 dBTP.
 - File: drive D `render_film_v18_smoke_noir_opening/` (phone copy only, sent to her). v17 checked after: three files = MANIFEST.md5, the
   studio file on Oracle = 22f6c3de... Published nowhere. Free. NEXT: her ear; tablet and TV copies only on her yes.
+- 14 Dec 17:46 UTC, her word: "Give me a cell version of this part of the film till screen crash covered with smoke noir - if i approve it, you
+  will make new version of full film". `MORTAL_KOMBAT_v18_OPENING_ONLY_PHONE.mp4` (720p, 88.25 s, ends in the black before Kira), same folder.
+  On her yes: phone (made), tablet and TV copies of v18 by stream copy of v17's picture + the v18 sound. Publishing is a separate yes.
