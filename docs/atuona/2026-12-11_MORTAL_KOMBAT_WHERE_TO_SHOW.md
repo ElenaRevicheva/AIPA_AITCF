@@ -32,6 +32,35 @@ https://bsky.social/about/support/community-guidelines · https://filmfreeway.co
 https://filmfreeway.com/InternationalPoetryFilmFestivalLosAngeles · https://filmfreeway.com/MidwestVideoPoetryFest · https://www.fabafilms.com/submissions ·
 https://poetry.submittable.com/submit/186264/video-poems · https://support.google.com/youtube/answer/2802002
 
+## Amsterdam and Curacao, checked 14 Dec 2026 about 14:00-14:30 UTC (Elena: "platforms created at Amsterdam, Curacao")
+Read only; nothing submitted, no account opened, nothing in the cart.
+
+| Amsterdam | Why | Against / open question | Dates and cost |
+|---|---|---|---|
+| **Porn Film Festival Amsterdam (P*FFA)**: best artistic fit | "We treat porn as cinema"; "What matters is the content and the meaning"; Filmkrant: about 150 shorts in 2026, many experimental; covered by Le Monde, NRC, Trouw | its home page shows NO submit button today (a search copy of the page still had "Submit films"), so the 2027 call looks closed, not confirmed; AI rule, fee, pay not found; the word "porn" would sit next to her name | 25-28 Feb 2027; programme live in January 2027 |
+| **Amsterdam Independent Film Festival**, "Red Lights" erotic competition | open now; "a tasteful exploration of human sexuality"; free public screenings at LAB111 cinema; accepts films shown elsewhere | its own award pages 2021-2026 show NO Red Lights winner (only 2020 does): ask if it really runs; a film online in the same month "may not be eligible", ours is always online; AI rule not stated; no screening fee; its magazine, streaming and "grant" partners belong to the same circle (Velvet Room / The Bigger Screen) | $15 to 22 Dec 2026, $20 to 22 Jan 2027, rising to $55 on 12 Aug; answer 12 Sep; event 13-16 Oct 2027 |
+| Amsterdam International Short Film Festival (same team) | up to 44 min, experimental and "underground" | same cautions; fee and AI rule not read | last deadline 18 Dec 2026; event 18-20 Feb 2027 |
+| AI Film Fest Amsterdam | AI films, any tool, worldwide | 2026 edition over; no 2027 call; nudity rule not stated | entries closed 25 Sep 2026: watch from summer 2027 |
+| Indy Film Library | every film gets a written public review | "ethically opposed" to films made from text prompts; such films are not rated or selected; no pay | $44.17 to 20 Dec: NOT worth it |
+| LI-MA (media art distributor) | serious video-art catalogue | only Dutch artists, work made in the Netherlands, or an existing link with LI-MA | closed to her |
+| Sprouts | pays a screening fee | ecology films or queer debut features only; needs a DCP | not a fit |
+| The One Minutes | pays EUR 150 per selected work | exactly 60 seconds; last themed call closed 1 Dec 2026 | only for a separate one-minute piece |
+
+| Curacao | Finding |
+|---|---|
+| Curacao International Film Festival, 13-18 Apr 2027 | short films call was free but closed 1 Dec 2026 and is for filmmakers from the Dutch Caribbean, Suriname and their diaspora; Panama is not listed |
+| Caribbean Cinepoetry Contest (Wintertuin Curacao) | film-poems, but only for residents of the six islands; last one found: 2025 |
+| Wintertuin Curacao literary residency, Willemstad | for her as a POET, not for this film; the 2026 call was for writers "from across the Creative Europe network", so a resident of Panama probably does not qualify (not stated); it gave lodging, EUR 30 a day, EUR 400-800 for travel; closed 11 Jul 2026; no 2027 call found |
+| Krioyo Film Festival | Papiamentu-language films |
+| A Curacao streaming or creator platform open to all | none found |
+
+**Verdict:** nothing here beats Weimar as the next paid entry. P*FFA is the Amsterdam one to write to (late film for 2027, or the 2028 call; is AI accepted?).
+Sources: https://pornfilmfestival.amsterdam/ · https://filmkrant.nl/agenda/porn-film-festival-amsterdam-2026/ · https://filmfreeway.com/amsterdamfilmfest ·
+https://www.amsterdamfilmfestival.org/2026 (+ /2020 to /2025) · https://filmfreeway.com/AmsterdamInternationalShortFilmFestival · https://aifilmfest.io/ ·
+https://filmfreeway.com/IndyFilmLibraryAwards · https://li-ma.nl/article/distributing-your-work · https://filmfreeway.com/SproutsFilmFestival ·
+https://www.theoneminutes.org/participate · https://www.curacaoiff.com/watapana-and-caribbean-focus-call-for-entry/ ·
+https://on-the-move.org/news/wintertuin-curacao-international-literary-residency-2026-curacao · https://filmfreeway.com/KRIOYOFILMFESTIVALCURACAO
+
 ## Market dive, 12 Dec 2026 about 19:40-20:00 UTC: which platform fits her STYLE (Elena's question)
 **Verdict: the film-poem (video poetry) circuit, starting with Cadence.** Her signature is her own poem, heard and typed on the screen;
 that circuit judges exactly this, it is small, and Cadence pays. The big AI prizes are built for general audiences and mostly bar nudity.
