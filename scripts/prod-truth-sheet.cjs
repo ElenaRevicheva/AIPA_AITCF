@@ -104,8 +104,61 @@ if (sheet.length > MAX) sheet = sheet.slice(0, MAX);
 // OpenClaw sends any "MEDIA:<path|url>" it sees as a file (19 Oct send-token trap): never let one through.
 sheet = sheet.replace(/medi(a):/gi, 'media :');
 
+// 4. LIVE NOW (14 Dec 2026, Elena: "yes, do that", free log answers on her phone). Appended AFTER the --max budget, so no
+// line above can be pushed out by it. Counts and states only: no names, phone numbers, mails or raw error text. It reuses
+// data/agents-team.json (agents-team-snapshot.cjs, every 10 min) and reads only the log lines that file does not carry.
+// Any failure returns '' and the sheet is written exactly as before.
+function liveNow() {
+  const sh = (cmd, args) => { try { return execFileSync(cmd, args, { encoding: 'utf8', timeout: 20000, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return ''; } };
+  const json = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
+  const pa = (d) => new Date(d).toLocaleString('en-GB', { timeZone: 'America/Panama', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const out = [];
+  const team = json(path.join(ROOT, 'data', 'agents-team.json'));
+  if (team && Array.isArray(team.agents)) {
+    const old = Date.now() - Date.parse(team.checked_at) > 60 * 60e3;
+    out.push(`- Agents, checked ${pa(team.checked_at)}${old ? ' (OLD: over 1 hour, say so)' : ''}:`);
+    for (const x of team.agents) {
+      const down = (x.processes || []).filter((q) => !q.up).map((q) => q.name);
+      out.push(`  - ${x.name}: ${down.length ? `NOT RUNNING: ${down.join(', ')}` : 'running'}${x.signal ? ` · ${oneLine(x.signal)}` : ''}`);
+    }
+  }
+  const log = (unit) => sh('journalctl', ['-u', unit, '--since', '24 hours ago', '--no-pager', '-o', 'short-iso']).split('\n');
+  const vjh = log('vibejobhunter').filter((l) => l.includes('[SerpJobs]'));
+  const rounds = vjh.map((l, i) => { const m = l.match(/TOTAL:\s+(\d+) jobs/); return m ? { i, at: l.split(' ')[0].replace(/([+-]\d\d)(\d\d)$/, '$1:$2'), n: m[1] } : null; }).filter(Boolean);
+  if (rounds.length) {
+    const r = rounds[rounds.length - 1];
+    const prev = rounds.length > 1 ? rounds[rounds.length - 2].i : 0;
+    // Up to the START of the next round: a round still running must not lend its numbers to the finished one.
+    const next = vjh.findIndex((l, i) => i > r.i && /JOB DISCOVERY CYCLE STARTED/.test(l));
+    const start = vjh.findIndex((l, i) => i > prev && i < r.i && /JOB DISCOVERY CYCLE STARTED/.test(l));
+    const round = vjh.slice(start > 0 ? start : prev + 1, next > 0 ? next : undefined);
+    const pick = (re) => { const l = [...round].reverse().find((t) => re.test(t)); return l ? l.match(re) : null; };
+    const boards = pick(/\[ATS\]\[TOTAL\] jobs=(\d+) companies_checked=(\d+)/);
+    const gate = pick(/Career gate: (\d+)\/(\d+) jobs passed/);
+    const fresh = pick(/(\d+) NEW jobs accepted/);
+    const bad = [...new Set(round.map((l) => (l.match(/❌ ([\w. ()-]{3,40}): 0 jobs/) || [])[1]).filter(Boolean).map((t) => t.replace(/\s*\(.*$/, '')))];
+    out.push(`- VibeJobHunter, last finished round ${pa(r.at)}: ${r.n} jobs read${boards ? `, ${boards[1]} of them from ${boards[2]} company boards` : ''}${gate ? `; ${gate[1]} passed the first filter` : ''}${fresh ? `; ${fresh[1]} were new` : ''}. Rounds finished in the last 24 hours: ${rounds.length}.${bad.length ? ` Gave 0 jobs because of an error: ${bad.join(', ')}.` : ''}`);
+  }
+  const eu = (json(path.join(ROOT, 'data', 'espaluz-truth.json')) || {}).summary;
+  if (eu && Number.isFinite(eu.real_people)) out.push(`- EspaLuz people (tests excluded): ${eu.real_people} real people ever, ${eu.alive_30d} active in 30 days, ${eu.trials_active} trials now, ${eu.paid_active} paying now.`);
+  const errs = ['vibejobhunter', 'espaluz-whatsapp', 'espaluz-familybot', 'espaluz-influencer', 'espaluz-payments-webhook']
+    .map((u) => [u, log(u)]).filter(([, l]) => l.length > 1).map(([u, l]) => `${u} ${l.filter((t) => /ERROR|CRITICAL|Traceback/.test(t)).length}`);
+  if (errs.length) out.push(`- Log lines marked as errors, last 24 hours: ${errs.join(' · ')}. A count only: many are harmless and the causes are not in this sheet.`);
+  const cr = json(path.join(os.homedir(), '.openclaw', 'private', 'provider-credit.json'));
+  if (cr) out.push(`- Paid AI credit: ${Object.entries(cr).map(([n, v]) => `${n} ${v.state === 'live' ? 'has credit' : v.state === 'no-credit' ? `no credit since ${pa(v.since)}` : v.state}`).join(' · ')}.`);
+  if (!out.length) return '';
+  return `\n\n## LIVE NOW — read from the Oracle logs ${pa(Date.now())}, Panama time (refreshed every 30 min)
+Use ONLY when Elena asks how her products are doing right now (jobs read, agents running, EspaLuz people, errors, AI credit). Copy the
+numbers and give their time. Never use this block in interview practice, CVs, letters or answers to employers. If she asks WHY something
+happened and the reason is not printed here, say "The live sheet has no cause for that; ask Claude to check the logs."
+${out.join('\n')}`;
+}
+let live = '';
+try { live = process.argv.includes('--no-live') ? '' : liveNow(); } catch { live = ''; }
+sheet += live;
+
 if (!OUT) { process.stdout.write(`${sheet}\n`); process.exit(0); }
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(`${OUT}.tmp`, `${sheet}\n`);
 fs.renameSync(`${OUT}.tmp`, OUT);
-console.log(`[prod-truth] ${new Date().toISOString()} wrote ${OUT}: ${sheet.length} chars · ${handoffs.length} handoffs · ${inc ? inc.trim().split('\n- ').length : 0} incidents`);
+console.log(`[prod-truth] ${new Date().toISOString()} wrote ${OUT}: ${sheet.length} chars · ${handoffs.length} handoffs · ${inc ? inc.trim().split('\n- ').length : 0} incidents · live ${live.length} chars`);
