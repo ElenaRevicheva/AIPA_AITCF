@@ -3308,3 +3308,14 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Every soundtrack kept on her word ("nothing should be lost"): `keep_music.py`, 58 files with her verdicts, md5 checked, in
   `06_NOT_APPROVED_KEPT/music_not_chosen/` and `05_APPROVED_FOR_THE_FILM/SOUNDTRACK_approved/`. A new soundtrack is postponed by her.
 - Next: Vimeo (`2026-12-12_VIMEO_UPLOAD.md`), then DELETE TV (`2026-12-12_DELETE_TV_ENTRY_KIT.md`).
+
+### 10.157 v18 = an ADDITIONAL version: Smoke Noir until the screen cracks (14 Dec)
+
+- Her word: "do not touch existing versions. Nowhere ... one additional version": the first part, until the stone cracks the screen, with
+  the track she liked; the rest as it is. The track = D Smoke Noir v2 (11 Dec 23:45 UTC, after v15 was published: "Good, approved ... I
+  like the melody"). She refused v16, where it ran under the whole film ("music is not good"), so here it covers only the opening.
+- `smoke_open_v18.py`: v16's mix (same voice, same seconds) to film second 80.4, then v17's sound sample for sample (max diff 0.0). The join
+  lies where the music has already sunk, before the crash (81.7 s). Narrator as loud as in v17; music between stanzas as loud as v17's.
+- Picture stream copied from v17 PHONE (same md5). `quality_check.py` (QC_SILENT_FROM=300) ALL PASS, -14.1 LUFS, peak -1.0 dBTP.
+- File: drive D `render_film_v18_smoke_noir_opening/` (phone copy only, sent to her). v17 checked after: three files = MANIFEST.md5, the
+  studio file on Oracle = 22f6c3de... Published nowhere. Free. NEXT: her ear; tablet and TV copies only on her yes.
