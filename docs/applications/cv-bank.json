@@ -778,7 +778,7 @@
       },
       {
         "id": "xs-lab-as-executive",
-        "text": "Since May 2025 I have built and run my own AI products with Claude Code, Cursor and an AI Tech Co-Founder system I designed. I set the objectives, decide what to automate and where a human must approve, review the work and keep approval over consequential actions; AI agents write, execute, test and deploy the code. That is 19 months of live work with real users, real outages and real repairs, not staged tasks."
+        "text": "Since May 2025 I have built and run my own AI products with Claude Code, Cursor and an AI development system I designed. I set the objectives, decide what to automate and where a human must approve, review the work and keep approval over consequential actions; AI agents write, execute, test and deploy the code. That is 19 months of live work with real users, real outages and real repairs, not staged tasks."
       }
     ],
     "chips": [
@@ -799,8 +799,8 @@
         "text": "3,000+ CRM records written by my AI agents"
       },
       {
-        "id": "xc-11000-postings",
-        "text": "11,000+ job postings screened"
+        "id": "xc-20-incident-reports",
+        "text": "20+ published incident reports"
       }
     ],
     "intro": "A founder-led lab that builds AI operators: they help a business get found in AI search, find and follow up the right prospects, and keep its CRM alive. They run my own operations every day.",
@@ -809,7 +809,7 @@
       "bullets": [
         {
           "id": "xb-ai-cofounders",
-          "text": "**AI co-founders.** A technical one turns a request in chat into a code change that a person approves before it is saved. A marketing and job-search one has screened 11,000+ job postings. A publishing one writes daily and refuses any number it cannot source."
+          "text": "**AI agents I direct.** A technical one turns a request in chat into a code change that a person approves before it is saved. A sales one finds prospects and drafts outreach that goes out only after my approval. A publishing one writes daily and refuses any number it cannot source."
         },
         {
           "id": "xb-visibility-audit",
@@ -854,10 +854,6 @@
       {
         "id": "xd-reply-finder",
         "text": "**Made replies impossible to miss.** Tested on 60 days of real mail, my reply finder narrowed 2,432 emails to the 73 from people linked to a deal, including a prospect's answer that had sat unseen for nearly eight weeks."
-      },
-      {
-        "id": "xd-ranked-by-results",
-        "text": "**Ranked by results, not opinion.** One role category made up 7 of the 12 job postings I rejected but only 2 of the 12 I rated well. I cut it within a day and moved the search to the categories that fit."
       },
       {
         "id": "xd-accuracy-beats-sophistication",

@@ -61,6 +61,9 @@ const RECOMPOSE = process.argv.includes('--recompose') && process.argv.some((a) 
 // sentence) does not count as "had": a new one in her voice goes on top, the old one stays. Cron never passes --recompose.
 const HER_FRAME = /\bI don['’]t code by hand\b/i;
 const staleVoice = (body) => RECOMPOSE && !HER_FRAME.test(text(body));
+// --rewrite-letter (with --only=<id> only): a new ✅ letter on top even though one exists — e.g. after her bank wording
+// changed (15 Dec 2026: '11,000 job postings' left the employer bank). Additive: the old letter stays.
+const REWRITE_LETTER = process.argv.includes('--rewrite-letter') && process.argv.some((a) => a.startsWith('--only='));
 // ── Company brief (28 Sep 2026, Elena: "the HubSpot deal stays the source of truth, always fresh") ──
 // The Perplexity brief used to live only inside the morning HTML page. Now every ACT-TODAY hiring deal
 // gets it as a "🔎 COMPANY BRIEF" note — same research, same cache, so a company is paid for once.
@@ -587,7 +590,7 @@ async function briefPass(d, bodies, title, company) {
       // that reads the verified bank — used to be skipped whenever VJH's generic ⚠️ letter was already on the deal,
       // so on every VJH deal the 🎯 note pointed to a ✅ note that never existed. Now only the kit's own ✅ note, or a
       // hand-written ✉️ letter, counts as "has a letter"; VJH's ⚠️ draft is superseded, not rewritten.
-      if (bodies.some((b) => (text(b).includes(READY_MARK) || text(b).includes('✉️ COVER LETTER')) && !staleVoice(b))) {
+      if (bodies.some((b) => (text(b).includes(READY_MARK) || text(b).includes('✉️ COVER LETTER')) && !staleVoice(b)) && !REWRITE_LETTER) {
         ok++;
         try { comet[await cometPass(d, notes, title, company, jobUrl, hadComet && !RECOMPOSE)]++; }
         catch (e) { comet.failed++; console.log(`  ✖ comet ${company.slice(0, 22)} ${String(e.message).slice(0, 110)}`); }

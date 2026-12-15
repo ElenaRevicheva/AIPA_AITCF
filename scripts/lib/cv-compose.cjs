@@ -129,6 +129,9 @@ const parseJson = (raw) => JSON.parse(String(raw).slice(String(raw).indexOf('{')
  * `pitch` is the 🎯 role-defense one-liner (already fact-checked); Elena's 1 Oct rule keeps it as the opening line.
  */
 async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, log = () => {} }) {
+  // 15 Dec 2026: a posting titled "Empirical - AI Strategist" printed the company glued into her CV headline. The title on
+  // her CV is the role alone (a leading "<company> - " / "<company>: " is dropped).
+  if (company) title = String(title).replace(new RegExp(`^\\s*${String(company).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[-–—:|]\\s*`, 'i'), '') || title;
   const posting = String(jd || '').slice(0, 9000);
   if (posting.length < MIN_JD) return { spec: null, reason: `posting too short (${posting.length} chars)` };
   try { bank = bank || loadBank(); } catch (e) { return { spec: null, reason: `cv-bank.json unreadable: ${String(e.message).slice(0, 80)}` }; }
