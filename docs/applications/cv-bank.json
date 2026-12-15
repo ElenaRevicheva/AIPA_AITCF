@@ -770,7 +770,7 @@
   "languages": "English — fluent, professional (self-assessed C1); my daily working language · Russian — native · Spanish — intermediate (resident in Panama) · French — elementary",
   "executive": {
     "_note": "Elena's own voice for postings that do NOT ask for hand coding (15 Dec 2026, her yes: \"Yes, build steps 1 to 6\"; her words: \"tailored to my actual skills ... AI augmented building skills, not manual coding ... together with my coding agent, using Claude Code and using Cursor\"). Source: the beginning of her CV version 3 (submitted 14 Dec) and Sample 2 (private docs 2026-12-14_SAMPLE2_executive_voice_CV_AI_Implementation_Lead.json), every fact traced to CV v3 or to a line already in this bank. Left out on purpose: the 'all six products onto five providers that week, no outage' line (not checked against the logs), the record-of-AI-work line, the 177 sessions / commits figures (she cut them from v3). scripts/lib/cv-compose.cjs uses this block when job-tailor asksHandCoding() is false; cv-guard plainVoiceProblems() refuses engineering jargon in it.",
-    "headline_tail": "An executive who directs AI agents · discovery · prioritization · governance",
+    "headline_tail": "Executive leadership for AI implementation · directing AI agents · governance · operational delivery",
     "summary": [
       {
         "id": "xs-executive-directs-ai",
@@ -778,7 +778,7 @@
       },
       {
         "id": "xs-lab-as-executive",
-        "text": "Since May 2025 I have built and run my own AI products with Claude Code, Cursor and an AI development system I designed. I set the objectives, decide what to automate and where a human must approve, review the work and keep approval over consequential actions; AI agents write, execute, test and deploy the code. That is 19 months of live work with real users, real outages and real repairs, not staged tasks."
+        "text": "Since May 2025 I have built and run my own AI products with Claude Code, Cursor and an AI development system I designed. I set the objectives, decide what to automate and where a human must approve, review the work and keep approval over consequential actions; AI agents write, execute, test and deploy the code. That is 19 months of operating live AI products with real users, production incidents and documented repairs, not staged demonstrations."
       }
     ],
     "chips": [
@@ -799,8 +799,8 @@
         "text": "3,000+ CRM records written by my AI agents"
       },
       {
-        "id": "xc-20-incident-reports",
-        "text": "20+ published incident reports"
+        "id": "xc-20-postmortems",
+        "text": "20+ published production postmortems"
       }
     ],
     "intro": "A founder-led lab that builds AI operators: they help a business get found in AI search, find and follow up the right prospects, and keep its CRM alive. They run my own operations every day.",
@@ -809,11 +809,11 @@
       "bullets": [
         {
           "id": "xb-ai-cofounders",
-          "text": "**AI agents I direct.** A technical one turns a request in chat into a code change that a person approves before it is saved. A sales one finds prospects and drafts outreach that goes out only after my approval. A publishing one writes daily and refuses any number it cannot source."
+          "text": "**Three AI agents I direct.** A technical one turns a request in chat into a code change that a person approves before it is saved. A marketing one finds prospects and drafts outreach that goes out only after my approval. A publishing one writes daily and refuses any number it cannot source."
         },
         {
           "id": "xb-visibility-audit",
-          "text": "**AI Visibility Audit.** I designed and launched a public tool that scores how well AI assistants can find and cite a website, with the fix and the reason for every failed check, so a non-technical owner knows what to do next. In ten days of October it ran 39 audits of 18 websites: 18 by people on the public page and 21 by my own outreach agents."
+          "text": "**AI Visibility Audit.** I designed and launched a public tool that scores how well AI assistants can find and cite a website, with the fix and the reason for every failed check, so a non-technical owner knows what to do next. In ten days of October 2026 it ran 39 audits of 18 websites: 18 by people on the public page and 21 by my own outreach agents."
         },
         {
           "id": "xb-espaluz",
@@ -920,6 +920,24 @@
           {
             "label": "app.espaluz.lat",
             "url": "https://app.espaluz.lat"
+          }
+        ]
+      },
+      {
+        "text": "**Atlas** — reads the live ad market every Monday and scores every angle",
+        "links": [
+          {
+            "label": "aideazz.xyz/atlas",
+            "url": "https://aideazz.xyz/atlas"
+          }
+        ]
+      },
+      {
+        "text": "**AI Ops Wiki** — real production failures, each with cause, fix and proof from the logs",
+        "links": [
+          {
+            "label": "aideazz.xyz/ai-ops-wiki.html",
+            "url": "https://aideazz.xyz/ai-ops-wiki.html"
           }
         ]
       }
