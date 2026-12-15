@@ -283,6 +283,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
       }
     } catch (e) {
       // No silent pass: without the independent review this CV is not the 6 Oct standard — fall back.
+      if (plain) return baseExecutive(`review unavailable: ${String(e.message || e).slice(0, 80)}`);
       return { spec: null, reason: `review unavailable: ${String(e.message || e).slice(0, 120)}` };
     }
 
@@ -365,7 +366,47 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     }
     return { spec, provider: `${provider} + review ${reviewer}` };
   }
+  if (!warned && plain) return baseExecutive(lastReason || 'no usable choice');
   return warned || { spec: null, reason: lastReason || 'no usable choice' };
+
+  /**
+   * 15 Dec 2026 (first live run: all three new deals fell back to the ENGINEERING job-tailor CV because the stricter
+   * gpt-5.1 review rejected the posting-shaped duty lines). In her voice the floor is her own base CV — her opening,
+   * "What I built, with AI agents as my team" and "How my executive years shaped it", word for word from cv-bank.json
+   * `executive` (her CV version 3) — never the engineering CV. No model writes or picks anything here.
+   */
+  function baseExecutive(why) {
+    const spec = {
+      _note: 'Her base executive CV by scripts/lib/cv-compose.cjs: every line verbatim from docs/applications/cv-bank.json `executive`.',
+      base_lane: lane,
+      cv: cvName,
+      headline: `${title} — ${X.headline_tail}`,
+      summary: X.summary.map((x) => x.text),
+      chips: X.chips.map((x) => x.text),
+      steps: X.steps,
+      roles: {
+        aideazz: { line: bank.roles.aideazz.line, intro: X.intro },
+        omnibazaar: { line: bank.roles.omnibazaar.line, bullets: X.omnibazaar },
+        egov: { line: bank.roles.egov.line, intro: bank.roles.egov.intro, bullets: bank.roles.egov.bullets.map((x) => x.text) },
+        fundery: bank.roles.fundery,
+      },
+      sections: [
+        { heading: X.built.heading, bullets: X.built.bullets.map((b) => b.text) },
+        { heading: X.shaped.heading, bullets: X.shaped.bullets.map((b) => b.text) },
+      ],
+      live: X.live,
+      tools: X.tools,
+      education: bank.education,
+      languages: bank.languages,
+      note: bank.figures_note,
+      _composed: { shape: SHAPE, provider: 'her base executive CV (no model)', reviewer: '', ids: [], fit_note: '', voice: 'executive', base: true, why: String(why).slice(0, 200) },
+    };
+    const jargon = [spec.headline, ...spec.summary, ...spec.chips, spec.tools, spec.roles.aideazz.intro,
+      ...spec.sections.flatMap((x) => [x.heading, ...x.bullets])].flatMap((t) => plainVoiceProblems(t));
+    if (jargon.length) return { spec: null, reason: `executive voice carried engineering words: ${[...new Set(jargon)].join(', ')}` };
+    log(`  ⓘ compose: no posting-shaped duty lines passed review (${String(why).slice(0, 90)}) — her base executive CV`);
+    return { spec, provider: 'her base executive CV (no model)' };
+  }
 }
 
 /**
