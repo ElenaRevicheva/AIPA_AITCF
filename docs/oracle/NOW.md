@@ -573,6 +573,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (side session, VJH lanes) | 15 Dec 15:20 | VJH: Elena's approved lanes LIVE on her yes ("Yes, make it live") | Oracle `~/VibeJobHunterAIPA_AIMCF`: `src/core/fit_gate.py`, `target_lanes.py`, `llm_judge.py`, `src/search/serpapi_jobs_ingest.py`, `src/autonomous/job_monitor.py` + 5 evals; restart `vibejobhunter.service`; one-time pm2 `serpapi-jobs` reload 18:50 UTC | VJH 882f02d |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
