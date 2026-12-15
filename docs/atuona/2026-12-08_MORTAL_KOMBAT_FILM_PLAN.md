@@ -3359,5 +3359,5 @@ broken light before the jet. Picture = v9 unchanged; only the sound is new (v10 
 - Her word on the clip: "Yes, I like ... make the deliverables ... and publish just on Atuona Film Studio, nowhere else".
 - v21 FINAL ALL PASS (10,773 frames, 448.9 s, -14.0 LUFS): TABLET SSIM 0.9783 -1.2 dBTP, LAPTOP_AND_TV 0.9861 -2.0 dBTP, PHONE 0.9480 -1.2 dBTP; `MANIFEST.md5`.
 - PUBLISHED 14 Dec in the studio only: `films/out/mortal-kombat-2026-12-14T23-55-00.mp4` md5 44504c10... = laptop (uploaded as `.part`, renamed),
-  HTTP 206 range; v17 (22f6c3de...) moved to `films/archive/`. atuona `8d1480830` (+ empty rebuild `87ccd4308`): live 15 Dec 00:52 UTC, page 7:29, studio list, llms.txt name the new file.
+  HTTP 206 range; v17 (22f6c3de...) moved to `films/archive/`. atuona `8d1480830` (+ empty rebuild `87ccd4308`): live 15 Dec 00:52 UTC, page 7:29 (corrected 15 Dec to 7:28: the film is 448.9 s and players round down), studio list, llms.txt name the new file.
   NOT touched: Vimeo, FilmFreeway, the four festival entries (they keep v17, 7:27), Niio. Drive D v17 FINAL = its manifest.
