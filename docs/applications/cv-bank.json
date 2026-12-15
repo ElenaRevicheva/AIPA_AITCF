@@ -778,7 +778,7 @@
       },
       {
         "id": "xs-lab-as-executive",
-        "text": "Since May 2025 I have built and run AIdeazz AI Lab as an executive: I set the objectives, give each AI agent its role, decide where a human must approve, and review the work. I do not write code by hand: AI coding agents, Claude Code and Cursor, write, test and deploy it. 19 months of live work with real users, real outages and real repairs, not staged tasks."
+        "text": "Since May 2025 I have built and run my own AI products with Claude Code, Cursor and an AI Tech Co-Founder system I designed. I set the objectives, decide what to automate and where a human must approve, review the work and keep approval over consequential actions; AI agents write, execute, test and deploy the code. That is 19 months of live work with real users, real outages and real repairs, not staged tasks."
       }
     ],
     "chips": [
