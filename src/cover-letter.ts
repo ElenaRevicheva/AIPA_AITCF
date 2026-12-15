@@ -146,7 +146,8 @@ export const EXEC_OPERATING_MODEL_FALLBACK =
 export function execOperatingModel(): string {
   try {
     const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'interview', 'defense-bank.json'), 'utf8'));
-    const f = String(d?.executive?.frame || '').replace(/\s+/g, ' ').trim();
+    // The letter's own opening names her executive years, so the frame's "Before this I was …" sentence stays in the defense only.
+    const f = String(d?.executive?.frame || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter((x) => !/^Before this\b/i.test(x)).join(' ');
     return f || EXEC_OPERATING_MODEL_FALLBACK;
   } catch { return EXEC_OPERATING_MODEL_FALLBACK; }
 }
@@ -180,10 +181,14 @@ export function letterVoice(title: string, jd: string): { exec: boolean; model: 
 /** In her voice a sentence carrying engineering jargon is removed (the CV gets the same check from cv-guard). */
 export function dropJargonSentences(letter: string, keep: string): string {
   const v = kitVoice();
-  if (!v) return letter;
+  const flat = (x: string) => x.replace(/\s+/g, ' ').trim();
+  const keepSentences = new Set(flat(keep).split(/(?<=[.!?])\s+/));
+  let kept = false; // the framing sentence appears once: the trial letter of 15 Dec carried it twice
   return letter.split(/\n{2,}/).map((p) => {
-    if (/^best regards/i.test(p.trim()) || p.includes(keep)) return p;
-    return p.split(/(?<=[.!?])\s+(?=["“A-Z])/).filter((x) => !v.plainVoiceProblems(x).length).join(' ');
+    if (/^best regards/i.test(p.trim())) return p;
+    if (flat(p).includes(flat(keep)) && !kept) { kept = true; return p; }
+    return p.split(/(?<=[.!?])\s+(?=["“A-Z])/)
+      .filter((x) => !keepSentences.has(flat(x)) && !(v && v.plainVoiceProblems(x).length)).join(' ');
   }).filter((p) => p.trim()).join('\n\n');
 }
 
