@@ -532,7 +532,10 @@ export async function generateCoverLetter(input: {
     // weeks" on the SPACE44 deal); the sign-off and the operating-model sentence are kept. If the review itself cannot
     // run, the mechanically gated draft ships — logged, never silent.
     const reviewed = await reviewLetterSentences(draft, extra, voice.facts);
-    const body = voice.exec ? dropJargonSentences(reviewed.letter, voice.model) : reviewed.letter;
+    // The prompt shows the sign-off with "\\n"; a model that copies it literally left "Best regards,\\nElena…" on one line.
+    // Her framing sentence is said, not quoted.
+    const plain = reviewed.letter.replace(/\\n/g, '\n').replace(new RegExp(`["“]\\s*(${voice.model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\s*["”]`), '$1');
+    const body = voice.exec ? dropJargonSentences(plain, voice.model) : plain;
     return { letter: employerSafe(ensureOperatingModel(body, voice.model)), tailored: true,
       provider: reviewed.reviewer ? `${provider} + review ${reviewed.reviewer}` : provider, jdChars };
   } catch (e) {
