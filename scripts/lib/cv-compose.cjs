@@ -22,6 +22,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 const BANK = path.join(ROOT, 'docs', 'applications', 'cv-bank.json');
 const { norm, describesHerAlone, stripLoneSurrogates, postingExtras } = require(path.join(ROOT, 'dist', 'cover-letter.js'));
+const { asksHandCoding } = require(path.join(__dirname, 'job-tailor.cjs'));
+const { plainVoiceProblems } = require(path.join(__dirname, 'cv-guard.cjs'));
 
 const MIN_JD = 200;
 // Professional Outlook text — it lives in the Outlook, never in a role's CV (Elena, 11 Oct 2026).
@@ -133,9 +135,15 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   if (bankProblem(bank)) return { spec: null, reason: bankProblem(bank) };
   // 14 Dec 2026 (Elena): lines from her work record and Professional Outlook, offered only to a posting that asks for
   // that work (cv-bank.json `extras`). None matched → the prompt and the pool are exactly what they were.
-  const extras = postingExtras(title, posting, bank);
+  // 15 Dec 2026 (Elena: "my resume and technical defense for each job be tailored to my actual skills ... AI augmented
+  // building skills, not manual coding"): a posting that does not ask for hand coding gets HER voice — cv-bank.json
+  // `executive`, the CV version 3 / Sample 2 lines — and none of the engineering lines. A coding posting: unchanged.
+  const X = bank.executive;
+  const plain = Boolean(X && lane !== 'creative' && !asksHandCoding(title, posting));
+  if (plain) log('  ⓘ compose: the posting does not ask for hand coding — her executive voice');
+  const extras = plain ? [] : postingExtras(title, posting, bank);
   if (extras.length) log(`  ⓘ compose: ${extras.length} extra line(s) fit this posting: ${extras.map((x) => x.id).join(', ')}`);
-  const bullets = [...bank.bullets, ...extras];
+  const bullets = plain ? [...X.bullets] : [...bank.bullets, ...extras];
   const byId = Object.fromEntries(bullets.map((b) => [b.id, b]));
   const pool = (list) => Object.fromEntries((list || []).map((x) => [x.id, x]));
   const P = {
@@ -146,19 +154,31 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   const list = (o) => Object.values(o).map((x) => `${x.id}: ${x.text || x.title}`).join('\n');
   const catalog = [
     'BULLETS (for the sections):', bullets.map((b) => `${b.id}: ${b.text}`).join('\n'),
-    '', 'SUMMARY:', list(Object.fromEntries(Object.entries(P.summary).filter(([id]) => !OUTLOOK_ONLY.has(id)))), '', 'CHIPS:', list(P.chips),
-    '', 'AIDEAZZ INTRO (pick one):', list(P.intro),
-    '', 'LIVE WORK:', list(P.live), '', 'OMNIBAZAAR:', list(P.omnibazaar), '', 'E-GOV:', list(P.egov),
+    ...(plain ? [] : [
+      '', 'SUMMARY:', list(Object.fromEntries(Object.entries(P.summary).filter(([id]) => !OUTLOOK_ONLY.has(id)))), '', 'CHIPS:', list(P.chips),
+      '', 'AIDEAZZ INTRO (pick one):', list(P.intro),
+      '', 'LIVE WORK:', list(P.live), '', 'OMNIBAZAAR:', list(P.omnibazaar), '', 'E-GOV:', list(P.egov),
+    ]),
   ].join('\n');
+  // Her voice: two fixed sections (what she built, how her executive years shaped it) lead the CV, so the posting's
+  // duties take 2-3 headings and 3-7 of her lines — two pages at most.
+  const minSections = plain ? 2 : MIN_SECTIONS;
+  const minLines = plain ? 3 : MIN_LINES;
 
   const system = [
     'You arrange a CV for ONE job from a BANK of checked lines. You never write CV text: you only choose ids and headings.',
     'HEADINGS: choose 3-5 headings for her current role. Copy each WORD FOR WORD from one line of the POSTING that describes the WORK of the job (what the person will do, own or deliver) — a contiguous piece of that line, 12-70 characters.',
     'Keep the posting\'s exact word forms and punctuation inside the piece you copy ("driving feature scope", not "drive feature scope"; "managing project roadmaps", not "manage project roadmaps"): a heading that is not a character-for-character substring of the posting is rejected and costs an attempt.',
     'Never use a requirement as a heading (years of experience, a degree, a language level, a certificate, a tool she must already know): every line under a heading claims she has done that work.',
-    'The headings sit under her CURRENT role (AIdeazz AI Lab), so their ids come ONLY from BULLETS (ids starting with "b-"); E-GOV ("eg-") and OmniBazaar ("om-") ids go only in their own lists.',
-    'Under each heading put 2-4 BULLET ids that SHOW her doing exactly that work, the strongest first. Each id at most once; 7-14 bullets in total. If no bullet shows a duty, leave the duty out — never stretch a line to fit.',
-    'Also choose, for THIS role only: summary 1-2 ids (most relevant first); chips 3-5 ids; intro 1 id; live 3-4 ids; omnibazaar 0-2 ids; egov 1-3 ids.',
+    ...(plain ? [
+      'The headings sit under her CURRENT role (AIdeazz AI Lab); their ids come ONLY from BULLETS. Choose 2-3 headings.',
+      'Under each heading put 1-3 BULLET ids that SHOW her doing exactly that work, the strongest first. Each id at most once; 3-7 bullets in total. If no bullet shows a duty, leave the duty out — never stretch a line to fit.',
+      'Leave summary, chips, intro, live, omnibazaar and egov empty: they are fixed for this CV.',
+    ] : [
+      'The headings sit under her CURRENT role (AIdeazz AI Lab), so their ids come ONLY from BULLETS (ids starting with "b-"); E-GOV ("eg-") and OmniBazaar ("om-") ids go only in their own lists.',
+      'Under each heading put 2-4 BULLET ids that SHOW her doing exactly that work, the strongest first. Each id at most once; 7-14 bullets in total. If no bullet shows a duty, leave the duty out — never stretch a line to fit.',
+      'Also choose, for THIS role only: summary 1-2 ids (most relevant first); chips 3-5 ids; intro 1 id; live 3-4 ids; omnibazaar 0-2 ids; egov 1-3 ids.',
+    ]),
     'SUMMARY: at most ONE of the two AIdeazz lab summaries (s-products-end-to-end, s-automation-owner). When the posting names stakeholders, clients, compliance, governance, regulated environments or executive leadership, also pick s-cofounder-and-board or s-regulated-constraints, choose ALL the E-GOV lines and both OmniBazaar lines, and prefer bullets that show guardrails, approvals, fail-closed behaviour or cost control.',
     'CHIPS: scale figures only (products, services, tests, postings screened, executive years); never a chip that reads as a loss or a small count on its own (lost sign-ups, a ten-day audit count) — those belong in their bullets.',
     'Return one JSON object only.',
@@ -195,6 +215,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
       // label would print on the CV (code review, 11 Oct 2026). Case, dashes and quote styles still do not matter.
       if (!norm(posting).includes(norm(heading))) { problems.push(`heading "${heading.slice(0, 50)}" is not copied word for word from the posting`); continue; }
       if (REQUIREMENT_RE.test(heading)) { problems.push(`heading "${heading.slice(0, 50)}" is a requirement, not a duty`); continue; }
+      if (plain && plainVoiceProblems(heading).length) { problems.push(`heading "${heading.slice(0, 50)}" names an engineering tool (${plainVoiceProblems(heading)[0]}); choose a duty in plain words`); continue; }
       const sIds = Array.isArray(s.ids) ? s.ids.map(String) : [];
       const ids = sIds.filter((id) => byId[id] && !used.has(id));
       const unknown = sIds.filter((id) => !byId[id]);
@@ -209,7 +230,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     // 13 Oct 2026 (Elena): a posting far from her evidence used to fall all the way back to the generic lane CV. The
     // floor is now 2 sections / 5 lines — a short CV of lines that survived the review, with the reviewer's note on
     // the 🛡️ line, beats a generic one. The prompt still asks for 3-5 and 7-14; this is the floor, not the aim.
-    if (sections.length < MIN_SECTIONS || total < MIN_LINES) problems.push(`only ${sections.length} usable sections / ${total} bullets — need at least ${MIN_SECTIONS} sections and ${MIN_LINES} bullets (aim for 3-5 and 7-14)`);
+    if (sections.length < minSections || total < minLines) problems.push(`only ${sections.length} usable sections / ${total} bullets — need at least ${minSections} sections and ${minLines} bullets (aim for ${plain ? '2-3 and 3-7' : '3-5 and 7-14'})`);
     if (problems.length) { lastReason = problems.slice(0, 4).join('; '); log(`  ↺ compose attempt ${attempt + 1}: ${lastReason}`); continue; }
 
     // ── independent review (the 6 Oct recruiter + skeptic lenses; fact-trace is guaranteed by the bank) ──
@@ -255,7 +276,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
       // veto here refusing every role she is not a perfect fit for. What gates is honesty: the lines that survive.
       if (rj.reads_as === false) log(`  ⓘ reviewer fit note: ${String(rj.reads_as_why || '').slice(0, 160)}`);
       fitNote = rj.reads_as === false ? String(rj.reads_as_why || '').slice(0, 300) : '';
-      if (kept.length < MIN_SECTIONS || left < MIN_LINES) {
+      if (kept.length < minSections || left < minLines) {
         lastReason = `too few lines survived the review: ${dropped.slice(0, 3).join('; ')}. Choose lines that show each duty`;
         log(`  ↺ compose attempt ${attempt + 1}: ${lastReason.slice(0, 200)}`);
         continue;
@@ -308,6 +329,31 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
       note: bank.figures_note,
       _composed: { shape: SHAPE, provider, reviewer, ids: kept.map((s) => s.ids), fit_note: fitNote, attempt: attempt + 1 },
     };
+    if (plain) {
+      // Her voice, fixed from the bank: no per-job pitch here — the pitch is model-written and her opening carries the
+      // message she asked for ("AI coding agents, Claude Code and Cursor, write ... it").
+      Object.assign(spec, {
+        headline: `${title} — ${X.headline_tail}`,
+        summary: X.summary.map((x) => x.text),
+        chips: X.chips.map((x) => x.text),
+        steps: X.steps,
+        sections: [
+          { heading: X.built.heading, bullets: X.built.bullets.map((b) => b.text) },
+          { heading: X.shaped.heading, bullets: X.shaped.bullets.map((b) => b.text) },
+          ...spec.sections.slice(0, 3),
+        ],
+        live: X.live,
+        tools: X.tools,
+      });
+      spec.roles.aideazz.intro = X.intro;
+      spec.roles.omnibazaar.bullets = X.omnibazaar;
+      spec.roles.egov.bullets = bank.roles.egov.bullets.map((x) => x.text);
+      spec._composed.voice = 'executive';
+      // The gate, not the prompt: nothing printed in her voice may carry engineering jargon.
+      const jargon = [spec.headline, ...spec.summary, ...spec.chips, spec.tools, spec.roles.aideazz.intro,
+        ...spec.sections.flatMap((s) => [s.heading, ...s.bullets])].flatMap((t) => plainVoiceProblems(t));
+      if (jargon.length) return { spec: null, reason: `executive voice carried engineering words: ${[...new Set(jargon)].join(', ')}` };
+    }
     // 31 Oct 2026 (Elena: "the reviewer's warning is written down and appropriate actions should follow"). INDG got a
     // job-hunter CV for a fashion-artist role while this note said so. A warning is now a retry in the reviewer's own
     // words; the warned CV is kept, so a role far from her evidence still gets the short honest CV of 13 Oct.

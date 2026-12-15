@@ -37,8 +37,9 @@ for (const [title, jd] of [
 
 // The usual five interview answers keep their place; extras only come after them.
 const db = t.loadBank();
-const before = t.pickDefense({ title: 'AI Operations Lead', jd: AGENTS }, { ...db, extras: [] }).map((e) => e.id);
-const after = t.pickDefense({ title: 'AI Operations Lead', jd: AGENTS }, db).map((e) => e.id);
+// Extras belong to the engineering voice; her executive voice (15 Dec 2026) does not offer the work-record figures.
+const before = t.pickDefense({ title: 'AI Operations Lead', jd: AGENTS }, { ...db, extras: [], executive: undefined }).map((e) => e.id);
+const after = t.pickDefense({ title: 'AI Operations Lead', jd: AGENTS }, { ...db, executive: undefined }).map((e) => e.id);
 ok(after.slice(0, before.length).join() === before.join() && after.length > before.length, `extras are appended: ${after.join()}`);
 
 ok(postingExtras('x', 'y', {}).length === 0, 'a bank without extras still works');

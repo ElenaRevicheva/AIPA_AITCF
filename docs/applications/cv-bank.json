@@ -767,5 +767,178 @@
   ],
   "tools": "AI: Claude · ChatGPT · Claude Code · Cursor · LLM APIs (OpenAI, Anthropic, Gemini, Groq) · LangGraph · LangChain (conversation memory in EspaLuz) · RAG (pgvector) · multi-provider LLM routing · evaluation systems · human-in-the-loop workflows · Product & CRM: HubSpot · Make · Resend · webhooks · REST APIs · scheduled jobs (cron) · Build: Python · TypeScript / Node.js · FastAPI · PostgreSQL · Docker · Playwright · Oracle Cloud · Git",
   "education": "Anthropic Academy — Claude Certification Program · 2026, in progress · Polkadot Blockchain Academy, PBA-X Wave 3 · 2025 · How-To-DAO Cohort · 2025 · MA, Social Psychology — Penza State University · 2018 · Blockchain Regulation — MGIMO, Moscow · 2017 · Presidential Program for Executive Management — RANEPA · 2015 · Internship — Nyskapingsparken Innovation Park, Bergen, Norway · 2015",
-  "languages": "English — fluent, professional (self-assessed C1); my daily working language · Russian — native · Spanish — intermediate (resident in Panama) · French — elementary"
+  "languages": "English — fluent, professional (self-assessed C1); my daily working language · Russian — native · Spanish — intermediate (resident in Panama) · French — elementary",
+  "executive": {
+    "_note": "Elena's own voice for postings that do NOT ask for hand coding (15 Dec 2026, her yes: \"Yes, build steps 1 to 6\"; her words: \"tailored to my actual skills ... AI augmented building skills, not manual coding ... together with my coding agent, using Claude Code and using Cursor\"). Source: the beginning of her CV version 3 (submitted 14 Dec) and Sample 2 (private docs 2026-12-14_SAMPLE2_executive_voice_CV_AI_Implementation_Lead.json), every fact traced to CV v3 or to a line already in this bank. Left out on purpose: the 'all six products onto five providers that week, no outage' line (not checked against the logs), the record-of-AI-work line, the 177 sessions / commits figures (she cut them from v3). scripts/lib/cv-compose.cjs uses this block when job-tailor asksHandCoding() is false; cv-guard plainVoiceProblems() refuses engineering jargon in it.",
+    "headline_tail": "An executive who directs AI agents · discovery · prioritization · governance",
+    "summary": [
+      {
+        "id": "xs-executive-directs-ai",
+        "text": "Executive who directs AI on live systems. From 2011 to 2018 I was Deputy CEO and Chief Legal Officer of a public e-government operator in Russia, digitising public services and corporate governance workflows and running the board process with government stakeholders. Based in Panama since 2022."
+      },
+      {
+        "id": "xs-lab-as-executive",
+        "text": "Since May 2025 I have built and run AIdeazz AI Lab as an executive: I set the objectives, give each AI agent its role, decide where a human must approve, and review the work. I do not write code by hand: AI coding agents, Claude Code and Cursor, write, test and deploy it. 19 months of live work with real users, real outages and real repairs, not staged tasks."
+      }
+    ],
+    "chips": [
+      {
+        "id": "xc-7-yrs-deputy-ceo",
+        "text": "7 years as Deputy CEO & CLO"
+      },
+      {
+        "id": "xc-19-months-live",
+        "text": "19 months running live AI products"
+      },
+      {
+        "id": "xc-6-products",
+        "text": "6 AI products"
+      },
+      {
+        "id": "xc-3000-crm-records",
+        "text": "3,000+ CRM records written by my AI agents"
+      },
+      {
+        "id": "xc-11000-postings",
+        "text": "11,000+ job postings screened"
+      }
+    ],
+    "intro": "A founder-led lab that builds AI operators: they help a business get found in AI search, find and follow up the right prospects, and keep its CRM alive. They run my own operations every day.",
+    "built": {
+      "heading": "What I built, with AI agents as my team",
+      "bullets": [
+        {
+          "id": "xb-ai-cofounders",
+          "text": "**AI co-founders.** A technical one turns a request in chat into a code change that a person approves before it is saved. A marketing and job-search one has screened 11,000+ job postings. A publishing one writes daily and refuses any number it cannot source."
+        },
+        {
+          "id": "xb-visibility-audit",
+          "text": "**AI Visibility Audit.** I designed and launched a public tool that scores how well AI assistants can find and cite a website, with the fix and the reason for every failed check, so a non-technical owner knows what to do next. In ten days of October it ran 39 audits of 18 websites: 18 by people on the public page and 21 by my own outreach agents."
+        },
+        {
+          "id": "xb-espaluz",
+          "text": "**EspaLuz.** A bilingual companion for families settling in Latin America, on WhatsApp, Telegram and the web. It remembers each family. Born from my own family's need."
+        },
+        {
+          "id": "xb-atlas",
+          "text": "**Atlas.** Reads the live ad market every Monday and scores each advertising angle."
+        }
+      ]
+    },
+    "shaped": {
+      "heading": "How my executive years shaped it",
+      "bullets": [
+        {
+          "id": "xh-board-approval-points",
+          "text": "**Running a board taught me approval points.** AI agents research and draft; consequential actions wait for my decision. One approved send also records the delivery and books the follow-up."
+        },
+        {
+          "id": "xh-legal-limits-by-design",
+          "text": "**Legal work taught me to treat limits as part of the design.** Fixed rules check hard facts, such as a country restriction or a pay figure, and AI handles the judgment calls."
+        },
+        {
+          "id": "xh-reporting-asks-for-proof",
+          "text": "**Cost and performance reporting taught me to ask for proof.** I found a spending limit that could never work, because it read a price the vendor never sends. I fixed it and published what went wrong."
+        },
+        {
+          "id": "xh-founding-team-roles",
+          "text": "**Building a founding team taught me to set clear roles.** Three AI coding agents follow my rules: claim the work before touching it, hand over in writing at every pause, and save every result where the others can find it."
+        }
+      ]
+    },
+    "bullets": [
+      {
+        "id": "xd-lost-signups",
+        "text": "**Found customers who were being lost in silence.** Trial sign-ups to my language product had never reached the CRM, while the report said everything was fine. I checked from the receiving end, fixed it and recovered all 28 of them."
+      },
+      {
+        "id": "xd-reply-finder",
+        "text": "**Made replies impossible to miss.** Tested on 60 days of real mail, my reply finder narrowed 2,432 emails to the 73 from people linked to a deal, including a prospect's answer that had sat unseen for nearly eight weeks."
+      },
+      {
+        "id": "xd-ranked-by-results",
+        "text": "**Ranked by results, not opinion.** One role category made up 7 of the 12 job postings I rejected but only 2 of the 12 I rated well. I cut it within a day and moved the search to the categories that fit."
+      },
+      {
+        "id": "xd-accuracy-beats-sophistication",
+        "text": "**Accuracy beats sophistication.** A more advanced AI upgrade scored lower on a test built from my own past decisions, so I kept it switched off."
+      },
+      {
+        "id": "xd-buy-first-then-protect",
+        "text": "**Buy first, then protect it.** For website inquiries I connected existing software, Make.com and HubSpot, with Claude: AI drafts the reply and a person approves it in one tap. When the drafts silently stopped, I added a backup so inquiries do not wait."
+      },
+      {
+        "id": "xd-stopped-invented-facts",
+        "text": "**Stopped an AI that invented facts.** For ten weeks my publishing agent described a system I have never used, while every run reported success. Now it writes only from measured facts, and an article with an unverified number is rejected."
+      },
+      {
+        "id": "xd-written-procedures",
+        "text": "**Written procedures.** I publish an AI Operations SOP and 20+ plain accounts of what failed, why, and how it was fixed."
+      }
+    ],
+    "omnibazaar": [
+      "Led strategic planning and the operating structure for the marketplace, and ran planning sessions with the founding team.",
+      "Ran the interview process to hire the other co-founders.",
+      "Led the legally compliant setup of a DAO LLC in the Marshall Islands, and its governance operations."
+    ],
+    "live": [
+      {
+        "text": "**Professional Outlook** — how I work and where I fit",
+        "links": [
+          {
+            "label": "PDF",
+            "url": "https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf"
+          }
+        ]
+      },
+      {
+        "text": "**AI Growth Operator** — what the lab offers a business",
+        "links": [
+          {
+            "label": "PDF",
+            "url": "https://aideazz.xyz/AIdeazz_AI_Growth_Operator_2026.pdf"
+          }
+        ]
+      },
+      {
+        "text": "**AI Operations SOP** — how I run AI day to day",
+        "links": [
+          {
+            "label": "aideazz.xyz/sop-ai-ops.html",
+            "url": "https://aideazz.xyz/sop-ai-ops.html"
+          }
+        ]
+      },
+      {
+        "text": "**AI Visibility Audit** — try it on any website, no login",
+        "links": [
+          {
+            "label": "aideazz.xyz/api",
+            "url": "https://aideazz.xyz/api"
+          }
+        ]
+      },
+      {
+        "text": "**EspaLuz** — born from my own family's need",
+        "links": [
+          {
+            "label": "app.espaluz.lat",
+            "url": "https://app.espaluz.lat"
+          }
+        ]
+      }
+    ],
+    "tools": "Strategy: opportunity discovery · workflow mapping · build vs buy · human approval points · AI governance · cost and vendor risk · AI and automation: Claude · ChatGPT · Claude Code · Cursor · Make · HubSpot · APIs and webhooks",
+    "steps": {
+      "title": "How I approach a problem",
+      "items": [
+        "**Define** the outcome and the number that must move.",
+        "**Map** the workflow, the handoffs and the failure points.",
+        "**Choose** the parts: a rule, existing software or AI, and where a human approves.",
+        "**Direct** the build.",
+        "**Evaluate** the proof, and reject changes that make it worse.",
+        "**Operate** and improve it from production evidence."
+      ]
+    }
+  }
 }

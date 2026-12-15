@@ -378,7 +378,7 @@ async function defensePass(d, notes, bodies, title, company, jobUrl) {
     catch (e) { cv.why = `upload failed: ${String(e.message).split('\n')[0].slice(0, 100)}`; cv.cvPath = null; }
   }
   let html = tailor.renderDefenseHtml({
-    title, company, entries, frame: bank.frame, cvName: '', mark: DEFENSE_MARK,
+    title, company, entries, frame: tailor.defenseFrame({ title, jd }, bank), cvName: '', mark: DEFENSE_MARK,
   }) + (cv.cvPath ? '' : `<p><em>Tailored CV not built (${esc(cv.why)}); the lane CV on the letter note applies.</em></p>`);
   // The CV line goes right under the title, where the old one sat.
   html = html.replace('</strong>', () => `</strong>${cvLineHtml(cv)}`);

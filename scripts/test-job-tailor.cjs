@@ -54,15 +54,35 @@ check('bank ids are unique', new Set(ids).size === ids.length);
 check('every entry has a question and an answer', bank.entries.every((e) => e.id && e.q && e.a));
 check('no answer says "solo"', bank.entries.every((e) => !/\bsolo\b/i.test(`${e.a} ${e.push || ''}`)));
 check('the frame is her approved sentence, word for word', bank.frame === OPERATING_MODEL);
-const d = t.pickDefense({ title: 'AI Operations & Growth Lead', jd: NIURO }, bank);
+// The engineering voice (a posting that asks for hand coding, or a bank without `executive`) is unchanged:
+const eng = { ...bank, executive: undefined };
+const d = t.pickDefense({ title: 'AI Operations & Growth Lead', jd: NIURO }, eng);
 check('"Who writes the code?" always comes first', d[0].id === 'code');
 check('at most five usual answers, plus one extra at most (one screen)', d.filter((e) => !String(e.id).startsWith('x-')).length <= 5 && d.length <= 6);
 check('Niuro posting pulls evals, memory and MCP', ['evals', 'memory', 'mcp'].every((id) => d.some((e) => e.id === id)));
-const g = t.pickDefense({ title: 'Specialist', jd: '' }, bank);
+const g = t.pickDefense({ title: 'Specialist', jd: '' }, eng);
 check('a posting with no signal still gets the core set', g.map((e) => e.id).join(',') === 'code,evals,rules,bottleneck');
 const html = t.renderDefenseHtml({ title: 'A <b>', company: 'B & C', entries: d, frame: bank.frame, cvName: 'CV_x.pdf', mark: '🛡️ TECHNICAL DEFENSE' });
 check('note escapes HTML from the posting', html.includes('A &lt;b&gt;') && html.includes('B &amp; C'));
 check('note names the tailored CV and carries the frame', html.includes('CV_x.pdf') && html.includes('I operate an AI-native'));
+
+// ── her executive voice (15 Dec 2026, Elena: tailored to her actual skills, not manual coding) ──────────────
+const { plainVoiceProblems } = require('./lib/cv-guard.cjs');
+check('"Strong Python" asks for hand coding', t.asksHandCoding('AI Engineer', 'Requirements: Strong Python and SQL.'));
+check('"5+ years of software engineering" asks for hand coding', t.asksHandCoding('AI Lead', 'You have 5+ years of software engineering experience.'));
+check('"strong hands-on experience with Python" asks for hand coding', t.asksHandCoding('Automation Manager', 'Strong hands-on experience with Python and SQL for automation'));
+check('a Backend Developer title asks for hand coding', t.asksHandCoding('Senior Backend Developer', 'Join us.'));
+check('"AI Automation Engineer" on no-code tools is HER work (her two interviews)',
+  !t.asksHandCoding('AI Automation Engineer', 'Build automations in Make.com and Zapier, read JSON and connect APIs with AI agents.'));
+check('the word "engineer" alone never decides', !t.asksHandCoding('AI Process Engineer', 'Map processes and roll out AI tools across teams.'));
+const xd = t.pickDefense({ title: 'AI Strategist', jd: 'Lead AI adoption with clients. Evaluate AI quality and metrics.' }, bank);
+check('her voice: "Who writes the code?" first, in her words', xd[0].id === 'code' && /Claude Code and Cursor/.test(xd[0].a));
+check('her voice: no engineering jargon in any answer', xd.every((e) => !plainVoiceProblems(`${e.q} ${e.a} ${e.push || ''}`).length));
+check('her voice: the work-record figures are not offered (cut from CV v3)', xd.every((e) => !String(e.id).startsWith('x-')));
+check('her voice: five answers, one screen', xd.length === 5);
+check('her voice: the frame says she does not code by hand', /don't code by hand/.test(t.defenseFrame({ title: 'AI Strategist', jd: 'adoption' }, bank)));
+check('a coding posting keeps the engineering frame', t.defenseFrame({ title: 'Backend Developer', jd: '' }, bank) === bank.frame);
+check('the balance-at-zero line is gone from every answer', !JSON.stringify(bank).includes('balance has been at zero'));
 
 // ── word boundaries (first dry run on 20 real postings, 28 Sep) ───────────────
 check('"research" does not trigger the SEO answer',

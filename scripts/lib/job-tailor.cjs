@@ -149,8 +149,57 @@ function loadBank(file = BANK) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+/**
+ * Does this posting ask for hand coding? (15 Dec 2026, Elena: "I'm not a coder ... I want my resume and technical
+ * defense for each job be tailored to my actual skills, because otherwise I will again and again send CV with that fit
+ * actually Python coders 5 years plus.") Only a posting that STATES the demand counts — years of software engineering,
+ * strong Python/TypeScript, writing production code — or a plain developer/engineer seat by title. The word "engineer"
+ * alone never counts: her two interviews came from "AI Automation Engineer" postings built on no-code and AI tools.
+ * false → the kit speaks in her executive voice (cv-bank.json / defense-bank.json `executive`); true → unchanged.
+ */
+const CODE_LANG = '(?:python|typescript|javascript|java|golang|go|c\\+\\+|c#|rust|ruby|php|scala|kotlin|swift)';
+const HAND_CODING = [
+  new RegExp(`\\b\\d+\\s*\\+?\\s*(?:years?|yrs)\\b[^.\\n]{0,60}\\b(?:software (?:engineering|development)|programming|coding|backend|back-end|full[- ]?stack|front[- ]?end|${CODE_LANG})\\b`, 'i'),
+  new RegExp(`\\b(?:strong|solid|expert|advanced|deep|excellent|professional)\\s+(?:hands-on\\s+)?(?:proficiency (?:in|with)\\s+|knowledge of\\s+|experience (?:in|with)\\s+|skills in\\s+)?(?:${CODE_LANG}|programming|coding|software engineering)\\b`, 'i'),
+  new RegExp(`\\b(?:develop|write|build|maintain)\\w*\\s+(?:and\\s+\\w+\\s+)?${CODE_LANG}\\s+(?:automation\\s+)?(?:scripts?|code|services?|applications?|backends?)\\b`, 'i'),
+  new RegExp(`\\bproficien\\w*\\s+(?:in|with)\\s+${CODE_LANG}\\b`, 'i'),
+  /\b(?:write|writing|ship|shipping)\s+(?:production|production-grade|clean|high-quality|maintainable)\s+code\b/i,
+  /\bhands-on (?:coding|programming|software development)\b/i,
+];
+const CODER_TITLE = /\b(?:software|backend|back-end|front-?end|full[- ]?stack|ml|machine learning|data|devops|platform|mobile|ios|android|python|java)\s+(?:engineer|developer)\b|\bdeveloper\b|\bprogrammer\b/i;
+function asksHandCoding(title, jd) {
+  if (CODER_TITLE.test(String(title || ''))) return true;
+  const t = String(jd || '');
+  return HAND_CODING.some((re) => re.test(t));
+}
+
+/** "Say this early" line: her executive frame unless the posting asks for hand coding. */
+function defenseFrame({ title, jd }, bank = loadBank()) {
+  return (!asksHandCoding(title, jd) && bank.executive && bank.executive.frame) || bank.frame;
+}
+
 /** Verified answers for this posting: the always-on ones + the best matches (max 5 in total). */
 function pickDefense({ title, jd }, bank = loadBank(), max = 5) {
+  const picked = pickDefenseEngineering({ title, jd }, bank, max);
+  if (asksHandCoding(title, jd) || !bank.executive || !bank.executive.answers) return picked;
+  // Her voice (15 Dec 2026): same questions, her plain answer where one exists; an old answer only if it carries no
+  // engineering jargon; the work-record extras are not offered (she cut those figures from CV version 3).
+  const { plainVoiceProblems } = require(path.join(__dirname, 'cv-guard.cjs'));
+  const ex = bank.executive.answers;
+  const extraIds = new Set((bank.extras || []).map((e) => e.id));
+  const out = [];
+  const add = (e) => { if (e && out.length < max && !out.some((o) => o.id === e.id)) out.push(e); };
+  add({ id: 'code', ...ex.code });
+  for (const e of picked) {
+    if (extraIds.has(e.id)) continue;
+    if (ex[e.id]) add({ id: e.id, ...ex[e.id] });
+    else if (!plainVoiceProblems(`${e.q} ${e.a} ${e.push || ''}`).length) add(e);
+  }
+  for (const id of Object.keys(ex)) add({ id, ...ex[id] });
+  return out;
+}
+
+function pickDefenseEngineering({ title, jd }, bank = loadBank(), max = 5) {
   const text = low(`${title}\n${jd}`);
   const byId = Object.fromEntries(bank.entries.map((e) => [e.id, e]));
   const chosen = (bank.always || []).filter((id) => byId[id]);
@@ -183,4 +232,4 @@ function renderDefenseHtml({ title, company, entries, frame, cvName, mark }) {
   return parts.filter(Boolean).join('');
 }
 
-module.exports = { LEGAL_LEAD, tailorJob, pickDefense, renderDefenseHtml, cleanTitle, slugOf, loadBank, PROJECT_TAGS, CV_MARK, OLD_CV_LINE };
+module.exports = { LEGAL_LEAD, tailorJob, pickDefense, defenseFrame, asksHandCoding, renderDefenseHtml, cleanTitle, slugOf, loadBank, PROJECT_TAGS, CV_MARK, OLD_CV_LINE };

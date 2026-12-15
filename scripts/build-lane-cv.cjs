@@ -338,7 +338,9 @@ async function buildLane(lane, job = null) {
     y -= 8;
   };
   const roleLine = (text, detail) => {
-    ensure(30);
+    // 90 (15 Dec 2026, from the 14 Dec executive-voice sample): a job title must never be stranded at the bottom of a
+    // page with its first line on the next one.
+    ensure(90);
     // Wraps: her full E-GOV title (11 Oct 2026) ran past the right margin on one line.
     for (const line of wrap(bold, text, 9, CONTENT_W)) {
       ensure(14);
@@ -583,7 +585,7 @@ async function buildLane(lane, job = null) {
 
   pdf.setTitle(`Elena Revicheva — ${title}`);
   pdf.setAuthor('Elena Revicheva');
-  pdf.setCreator('scripts/build-lane-cv.cjs');
+  pdf.setCreator('Elena Revicheva'); // 15 Dec 2026: a CV's metadata never names the script that made it
   const out = job ? path.join(path.dirname(job._path), job.cv) : path.join(CV_DIR, cfg.cv);
   const bytes = await pdf.save();
   fs.writeFileSync(out, bytes);
@@ -1342,7 +1344,7 @@ async function buildText(spec, { format, out }) {
   pdf.setTitle(title);
   pdf.setAuthor('Elena Revicheva');
   pdf.setSubject(kind);
-  pdf.setCreator('scripts/build-lane-cv.cjs --text');
+  pdf.setCreator('Elena Revicheva');
   pdf.setLanguage(langTag);
   const bytes = await pdf.save();
   const part = `${out}.part`;
