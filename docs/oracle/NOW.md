@@ -573,7 +573,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (side session, VJH lanes) | 15 Dec 15:20 | VJH: Elena's approved lanes LIVE on her yes ("Yes, make it live") | Oracle `~/VibeJobHunterAIPA_AIMCF`: `src/core/fit_gate.py`, `target_lanes.py`, `llm_judge.py`, `src/search/serpapi_jobs_ingest.py`, `src/autonomous/job_monitor.py` + 5 evals; restart `vibejobhunter.service`; one-time pm2 `serpapi-jobs` reload 18:50 UTC | VJH 882f02d |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -697,6 +696,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ⏳ 15 Dec ~15:30 UTC — VJH job lanes LIVE (Elena's yes: "Yes, make it live") · VJH `5f69b2c` · Oracle md5 = commit 10/10
+- **DONE:** her 15 Dec lanes are in VJH. Tier 1 + Tier 2 in. Domain-expert AI trainer/evaluator gigs (legal, executive/business, Russian-English) are re-opened as lane f. Tier 3 seats (engineer/developer, architect/SE/FDE, head of AI/CAIO/CTO/VP, PM) and hands-on tool-specialist seats (GitHub/HubSpot/n8n… admin/builder) are parked BY TITLE in `fit_gate.seat_out_of_lane()` before any judge call. A parked seat still feeds the client-lead door. Six paid Bright Data queries were swapped; the count is still 18 and 'fractional CTO' is kept. Remotive/Torre terms follow. Fix A (WHO SHE IS) was NOT shipped. The hourly-rate sentence was NOT shipped: she asked for an explanation and has not said yes.
+- **VERIFIED BY:** replay on the same 77 past decisions: rejections stopped 24/47 → 42/47; applications shown 21/30 → 17/30 (the 4 lost are engineer/PM seats she ruled out); where the title passes, the new judge agrees with the live one 31/31. Laptop tests 1878 pass. Oracle 1893 pass; the 5 failures are provider live tests and fail the same way on the pre-change files. `vibejobhunter.service` restarted 15:21:28 > files 15:19; first round `errors=0`, Torre log shows `[ai strategist]`.
+- **NEXT (agent):** after 18:50 UTC, the one-time timer `vjh-serpjobs-reload-once` restarts pm2 `serpapi-jobs` (it still runs old code since 14 Dec 18:55). That round replaces the 18:55 one, so there is no extra paid round. Prove it in `~/.pm2/logs/serpapi-jobs-error.log` (`parked by TITLE VETO` / `Done — new jobs`). **NEXT (Elena):** yes/no on comparing the hourly RATE for trainer gigs.
+- **RISK:** Get on Board still searches Tier-3 words, but the title veto parks those seats. The judge's WHO SHE IS still says "solutions architect" (fix A was held).
+- **ROLLBACK:** `~/_session-backups/vjh-lanes-202612151518/` (10 files) → scp back, then restart `vibejobhunter.service`.
 ### ⏸ 6 Dec ~12:40 UTC — Session-records licensing prep (Claude Code) · WAITING ON ELENA · nothing uploaded, no Oracle change
 - **DONE:** `scripts/build-license-bundle.cjs` has a `--sessions` mode on the laptop: it cleans COPIES of Claude Code session files (originals are only read). A five-session pilot and one test session were cleaned and checked on disk D. Full record: private repo `docs/07-planning-tracking/` (file dated 2026-12-05: STEP 2.3, STEP 3, NEXT).
 - **+ evening (same day):** a second reviewer's five findings were answered on the copies (two real leftovers closed, two were ordinary words, one swapped), and Elena changed the redaction rule to "swap who, keep what, erase only the secret" (names, exact ages from lists; only a private sentence is erased). The tool gained `--erase`, `--test-ids`, age ranges, a cut-off e-mail rule, local 8-digit phone shapes and cleaning of every object key; still uncommitted. Counts and open questions are in the private record (STEP 4).
