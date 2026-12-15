@@ -362,6 +362,11 @@ async function addCvToNotes(notes, fileId, alsoNoteId) {
   return changed;
 }
 
+// 15 Dec 2026: a deal re-done in her voice carries two 🛡️ notes; the CV line and the letter's CV go with the NEWEST
+// (the first one found was the 14 Dec note, so 'use this one' on the newest note still named the older CV).
+const newestShield = (notes) => notes.filter((n) => text(n.properties.hs_note_body).includes(DEFENSE_MARK))
+  .sort((a, b) => String(b.properties.hs_timestamp || '').localeCompare(String(a.properties.hs_timestamp || '')))[0];
+
 // The CV each deal carries after this run — the letter pass attaches the same file (11 Oct 2026).
 const DEAL_CV = new Map();
 
@@ -412,7 +417,7 @@ async function defensePass(d, notes, bodies, title, company, jobUrl) {
  */
 async function cvPass(d, notes, bodies, title, company, jobUrl) {
   if (!RECOMPOSE && bodies.some((b) => text(b).includes(CV_MARK))) return 'had';
-  const shield = notes.find((n) => text(n.properties.hs_note_body).includes(DEFENSE_MARK));
+  const shield = newestShield(notes);
   if (!shield) return 'nodefense';
   const mine = await handBuiltCv(notes);
   if (mine) { console.log(`  · cv ${company.slice(0, 22).padEnd(24)} ${title.slice(0, 40).padEnd(42)} hand-built CV kept: ${mine}`); return 'handbuilt'; }
@@ -617,7 +622,7 @@ async function briefPass(d, bodies, title, company) {
         // carries THAT CV — the 22:30 run attached the generic lane CV to 8 letters whose deals already had a shaped
         // or hand-built one. The lane CV is only for a deal that has no CV of its own yet.
         if (!DEAL_CV.has(String(d.id))) {
-          const shield = notes.find((n) => text(n.properties.hs_note_body).includes(DEFENSE_MARK));
+          const shield = newestShield(notes);
           const own = shield ? (await cvIdsOn(shield)).cv : [];
           if (own.length) DEAL_CV.set(String(d.id), own[own.length - 1]);
         }
