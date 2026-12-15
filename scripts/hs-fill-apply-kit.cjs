@@ -585,7 +585,7 @@ async function briefPass(d, bodies, title, company) {
       // hand-written ✉️ letter, counts as "has a letter"; VJH's ⚠️ draft is superseded, not rewritten.
       if (bodies.some((b) => text(b).includes(READY_MARK) || text(b).includes('✉️ COVER LETTER'))) {
         ok++;
-        try { comet[await cometPass(d, notes, title, company, jobUrl, hadComet)]++; }
+        try { comet[await cometPass(d, notes, title, company, jobUrl, hadComet && !RECOMPOSE)]++; }
         catch (e) { comet.failed++; console.log(`  ✖ comet ${company.slice(0, 22)} ${String(e.message).slice(0, 110)}`); }
         continue;
       }
