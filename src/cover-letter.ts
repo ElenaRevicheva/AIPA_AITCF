@@ -181,14 +181,14 @@ export function letterVoice(title: string, jd: string): { exec: boolean; model: 
 /** In her voice a sentence carrying engineering jargon is removed (the CV gets the same check from cv-guard). */
 export function dropJargonSentences(letter: string, keep: string): string {
   const v = kitVoice();
-  const flat = (x: string) => x.replace(/\s+/g, ' ').trim();
+  const flat = (x: string) => x.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
   const keepSentences = new Set(flat(keep).split(/(?<=[.!?])\s+/));
   let kept = false; // the framing sentence appears once: the trial letter of 15 Dec carried it twice
   return letter.split(/\n{2,}/).map((p) => {
     if (/^best regards/i.test(p.trim())) return p;
     if (flat(p).includes(flat(keep)) && !kept) { kept = true; return p; }
-    return p.split(/(?<=[.!?])\s+(?=["“A-Z])/)
-      .filter((x) => !keepSentences.has(flat(x)) && !(v && v.plainVoiceProblems(x).length)).join(' ');
+    return p.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/)
+      .filter((x) => !keepSentences.has(flat(x)) && !/\bcode by hand\b/i.test(x) && !(v && v.plainVoiceProblems(x).length)).join(' ');
   }).filter((p) => p.trim()).join('\n\n');
 }
 
@@ -476,7 +476,11 @@ export async function generateCoverLetter(input: {
     '- Never claim she leads, manages or builds teams, and never name tools, editors or years of experience that are not in the facts.',
     '- No placeholders of any kind. The output is pasted as-is into an application form.',
     '- No flattery about the company, no "I am passionate about", no filler.',
-    '- The second paragraph MUST contain her operating-model sentence exactly as given in the facts, word for word. Never describe her as working alone, solo or single-handed, and never apologise for or minimise her use of AI — it is how she works.',
+    voice.exec
+      // In her voice the framing sentence is inserted by code as paragraph 2 (ensureOperatingModel); a model asked to quote
+      // it wrapped it in its own sentence and the reviewer cut it in half (trial letter, 15 Dec).
+      ? '- Do NOT write her operating-model sentence or any version of "I don\'t code by hand": it is added after your first paragraph. Never describe her as working alone, solo or single-handed, and never apologise for or minimise her use of AI — it is how she works.'
+      : '- The second paragraph MUST contain her operating-model sentence exactly as given in the facts, word for word. Never describe her as working alone, solo or single-handed, and never apologise for or minimise her use of AI — it is how she works.',
     '',
     'STYLE: 150-220 words. Plain, direct, specific. Four short paragraphs at most.',
     'Open with the role. Then the two or three things from the verified facts that most directly match THIS posting, said concretely. Close with a short availability line.',
