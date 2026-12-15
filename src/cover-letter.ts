@@ -123,6 +123,70 @@ const VERIFIED_FACTS = [
   CREATIVE_FACTS,
 ].join('\n');
 
+/**
+ * Her executive voice (15 Dec 2026, Elena: every kit "tailored to my actual skills … not manual coding", in plain
+ * words). A posting that does not ask for hand coding gets the SAME switch, the same bank lines and the same framing
+ * sentence as the CV (cv-compose) and the 🛡️ technical defense (job-tailor): one source, three documents that agree.
+ * The engineering letter above is unchanged for a posting that does ask for hand coding.
+ */
+interface KitVoice { asksHandCoding: (t: string, j: string) => boolean; plainVoiceProblems: (s: string) => string[] }
+function kitVoice(): KitVoice | null {
+  try {
+    const lib = path.join(__dirname, '..', 'scripts', 'lib');
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { asksHandCoding } = require(path.join(lib, 'job-tailor.cjs'));
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { plainVoiceProblems } = require(path.join(lib, 'cv-guard.cjs'));
+    return typeof asksHandCoding === 'function' && typeof plainVoiceProblems === 'function' ? { asksHandCoding, plainVoiceProblems } : null;
+  } catch { return null; } // no switch -> the engineering letter, exactly as before
+}
+export const EXEC_OPERATING_MODEL_FALLBACK =
+  "I don't code by hand. I build with AI coding agents, Claude Code and Cursor: I decide what gets built, define what done means, check the result and answer for it.";
+/** Her framing sentence, read from the technical defense's `executive.frame` so the letter and the defense say the same. */
+export function execOperatingModel(): string {
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'interview', 'defense-bank.json'), 'utf8'));
+    const f = String(d?.executive?.frame || '').replace(/\s+/g, ' ').trim();
+    return f || EXEC_OPERATING_MODEL_FALLBACK;
+  } catch { return EXEC_OPERATING_MODEL_FALLBACK; }
+}
+function execFacts(): string {
+  try {
+    const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'applications', 'cv-bank.json'), 'utf8'));
+    const x = bank.executive;
+    if (!x) return '';
+    const strip = (t: unknown) => String(t || '').replace(/\*\*[^*]+\*\*\s*/, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+    const lines: string[] = [];
+    for (const s of x.summary || []) lines.push(strip(s.text));
+    for (const c of x.chips || []) lines.push(`Figure: ${strip(c.text ?? c)}`);
+    for (const sec of [x.built, x.shaped]) for (const b of sec?.bullets || []) lines.push(strip(b.text));
+    for (const b of x.bullets || []) lines.push(strip(b.text));
+    for (const b of x.omnibazaar || []) lines.push(`At a decentralized e-commerce marketplace, 2024-2025: ${strip(b.text ?? b)}`);
+    const egov = (bank.roles || {}).egov;
+    if (egov) lines.push(`${strip(egov.line)}.${egov.intro ? ` ${strip(egov.intro)}` : ''} ${(egov.bullets || []).map((e: { text: string }) => strip(e.text)).join(' ')}`.trim());
+    for (const l of x.live || []) lines.push(`Live: ${strip(l.text ?? l)}`);
+    // The letter never calls her a founder (employer rule, 23 Oct), so the lines that name her AI "co-founders" stay in the CV only.
+    return lines.filter((l) => l && !/\bco-?founders?\b/i.test(l)).map((l) => `- ${l}`).join('\n');
+  } catch { return ''; }
+}
+/** The posting decides the voice: { exec, model, facts }. */
+export function letterVoice(title: string, jd: string): { exec: boolean; model: string; facts: string } {
+  const v = kitVoice();
+  const facts = v && !v.asksHandCoding(title || '', jd || '') && !/\b(film|video|creative|motion|animation)\b/i.test(title || '') ? execFacts() : '';
+  if (!facts) return { exec: false, model: OPERATING_MODEL, facts: VERIFIED_FACTS };
+  const model = execOperatingModel();
+  return { exec: true, model, facts: `- Her operating model (quote it verbatim): "${model}"\n${facts}` };
+}
+/** In her voice a sentence carrying engineering jargon is removed (the CV gets the same check from cv-guard). */
+export function dropJargonSentences(letter: string, keep: string): string {
+  const v = kitVoice();
+  if (!v) return letter;
+  return letter.split(/\n{2,}/).map((p) => {
+    if (/^best regards/i.test(p.trim()) || p.includes(keep)) return p;
+    return p.split(/(?<=[.!?])\s+(?=["“A-Z])/).filter((x) => !v.plainVoiceProblems(x).length).join(' ');
+  }).filter((p) => p.trim()).join('\n\n');
+}
+
 const MIN_JD_CHARS = 200;
 const FETCH_TIMEOUT_MS = 12_000;
 const MAX_JD_CHARS = 6_000;
@@ -295,18 +359,18 @@ export function describesHerAlone(text: string): boolean {
  * model paraphrases or drops it. A prompt is a request, the code is the guarantee — so the
  * sentence is inserted as its own paragraph after the opening one when it is missing.
  */
-export function ensureOperatingModel(letter: string): string {
+export function ensureOperatingModel(letter: string, model: string = OPERATING_MODEL): string {
   const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
-  if (flat(letter).includes(OPERATING_MODEL)) return letter;
+  if (flat(letter).includes(model)) return letter;
   const paras = letter.trim().split(/\n\s*\n/);
   if (paras.length > 1) {
-    paras.splice(1, 0, OPERATING_MODEL);
+    paras.splice(1, 0, model);
     return paras.join('\n\n');
   }
   const m = letter.match(/^[\s\S]*?[.!?](\s|$)/);
   const head = m ? m[0].trim() : letter.trim();
   const rest = letter.trim().slice(head.length).trim();
-  return [head, OPERATING_MODEL, rest].filter(Boolean).join('\n\n');
+  return [head, model, rest].filter(Boolean).join('\n\n');
 }
 
 /**
@@ -318,7 +382,7 @@ export function ensureOperatingModel(letter: string): string {
  * all, the draft ships as it was gated mechanically (logged, never silent) — the note must not be blocked by a
  * reviewer outage, and a retry every ten minutes would pay for a new draft each time.
  */
-async function reviewLetterSentences(draft: string, extra = ''): Promise<{ letter: string; reviewer: string; dropped: string[] }> {
+async function reviewLetterSentences(draft: string, extra = '', facts: string = VERIFIED_FACTS): Promise<{ letter: string; reviewer: string; dropped: string[] }> {
   // The sign-off gets its own paragraph even when the model glued it to the closing line.
   const paras = draft.replace(/[ \t]*(Best regards,)/i, '\n\n$1').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const signAt = paras.findIndex((p) => /^best regards/i.test(p));
@@ -329,7 +393,7 @@ async function reviewLetterSentences(draft: string, extra = ''): Promise<{ lette
     for (const piece of p.split(/(?<=[.!?])\s+(?=["“A-Z])/)) { const t = piece.trim(); if (t) sentences.push({ p: pi, s: t }); }
   });
   if (!sentences.length) return { letter: draft, reviewer: '', dropped: [] };
-  const evidence = `${VERIFIED_FACTS}${extra}\n${ROLE_PROFILE}`;
+  const evidence = `${facts}${extra}\n${ROLE_PROFILE}`;
   const revSys = [
     'You are a strict reviewer protecting a job candidate from writing anything untrue in a cover letter.',
     'For EACH sentence: supported=true only if every claim about her (actions, results, years, titles, tools, availability, dates) is stated in the EVIDENCE. A posting duty rewritten as her experience ("I understand how client organizations operate") is unsupported. A number of years attached to a field she never held it in is unsupported.',
@@ -397,6 +461,7 @@ export async function generateCoverLetter(input: {
     };
   }
 
+  const voice = letterVoice(input.jobTitle, context);
   const systemPrompt = [
     'You write job application cover letters for one specific candidate.',
     '',
@@ -416,9 +481,13 @@ export async function generateCoverLetter(input: {
     // startup". Asked here, and enforced in code by employerSafe() below.
     '- Never name AIdeazz or "AIdeazz AI Lab", never call her a founder or co-founder of a company. Say "in the production AI systems I run" or "in my own production work". Her own products are "a tool I built".',
     'Sign off exactly as: Best regards,\\nElena Revicheva\\nhttps://linkedin.com/in/elenarevicheva',
+    ...(voice.exec ? [
+      '- HER VOICE: she is an executive who directs AI coding agents (Claude Code, Cursor); she does not write code by hand and the letter never says she does. Write in plain words a non-engineer hiring manager understands: no stack or library names, no test counts, no "pipelines", "orchestration", "RAG", "evals", "LLM" or "API". Her years as Deputy CEO and Chief Legal Officer are part of the match, not background.',
+    ] : []),
   ].join('\n');
 
-  const extra = extraFacts(input.jobTitle, context);
+  // In her voice the extras (work-record figures) are not offered: she cut them from CV version 3.
+  const extra = voice.exec ? '' : extraFacts(input.jobTitle, context);
   const userPrompt = [
     `ROLE: ${input.jobTitle}`,
     `COMPANY: ${input.company}`,
@@ -428,7 +497,7 @@ export async function generateCoverLetter(input: {
     context.slice(0, MAX_JD_CHARS),
     '',
     'VERIFIED FACTS ABOUT THE CANDIDATE (the only source you may draw on):',
-    `${VERIFIED_FACTS}${extra}`,
+    `${voice.facts}${extra}`,
     '',
     extra ? `THIS posting asks for the work these facts show. Use one or two of them, in their own words and with their numbers, where they answer a duty the posting names:${extra}` : '',
     'Write the letter body only. No subject line, no preamble, no commentary.',
@@ -457,8 +526,9 @@ export async function generateCoverLetter(input: {
     // does not state is removed ("I understand how client organizations operate…", "available to start within two
     // weeks" on the SPACE44 deal); the sign-off and the operating-model sentence are kept. If the review itself cannot
     // run, the mechanically gated draft ships — logged, never silent.
-    const reviewed = await reviewLetterSentences(draft, extra);
-    return { letter: employerSafe(ensureOperatingModel(reviewed.letter)), tailored: true,
+    const reviewed = await reviewLetterSentences(draft, extra, voice.facts);
+    const body = voice.exec ? dropJargonSentences(reviewed.letter, voice.model) : reviewed.letter;
+    return { letter: employerSafe(ensureOperatingModel(body, voice.model)), tailored: true,
       provider: reviewed.reviewer ? `${provider} + review ${reviewed.reviewer}` : provider, jdChars };
   } catch (e) {
     return {
