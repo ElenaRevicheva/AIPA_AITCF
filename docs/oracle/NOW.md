@@ -698,6 +698,10 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 15 Dec ~22:15 UTC — her CV bank polished (her yes) + wiki chapter live · cto-aipa `c92851b0` · aideazz `952b779`
+- **DONE:** executive bank: title line 'Executive leadership for AI implementation · directing AI agents · governance · operational delivery'; '19 months of operating live AI products … not staged demonstrations'; 'October 2026'; '20+ published production postmortems'; 'Three AI agents I direct' so the 6 products add up (agents ×3, EspaLuz, Audit, Atlas — from her listing text); Atlas + AI Ops Wiki links. 3 deals rebuilt, attached PDFs downloaded from HubSpot and checked (2 pages each). Wiki chapter + concept 'the-fallback-forgot-the-rule' live (blog: no).
+- **OPEN (Elena):** Fundery has no description on record — only she can give 1–2 true lines. Layout/one-page CV deliberately skipped (her stop-building rule).
+- **ROLLBACK:** `~/_session-backups/kit-bank-202612152207/`.
 ### ✅ 15 Dec ~21:45 UTC — kit made professional, her yes · cto-aipa `4a56ba7c` `6014a8b3` · Oracle md5 = commit
 - **DONE:** her executive bank: 'AI agents I direct' (was 'AI co-founders'), 'AI development system' (was 'AI Tech Co-Founder system'), figure '20+ published incident reports' (was '11,000+ job postings screened'; job-search lines out of employer documents). CV title drops a leading company name. `--rewrite-letter --only=<id>` adds a new letter on top. Kit uses the NEWEST 🛡️ note. Scale Army, Whippy, Empirical AI Strategist rebuilt; read back from HubSpot (attached PDFs downloaded): no bad words, 2 pages.
 - **NEXT:** Elena applies (newest 📋 Comet note on each deal). 2027 frame in memory `feedback_stop_bicycles_via_review_page`: paid work only, no fixing for fixing, no new paid APIs.
