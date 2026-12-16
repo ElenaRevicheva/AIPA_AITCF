@@ -107,6 +107,11 @@ const IMAGE_ENGINES = {
   gpt: { model: 'openai/gpt-image-2', price: () => 0.128,
     input: (prompt, a, refs) => ({ prompt, aspect_ratio: a, quality: 'high', output_format: 'jpeg', number_of_images: 1,
       moderation: 'auto', ...(refs.length ? { input_images: refs } : {}) }) },
+  // 16 Dec 2026: the same Seedream family as Venice's seedream edit, on Replicate (flat $0.04/image), for when Venice runs dry.
+  // Replicate's safety checker stays ON (its default).
+  seedream: { model: 'bytedance/seedream-4.5', price: () => 0.04,
+    input: (prompt, a, refs) => ({ prompt, aspect_ratio: a, size: '2K', max_images: 1,
+      ...(refs.length ? { image_input: refs } : {}) }) },
 };
 // A refusal ("flagged as sensitive") is final for that prompt. Re-phrase the shot into the implied register
 // (light, wet fabric, shadow — the bot's UNDERGROUND_EROTIC_VIDEO_ENCODING); never re-route it to a more
