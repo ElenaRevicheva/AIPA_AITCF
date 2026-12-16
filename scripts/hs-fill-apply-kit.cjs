@@ -183,7 +183,10 @@ function runBuilder(jobPath, spec, extra) {
  * { cvPath, name, shaped, why, info }.
  */
 // Lanes whose evidence lives in a hand-checked specialist CV, not in cv-bank.json (31 Oct 2026).
-const CURATED_LANES = new Set(['creative', 'geo', 'exec_support', 'language']);
+// 16 Dec 2026, her yes: exec_support LEFT this set. Its curated CV predates her 15 Dec executive voice and still carried
+// job-search lines ("1,800+ job leads from my own job search") and engineering wording; a Chief of Staff posting got it.
+// Executive-support postings now go to the composer, which uses her approved executive voice for no-coding postings.
+const CURATED_LANES = new Set(['creative', 'geo', 'language']);
 // Lanes where Elena's own hand-made CV is attached unchanged (1 Nov 2026).
 const HANDMADE_CVS = { creative: path.join(__dirname, '..', 'docs', 'applications', 'cv-by-lane', 'CV_Elena_Revicheva_creative_handmade.pdf') };
 
