@@ -698,6 +698,11 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 16 Dec ~21:35 UTC — kit: executive-support postings now get her executive CV (her yes) · cto-aipa `5cbfed56`
+- **DONE:** `exec_support` left `CURATED_LANES` in `scripts/hs-fill-apply-kit.cjs`: its curated CV still carried job-search lines ("1,800+ job leads from my own job search") and an engineering stack, and a Chief of Staff posting got it. The composer now builds these CVs in her executive voice. New deal: Whippy Founding Operator / Chief of Staff, full kit + Loom script; CV to send = `CV_Elena_Revicheva_Chief_of_Staff_Whippy.pdf` on the ✅ CV TO SEND note (one hand edit: the false heading "Billing, collections…" removed; she never owned billing).
+- **VERIFIED BY:** Oracle md5 = laptop `27c585fa`; rebuild log "her executive voice … rebuilt cv … openai:gpt-4.1 + review openai:gpt-5.1"; PDF read back from HubSpot: 2 pages, no "job search", no "Python", no "Billing". Backup `~/_session-backups/kit-cos-202612162128`.
+- **RISK:** the composer can mirror a posting duty as a heading with a line that does not prove it (reviewer flagged it, the heading still shipped). Read every executive CV's headings before sending.
+- **Whippy:** apply to ONE job. Enterprise Implementation Manager (5+ yrs) and two Nov Whippy deals are older options; Elena is recording a Loom for the CEO.
 ### ⚠️ 16 Dec — VJH: the scorer drops jobs BEFORE the judge sees them (reported, by the VJH lanes session)
 - **TRAP:** LangGraph deep analysis caps a job scoring <50 at 54, and `route_node` discards anything <55 before `submit_node` runs the judge, so a good judge rule cannot rescue a job the scorer drops. Retest the scorer whenever a judge rule changes: Oracle `~/_trial-extras/vjh-lanes/scorer6.py` (run from the VJH dir with venv python; last runs 14/14). The free scorer model over-reads warnings: keep ONE coding rule (`target_lanes.render_coding_rule_for_prompt`, shared by judge and scorer) and state plainly that she runs Make/n8n/Zapier, APIs, JSON and public GitHub herself. Reported, not re-verified here. source: Claude Code local_cfcbb2bd-73f5-4dd5-9e2d-cd73bfc542e5 cross-session message, 16 Dec 2026
 - **OPEN (check 2de18a8 first):** FoundingEngineerScorer keyword weights + golden_set.json relabel (together, or tests go red); consistency test; Get on Board and Dice words.
