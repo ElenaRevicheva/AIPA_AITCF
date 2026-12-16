@@ -698,6 +698,10 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ⚠️ 16 Dec — VJH: the scorer drops jobs BEFORE the judge sees them (reported, by the VJH lanes session)
+- **TRAP:** LangGraph deep analysis caps a job scoring <50 at 54, and `route_node` discards anything <55 before `submit_node` runs the judge, so a good judge rule cannot rescue a job the scorer drops. Retest the scorer whenever a judge rule changes: Oracle `~/_trial-extras/vjh-lanes/scorer6.py` (run from the VJH dir with venv python; last runs 14/14). The free scorer model over-reads warnings: keep ONE coding rule (`target_lanes.render_coding_rule_for_prompt`, shared by judge and scorer) and state plainly that she runs Make/n8n/Zapier, APIs, JSON and public GitHub herself. Reported, not re-verified here. source: Claude Code local_cfcbb2bd-73f5-4dd5-9e2d-cd73bfc542e5 cross-session message, 16 Dec 2026
+- **OPEN (check 2de18a8 first):** FoundingEngineerScorer keyword weights + golden_set.json relabel (together, or tests go red); consistency test; Get on Board and Dice words.
+- **Whippy (16 Dec):** the posting REQUIRES a Loom video ("Applications without one won't be considered"); no kit note had it. Fit-check note with a Loom outline added to the deal. CV to send = the newest PDF (`…Whippy-2.pdf`, 42.3 KB).
 ### ✅ 15 Dec ~22:15 UTC — her CV bank polished (her yes) + wiki chapter live · cto-aipa `c92851b0` · aideazz `952b779`
 - **DONE:** executive bank: title line 'Executive leadership for AI implementation · directing AI agents · governance · operational delivery'; '19 months of operating live AI products … not staged demonstrations'; 'October 2026'; '20+ published production postmortems'; 'Three AI agents I direct' so the 6 products add up (agents ×3, EspaLuz, Audit, Atlas — from her listing text); Atlas + AI Ops Wiki links. 3 deals rebuilt, attached PDFs downloaded from HubSpot and checked (2 pages each). Wiki chapter + concept 'the-fallback-forgot-the-rule' live (blog: no).
 - **OPEN (Elena):** Fundery has no description on record — only she can give 1–2 true lines. Layout/one-page CV deliberately skipped (her stop-building rule).
