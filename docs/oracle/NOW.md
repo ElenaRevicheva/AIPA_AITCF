@@ -698,6 +698,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 17 Dec ~21:15 UTC — VJH eval harness now runs by itself (VJH `b09f23d`)
+- **DONE:** `scripts/eval-harness-watch.sh` + 2 Oracle cron lines: daily 11:30 UTC free layers, Mondays 11:45 UTC live layers (judge verdicts + every provider). Silent on pass, Telegram on fail; log `~/logs/eval-harness.log`. Crontab backup `~/_session-backups/eval-cron-20261217/crontab.before`.
+- **corrects:** "Eval harness in production: still TODO = daily cron" (memory project_vjh_iron_rules, 23 Jun, "Elena asked") — was never wired for 6 months, now wired, because she insisted 17 Dec ("all my solutions are meant to be automatic"). source: Claude Code 85a837b2-ca4f-4c70-9f32-6d6ec405f074, her message 17 Dec ~21:00 UTC.
+- **VERIFIED BY:** live md5 `eeb99a73` = commit; first runs: daily `PASS — 1900 passed, 1 deselected` (the known stale provider_bypass test, §6); weekly `FAIL — 4 failed, 19 passed`, Telegram HTTP 200.
+- **RISK / OPEN (her wallets, not code):** the judge stands on OpenAI alone — Gemini 402 Payment Required, Groq 429, Grok 403, Claude 400. Every Monday alerts until a top-up. Never switch a provider off (golden rule 6).
+
 ### ✅ 17 Dec ~19:45 UTC — I Act TODAY cut to FRESH postings only (31 → 16), her word
 - **DONE:** Whippy Solutions Engineer → ⏳ Sent (she applied, note 123883537448); the other 3 Whippy deals closed (one application per company). 15 jobs posted over 30 days ago (or page gone) closed with `AUTO-SWEEP 2026-12-17: stale: posted <date>` so VJH does not learn a rejection. Kept: Turing Russian trainer (open pool, no date). Own CRM synced: 16 = 16.
 - **corrects:** "Age alone never removes a job" (sweep_i_act_today.py, 28 Sep) — was the rule, now she wants only fresh postings: "submitting for an opportunity that was opened half a year ago, it's ridiculous" (source: Claude Code 85a837b2-ca4f-4c70-9f32-6d6ec405f074, her message 17 Dec). Done ONCE by hand; the daily sweep and VJH intake still allow old postings — OPEN, only on her yes.
