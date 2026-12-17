@@ -698,6 +698,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 17 Dec ~19:45 UTC — I Act TODAY cut to FRESH postings only (31 → 16), her word
+- **DONE:** Whippy Solutions Engineer → ⏳ Sent (she applied, note 123883537448); the other 3 Whippy deals closed (one application per company). 15 jobs posted over 30 days ago (or page gone) closed with `AUTO-SWEEP 2026-12-17: stale: posted <date>` so VJH does not learn a rejection. Kept: Turing Russian trainer (open pool, no date). Own CRM synced: 16 = 16.
+- **corrects:** "Age alone never removes a job" (sweep_i_act_today.py, 28 Sep) — was the rule, now she wants only fresh postings: "submitting for an opportunity that was opened half a year ago, it's ridiculous" (source: Claude Code 85a837b2-ca4f-4c70-9f32-6d6ec405f074, her message 17 Dec). Done ONCE by hand; the daily sweep and VJH intake still allow old postings — OPEN, only on her yes.
+- **VERIFIED BY:** posting dates from the Ashby / Greenhouse public APIs and the posting pages; each deal read back `closedlost`; `queue-hiring-keep-act-today.cjs` → "I Act TODAY: 16 … kit copied: 16/16". **UNDO:** Oracle `~/_session-backups/sweep-stale-20261217/undo.json`.
+- 💬 They replied (100 deals): none needs her answer (old invites, automatic mail, cold pitches); follow-up radar shows no employer waiting.
+
 ### ✅ 16 Dec ~22:00 UTC — OmniBazaar lines corrected to her own facts (cv-bank `5d64cc67`)
 - **corrects:** "Led the legally compliant setup of a DAO LLC in the Marshall Islands, and its governance operations" + "Ran the interview process to hire the other co-founders" — was claimed, now "Prepared the planned DAO LLC… drafted its Operating Agreement and handled terms and pricing with the registration provider" + "Took part in interviewing candidate co-founders for the technical and marketing roles"; OmniBazaar = "an early-stage decentralized marketplace startup". Because: she left before the LLC was formed and does not know its status (an employer may ask for a reference). source: Claude Code 85a837b2-ca4f-4c70-9f32-6d6ec405f074, her message 16 Dec ~21:50 UTC.
 - **VERIFIED BY:** cv-guard 571/0; Oracle md5 = laptop `20d219d0`; Whippy Chief of Staff deal carries ONE CV file (`CV_Elena_Revicheva_Whippy_Chief_of_Staff.pdf`), read back from HubSpot with the new lines. Letter and Loom notes on that deal fixed too. Backups `~/_session-backups/kit-cos-202612162128/`.
