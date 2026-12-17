@@ -294,7 +294,10 @@ async function veniceVideo(shotId, shot, o) {
 async function video(shotId, engineOverride) {
   const shot = PLAN.shots[shotId]; if (!shot) throw new Error('no plan.shots.' + shotId);
   const engineId = engineOverride || shot.engine || 'kling';
-  const o0 = { ...shot, prompt: [shot.motion, PLAN.motion_look].filter(Boolean).join(' '), negative: PLAN.negative,
+  // 17 Dec 2026: a shot may carry its own motion_look / negative (her artworks are not the live-action cast: the film look
+  // would turn them into photographed people). Undefined -> the plan's, as before.
+  const o0 = { ...shot, prompt: [shot.motion, shot.motion_look === undefined ? PLAN.motion_look : shot.motion_look].filter(Boolean).join(' '),
+    negative: shot.negative === undefined ? PLAN.negative : shot.negative,
     duration: shot.duration_by_engine?.[engineId] ?? shot.duration };
   if (engineId === 'venice') return veniceVideo(shotId, shot, o0);
   const eng = ENGINES[engineId]; if (!eng) throw new Error('unknown engine ' + engineId);
