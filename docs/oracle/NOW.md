@@ -698,6 +698,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 17 Dec ~23:50 UTC — VJH judge reads the FREE Gemini key first (VJH `2716bc4`)
+- **DONE:** `llm_judge._call_llm` Gemini tier = `GEMINI_FREE_API_KEY` (in VJH .env since 1 Nov, used only by the screenshot reader) → then `GEMINI_API_KEY` (prepaid, 402 depleted, kept connected, rule 6). `test_provider_chain` got a `gemini-free` line. Oracle md5 = commit (`db3930ab`, `89ec1547`); backup `~/_session-backups/judge-free-gemini-20261217/`; `vibejobhunter.service` restarted 23:50:23 > file 23:49:40.
+- **VERIFIED BY:** fresh venv call → answered with 0 failed providers; `judge_fit` on a sample → "matches lane a"; provider test `5 passed, 4 failed` (gemini-free + openai pass; paid gemini 402, grok 403 team blocked, claude 400 no credit, groq 429 free rate limit — answers between bursts).
+- **OPEN:** `serpapi-jobs` (Bright Data door) still holds the old judge in memory until its next restart — not restarted on purpose (a restart spends a paid run). Fleet key census (fingerprints only): free = Groq ×2 orgs (570a0075 VJH/EspaLuz, 7baf09bf OpenClaw/dragontrade), Gemini free daf7efc6; paid answering = OpenAI d085e3d5 + 7da89c44, DeepSeek a7d935ab (cto-aipa). No OpenRouter/Cerebras/Mistral key exists anywhere.
+- **Noted, not fixed:** response detector re-files non-job mail as `[HIRING-VJH-LEAD]` "They replied" (StartX reminder ×2, "capital for Omnibazaar", a profit-share pitch — 17 Dec 20:15–22:20).
+
 ### ✅ 17 Dec ~21:15 UTC — VJH eval harness now runs by itself (VJH `b09f23d`)
 - **DONE:** `scripts/eval-harness-watch.sh` + 2 Oracle cron lines: daily 11:30 UTC free layers, Mondays 11:45 UTC live layers (judge verdicts + every provider). Silent on pass, Telegram on fail; log `~/logs/eval-harness.log`. Crontab backup `~/_session-backups/eval-cron-20261217/crontab.before`.
 - **corrects:** "Eval harness in production: still TODO = daily cron" (memory project_vjh_iron_rules, 23 Jun, "Elena asked") — was never wired for 6 months, now wired, because she insisted 17 Dec ("all my solutions are meant to be automatic"). source: Claude Code 85a837b2-ca4f-4c70-9f32-6d6ec405f074, her message 17 Dec ~21:00 UTC.
