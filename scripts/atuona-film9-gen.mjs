@@ -188,6 +188,7 @@ const resolveImg = async ref => upload(path.join(BASE, 'img', ref.endsWith('.jpg
 const VENICE_IMAGE = {
   'flux-2-max-edit': n => 0.12 + 0.035 * Math.max(0, n - 1),
   'gpt-image-2-5-flare-edit': n => 0.15 + 0.01 * Math.max(0, n - 1),
+  'gpt-image-2-6-sunburst-edit': n => 0.16 + 0.0105 * Math.max(0, n - 1),   // 18 Dec 2026, Venice /models: 2K high $0.16 + $0.0105 per extra image (#1 on LMArena image edit)
   'nano-banana-pro-edit': () => 0.23, 'flux-3-image-edit': () => 0.29,   // 2K; flux-3 corrected 11 Oct (Venice /models: 2K $0.29)
   'nano-banana-2-1-edit': () => 0.14,   // 11 Oct 2026, Venice /models: 2K $0.14
   'grok-imagine-quality-edit': n => 0.09 + 0.012 * n,
