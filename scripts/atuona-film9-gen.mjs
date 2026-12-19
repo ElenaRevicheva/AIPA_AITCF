@@ -274,6 +274,10 @@ async function veniceVideo(shotId, shot, o) {
     image_url: `data:image/jpeg;base64,${fs.readFileSync(path.join(BASE, 'img', `${src}.jpg`)).toString('base64')}`,
     duration: `${o.duration}s`, resolution: process.env.VENICE_VIDEO_RES || '1080p', aspect_ratio: '16:9' };
   for (const k of (process.env.VENICE_OMIT || '').split(',').filter(Boolean)) delete body[k];  // some models refuse aspect_ratio/resolution
+  // 19 Dec 2026: Venice now refuses face-bearing media on Seedance without a v2.0 face-consent attestation (needs_consent;
+  // docs.venice.ai/guides/media/seedance-face-consent). Sent ONLY when Elena herself gave it for that run ("Sure, I give my
+  // consent", 19 Dec, vsalon18c): set VENICE_CONSENT=seedance per run, never as a default.
+  if (process.env.VENICE_CONSENT === 'seedance') body.consents = { seedance: { confirmed_terms_and_privacy: true, confirmed_legal_right: true, confirmed_screening_acknowledged: true } };
   const q = await post('/video/quote', body);
   const usd = Number((q.stdout.match(/"quote"\s*:\s*([\d.]+)/) || [])[1]);
   if (!Number.isFinite(usd)) throw new Error('Venice gave no quote: ' + q.stdout.slice(0, 200));
