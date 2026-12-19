@@ -326,8 +326,8 @@ if 'E' in STYLES:
   MUR = [murmur([humc, hum, chant], 900 + k) for k in range(40)]
   # the level of each element per part: 0 doll, 1 staircase, 2 museum, 3 window, 4 hooks, 5 salon, 6 glitch, 7 couples
   DRUM = [0.0, 1.0, 0.0, 0.55, 1.0, 0.0, 1.0, 1.0]; BASSG = [0.5, 1.0, 0.35, 0.7, 1.0, 0.0, 1.0, 1.0]; STR = [0.8, 0.85, 1.0, 0.7, 1.15, 1.0, 0.6, 1.1]
-  if len(TB) > 9:                    # 19 Dec, the finale added (her word): 8 = the shore still (strings swell, no drums), 9 = the run (full)
-      DRUM += [0.0, 1.0]; BASSG += [0.4, 1.0]; STR += [1.0, 1.15]
+  if len(TB) > 9:                    # 19 Dec, the finale added (her word): 8 = the run (full), 9 = the closing pole dance (full, strings up)
+      DRUM += [1.0, 0.85]; BASSG += [1.0, 1.0]; STR += [1.1, 1.2]   # (was 8 = the shore still, no drums; she cut the still 19 Dec)
   NB = int(LEN / BAR) + 1
   for b in range(NB):
       t0 = b * BAR; s = sec(t0); ch = (b // 2) % 4
@@ -335,7 +335,7 @@ if 'E' in STYLES:
       m.put('PAD', strings_note(D3 * 2 ** (CHE[ch][0] / 12) / 2, BAR + 0.4, 0.7 * STR[s]), t0, 1.0, -0.2)      # the low section
       for k in CHE[ch][1:]: m.put('PAD', strings_note(D3 * 2 ** (k / 12), BAR + 0.4, 0.45 * STR[s]), t0, 1.0, 0.25)
       m.put('VERB', strings_note(D3 * 2 ** (CHE[ch][1] / 12), BAR, 0.4 * STR[s]), t0, 0.6)
-      if b % 4 == 0 and (s in (1, 3, 4, 7, 9) or (s == 0 and b >= 4)):                                   # the hook, 4 bars long
+      if b % 4 == 0 and (s in (1, 3, 4, 7, 8, 9) or (s == 0 and b >= 4)):                                   # the hook, 4 bars long
           tt = t0
           for k, d in HOOK[(b // 4) % 2]:
               if k is not None:
