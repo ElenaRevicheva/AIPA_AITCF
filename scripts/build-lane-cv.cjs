@@ -294,7 +294,8 @@ async function buildLane(lane, job = null) {
         cx += regular.widthOfTextAtSize(b.t, 7.5);
       }
     });
-    drawText('Full-time or contract  ·  Remote worldwide or on-site in Panama City  ·  UTC-5', {
+    // 19 Dec 2026 (Elena): one application's CV also says what recruiters filter on (facts as in comet-prompt.cjs).
+    drawText(`Full-time or contract  ·  Remote worldwide or on-site in Panama City  ·  UTC-5${job ? '  ·  Available immediately  ·  No sponsorship needed for remote work' : ''}`, {
       y: PAGE_H - 114,
       size: 7.5,
       font: regular,

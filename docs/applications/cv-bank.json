@@ -953,6 +953,36 @@
         "**Evaluate** the proof, and reject changes that make it worse.",
         "**Operate** and improve it from production evidence."
       ]
+    },
+    "own_headings": {
+      "_note": "Elena, 19 Dec 2026: in her voice the posting-shaped sections carry HER section names, never a piece copied from the posting (a copied piece printed half-sentences, TRM 16 Dec, and a duty she never did, Whippy 16 Dec). Names from the CVs she sent to Whippy (17 Dec) and TRM (19 Dec).",
+      "names": [
+        "Integrations and CRM data",
+        "Integrations and monitoring",
+        "Evals and output quality",
+        "When something breaks"
+      ]
+    },
+    "ai_first": {
+      "_note": "Elena, 19 Dec 2026: AI roles (implementation, automation, AI systems, strategist, solutions) lead with her AI work, executive years after it; leadership and operations roles (Chief of Staff, operations lead) keep the executive-first order above. Summary = the opening she sent to Whippy, 17 Dec. Chips = the executive chips, AI first.",
+      "headline_tail": "AI agents · workflow automation · integrations · testing before go-live",
+      "summary": [
+        {
+          "id": "xa-builds-and-runs-ai",
+          "text": "I build and run AI agents, workflows and integrations on live systems. I scope the problem, decide what to automate and where a person must approve, and check the result before I trust it. I do this with Claude Code, Cursor and an AI development system I designed: I direct and review the work, and AI agents write, test and deploy the code. Since May 2025 that has meant 19 months of live products with real users, production incidents and documented repairs."
+        },
+        {
+          "id": "xa-executive-before",
+          "text": "Before that I was Deputy CEO and Chief Legal Officer of a public e-government operator in Russia for seven years, digitising public services and working with government stakeholders. Based in Panama since 2022."
+        }
+      ],
+      "chips": [
+        "xc-19-months-live",
+        "xc-6-products",
+        "xc-3000-crm-records",
+        "xc-20-postmortems",
+        "xc-7-yrs-deputy-ceo"
+      ]
     }
   }
 }

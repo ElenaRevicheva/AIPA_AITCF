@@ -52,6 +52,22 @@ function bankProblem(bank) {
   return '';
 }
 
+/**
+ * 19 Dec 2026 (Elena): in her voice, which comes first. AI roles (implementation, automation, AI systems, strategist,
+ * solutions) lead with her AI work; leadership and operations roles (Chief of Staff, operations lead) keep the
+ * executive-first order. Production evidence: all 12 kit CVs of 15-18 Dec were executive-first, and the two AI-role CVs
+ * she actually sent (Whippy 17 Dec, TRM 19 Dec) were both rewritten by hand to lead with the AI work.
+ * Decided by the posting TITLE only; anything that matches neither keeps the old executive-first order.
+ */
+const LEADERSHIP_TITLE_RE = /chief of staff|\bCOO\b|chief operating|head of operations|director of operations|operations (lead|manager|director)|business operations|founding operator/i;
+const AI_ROLE_TITLE_RE = /\bAI\b|artificial intelligence|automation|agentic|\bagents?\b|\bLLMs?\b|\bGTM\b.*\bsystems?\b|solutions? (engineer|consultant|architect|lead|specialist)|implementation|enablement|adoption|strategist/i;
+function aiFirstRole(title) {
+  const t = String(title || '');
+  if (/chief of staff|founding operator/i.test(t)) return false;
+  if (LEADERSHIP_TITLE_RE.test(t) && !/\bAI\b|automation/i.test(t)) return false;
+  return AI_ROLE_TITLE_RE.test(t);
+}
+
 function loadBank(file = BANK) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -144,6 +160,11 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   const X = bank.executive;
   const plain = Boolean(X && lane !== 'creative' && !asksHandCoding(title, posting));
   if (plain) log('  ⓘ compose: the posting does not ask for hand coding — her executive voice');
+  // 19 Dec 2026 (Elena): her own section names instead of a piece copied from the posting, and AI-first order for AI roles.
+  // Both live in cv-bank.json `executive`; a bank without them behaves exactly as before.
+  const OWN = plain && X.own_headings && Array.isArray(X.own_headings.names) && X.own_headings.names.length ? X.own_headings.names : null;
+  const AF = plain && X.ai_first && Array.isArray(X.ai_first.summary) && X.ai_first.summary.length && aiFirstRole(title) ? X.ai_first : null;
+  if (AF) log('  ⓘ compose: an AI role — her AI work first, executive years after it');
   const extras = plain ? [] : postingExtras(title, posting, bank);
   if (extras.length) log(`  ⓘ compose: ${extras.length} extra line(s) fit this posting: ${extras.map((x) => x.id).join(', ')}`);
   const bullets = plain ? [...X.bullets] : [...bank.bullets, ...extras];
@@ -170,8 +191,12 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
 
   const system = [
     'You arrange a CV for ONE job from a BANK of checked lines. You never write CV text: you only choose ids and headings.',
-    'HEADINGS: choose 3-5 headings for her current role. Copy each WORD FOR WORD from one line of the POSTING that describes the WORK of the job (what the person will do, own or deliver) — a contiguous piece of that line, 12-70 characters.',
-    'Keep the posting\'s exact word forms and punctuation inside the piece you copy ("driving feature scope", not "drive feature scope"; "managing project roadmaps", not "manage project roadmaps"): a heading that is not a character-for-character substring of the posting is rejected and costs an attempt.',
+    ...(OWN ? [
+      `HEADINGS: choose the headings ONLY from her own section names, written exactly as here: ${OWN.map((n) => `"${n}"`).join(', ')}. Pick the ones whose lines show the work THIS posting needs; never copy a heading from the posting.`,
+    ] : [
+      'HEADINGS: choose 3-5 headings for her current role. Copy each WORD FOR WORD from one line of the POSTING that describes the WORK of the job (what the person will do, own or deliver) — a contiguous piece of that line, 12-70 characters.',
+      'Keep the posting\'s exact word forms and punctuation inside the piece you copy ("driving feature scope", not "drive feature scope"; "managing project roadmaps", not "manage project roadmaps"): a heading that is not a character-for-character substring of the posting is rejected and costs an attempt.',
+    ]),
     'Never use a requirement as a heading (years of experience, a degree, a language level, a certificate, a tool she must already know): every line under a heading claims she has done that work.',
     ...(plain ? [
       'The headings sit under her CURRENT role (AIdeazz AI Lab); their ids come ONLY from BULLETS. Choose 2-3 headings.',
@@ -193,7 +218,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     ...(lessons.length ? ['LESSONS — the independent reviewer said these earlier CVs for this kind of role did NOT read as the job. Do not repeat the pattern:',
       ...lessons.map((l) => `- ${l}`), ''] : []),
     ...(extras.length ? [`THIS posting asks for the work these lines show: ${extras.map((x) => x.id).join(', ')}. Use each one that shows a duty you chose as a heading; leave out any that does not.`, ''] : []),
-    'Return {"sections":[{"heading":"verbatim piece of a posting duty line","ids":["b-…"]}],"summary":[],"chips":[],"intro":"","live":[],"omnibazaar":[],"egov":[]}',
+    `Return {"sections":[{"heading":"${OWN ? 'one of her section names' : 'verbatim piece of a posting duty line'}","ids":["b-…"]}],"summary":[],"chips":[],"intro":"","live":[],"omnibazaar":[],"egov":[]}`,
   ].join('\n');
 
   let lastReason = '';
@@ -212,11 +237,19 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     const used = new Set();
     const sections = [];
     for (const s of Array.isArray(pick && pick.sections) ? pick.sections : []) {
-      const heading = fitHeading((s && s.heading) || '');
-      if (heading.length < 12 || heading.length > 70) { problems.push(`heading "${heading.slice(0, 40)}" must be 12-70 characters`); continue; }
-      // STRICT substring, not quotedIn(): quotedIn forgives a model-written "label:" in front of a real quote, and that
-      // label would print on the CV (code review, 11 Oct 2026). Case, dashes and quote styles still do not matter.
-      if (!norm(posting).includes(norm(heading))) { problems.push(`heading "${heading.slice(0, 50)}" is not copied word for word from the posting`); continue; }
+      let heading;
+      if (OWN) {
+        // Her voice (19 Dec 2026): the heading must be one of her own section names, printed exactly as she wrote it.
+        const raw = String((s && s.heading) || '');
+        heading = OWN.find((n) => norm(n) === norm(raw));
+        if (!heading) { problems.push(`heading "${raw.slice(0, 50)}" is not one of her section names (${OWN.join(', ')})`); continue; }
+      } else {
+        heading = fitHeading((s && s.heading) || '');
+        if (heading.length < 12 || heading.length > 70) { problems.push(`heading "${heading.slice(0, 40)}" must be 12-70 characters`); continue; }
+        // STRICT substring, not quotedIn(): quotedIn forgives a model-written "label:" in front of a real quote, and that
+        // label would print on the CV (code review, 11 Oct 2026). Case, dashes and quote styles still do not matter.
+        if (!norm(posting).includes(norm(heading))) { problems.push(`heading "${heading.slice(0, 50)}" is not copied word for word from the posting`); continue; }
+      }
       if (REQUIREMENT_RE.test(heading)) { problems.push(`heading "${heading.slice(0, 50)}" is a requirement, not a duty`); continue; }
       if (plain && plainVoiceProblems(heading).length) { problems.push(`heading "${heading.slice(0, 50)}" names an engineering tool (${plainVoiceProblems(heading)[0]}); choose a duty in plain words`); continue; }
       const sIds = Array.isArray(s.ids) ? s.ids.map(String) : [];
@@ -336,19 +369,19 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
     if (plain) {
       // Her voice, fixed from the bank: no per-job pitch here — the pitch is model-written and her opening carries the
       // message she asked for ("AI coding agents, Claude Code and Cursor, write ... it").
+      const built = { heading: X.built.heading, bullets: X.built.bullets.map((b) => b.text) };
+      const shaped = { heading: X.shaped.heading, bullets: X.shaped.bullets.map((b) => b.text) };
       Object.assign(spec, {
-        headline: `${title} — ${X.headline_tail}`,
-        summary: X.summary.map((x) => x.text),
-        chips: X.chips.map((x) => x.text),
+        headline: `${title} — ${AF ? AF.headline_tail : X.headline_tail}`,
+        summary: (AF ? AF.summary : X.summary).map((x) => x.text),
+        chips: voiceChips(),
         steps: X.steps,
-        sections: [
-          { heading: X.built.heading, bullets: X.built.bullets.map((b) => b.text) },
-          { heading: X.shaped.heading, bullets: X.shaped.bullets.map((b) => b.text) },
-          ...spec.sections.slice(0, 3),
-        ],
+        // 19 Dec 2026: an AI role reads AI work → her section names → executive years; everything else as before.
+        sections: AF ? [built, ...spec.sections.slice(0, 3), shaped] : [built, shaped, ...spec.sections.slice(0, 3)],
         live: X.live,
         tools: X.tools,
       });
+      spec._composed.order = AF ? 'ai-first' : 'executive-first';
       spec.roles.aideazz.intro = X.intro;
       spec.roles.omnibazaar.bullets = X.omnibazaar;
       spec.roles.egov.bullets = bank.roles.egov.bullets.map((x) => x.text);
@@ -378,14 +411,22 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
    * "What I built, with AI agents as my team" and "How my executive years shaped it", word for word from cv-bank.json
    * `executive` (her CV version 3) — never the engineering CV. No model writes or picks anything here.
    */
+  /** Her chips: the executive ones as they are, or (AI role) the same chips in her AI-first order. Unknown ids are skipped. */
+  function voiceChips() {
+    if (!AF || !Array.isArray(AF.chips) || !AF.chips.length) return X.chips.map((x) => x.text);
+    const byChip = Object.fromEntries(X.chips.map((x) => [x.id, x.text]));
+    const out = AF.chips.map((id) => byChip[id]).filter(Boolean);
+    return out.length ? out : X.chips.map((x) => x.text);
+  }
+
   function baseExecutive(why) {
     const spec = {
       _note: 'Her base executive CV by scripts/lib/cv-compose.cjs: every line verbatim from docs/applications/cv-bank.json `executive`.',
       base_lane: lane,
       cv: cvName,
-      headline: `${title} — ${X.headline_tail}`,
-      summary: X.summary.map((x) => x.text),
-      chips: X.chips.map((x) => x.text),
+      headline: `${title} — ${AF ? AF.headline_tail : X.headline_tail}`,
+      summary: (AF ? AF.summary : X.summary).map((x) => x.text),
+      chips: voiceChips(),
       steps: X.steps,
       roles: {
         aideazz: { line: bank.roles.aideazz.line, intro: X.intro },
@@ -402,7 +443,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
       education: bank.education,
       languages: bank.languages,
       note: bank.figures_note,
-      _composed: { shape: SHAPE, provider: 'her base executive CV (no model)', reviewer: '', ids: [], fit_note: '', voice: 'executive', base: true, why: String(why).slice(0, 200) },
+      _composed: { shape: SHAPE, provider: 'her base executive CV (no model)', reviewer: '', ids: [], fit_note: '', voice: 'executive', order: AF ? 'ai-first' : 'executive-first', base: true, why: String(why).slice(0, 200) },
     };
     const jargon = [spec.headline, ...spec.summary, ...spec.chips, spec.tools, spec.roles.aideazz.intro,
       ...spec.sections.flatMap((x) => [x.heading, ...x.bullets])].flatMap((t) => plainVoiceProblems(t));
@@ -433,4 +474,4 @@ function pastWarnings(lane, cvName, max = 4) {
   return out;
 }
 
-module.exports = { composeCv, loadBank, bankProblem, fitHeading, headingOf, overlap, pastWarnings, REQUIREMENT_RE, BANK, SHAPE };
+module.exports = { composeCv, aiFirstRole, loadBank, bankProblem, fitHeading, headingOf, overlap, pastWarnings, REQUIREMENT_RE, BANK, SHAPE };
