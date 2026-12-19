@@ -25,5 +25,8 @@ def card(name, title, sub, d, size_max, bg, fade_in):
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + src + ['-vf', f'{look}{draw},{fades}', '-t', str(d), '-r', '24',
                     '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', o], check=True, cwd=R)
     return o
+if os.environ.get('CARD_TITLE'):   # 19 Dec: another film's opening card in the same design (her word for #082: "Dolls' Postmortems
+    # should sit exactly like Mortal Kombat sits, like a name of the movie"): CARD_NAME, CARD_TITLE, CARD_SUB; nothing else is made
+    print(card(os.environ['CARD_NAME'], os.environ['CARD_TITLE'], os.environ['CARD_SUB'], 4.4, 40, cover, False)); sys.exit(0)
 print(card('intro_mortal_kombat', 'Mortal Kombat', '11.12.2026 · ATUONA.XYZ GALLERY · FRAGMENTS #101', 4.4, 40, cover, False))
 print(card('outro_atuona', 'Atuona', 'atuona.xyz // Paradise.js · by Kira Velerevich', 4.2, 56, None, True))
