@@ -292,3 +292,86 @@ if 'D' in STYLES:
       if calm and b % 4 == 1: m.put('VERB', CHD[(b // 4 + 32) % len(CHD)], t0, 0.38, 0.3); m.put('DUB', CHD[(b // 4 + 40) % len(CHD)], t0 + 2 * B_, 0.28, -0.3)   # the humming, far away
   for th, kind in HITS: m.put('DRY', (tam if kind == 'tam' else metal)[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', (tam if kind == 'tam' else metal)[: int(3 * SR)], th, 0.3)
   save(m.render(0.75 * B_, 0.6, 0.95, hiss=0.25, dust=0.3, warm=7500), 'MK_v16_music_D_smoke_noir' + TAG)   # her ear: the hiss + dust "rain" was too loud (1.3 / 1.2)
+
+# ---------------- E  VELVET CONFESSION (19 Dec 2026, the poem #082 INTRO; her words: "seductive striptease underground aesthetic",
+#                  a mid-90s orchestral trip-hop confession; a style, never another song's melody). 96 BPM, D Hijaz (D Eb F# G A Bb C:
+#                  the eastern minor with the augmented second), a laid-back broken beat (kick on 1, the "a" of 2 and the "and" of 3,
+#                  a dry snare with a darbuka doum on 2 and 4, swung hats), a slinky syncopated bass, a bowed string section that
+#                  swells and sings a slow eastern hook, the duduk and the women's humming as breath. Laid on the INTRO's own clock
+#                  (MS_INTRO = the part boundaries in seconds): the doll opens on strings and breath, the groove grows under the
+#                  pole dance, full on the staircase, a heartbeat under the museum kiss, soft at the window, heaviest on the hooks,
+#                  breath and sea in the salon, the groove tape-stuttered on the A glitch, the last hit on the couples, a long tail.
+def strings_note(f, d, g=1.0, att=0.35, vib=5.4):     # a bowed section: 7 detuned voices, delayed vibrato, soft bow attack
+    n = int(d * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    vd = np.minimum(1, t / 0.6) * 0.0045 * f
+    for j, det in enumerate((-0.11, -0.06, -0.02, 0.0, 0.03, 0.07, 0.12)):
+        ff_ = f * 2 ** (det / 12); ph = 2 * np.pi * np.cumsum(ff_ + vd * np.sin(2 * np.pi * (vib + 0.17 * j) * t + j)) / SR
+        y += sum(np.sin(h * ph + j * h) / h / np.sqrt(1 + (h * ff_ / 2400) ** 4) for h in range(1, 16))
+    e = np.minimum(1, t / att) ** 1.5 * np.minimum(1, (d - t) / 0.35)
+    return y * e / 7 * 0.32 * g
+def snare():
+    n = int(0.35 * SR); t = np.arange(n) / SR
+    y = 0.8 * bandnoise(n, 180, 7000, 21) * np.exp(-t * 16) + 0.6 * np.sin(2 * np.pi * 186 * t) * np.exp(-t * 28)
+    return np.tanh(1.6 * y) / 1.2
+if 'E' in STYLES:
+  BPM = 96; B_ = 60 / BPM; BAR = 4 * B_
+  TB = [float(x) for x in os.environ.get('MS_INTRO', '0,19.583,59.333,70.167,81.792,97.792,101.792,105.792,108.792').split(',')]
+  LEN = TB[-1] + 3.5; N = int(LEN * SR)
+  sec = lambda t: max(i for i in range(len(TB) - 1) if TB[i] <= t + 1e-6) if t < TB[-1] else len(TB) - 2
+  m = Mix(); KK = kick('dub'); SN = snare(); A4 = D3 * 2
+  CHE = [[0, 4, 7], [1, 5, 8], [-7, -4, 0], [0, 4, 7]]                 # D  Eb  Gm  D : the Hijaz colour
+  HOOK = [[(7, 1.5), (8, .5), (7, 1), (4, 1), (5, 1.5), (4, .5), (1, 2), (4, 1), (5, 1), (7, 1), (8, 1), (7, 3), (None, 1)],
+          [(12, 1.5), (10, .5), (8, 1), (7, 1), (8, 1.5), (7, .5), (4, 2), (5, 1), (4, 1), (1, 1), (4, 1), (0, 4)]]
+  BASSE = [(0, 0, .7), (0, 1.5, .35), (12, 2, .3), (0, 2.5, .4), (1, 3, .4), (-2, 3.5, .45)]   # (semitone, beat, beats)
+  MUR = [murmur([humc, hum, chant], 900 + k) for k in range(40)]
+  # the level of each element per part: 0 doll, 1 staircase, 2 museum, 3 window, 4 hooks, 5 salon, 6 glitch, 7 couples
+  DRUM = [0.0, 1.0, 0.0, 0.55, 1.0, 0.0, 1.0, 1.0]; BASSG = [0.5, 1.0, 0.35, 0.7, 1.0, 0.0, 1.0, 1.0]; STR = [0.8, 0.85, 1.0, 0.7, 1.15, 1.0, 0.6, 1.1]
+  NB = int(LEN / BAR) + 1
+  for b in range(NB):
+      t0 = b * BAR; s = sec(t0); ch = (b // 2) % 4
+      if t0 >= TB[-1]: break
+      m.put('PAD', strings_note(D3 * 2 ** (CHE[ch][0] / 12) / 2, BAR + 0.4, 0.7 * STR[s]), t0, 1.0, -0.2)      # the low section
+      for k in CHE[ch][1:]: m.put('PAD', strings_note(D3 * 2 ** (k / 12), BAR + 0.4, 0.45 * STR[s]), t0, 1.0, 0.25)
+      m.put('VERB', strings_note(D3 * 2 ** (CHE[ch][1] / 12), BAR, 0.4 * STR[s]), t0, 0.6)
+      if b % 4 == 0 and (s in (1, 3, 4, 7) or (s == 0 and b >= 4)):                                   # the hook, 4 bars long
+          tt = t0
+          for k, d in HOOK[(b // 4) % 2]:
+              if k is not None:
+                  x = strings_note(A4 * 2 ** (k / 12), d * B_ + 0.25, 0.55 * STR[s], att=0.18)
+                  m.put('DRY', x, tt, 0.9, 0.1); m.put('VERB', x, tt, 0.45)
+              tt += d * B_
+      ba = BASSG[s] if not (s == 0 and t0 < 5.0) else 0.0
+      for k, bt, ln in BASSE:
+          if ba: m.put('PAD', bass(D3 / 4 * 2 ** ((k + CHE[ch][0]) / 12), ln * B_, 'deep'), t0 + bt * B_ + (0.025 if bt % 1 else 0), 0.26 * ba)
+      for q in range(4):
+          tb = t0 + q * B_; sq = sec(tb); dg = DRUM[sq] if not (sq == 0 and tb >= 9.8) else 0.55
+          if sq == 2: m.put('DRY', KK, tb, 0.42) if q in (0, 2) else None; m.put('DRY', KK, tb + 0.22, 0.25) if q in (0, 2) else None   # the heartbeat
+          if not dg: continue
+          if q == 0: m.put('DRY', KK, tb, 0.55 * dg); m.duck(tb, 0.35, 0.3)
+          if q == 1: m.put('DRY', KK, tb + 0.75 * B_, 0.42 * dg)
+          if q == 2: m.put('DRY', KK, tb + 0.5 * B_, 0.48 * dg); m.duck(tb + 0.5 * B_, 0.3, 0.3)
+          if q in (1, 3) and dg > 0.6: m.put('DRY', SN, tb, 0.42 * dg); m.put('VERB', SN, tb, 0.22 * dg); m.put('DRY', DOUM[q % len(DOUM)].mean(1), tb, 0.35 * dg)
+          for st in range(4):
+              sw = 0.045 if st % 2 else 0.0
+              m.put('DRY', HAT_C, tb + st * B_ / 4 + sw, (0.22 if st == 2 else 0.11) * dg, 0.3)
+          if q == 3 and b % 2: m.put('DRY', TAK[b % len(TAK)].mean(1), tb + 0.5 * B_, 0.3 * dg, -0.3)
+      if s in (0, 2, 5) and b % 2 == 0: m.put('DUB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.45, 0.3 - 0.6 * (b % 4 == 0)); m.put('VERB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.4)
+      if s in (1, 3) and b % 6 == 3:
+          a = [3, 14, 25, 36][(b // 6) % 4]; m.put('DUB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 1.1, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 0.3)
+  for th in (TB[4], TB[7]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
+  for th in (TB[1], TB[2], TB[6]): m.put('DRY', metal[: int(2 * SR)], th, 0.3); m.put('VERB', metal[: int(2 * SR)], th, 0.25)
+  sea = lowpass(np.stack([bandnoise(int(5 * SR), 60, 3000, 31), bandnoise(int(5 * SR), 60, 3000, 32)], 1), 900) * np.sin(np.pi * np.linspace(0, 1, int(5 * SR)))[:, None] ** 2
+  m.put('PAD', sea, TB[5] - 0.5, 0.35)
+  m.put('DRY', strings_note(D3, LEN - TB[7], 0.9, att=0.05), TB[7], 1.0); m.put('VERB', strings_note(D3 * 2, LEN - TB[7], 0.6, att=0.05), TB[7], 0.8)   # the last chord rings out
+  M = m.render(0.75 * B_, 0.45, 0.8, hiss=0.3, dust=0.5, warm=11000)
+  # the A glitch: the groove tape-stuttered on the glitch's own bursts (its energy curve), clean in its first 0.25 s and last 0.6 s
+  g0, g1 = TB[6], TB[7]; src = M[int((g0 - BAR / 2) * SR):int(g0 * SR)].copy(); r = np.random.default_rng(82); t = g0 + 0.25
+  while t < g1 - 0.6:
+      u = t - g0; en = max(a * np.exp(-((u - c) / w) ** 2) for c, w, a in [(0.45, .1, .7), (0.95, .12, .9), (1.65, .35, 1.), (2.35, .1, .8), (2.85, .14, .95), (3.2, .12, 1.)])
+      L = int(SR * (B_ / 8 if en > 0.6 else B_ / 4)); i = int(t * SR)
+      if en > 0.3:
+          a = int(r.integers(0, len(src) - L)); piece = src[a:a + L] * np.linspace(1, 0.85, L)[:, None]
+          if r.random() < 0.3 * en: piece = piece[::2].repeat(2, 0)[:L]           # an octave-down tape drop
+          M[i:i + L] = M[i:i + L] * (1 - en) + piece * en
+      t += L / SR
+  save(M, 'ATUONA_082_INTRO_music_E_velvet_confession' + TAG)
