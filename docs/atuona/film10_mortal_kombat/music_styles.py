@@ -327,7 +327,9 @@ if 'E' in STYLES:
   # the level of each element per part: 0 doll, 1 staircase, 2 museum, 3 window, 4 hooks, 5 salon, 6 glitch, 7 couples
   DRUM = [0.0, 1.0, 0.0, 0.55, 1.0, 0.0, 1.0, 1.0]; BASSG = [0.5, 1.0, 0.35, 0.7, 1.0, 0.0, 1.0, 1.0]; STR = [0.8, 0.85, 1.0, 0.7, 1.15, 1.0, 0.6, 1.1]
   if len(TB) > 9:                    # 19 Dec, the finale added (her word): 8 = the run (full), 9 = the closing pole dance (full, strings up)
-      DRUM += [1.0, 0.85]; BASSG += [1.0, 1.0]; STR += [1.1, 1.2]   # (was 8 = the shore still, no drums; she cut the still 19 Dec)
+      n_ = len(TB) - 10                # v5 (her order, 19 Dec): 8 = the closing dance, 9 = the run, 10 = the last still (drums out)
+      DRUM += [0.85, 1.0, 0.0][:n_ + 1] if n_ >= 2 else [1.0, 0.85]; BASSG += [1.0, 1.0, 0.3][:n_ + 1] if n_ >= 2 else [1.0, 1.0]
+      STR += [1.2, 1.1, 1.3][:n_ + 1] if n_ >= 2 else [1.1, 1.2]
   NB = int(LEN / BAR) + 1
   for b in range(NB):
       t0 = b * BAR; s = sec(t0); ch = (b // 2) % 4
@@ -360,7 +362,7 @@ if 'E' in STYLES:
       if s in (0, 2, 5) and b % 2 == 0: m.put('DUB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.45, 0.3 - 0.6 * (b % 4 == 0)); m.put('VERB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.4)
       if s in (1, 3) and b % 6 == 3:
           a = [3, 14, 25, 36][(b // 6) % 4]; m.put('DUB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 1.1, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 0.3)
-  for th in (TB[4], TB[7]) + ((TB[9],) if len(TB) > 9 else ()): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
+  for th in (TB[4], TB[7]) + tuple(TB[9:len(TB) - 1]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
   for th in (TB[1], TB[2], TB[6]): m.put('DRY', metal[: int(2 * SR)], th, 0.3); m.put('VERB', metal[: int(2 * SR)], th, 0.25)
   sea = lowpass(np.stack([bandnoise(int(5 * SR), 60, 3000, 31), bandnoise(int(5 * SR), 60, 3000, 32)], 1), 900) * np.sin(np.pi * np.linspace(0, 1, int(5 * SR)))[:, None] ** 2
   m.put('PAD', sea, TB[5] - 0.5, 0.35)
