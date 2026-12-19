@@ -326,6 +326,8 @@ if 'E' in STYLES:
   MUR = [murmur([humc, hum, chant], 900 + k) for k in range(40)]
   # the level of each element per part: 0 doll, 1 staircase, 2 museum, 3 window, 4 hooks, 5 salon, 6 glitch, 7 couples
   DRUM = [0.0, 1.0, 0.0, 0.55, 1.0, 0.0, 1.0, 1.0]; BASSG = [0.5, 1.0, 0.35, 0.7, 1.0, 0.0, 1.0, 1.0]; STR = [0.8, 0.85, 1.0, 0.7, 1.15, 1.0, 0.6, 1.1]
+  if len(TB) > 9:                    # 19 Dec, the finale added (her word): 8 = the shore still (strings swell, no drums), 9 = the run (full)
+      DRUM += [0.0, 1.0]; BASSG += [0.4, 1.0]; STR += [1.0, 1.15]
   NB = int(LEN / BAR) + 1
   for b in range(NB):
       t0 = b * BAR; s = sec(t0); ch = (b // 2) % 4
@@ -333,7 +335,7 @@ if 'E' in STYLES:
       m.put('PAD', strings_note(D3 * 2 ** (CHE[ch][0] / 12) / 2, BAR + 0.4, 0.7 * STR[s]), t0, 1.0, -0.2)      # the low section
       for k in CHE[ch][1:]: m.put('PAD', strings_note(D3 * 2 ** (k / 12), BAR + 0.4, 0.45 * STR[s]), t0, 1.0, 0.25)
       m.put('VERB', strings_note(D3 * 2 ** (CHE[ch][1] / 12), BAR, 0.4 * STR[s]), t0, 0.6)
-      if b % 4 == 0 and (s in (1, 3, 4, 7) or (s == 0 and b >= 4)):                                   # the hook, 4 bars long
+      if b % 4 == 0 and (s in (1, 3, 4, 7, 9) or (s == 0 and b >= 4)):                                   # the hook, 4 bars long
           tt = t0
           for k, d in HOOK[(b // 4) % 2]:
               if k is not None:
@@ -358,11 +360,12 @@ if 'E' in STYLES:
       if s in (0, 2, 5) and b % 2 == 0: m.put('DUB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.45, 0.3 - 0.6 * (b % 4 == 0)); m.put('VERB', MUR[b % len(MUR)], t0 + 1.5 * B_, 0.4)
       if s in (1, 3) and b % 6 == 3:
           a = [3, 14, 25, 36][(b // 6) % 4]; m.put('DUB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 1.1, 0.2); m.put('VERB', duduk[int(a * SR):int((a + 4.0) * SR)], t0 + 0.5 * B_, 0.3)
-  for th in (TB[4], TB[7]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
+  for th in (TB[4], TB[7]) + ((TB[9],) if len(TB) > 9 else ()): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
   for th in (TB[1], TB[2], TB[6]): m.put('DRY', metal[: int(2 * SR)], th, 0.3); m.put('VERB', metal[: int(2 * SR)], th, 0.25)
   sea = lowpass(np.stack([bandnoise(int(5 * SR), 60, 3000, 31), bandnoise(int(5 * SR), 60, 3000, 32)], 1), 900) * np.sin(np.pi * np.linspace(0, 1, int(5 * SR)))[:, None] ** 2
   m.put('PAD', sea, TB[5] - 0.5, 0.35)
-  m.put('DRY', strings_note(D3, LEN - TB[7], 0.9, att=0.05), TB[7], 1.0); m.put('VERB', strings_note(D3 * 2, LEN - TB[7], 0.6, att=0.05), TB[7], 0.8)   # the last chord rings out
+  FIN = TB[8] if len(TB) > 9 else TB[7]
+  m.put('DRY', strings_note(D3, LEN - FIN, 0.9, att=0.05 if FIN == TB[7] else 0.8), FIN, 1.0); m.put('VERB', strings_note(D3 * 2, LEN - FIN, 0.6, att=0.05 if FIN == TB[7] else 0.8), FIN, 0.8)   # the last chord rings out
   M = m.render(0.75 * B_, 0.45, 0.8, hiss=0.3, dust=0.5, warm=11000)
   # the A glitch: the groove tape-stuttered on the glitch's own bursts (its energy curve), clean in its first 0.25 s and last 0.6 s
   g0, g1 = TB[6], TB[7]; src = M[int((g0 - BAR / 2) * SR):int(g0 * SR)].copy(); r = np.random.default_rng(82); t = g0 + 0.25
@@ -375,3 +378,71 @@ if 'E' in STYLES:
           M[i:i + L] = M[i:i + L] * (1 - en) + piece * en
       t += L / SR
   save(M, 'ATUONA_082_INTRO_music_E_velvet_confession' + TAG)
+
+
+# ---------------- F  AFTER HOURS ON THE STAIRCASE and G  HEARTBEAT AND HAMMER (19 Dec 2026, the #082 INTRO; her words: "we also should
+#                  create a couple more soundtracks so that music is not the same all over the film"). Same key as E (D Hijaz) so the
+#                  three tracks cross-fade into each other; each is rendered on the INTRO's whole clock (MS_INTRO) and the mix takes
+#                  its own window: E the doll + the salon to the end, F the staircase / fire / moon dance, G the museum / window / hooks.
+#   F  dark electro-house, 112 BPM: a four-on-the-floor kick that pumps everything, an off-beat octave bass, a Hijaz 16th arpeggio in
+#      the dub echo, ticking hats; the women's murmur in the echo, the chant over the moon dance, the arpeggio an octave up there.
+#   G  slow ritual, 72 BPM = a resting heart: under the museum kiss only the heartbeat, a clock tick, the cello floor and the humming;
+#      at the window the frame drums and the duduk; on the hooks the drums double, a metal hammer on 2 and 4, the strings rise.
+if 'F' in STYLES or 'G' in STYLES:
+  TB = [float(x) for x in os.environ.get('MS_INTRO', '0,19.583,59.333,70.167,81.792,97.792,101.792,105.792,108.792').split(',')]
+  LEN = TB[-1] + 3.5; N = int(LEN * SR)
+  CHE = [[0, 4, 7], [1, 5, 8], [-7, -4, 0], [0, 4, 7]]
+if 'F' in STYLES:
+  m = Mix(); BPM = 112; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); CL = clap()
+  ARP = [0, 4, 7, 8, 12, 8, 7, 4]; MURF = [murmur([humc, hum, chant], 1300 + k) for k in range(24)]
+  cel = lowpass(np.concatenate([cellos] * (int(np.ceil(N / len(cellos))) + 1))[:N], 1100); m.put('PAD', cel, 0, 0.25)
+  for b in range(int(LEN / BAR) + 1):
+      t0 = b * BAR; ch = (b // 2) % 4; moon = t0 >= 39.2; r0 = CHE[ch][0]
+      if t0 >= LEN: break
+      m.put('PAD', strings_note(D3 * 2 ** (r0 / 12) / 2, BAR + 0.3, 0.5), t0, 1.0, -0.2)
+      for q in range(4):
+          tb = t0 + q * B_
+          m.put('DRY', KK, tb, 0.52); m.duck(tb, 0.75, 0.3)
+          m.put('PAD', bass(D3 / 4 * 2 ** (r0 / 12) * (2 if q % 2 else 1), B_ * 0.4, 'deep'), tb + B_ / 2, 0.26)
+          if q in (1, 3): m.put('DRY', CL, tb, 0.22); m.put('VERB', CL, tb, 0.15)
+          for st in range(4): m.put('DRY', HAT_C, tb + st * B_ / 4 + (0.02 if st % 2 else 0), 0.24 if st == 2 else 0.12, 0.3)
+          if q % 2: m.put('DRY', HAT_O, tb + B_ / 2, 0.12, -0.3)
+      if b % 8 >= 2:
+          for st in range(16):
+              k = ARP[st % 8] + r0 + (12 if moon else 0)
+              x = keys_note(D3 * 2 * 2 ** (k / 12), B_ / 4 * 1.6, 1.6) * 0.12
+              m.put('DUB', x, t0 + st * B_ / 4, 0.55 if st % 4 == 0 else 0.32, 0.25 if st % 2 else -0.25)
+      if b % 4 == 1: m.put('DUB', MURF[b % len(MURF)], t0 + 1.5 * B_, 0.4, 0.3); m.put('VERB', MURF[b % len(MURF)], t0 + 1.5 * B_, 0.35)
+      if moon and b % 8 == 0: m.put('DUB', chant[int(5 * SR):int(11 * SR)], t0, 0.5, -0.3); m.put('VERB', chant[int(5 * SR):int(11 * SR)], t0, 0.3)
+  m.put('DRY', metal[: int(2 * SR)], 39.2, 0.3); m.put('VERB', tam[: int(4 * SR)], 39.2, 0.3)
+  save(m.render(0.75 * B_, 0.5, 0.7, hiss=0.3, dust=0.3, warm=12000), 'ATUONA_082_INTRO_music_F_after_hours' + TAG)
+if 'G' in STYLES:
+  m = Mix(); BPM = 72; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('dub')
+  MURG = [murmur([humc, hum, wails], 1700 + k) for k in range(24)]
+  cel = lowpass(np.concatenate([cellos] * (int(np.ceil(N / len(cellos))) + 1))[:N], 1300); m.put('PAD', cel, 0, 0.4)
+  for b in range(int(LEN / BAR) + 1):
+      t0 = b * BAR; ch = (b // 2) % 4; r0 = CHE[ch][0]
+      if t0 >= LEN: break
+      kiss, window, hooks = t0 < TB[3], TB[3] <= t0 < TB[4], t0 >= TB[4]
+      grow = min(1, max(0, (t0 - TB[4]) / (TB[5] - TB[4]))) if hooks else 0
+      for k in CHE[ch]: m.put('PAD', strings_note(D3 * 2 ** (k / 12) / (2 if k == r0 else 1), BAR + 0.4, (0.35 if kiss else 0.45) + 0.5 * grow), t0, 1.0, 0.2 if k != r0 else -0.2)
+      for q in range(4):
+          tb = t0 + q * B_
+          m.put('DRY', KK, tb, 0.5); m.put('DRY', KK, tb + 0.24, 0.3)                       # the heart: lub-dub on every beat
+          m.put('DRY', TAK[q % len(TAK)].mean(1), tb + B_ / 2, 0.14 if kiss else 0.0)      # the clock's tick
+          if window or hooks:
+              for e8 in range(2):
+                  m.put('DRY', TAK[(b * 8 + q * 2 + e8) % len(TAK)].mean(1), tb + e8 * B_ / 2 + (0.05 if e8 else 0), (0.35 if e8 else 0.22) * (1 + grow), 0.3 if e8 else -0.3)
+              if q in (0, 2): m.put('DRY', DOUM[q % len(DOUM)].mean(1), tb, 0.45 * (1 + 0.6 * grow))
+              m.put('PAD', bass(D3 / 4 * 2 ** (r0 / 12), B_ * 0.9, 'dub'), tb, 0.2) if q == 0 else None
+          if hooks and q in (1, 3):
+              m.put('DRY', metal[: int(1.2 * SR)] * np.linspace(1, 0, int(1.2 * SR))[:, None], tb, 0.25 + 0.4 * grow, 0.2)
+              m.put('VERB', metal[: int(1.2 * SR)], tb, 0.2 + 0.2 * grow)
+          if hooks and grow > 0.5:
+              for st in (1, 3): m.put('DRY', TAK[(b + st) % len(TAK)].mean(1), tb + st * B_ / 4, 0.25 * grow, 0.4)
+      if kiss and b % 2 == 0: m.put('DUB', MURG[b % len(MURG)], t0 + B_, 0.4, 0.3); m.put('VERB', MURG[b % len(MURG)], t0 + B_, 0.4)
+      if window and b % 3 == 0:
+          a_ = [3, 14, 25, 36][(b // 3) % 4]; m.put('DUB', duduk[int(a_ * SR):int((a_ + 4.5) * SR)], t0 + 0.5 * B_, 1.1, 0.2); m.put('VERB', duduk[int(a_ * SR):int((a_ + 4.5) * SR)], t0 + 0.5 * B_, 0.3)
+  m.put('PAD', scrape[int(4 * SR):int(4 * SR + 6 * SR)], TB[3], 0.5)
+  for th in (TB[2], TB[4]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
+  save(m.render(0.75 * B_, 0.45, 0.9, hiss=0.3, dust=0.4, warm=10000), 'ATUONA_082_INTRO_music_G_heartbeat_hammer' + TAG)
