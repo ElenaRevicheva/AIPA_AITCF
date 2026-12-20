@@ -59,7 +59,10 @@ function cleanLetter(letter) {
   let l = String(letter || '');
   const stops = [/-{2,}\s*CHECKLIST\b/i, /\bCHECKLIST\s*-{2,}/i, /\bExtra notes:/i, /CV for this lane is attached/i,
     /Tailored CV attached/i, /The 27 Sep auto-drafted letter/i, /\bKit: docs\//i, /⚠️\s*NEEDS MANUAL APPLY/i,
-    /Approve in Telegram:/i];
+    /Approve in Telegram:/i,
+    // 20 Dec 2026: the ✅ note footer added 11 Oct ("The CV for this posting (same file as on the 🛡️ note) is attached
+    // to this note. The older stub note below is superseded.") was pasted into employers' cover-letter fields (TRM, 19 Dec).
+    /The CV for this posting \(same file/i, /The older stub note below is superseded/i];
   for (const re of stops) {
     const k = l.search(re);
     if (k > 0) l = l.slice(0, k);
