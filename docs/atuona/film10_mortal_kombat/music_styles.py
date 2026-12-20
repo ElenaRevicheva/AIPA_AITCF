@@ -328,8 +328,9 @@ if 'E' in STYLES:
   DRUM = [0.0, 1.0, 0.0, 0.55, 1.0, 0.0, 1.0, 1.0]; BASSG = [0.5, 1.0, 0.35, 0.7, 1.0, 0.0, 1.0, 1.0]; STR = [0.8, 0.85, 1.0, 0.7, 1.15, 1.0, 0.6, 1.1]
   if len(TB) > 9:                    # 19 Dec, the finale added (her word): 8 = the run (full), 9 = the closing pole dance (full, strings up)
       n_ = len(TB) - 10                # v5 (her order, 19 Dec): 8 = the closing dance, 9 = the run, 10 = the last still (drums out)
-      DRUM += [0.85, 1.0, 0.0][:n_ + 1] if n_ >= 2 else [1.0, 0.85]; BASSG += [1.0, 1.0, 0.3][:n_ + 1] if n_ >= 2 else [1.0, 1.0]
-      STR += [1.2, 1.1, 1.3][:n_ + 1] if n_ >= 2 else [1.1, 1.2]
+      # v6 (20 Dec): 11 = her Apocalipsed full screen, the film's last image: no drums, no bass, the strings alone ring it out
+      DRUM += [0.85, 1.0, 0.0, 0.0][:n_ + 1] if n_ >= 2 else [1.0, 0.85]; BASSG += [1.0, 1.0, 0.3, 0.0][:n_ + 1] if n_ >= 2 else [1.0, 1.0]
+      STR += [1.2, 1.1, 1.3, 0.9][:n_ + 1] if n_ >= 2 else [1.1, 1.2]
   NB = int(LEN / BAR) + 1
   for b in range(NB):
       t0 = b * BAR; s = sec(t0); ch = (b // 2) % 4
