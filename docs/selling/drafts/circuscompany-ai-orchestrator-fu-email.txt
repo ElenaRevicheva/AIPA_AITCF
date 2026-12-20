@@ -1,0 +1,27 @@
+SUBJECT: Re: [AI Orchestrator] Elena Revicheva
+TO: hello@cscom.io
+NOTE: follow-up to the 20 Dec letter (Resend 01a29412-d9e1-7d1e-97f8-fd15dbbbf834). Not registered in outreach-registry.json, so it cannot be sent by accident. Elena decides when.
+
+Hello again,
+
+A short addition to my application, so you can see how I work before we talk.
+
+Who directs the agents: from 2011 to 2018 I was Deputy CEO and Chief Legal Officer of a public e-government operator in Russia, digitising public services and corporate governance workflows. I have lived in Panama since 2022. Since 2025 I have built and run my own AI products with Claude Code, Cursor and an AI Tech Co-Founder system I designed. I set the objectives, review the work and keep human approval over every consequential action; the AI agents write, test and deploy the code. That is 19 months of directing agents on live production systems, with real users, real outages and real repairs.
+
+What runs today:
+- An AI Tech Co-Founder: a Telegram command (/code or /fix) becomes a real GitHub pull request that I review.
+- EspaLuz, a bilingual Spanish-English companion for families, on WhatsApp, Telegram and the web, with a separate memory for each family.
+- A job-search agent built on LangGraph, checked by its own evaluation tests.
+- A daily publishing agent that refuses to publish any number it cannot source.
+- Every product falls back across five AI providers, so one provider's outage or empty balance never stops it.
+
+Proof you can open:
+- How the fleet is operated: https://aideazz.xyz/sop-ai-ops.html
+- What my lab sells to service businesses: https://aideazz.xyz/AIdeazz_AI_Growth_Operator_2026.pdf
+- Atlas, which reads the live ad market every Monday and scores every angle: https://aideazz.xyz/atlas
+
+My offer stands: a paid freelance start, for example making SSAKTANE visible to AI assistants, with the fee agreed in advance.
+
+Best regards,
+Elena Revicheva
+https://linkedin.com/in/elenarevicheva
