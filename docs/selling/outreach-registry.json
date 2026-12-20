@@ -6204,5 +6204,23 @@
     "phone": "50622151154",
     "cc": "elena.revicheva2016@gmail.com",
     "emailDraft": "docs/selling/drafts/mount-view-school-espaluz-fu-email.txt"
+  },
+  "circuscompany-ai-orchestrator": {
+    "company": "circuscompany",
+    "email": "hello@cscom.io",
+    "dealId": "70147270700",
+    "cc": "elena.revicheva2016@gmail.com",
+    "lane": "hiring",
+    "emailDraft": "docs/selling/drafts/circuscompany-ai-orchestrator-email.txt",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/CV_Elena_Revicheva_AI_Orchestrator_AI_Product_Builder_circuscompany.pdf",
+        "filename": "CV_Elena_Revicheva_AI_Orchestrator.pdf"
+      },
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026.pdf"
+      }
+    ]
   }
 }

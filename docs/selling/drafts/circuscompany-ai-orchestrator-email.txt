@@ -1,0 +1,28 @@
+SUBJECT: [AI Orchestrator] Elena Revicheva
+TO: hello@cscom.io
+
+Hello,
+
+I'm Elena Revicheva, based in Panama City, Panama. I build and run AI products by directing AI coding agents (Claude Code and Cursor): I plan the product, review what the agents build, test it, launch it and improve it from real usage. That is the Gi-Di-Ma-Bal-ja role you describe.
+
+Before applying, I tried your services and ran my own AI Visibility Audit on them. It checks whether ChatGPT, Claude, Perplexity and Gemini can find and quote a website (34 checks, score 0-100):
+
+- circuscompany.com: 90/100 (A)
+- quiga.io: 90/100 (A)
+- ssaktane.com: 56/100 (C). The page loads only with JavaScript, so most AI assistants see about 12 words: the name and a beta notice. There is no description, no headings, no meta description and no structured data saying what SSAKTANE is or who it is for.
+
+The fix is concrete: render the page on the server, describe the service in plain words with a short FAQ, and add structured data (Organization, WebSite, Service). SSAKTANE also fits my background: for seven years I was Deputy CEO and Chief Legal Officer of a public e-government operator, digitising public services and reviewing public contracts.
+
+About me in one minute:
+- EspaLuz, a bilingual companion for families settling in Latin America, on WhatsApp, Telegram and the web, which I took from my own family's need to a live product: https://app.espaluz.lat
+- The AI Visibility Audit I used above (you can try it on any site): https://aideazz.xyz/api
+- Real production failures from my systems, each with cause, fix and proof: https://aideazz.xyz/ai-ops-wiki.html
+- Portfolio: https://aideazz.xyz/portfolio
+
+Attached: my CV and my Professional Outlook, a two-page profile of what I have built and led.
+
+One honest point: I can only take on paid work. I would be glad to start with a paid freelance project, for example making SSAKTANE visible to AI assistants, with the fee agreed in advance. If that works for you, I'm happy to talk online.
+
+Best regards,
+Elena Revicheva
+https://linkedin.com/in/elenarevicheva
