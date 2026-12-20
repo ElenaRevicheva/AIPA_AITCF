@@ -449,3 +449,78 @@ if 'G' in STYLES:
   m.put('PAD', scrape[int(4 * SR):int(4 * SR + 6 * SR)], TB[3], 0.5)
   for th in (TB[2], TB[4]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
   save(m.render(0.75 * B_, 0.45, 0.9, hiss=0.3, dust=0.4, warm=10000), 'ATUONA_082_INTRO_music_G_heartbeat_hammer' + TAG)
+
+
+# ---------------- H  SALT TIDE (20 Dec 2026, the #082 INTRO, DOLLS' POSTMORTEMS; her words: "create one more little soundtrack for the
+#                  last space of the movie ... 3 proportional parts, 3 harmonical parts ... super art house, trendy, deep house ... explore
+#                  the latest trends"). The film's third part, from the fin to the last image (the mix takes it from b3; E keeps only the doll).
+#                  The sound of 2026 is Afro / organic house (the Splice-MIDiA "Sounds of 2026" report names Afro house the sound of the
+#                  year): 120 BPM, four on the floor, a LOG DRUM bass (a pitched wooden thump that slides down: the signature of the style),
+#                  hand drums in three-against-four, a 16th shaker, a kalimba-like pluck ostinato in the dub echo, the chant as the soul
+#                  vocal. Same key as E/F/G (D Hijaz), so the cross-fade is seamless. A bar starts exactly on the fin (TB[5]) and the
+#                  drop lands exactly on the couples (TB[7], 4 bars later). The fin: sea, pads, the pluck only inside the reverb; the A
+#                  glitch: the drop stutters in ahead of itself; the couples: the drop; the closing dance: the full groove, the pluck in
+#                  front where no stanza is read; the run: the peak, strings swell; Apocalipsed: drums and bass out, strings alone.
+def kalimba(f, d):                          # a tine pluck: body + the inharmonic tine partials, quick decay
+    n = int(d * SR); t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t * 3.5) + 0.3 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t * 12) + 0.1 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 25)
+    return y * np.minimum(1, t / 0.002) * np.minimum(1, (d - t) / 0.03)
+def logdrum(f, d):                          # the Afro-house log drum: a wooden thump whose pitch slides down into the note
+    n = int(d * SR); t = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-t * 35))) / SR
+    return np.tanh(1.6 * (np.sin(ph) + 0.2 * np.sin(2 * ph))) * np.exp(-t * 5.5) * np.minimum(1, t / 0.002) * np.minimum(1, (d - t) / 0.02)
+if 'H' in STYLES:
+  TB = [float(x) for x in os.environ.get('MS_INTRO', '0,19.583,55.0,67.333,78.958,94.958,98.958,102.958,105.958,123.166,132.124,139.124').split(',')]
+  LEN = TB[-1] + 3.5; N = int(LEN * SR)
+  CHE = [[0, 4, 7], [1, 5, 8], [-7, -4, 0], [0, 4, 7]]
+  ARPH = [[7, 12, 16, 12, 19, 16], [8, 13, 17, 13, 20, 17], [5, 8, 12, 8, 17, 12], [7, 12, 16, 12, 19, 16]]
+  VOICE = [(95.5, 99.5), (100.1, 107.1), (107.7, 114.4), (124.1, 130.7), (132.7, 137.4)]   # the onyx stanzas: the pluck steps back
+  speak = lambda t: any(a - 0.3 <= t <= b + 0.3 for a, b in VOICE)
+  m = Mix(); BPM = 120; B_ = 60 / BPM; BAR = 4 * B_; KK = kick('house'); CL = clap(); O = TB[5]
+  sec = lambda t: 5 if t < TB[6] else 6 if t < TB[7] else 7 if t < TB[8] else 8 if t < TB[9] else 9 if t < TB[10] else 10
+  DR = {5: 0.0, 6: 0.55, 7: 0.85, 8: 1.0, 9: 1.0, 10: 0.0}; PL = {5: 0.0, 6: 0.0, 7: 0.7, 8: 1.0, 9: 1.0, 10: 0.0}
+  MURH = [murmur([humc, hum, chant], 2100 + k) for k in range(16)]
+  LB = [(0, 0.0, .5), (0, 0.75, .5), (12, 1.5, .4), (0, 2.5, .5), (-2, 3.25, .5)]
+  for b in range(-2, int((TB[-1] - O) / BAR) + 1):
+      t0 = O + b * BAR; s = sec(t0); ch = (b // 2) % 4; r0 = CHE[ch][0]
+      if t0 >= TB[-1]: break
+      grow = 1.0 if s != 5 else max(0.2, (t0 - O) / (TB[6] - O) + 0.25)
+      for k in CHE[ch]: m.put('PAD', strings_note(D3 * 2 ** (k / 12) / (2 if k == r0 else 1), BAR + 0.4, (0.4 + 0.25 * (s == 9)) * grow), t0, 1.0, -0.2 if k == r0 else 0.25)
+      dr = DR[s]
+      for st in range(16):
+          tb = t0 + st * B_ / 4 + (0.018 if st % 2 else 0.0)
+          if st % 4 == 0 and dr: m.put('DRY', KK, tb, 0.55 * dr); m.duck(tb, 0.6, 0.3)
+          if s == 5 and st % 4 == 0 and b >= 0: m.put('DRY', lowpass(KK, 180), tb, 0.25 * grow)             # the heartbeat under the fin
+          if not dr: continue
+          m.put('DRY', SHAK, tb, (0.17 if st % 4 == 2 else 0.08) * dr, 0.35)
+          if st % 4 == 2: m.put('DRY', HAT_O, tb, 0.1 * dr, -0.3)
+          if st % 3 == 0 and st < 15: m.put('DRY', TAK[(b * 5 + st) % len(TAK)].mean(1), tb, 0.3 * dr, 0.4 if (st // 3) % 2 else -0.4)
+          if st in (6, 14): m.put('DRY', DOUM[st % len(DOUM)].mean(1), tb, 0.4 * dr)
+          if st in (4, 12) and s in (8, 9): m.put('DRY', CL, tb, 0.16); m.put('VERB', CL, tb, 0.12)
+      if dr:
+          for k, bt, ln in LB: m.put('PAD', logdrum(D3 / 2 * 2 ** ((k + r0) / 12), ln * B_ + 0.05), t0 + bt * B_, 0.3 * dr)
+      for j, st in enumerate((0, 3, 6, 8, 11, 14)):                                   # the pluck ostinato, 3-3-2 against the kick
+          tt = t0 + st * B_ / 4; x = kalimba(D3 * 2 * 2 ** (ARPH[ch][j] / 12), 0.9) * 0.16
+          pl = PL[s] * (0.45 if speak(tt) else 1.0)
+          if s == 5 and b >= 0: m.put('VERB', x, tt, 0.5 * grow)                         # the fin: the pluck only as a shimmer in the room
+          if pl: m.put('DUB', x, tt, 0.5 * pl, 0.25 if j % 2 else -0.25)
+      if s in (5, 10) and b % 2 == 0: m.put('DUB', MURH[b % len(MURH)], t0 + 1.5 * B_, 0.4, 0.3); m.put('VERB', MURH[b % len(MURH)], t0 + 1.5 * B_, 0.4)
+  for a, z in ((114.6, 123.0), (130.9, 132.1)):                                        # the chant, as the soul vocal, only where no stanza is read
+      ph = chant[int(5 * SR):int((5 + z - a) * SR)] * np.minimum(1, np.minimum(np.arange(int((z - a) * SR)) / SR / 0.8, (z - a - np.arange(int((z - a) * SR)) / SR) / 1.0))[:, None]
+      m.put('DUB', ph, a, 0.45, -0.3); m.put('VERB', ph, a, 0.35)
+  sea = lowpass(np.stack([bandnoise(int(6 * SR), 60, 3000, 41), bandnoise(int(6 * SR), 60, 3000, 42)], 1), 900) * np.sin(np.pi * np.linspace(0, 1, int(6 * SR)))[:, None] ** 2
+  m.put('PAD', sea, O - 1.0, 0.4); m.put('PAD', sea, TB[9] + 1.0, 0.3)                    # the sea under the fin, and again as they run in
+  m.put('DRY', metal[: int(2 * SR)], TB[6], 0.3); m.put('VERB', metal[: int(2 * SR)], TB[6], 0.25)
+  for th in (TB[7], TB[10]): m.put('DRY', tam[: int(5 * SR)] * np.linspace(1, 0, int(5 * SR))[:, None] ** 2, th, 0.5); m.put('VERB', tam[: int(4 * SR)], th, 0.35)
+  for k, g in ((0, 0.9), (4, 0.5), (7, 0.5), (12, 0.45)):                               # Apocalipsed: the D chord alone rings out
+      m.put('DRY', strings_note(D3 * 2 ** (k / 12) / (2 if k == 0 else 1), LEN - TB[10], g, att=0.9), TB[10], 1.0); m.put('VERB', strings_note(D3 * 2 ** (k / 12), LEN - TB[10], g * 0.5, att=0.9), TB[10], 0.6)
+  M = m.render(0.75 * B_, 0.45, 0.8, hiss=0.25, dust=0.3, warm=13000)
+  g0, g1 = TB[6], TB[7]; src = M[int(g1 * SR):int((g1 + BAR / 2) * SR)].copy(); r = np.random.default_rng(83); t = g0 + 0.25
+  while t < g1 - 0.4:                                                                 # the drop stutters in ahead of itself on the A glitch
+      u = t - g0; en = max(a * np.exp(-((u - c) / w) ** 2) for c, w, a in [(0.45, .1, .7), (0.95, .12, .9), (1.65, .35, 1.), (2.35, .1, .8), (2.85, .14, .95), (3.2, .12, 1.)])
+      L = int(SR * (B_ / 8 if en > 0.6 else B_ / 4)); i = int(t * SR)
+      if en > 0.3:
+          a = int(r.integers(0, len(src) - L)); piece = src[a:a + L] * np.linspace(1, 0.85, L)[:, None]
+          if r.random() < 0.3 * en: piece = piece[::2].repeat(2, 0)[:L]
+          M[i:i + L] = M[i:i + L] * (1 - 0.8 * en) + piece * 0.8 * en
+      t += L / SR
+  save(M, 'ATUONA_082_INTRO_music_H_salt_tide' + TAG)
