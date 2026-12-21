@@ -55,9 +55,11 @@ DEAL_URL = 'https://app.hubspot.com/contacts/%s/record/0-3/%%s' % PORTAL
 
 MAILBOXES = (
     {'name': 'zoho', 'host': 'imappro.zoho.com', 'user_env': 'ZOHO_EMAIL', 'pass_env': 'ZOHO_APP_PASSWORD',
-     'folders': re.compile(r'^(inbox|notification|newsletter|spam)$', re.I)},
+     # 21 Dec 2026: + archive and noise-archive. Our noise filters (Gmail + Zoho) now file mail into
+     # "Noise-archive"; a deal contact whose reply lands there by mistake must still be caught.
+     'folders': re.compile(r'^(inbox|notification|newsletter|spam|archive|noise-archive)$', re.I)},
     {'name': 'gmail', 'host': 'imap.gmail.com', 'user_env': 'GMAIL_EMAIL', 'pass_env': 'GMAIL_APP_PASSWORD',
-     'folders': re.compile(r'^(inbox|\[gmail\]/spam)$', re.I)},
+     'folders': re.compile(r'^(inbox|\[gmail\]/spam|noise-archive)$', re.I)},
 )
 
 OWN_DOMAINS = {'aideazz.xyz'}

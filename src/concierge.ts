@@ -228,19 +228,33 @@ async function sendTelegram(
     return null;
   }
   const { tgSafeText } = await import('./tg-text.js');
-  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      // Last line of defence: callers slice this text too, and a slice through an
-      // emoji makes the whole message unsendable. Sanitise here so no caller can
-      // lose a lead by trimming a prospect's message at an unlucky offset.
-      text: tgSafeText(text, 4090),
-      ...(keyboard ? { reply_markup: { inline_keyboard: keyboard } } : {}),
-      ...(silent ? { disable_notification: true } : {}),
-    }),
+  const body = JSON.stringify({
+    chat_id: chatId,
+    // Last line of defence: callers slice this text too, and a slice through an
+    // emoji makes the whole message unsendable. Sanitise here so no caller can
+    // lose a lead by trimming a prospect's message at an unlucky offset.
+    text: tgSafeText(text, 4090),
+    ...(keyboard ? { reply_markup: { inline_keyboard: keyboard } } : {}),
+    ...(silent ? { disable_notification: true } : {}),
   });
+  // 21 Dec 2026: a network blip to api.telegram.org ("TypeError: fetch failed") used to
+  // THROW out of here, before the caller's saveDraft() — the lead's draft was lost and the
+  // webhook answered 500. Now: one retry after 2s, and a failure returns null, so the draft
+  // is still stored and the caller logs "TG card was NOT delivered" (fail loud, never lose).
+  let r: Awaited<ReturnType<typeof fetch>> | null = null;
+  for (let attempt = 1; attempt <= 2 && !r; attempt++) {
+    try {
+      r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+    } catch (e) {
+      console.error(`[concierge] TG send attempt ${attempt} network error: ${(e as Error).message}`);
+      if (attempt < 2) await new Promise((res) => setTimeout(res, 2000));
+    }
+  }
+  if (!r) return null;
   if (!r.ok) {
     console.error('[concierge] TG send failed:', (await r.text()).slice(0, 200));
     return null;
