@@ -74,6 +74,12 @@ export async function grokComplete(
 
 const GEMINI_MODEL = () => (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
 const GEMINI_KEY = () => process.env.GEMINI_API_KEY?.trim() || '';
+// 21 Dec 2026 (Elena: "connect the free Gemini key … not wiping other already integrated keys"): the free-tier
+// key already used by VJH (llm_chain.py _EXTRA_KEYS_BEFORE, 18 Dec) and the EspaLuz bots. Tried FIRST; the paid
+// GEMINI_API_KEY stays behind it untouched, so a top-up is picked up the moment the free key fails (rule 6).
+const GEMINI_FREE_KEY = () => process.env.GEMINI_FREE_API_KEY?.trim() || '';
+// The free key is refused the older ids ("no longer available to new users"); this one answered on 21 Dec.
+const GEMINI_FREE_MODEL = () => (process.env.GEMINI_FREE_MODEL || 'gemini-3.5-flash-lite').trim();
 
 /** Free-tier Gemini via REST (no SDK). Its generous free quota (~1500 req/day) makes it
  *  the durable $0 tier for high-volume-but-not-latency-critical work like blog translation —
@@ -112,9 +118,39 @@ export async function geminiComplete(
   modelOverride?: string,
   image?: ChainImage,
 ): Promise<string> {
-  const key = GEMINI_KEY();
-  if (!key) throw new Error('GEMINI_API_KEY missing');
   const model = (modelOverride || '').trim() || GEMINI_MODEL();
+  // Attempts in order: free key (asked model, then the free-tier model), then the paid key exactly as before.
+  // No free key in .env → the list is just [paid key, model]: byte-for-byte the old behaviour.
+  const attempts: Array<{ key: string; model: string; tier: 'free' | 'paid' }> = [];
+  if (GEMINI_FREE_KEY()) {
+    attempts.push({ key: GEMINI_FREE_KEY(), model, tier: 'free' });
+    if (GEMINI_FREE_MODEL() !== model) attempts.push({ key: GEMINI_FREE_KEY(), model: GEMINI_FREE_MODEL(), tier: 'free' });
+  }
+  if (GEMINI_KEY()) attempts.push({ key: GEMINI_KEY(), model, tier: 'paid' });
+  if (!attempts.length) throw new Error('GEMINI_API_KEY missing');
+  const errors: string[] = [];
+  for (const a of attempts) {
+    try {
+      const text = await geminiCallWithKey(a.key, a.model, systemPrompt, userPrompt, maxTokens, `${label}|${a.tier}`, image);
+      if (text) return text;
+      errors.push(`${a.tier}/${a.model}: empty`);
+    } catch (e) {
+      errors.push(`${a.tier}/${a.model}: ${(e instanceof Error ? e.message : String(e)).slice(0, 90)}`);
+    }
+  }
+  // Every attempt failed: throw so the chain moves on to the next provider, exactly as before.
+  throw new Error(errors.length === 1 ? (errors[0] ?? '').replace(/^[a-z]+\/[^:]+: /, '') : errors.join(' ; ').slice(0, 300));
+}
+
+async function geminiCallWithKey(
+  key: string,
+  model: string,
+  systemPrompt: string | null,
+  userPrompt: string,
+  maxTokens: number,
+  label: string,
+  image?: ChainImage,
+): Promise<string> {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
     {
@@ -281,7 +317,7 @@ export async function claudeWithGroqFallback(
         // sat outside the path that needed it most. It goes BEFORE the paid tiers
         // for cost, and it is the one provider verified to answer correctly at
         // tiny budgets (`npm run eval:llm`, SHORT shape).
-        if (GEMINI_KEY()) {
+        if (GEMINI_KEY() || GEMINI_FREE_KEY()) {
           try {
             console.warn(`[${label}] Groq failed (${gmsg.slice(0, 80)}) — falling back to Gemini ${GEMINI_MODEL()}`);
             const gem = (await geminiComplete(systemPrompt ?? null, userPrompt, maxTokens, label)).trim();
