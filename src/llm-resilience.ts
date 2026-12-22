@@ -79,6 +79,7 @@ const GEMINI_KEY = () => process.env.GEMINI_API_KEY?.trim() || '';
 // GEMINI_API_KEY stays behind it untouched, so a top-up is picked up the moment the free key fails (rule 6).
 const GEMINI_FREE_KEY = () => process.env.GEMINI_FREE_API_KEY?.trim() || '';
 // The free key is refused the older ids ("no longer available to new users"); this one answered on 21 Dec.
+const FREE_BIG_MODEL_TIMEOUT_MS = Number(process.env.GEMINI_FREE_BIG_TIMEOUT_MS) || 20_000;
 const GEMINI_FREE_MODEL = () => (process.env.GEMINI_FREE_MODEL || 'gemini-3.5-flash-lite').trim();
 
 /** Free-tier Gemini via REST (no SDK). Its generous free quota (~1500 req/day) makes it
@@ -121,21 +122,28 @@ export async function geminiComplete(
   const model = (modelOverride || '').trim() || GEMINI_MODEL();
   // Attempts in order: free key (asked model, then the free-tier model), then the paid key exactly as before.
   // No free key in .env → the list is just [paid key, model]: byte-for-byte the old behaviour.
-  const attempts: Array<{ key: string; model: string; tier: 'free' | 'paid' }> = [];
+  // 22 Dec 2026: on the free tier the bigger model sometimes neither answers nor refuses, it just hangs.
+  // Waiting the full 120 s pushed a Concierge reply past the gateway's 60 s limit (504 in the 12:45 UTC drill).
+  // So the free key gets FREE_BIG_MODEL_TIMEOUT_MS on a non-lite model, then falls to the lite model;
+  // the lite model and the paid key keep 120 s exactly as before.
+  const attempts: Array<{ key: string; model: string; tier: 'free' | 'paid'; timeoutMs: number }> = [];
   if (GEMINI_FREE_KEY()) {
-    attempts.push({ key: GEMINI_FREE_KEY(), model, tier: 'free' });
-    if (GEMINI_FREE_MODEL() !== model) attempts.push({ key: GEMINI_FREE_KEY(), model: GEMINI_FREE_MODEL(), tier: 'free' });
+    const freeIsLite = GEMINI_FREE_MODEL() === model;
+    attempts.push({ key: GEMINI_FREE_KEY(), model, tier: 'free', timeoutMs: freeIsLite ? 120_000 : FREE_BIG_MODEL_TIMEOUT_MS });
+    if (!freeIsLite) attempts.push({ key: GEMINI_FREE_KEY(), model: GEMINI_FREE_MODEL(), tier: 'free', timeoutMs: 120_000 });
   }
-  if (GEMINI_KEY()) attempts.push({ key: GEMINI_KEY(), model, tier: 'paid' });
+  if (GEMINI_KEY()) attempts.push({ key: GEMINI_KEY(), model, tier: 'paid', timeoutMs: 120_000 });
   if (!attempts.length) throw new Error('GEMINI_API_KEY missing');
   const errors: string[] = [];
   for (const a of attempts) {
     try {
-      const text = await geminiCallWithKey(a.key, a.model, systemPrompt, userPrompt, maxTokens, `${label}|${a.tier}`, image);
+      const text = await geminiCallWithKey(a.key, a.model, systemPrompt, userPrompt, maxTokens, `${label}|${a.tier}`, image, a.timeoutMs);
       if (text) return text;
       errors.push(`${a.tier}/${a.model}: empty`);
     } catch (e) {
-      errors.push(`${a.tier}/${a.model}: ${(e instanceof Error ? e.message : String(e)).slice(0, 90)}`);
+      const msg = (e instanceof Error ? e.message : String(e)).slice(0, 90);
+      errors.push(`${a.tier}/${a.model}: ${msg}`);
+      if (a.tier === 'free') console.warn(`[${label}|free] Gemini (${a.model}) failed, trying next: ${msg}`);
     }
   }
   // Every attempt failed: throw so the chain moves on to the next provider, exactly as before.
@@ -150,6 +158,7 @@ async function geminiCallWithKey(
   maxTokens: number,
   label: string,
   image?: ChainImage,
+  timeoutMs = 120_000,
 ): Promise<string> {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
@@ -157,7 +166,7 @@ async function geminiCallWithKey(
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(geminiBody(systemPrompt, userPrompt, maxTokens, true, image)),
-      signal: AbortSignal.timeout(120_000),
+      signal: AbortSignal.timeout(timeoutMs),
     },
   );
   if (!res.ok) {
@@ -178,7 +187,7 @@ async function geminiCallWithKey(
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(geminiBody(systemPrompt, userPrompt, maxTokens, false, image)),
-          signal: AbortSignal.timeout(120_000),
+          signal: AbortSignal.timeout(timeoutMs),
         },
       );
       if (!retry.ok) throw new Error(`Gemini ${retry.status}: ${(await retry.text()).slice(0, 160)}`);
