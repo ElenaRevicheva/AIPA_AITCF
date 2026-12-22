@@ -120,3 +120,9 @@ corrects: "nothing uploaded, Elena drags it in herself" -> the file was handed o
   webhook films/arearea-2026-10-11T20-16-33.mp4 (1559.2 MB). Do it on or after 8 Jan with the same settings.
 - Still open, her call: the uploader name on every film page reads "Елена Ревичева" (account display name). Renaming = account setting, needs her yes.
 - 19 old private April clips remain (all backed up 12 Dec); 1000064947/948 were never processed and are NOT backed up: never delete those two.
+- **Later 22 Dec, on her "Rename it": account display name -> "Kira Velerevich".** Settings > Account > General > Name > Save. The settings form
+  still showed the old name after reload (cache), but Vimeo's public data reads "Kira Velerevich" for the user and as uploader of 1257378213.
+- **AREAREA tried once more on her ask ("why can not we do it?"): REFUSED.** Public + Embeddable off, file handed to the page; Vimeo answered
+  "You've reached the video limit" with an upgrade offer (Creator $9/month, billed annually). Nothing uploaded, nothing bought; library 24 items.
+  Cause = monthly count 2/2 (MK 12 Dec + DOLLS 22 Dec), reset 2027-01-08. Free ways: wait for 8 Jan, or ask Vimeo support (their 12 Dec
+  answer said public non-embeddable uploads should not be blocked; ticket #28995810 closed 15 Dec unanswered). Paid only on her yes.
