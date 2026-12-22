@@ -104,3 +104,19 @@ corrects: "nothing uploaded, Elena drags it in herself" -> the file was handed o
 - Known limit: Vimeo ignores the `line:6%` position and always draws subtitles at the bottom, so the Spanish partly covers the English typed into the film. Empty padding lines were tested in the browser only: they draw a black strip over the picture, so not used.
 - Vimeo made its own English track by listening ("English (auto-generated)"). It mishears: "Artik and Asti" -> "arctic and nasty", "revue" -> "review", "Hiva Oa" -> "Eva OA". Off by default. Hiding it waits for her yes.
 - **Later on 13 Dec, both flaws fixed on her word ("We need to somehow fix that. I don't like it"):** the machine English is unpublished (hidden, not deleted); the Spanish is now `MORTAL_KOMBAT_v17_es_vimeo.vtt` (made by `make_es_vimeo_one_line.py`: same words, one line at a time, 99 cues, read back from Vimeo with the same SHA-256). One line fits under the film's English; it only brushes the end of a long last line, and sits higher while the player's buttons are showing. This replaces the 72-cue track described above, on Vimeo only; FilmFreeway keeps `*_es_literary.vtt`.
+
+## 22 Dec 2026: DOLLS' POSTMORTEMS added, MK credit made Kira-only (on Elena's word: "make sure all these 3 movies are published there... clean up Vimeo")
+- Signed in through "Continue with Google" (her elena.revicheva2016 Google account, no password typed); account user238107296 confirmed.
+- Quota read on the upload page before: lifetime 25/25, monthly 1/2 (MK used one; resets 2027-01-08). So only ONE film fits this month.
+- Freed 2 lifetime slots: permanently deleted 2 old private April clips, both backed up and md5-checked on drive D first
+  (`vimeo_clips_saved_2026-12-12/` 1178636357_7cfddcf2... and 1178636358_e7d79650...). After: lifetime 23/25.
+- **DOLLS' POSTMORTEMS PUBLISHED: https://vimeo.com/1257378213**. File = the site's own full version
+  (webhook films/dolls-postmortems-2026-12-20T18-06-41.mp4, 627.9 MB, fetched into the upload page). Public, Embeddable OFF, Downloads OFF,
+  Mature (profanity, drugs/alcohol, violence, nudity ticked), Includes AI (audio + visuals). Description Kira only, tagged link
+  utm_source=vimeo&utm_medium=description&utm_campaign=atuona-dolls. Checked signed-out in a separate browser: plays, 4:04, 1920x1080,
+  "Mature" and "Includes AI" shown. Tags did NOT save (field stayed empty after two tries); harmless, not retried.
+- MK description: "Elena Revicheva (pen name Kira Velerevich)" -> "Kira Velerevich" (read back after reload: no "Revicheva").
+- **AREAREA NOT uploaded: monthly limit 2/2 until 2027-01-08.** One lifetime slot (24/25) is kept free for it. File ready:
+  webhook films/arearea-2026-10-11T20-16-33.mp4 (1559.2 MB). Do it on or after 8 Jan with the same settings.
+- Still open, her call: the uploader name on every film page reads "Елена Ревичева" (account display name). Renaming = account setting, needs her yes.
+- 19 old private April clips remain (all backed up 12 Dec); 1000064947/948 were never processed and are NOT backed up: never delete those two.
