@@ -698,6 +698,10 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### 🔎 23 Dec ~23:55 UTC — why one hand-added deal got a generic kit · REPORTED ONLY, Elena: "not crucial… let it be", nothing built
+- **Finding:** the kit's 🛡️ note said `posting too short (25 chars)`. The board's page (hand-added `[HIRING-MANUAL]` deal, 20 Dec) holds the WHOLE job text only inside its `application/ld+json` JobPosting block; `htmlToText` in `src/cover-letter.ts` drops `<script>` blocks, so what is left is the title, exactly 25 chars. `fetchStructured` reads Greenhouse/Ashby APIs, not JSON-LD. The board also returns HTTP 403 to Oracle's server IP (laptop gets 200). The `--info` lines staged on the 📌 note are never used as posting text.
+- **Not crucial:** `apply-kit.log` on Oracle: 132 automatic 🛡️ runs, 0 with `jd<200`. Only a hand-added deal on such a board hits it; the kit failed LOUD (said so in the note) and the hand-written 🎤/🔎 interview notes covered the interview.
+- **If it ever matters (her yes first, small fix inside what runs):** read the JSON-LD JobPosting `description` in `fetchJobDescription`, or pass the 📌 note's `--info` text as the posting. Until then: for such a board, paste the job text into `--info` when staging.
 ### ✅ 23 Dec ~15:00 UTC — CV bank: a 2018–2021 role (her wording) · cto-aipa `de08c480` · UNVERIFIED "check first" block: DECIDED NOT TO BUILD
 - **DECIDED (Elena, 23 Dec: "we should drop the check first idea"):** do NOT add a "CHECK FIRST" block/test to the kit for UNVERIFIED deals. VJH's ⚠️ MANUAL APPLY note already carries the UNVERIFIED warning; the block would only repeat it (golden rules 1+2). Instead: a deal named UNVERIFIED = ask Claude "is it worth applying?" first. Do not propose it again.
 - **DONE:** `cv-bank.json` `roles.insolvency` (her own wording), printed between OmniBazaar and E-GOV by `build-lane-cv.cjs`, passed through both `cv-compose.cjs` paths. One UNVERIFIED job deal closed as HER no with a her-words note (details in private memory).
