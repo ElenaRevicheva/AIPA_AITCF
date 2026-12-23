@@ -698,6 +698,11 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### 🟡 23 Dec ~15:00 UTC — CV bank: a 2018–2021 role (her wording) · cto-aipa `de08c480` · VJH UNVERIFIED fix WAITING for her yes
+- **DONE:** `cv-bank.json` `roles.insolvency` (her own wording), printed between OmniBazaar and E-GOV by `build-lane-cv.cjs`, passed through both `cv-compose.cjs` paths. One UNVERIFIED job deal closed as HER no with a her-words note (details in private memory).
+- **VERIFIED BY:** cv-guard 592/0 on a real kit spec in an isolated Oracle copy, 2-page PDF looked at; Oracle md5 = commit for all 3 files; live `loadBank()` lists `insolvency`, `bankProblem` none; VJH `_rejection_reason` returns "her reason: …" (both note orders), auto-swept False.
+- **NEXT (Elena's move):** fix for UNVERIFIED deals proposed in chat, not built. Facts: 16 UNVERIFIED deals since 25 Aug, 2 applied, 14 closed; all VJH deals land in `qualifiedtobuy`, so the UNVERIFIED prefix is the only warning; on the latest one the kit read 4,602 chars of an aggregator PAGE (mostly "similar jobs") while the job text was ~25 words, so its `jd.length < 200` check passed on page noise.
+- **RISK:** kit CVs composed before 23 Dec are cached without the insolvency line until `--recompose --backfill-cv`.
 ### ✅ 18 Dec ~14:40 UTC — judge: OpenRouter free tier + 3 overrule fixes for free Gemini (VJH `c484c7a`, `e5ecbea`)
 - **DONE:** OpenRouter account opened (Elena's Google sign-in, no card, $0 usage); `OPENROUTER_API_KEY` in VJH `.env` (fp `b9714bcb`). Judge tier after Groq, before paid: `nvidia/nemotron-3.5-super-vl:free` (env `OPENROUTER_JUDGE_MODEL`), 3000-token budget, 120 s wait; Monday provider check has an `openrouter` line. Free Gemini fixes: LATAM overrule hears "Criterion 2:" and a criterion-1 region reason; pay overrule also fires when STATED monthly/yearly pay clears the floor (`salary_gate`, top of range; hourly keeps the veto); a verdict cut off mid-answer is kept.
 - **VERIFIED BY:** six real postings with known answers — free Gemini 4/6 before, 18/18 over 3 runs after; super-vl 5/5 answered right (ultra rejected a real fit as "staffing firm"); daily evals 1901 passed; `test_provider_chain -k openrouter` 1 passed in 7 s; `judge_health()` True; restart 14:33:52 > file 14:33:20; cycle 14:36 `LangGraph cycle done … errors=0`.
