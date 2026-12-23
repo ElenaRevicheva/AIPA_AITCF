@@ -356,6 +356,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
         aideazz: { line: bank.roles.aideazz.line, intro: (P.intro[pick.intro] || Object.values(P.intro)[0]).text },
         omnibazaar: { line: bank.roles.omnibazaar.line, bullets: take(P.omnibazaar, pick.omnibazaar, 2).map((x) => x.text) },
         egov: { line: bank.roles.egov.line, intro: bank.roles.egov.intro, bullets: egov.map((x) => x.text) },
+        insolvency: bank.roles.insolvency ? { line: bank.roles.insolvency.line, bullets: (bank.roles.insolvency.bullets || []).map((x) => x.text) } : undefined,
         fundery: bank.roles.fundery,
       },
       sections: kept.map((s) => ({ heading: s.heading, bullets: s.ids.map((id) => byId[id].text) })),
@@ -432,6 +433,7 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
         aideazz: { line: bank.roles.aideazz.line, intro: X.intro },
         omnibazaar: { line: bank.roles.omnibazaar.line, bullets: X.omnibazaar },
         egov: { line: bank.roles.egov.line, intro: bank.roles.egov.intro, bullets: bank.roles.egov.bullets.map((x) => x.text) },
+        insolvency: bank.roles.insolvency ? { line: bank.roles.insolvency.line, bullets: (bank.roles.insolvency.bullets || []).map((x) => x.text) } : undefined,
         fundery: bank.roles.fundery,
       },
       sections: [

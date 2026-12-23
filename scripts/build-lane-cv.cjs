@@ -521,6 +521,8 @@ async function buildLane(lane, job = null) {
       y -= 3;
     }
     if (R.omnibazaar) { roleLine(R.omnibazaar.line); for (const b of R.omnibazaar.bullets || []) bullet(b); y -= 3; }
+    // 23 Dec 2026, Elena's own wording: 2018–2021 insolvency practice (licensed 2019) closes half the 2018–2024 gap.
+    if (R.insolvency) { roleLine(R.insolvency.line); for (const b of R.insolvency.bullets || []) bullet(b); y -= 3; }
     if (R.egov) { roleLine(R.egov.line, R.egov.intro); for (const b of R.egov.bullets || []) bullet(b); y -= 3; }
     if (R.fundery) roleLine(R.fundery.line);
 
