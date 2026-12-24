@@ -172,6 +172,28 @@ function peopleDigest() {
   }
 }
 
+// 24 Dec 2026 (Elena: wake up the trackers, connect only): the whole site in the same Monday message.
+// GA4 already names AI assistants as a source, so this is the free part of what Ahrefs would show.
+const AI_SOURCE = /chatgpt|openai|perplexity|gemini|bard|claude|copilot|you\.com|phind/i;
+async function siteLine() {
+  try {
+    const rows = await ga4({
+      dimensions: [{ name: 'sessionSource' }],
+      metrics: [{ name: 'sessions' }],
+      dimensionFilter: { filter: { fieldName: 'hostName', stringFilter: { matchType: 'EXACT', value: 'aideazz.xyz' } } },
+    });
+    const total = rows.reduce((sum, r) => sum + (Number(r.metricValues[0].value) || 0), 0);
+    const top = rows.slice(0, 5).map((r) => `${r.dimensionValues[0].value} ${r.metricValues[0].value}`).join(', ');
+    const ai = rows.filter((r) => AI_SOURCE.test(r.dimensionValues[0].value));
+    const aiTotal = ai.reduce((sum, r) => sum + (Number(r.metricValues[0].value) || 0), 0);
+    const aiList = ai.map((r) => `${r.dimensionValues[0].value} ${r.metricValues[0].value}`).join(', ');
+    return `🌐 aideazz.xyz, last 7 days: ${total} visits${top ? ` (top: ${top})` : ''}\n` +
+      `-> sent by AI assistants: ${aiTotal}${aiList ? ` (${aiList})` : ''}`;
+  } catch (e) {
+    return `🌐 aideazz.xyz: GA4 unreadable (${String(e.message).slice(0, 80)})`;
+  }
+}
+
 async function main() {
   // 21 Nov 2026 (Elena: one message, not three): the people summary rides in the same daily film report.
   if (FILMS_ONLY) return sendTelegram(`${await filmScoreboard()}\n\n${peopleDigest()}`);
@@ -237,7 +259,7 @@ async function main() {
     `\n\n${appLine}` +
     `\n\npayments recorded: ${paymentsLast7Days()}`;
 
-  await sendTelegram(`${text}\n\n${await filmScoreboard()}`);
+  await sendTelegram(`${text}\n\n${await siteLine()}\n\n${await filmScoreboard()}`);
 }
 
 main().catch((e) => {
