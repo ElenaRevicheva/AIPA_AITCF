@@ -698,6 +698,13 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+### ✅ 24 Dec ~11:50 UTC — review page can confirm CTO AIPA facts; notes work on the phone (Elena's go) · no Oracle change
+- **DONE:** resilience doc §1.1 re-checked from production logs (18 rows dated 24 Dec, 4 rows added: code review, AI failover, research commands, memory). Private review page updated: finger-size note controls on a phone, an unsaved note survives a reload, the cloud's quick answer is labelled "not checked live" and no longer closes a note.
+- **RULE:** after answering a note with live proof, write the fact back into its row in `ORACLE_ALL_PRODUCTS_RESILIENCE.md` and rebuild the page. Answers left only as notes made the page a month old.
+- **FOUND:** the 4 code reviews missing since 15 Dec were lost because CTO AIPA was restarted seconds after each push. Wait about a minute after a push to this repo before restarting. source: CTO AIPA log 15 Dec, commits 7227c92 fb0b97b 849d36b 2df3f5e (verified).
+- **NEXT (Elena's yes):** add the free Gemini key to the morning briefing on AWS; it has only the empty paid key, so Groq writes it daily.
+- **VERIFIED BY:** test ring on the live page 11:42:51 UTC, relayed to the laptop session, answered 11:44. **RISK:** Oracle answers need the laptop on and the Claude app open.
+
 ### 🔎 23 Dec ~23:55 UTC — why one hand-added deal got a generic kit · REPORTED ONLY, Elena: "not crucial… let it be", nothing built
 - **Finding:** the kit's 🛡️ note said `posting too short (25 chars)`. The board's page (hand-added `[HIRING-MANUAL]` deal, 20 Dec) holds the WHOLE job text only inside its `application/ld+json` JobPosting block; `htmlToText` in `src/cover-letter.ts` drops `<script>` blocks, so what is left is the title, exactly 25 chars. `fetchStructured` reads Greenhouse/Ashby APIs, not JSON-LD. The board also returns HTTP 403 to Oracle's server IP (laptop gets 200). The `--info` lines staged on the 📌 note are never used as posting text.
 - **Not crucial:** `apply-kit.log` on Oracle: 132 automatic 🛡️ runs, 0 with `jd<200`. Only a hand-added deal on such a board hits it; the kit failed LOUD (said so in the note) and the hand-written 🎤/🔎 interview notes covered the interview.
