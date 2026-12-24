@@ -790,7 +790,7 @@ function writeTopicIndex(i: number): void {
 export type BlogStream = "daily" | "fieldnote";
 
 export function saveBlogPostCache(entry: {
-  slug: string; title: string; markdown: string; devtoUrl: string; aideazzBlogUrl: string; stream?: BlogStream;
+  slug: string; title: string; markdown: string; devtoUrl: string; aideazzBlogUrl: string; stream?: BlogStream; esPublished?: boolean;
 }): void {
   const cacheFile = path.join((process.env.DAILY_BLOG_TOPIC_STATE_DIR ?? process.env.HASHNODE_TOPIC_STATE_DIR) || path.join(process.cwd(), "data"), "blog-posts-cache.json");
   let cache: Record<string, typeof entry & { publishedAt: string }> = {};
@@ -850,6 +850,30 @@ async function shipNewArticleCanonical(article: {
     console.warn("📄 BlogStatic: canonical HTML push failed — GEO/AEO page will 404 until retry");
   }
   return htmlOk;
+}
+
+/**
+ * 24 Dec 2026 (Elena): new posts only — a crawlable Spanish twin at /blog/<slug>/es/. Reuses the existing
+ * translator (free Gemini first, cached) and the same page builder; then the English page is re-put with
+ * hreflang pointing at the twin. Background only: a translation failure never touches the English post.
+ */
+async function shipSpanishTwin(a: { slug: string; title: string; markdown: string; devtoUrl: string; aideazzBlogUrl: string }): Promise<void> {
+  if ((process.env.BLOG_ES_STATIC ?? "true") !== "true") return;
+  try {
+    const { getOrCreateSpanishBundle } = await import("./blog-es-bundle");
+    const es = await getOrCreateSpanishBundle(a.slug);
+    const { pushOneArticleHtml } = await import("./blog-static-pages");
+    const esOk = await pushOneArticleHtml({ slug: a.slug, title: es.title, markdown: es.markdown, lang: "es" });
+    if (!esOk) {
+      console.warn(`📄 BlogStatic ES: Spanish page push failed for ${a.slug} — English stays as it is`);
+      return;
+    }
+    saveBlogPostCache({ ...a, esPublished: true });
+    const enOk = await pushOneArticleHtml({ slug: a.slug, title: a.title, markdown: a.markdown, devtoUrl: a.devtoUrl, url: a.aideazzBlogUrl, esPublished: true });
+    console.log(`📄 BlogStatic ES: ✅ ${AIDEAZZ_SITE}/blog/${a.slug}/es/ shipped (English hreflang ${enOk ? "added" : "NOT added"})`);
+  } catch (e) {
+    console.warn(`📄 BlogStatic ES: skipped for ${a.slug} (${e instanceof Error ? e.message : String(e)})`);
+  }
 }
 
 export function getBlogPostCachePath(): string {
@@ -1943,6 +1967,7 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
   }).catch(e => console.warn("[Buffer]", e instanceof Error ? e.message : String(e)));
   // ADDITIVE (15 Oct 2026): Bing (IndexNow) + Bluesky once the page is live. Background only — see announceNewArticle.
   if (htmlOk) void announceNewArticle({ title: finalTitle, url: aideazzBlogUrl.replace(/\/?$/, "/"), markdown: parsed.markdown });
+  if (htmlOk) void shipSpanishTwin({ slug, title: finalTitle, markdown: parsed.markdown, devtoUrl, aideazzBlogUrl });
   await saveContentLog({
     channel: "devto_direct",
     keyword,
