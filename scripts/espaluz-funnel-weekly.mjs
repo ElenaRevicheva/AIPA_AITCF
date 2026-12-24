@@ -194,6 +194,31 @@ async function siteLine() {
   }
 }
 
+// 24 Dec 2026 (Elena created a read-only PostHog key): what PostHog saw on app.espaluz.lat (front page + sign-in,
+// only after cookie Accept), in the same Monday message. No key -> the line says so and nothing else changes.
+async function posthogLine() {
+  const key = process.env.POSTHOG_PERSONAL_API_KEY?.trim();
+  const project = (process.env.POSTHOG_PROJECT_ID || '740401').trim();
+  const host = (process.env.POSTHOG_HOST || 'https://us.posthog.com').trim();
+  if (!key) return '📈 PostHog: no read key on Oracle';
+  try {
+    const q = "select properties.$pathname as page, count() as views, count(distinct person_id) as people from events " +
+      "where event = '$pageview' and timestamp > now() - interval 7 day group by page order by views desc limit 5";
+    const res = await fetch(`${host}/api/projects/${project}/query/`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: { kind: 'HogQLQuery', query: q } }),
+    });
+    if (!res.ok) return `📈 PostHog: unreadable (HTTP ${res.status})`;
+    const rows = (await res.json()).results || [];
+    const people = rows.reduce((sum, r) => sum + (Number(r[2]) || 0), 0);
+    const pages = rows.map((r) => `${r[0] || '/'} ${r[1]}`).join(', ');
+    return `📈 PostHog, app.espaluz.lat, last 7 days (visitors who pressed Accept): ${people} people${pages ? ` (${pages})` : ''}`;
+  } catch (e) {
+    return `📈 PostHog: unreadable (${String(e.message).slice(0, 80)})`;
+  }
+}
+
 async function main() {
   // 21 Nov 2026 (Elena: one message, not three): the people summary rides in the same daily film report.
   if (FILMS_ONLY) return sendTelegram(`${await filmScoreboard()}\n\n${peopleDigest()}`);
@@ -259,7 +284,7 @@ async function main() {
     `\n\n${appLine}` +
     `\n\npayments recorded: ${paymentsLast7Days()}`;
 
-  await sendTelegram(`${text}\n\n${await siteLine()}\n\n${await filmScoreboard()}`);
+  await sendTelegram(`${text}\n\n${await siteLine()}\n\n${await posthogLine()}\n\n${await filmScoreboard()}`);
 }
 
 main().catch((e) => {
