@@ -219,6 +219,25 @@ async function posthogLine() {
   }
 }
 
+// 24 Dec 2026 (Elena created a free Ahrefs key): the free public Domain Rating endpoint only (visitor stats need a paid plan).
+// License asks for the attribution "Domain Rating by Ahrefs".
+async function ahrefsLine() {
+  const key = process.env.AHREFS_API_KEY?.trim();
+  if (!key) return '🔗 Ahrefs: no key on Oracle';
+  try {
+    const res = await fetch('https://api.ahrefs.com/v3/public/domain-rating-free', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ targets: ['aideazz.xyz', 'espaluz.lat', 'atuona.xyz'] }),
+    });
+    if (!res.ok) return `🔗 Ahrefs: unreadable (HTTP ${res.status})`;
+    const t = (await res.json())?.domain_rating?.targets || [];
+    return `🔗 Site strength 0-100 (Domain Rating by Ahrefs): ${t.map((x) => `${String(x.target).replace(/\/$/, '')} ${x.domain_rating}`).join(', ')}`;
+  } catch (e) {
+    return `🔗 Ahrefs: unreadable (${String(e.message).slice(0, 80)})`;
+  }
+}
+
 async function main() {
   // 21 Nov 2026 (Elena: one message, not three): the people summary rides in the same daily film report.
   if (FILMS_ONLY) return sendTelegram(`${await filmScoreboard()}\n\n${peopleDigest()}`);
@@ -284,7 +303,7 @@ async function main() {
     `\n\n${appLine}` +
     `\n\npayments recorded: ${paymentsLast7Days()}`;
 
-  await sendTelegram(`${text}\n\n${await siteLine()}\n\n${await posthogLine()}\n\n${await filmScoreboard()}`);
+  await sendTelegram(`${text}\n\n${await siteLine()}\n\n${await posthogLine()}\n${await ahrefsLine()}\n\n${await filmScoreboard()}`);
 }
 
 main().catch((e) => {
