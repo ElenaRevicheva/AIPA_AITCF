@@ -76,11 +76,30 @@ async function check(name, fn) {
 
   await check("publisher wiring: buyer question taken before the evidence angle, marked done on publish, rule 5 swapped", () => {
     const src = fs.readFileSync(path.join(root, "src/daily-blog-publisher.ts"), "utf8");
-    assert.ok(/buyer = pickBuyerQuestion\(\);\s*\n\s*let derived = buyer \? null : await deriveAngleFromEvidence/.test(src));
+    // 24 Dec 2026: a verified wiki incident goes first, a commit-only day answers a buyer question, then the derived angle.
+    assert.ok(/achievement\?\.kind === "commit"\) \{[\s\S]{0,200}achievement = null;\s*\n\s*\}\s*\n\s*buyer = achievement \? null : pickBuyerQuestion\(\);/.test(src), "mode order");
+    assert.ok(/let derived = buyer \|\| achievement \? null : await deriveAngleFromEvidence/.test(src), "derived angle last");
+    assert.ok(/BLOG_EVIDENCE_FALLBACK \?\? "false"/.test(src), "work-note fallback off by default");
     assert.ok(/if \(buyer\) markBuyerQuestionDone\(buyer\.keyword, slug\);/.test(src));
     assert.ok(/\$\{buyer \? BUYER_RULE_5 : SYSTEM_RULE_5\}/.test(src));
     const evSrc = fs.readFileSync(path.join(root, "src/blog-evidence.ts"), "utf8");
     assert.ok(/\['audit', \(\) => collectAuditCatalog\(facts\)\]/.test(evSrc));
+  });
+
+  await check("reader gate: raw errors, invented effort and unexplained jargon refused; explained terms pass", () => {
+    const src = fs.readFileSync(path.join(root, "src/daily-blog-publisher.ts"), "utf8");
+    const a = src.indexOf("const READER_JARGON"), b = src.indexOf("export function readerGateProblems");
+    const c = src.indexOf("function validateArticle");
+    const ts = require("typescript");
+    const js = ts.transpileModule(src.slice(a, c).replace("export function", "function") + "\nmodule.exports = { readerGateProblems };", { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const m = { exports: {} }; new Function("module", "exports", js)(m, m.exports);
+    const g = m.exports.readerGateProblems;
+    assert.ok(b > a && c > b);
+    assert.ok(g("It failed with imaplib.IMAP4.abort: socket error.").some((p) => /raw error/.test(p)));
+    assert.ok(g("This cost us two days of engineering time to fix.").some((p) => /effort claim/.test(p)));
+    assert.ok(g("PM2 restarted it and the heap grew while the cron kept firing.").some((p) => /without a plain explanation/.test(p)));
+    assert.deepStrictEqual(g("PM2 (the program that keeps my agents running) restarted it. The cron (a timer that starts a job every day) kept firing."), []);
+    assert.deepStrictEqual(g("A dental clinic owner wants patients abroad to find the clinic when they ask ChatGPT."), []);
   });
 
   if (failed) {

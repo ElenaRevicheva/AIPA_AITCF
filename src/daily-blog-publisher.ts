@@ -527,6 +527,148 @@ export const DAILY_BLOG_BUYER_QUESTIONS: Array<{ lane: string; keyword: string; 
     keyword: "measure share of voice in ChatGPT Perplexity and Google AI Mode for a local business",
     brief: "How to run a monthly share-of-voice check for a local service business across three AI engines, with a fixed prompt set, and what to record each month.",
   },
+  // 24 Dec 2026 (Elena): the first ten were spent, so buyer mode returned null daily and the blog fell back to
+  // engineer voice. More owner questions, same shape, still no digits.
+  {
+    lane: "real-estate",
+    keyword: "real estate agency Panama recommended by ChatGPT to foreign buyers",
+    brief: "A real estate agency in Panama asks why AI assistants name a few agencies to foreign buyers and not others, and what its own listings and pages must show to be named.",
+  },
+  {
+    lane: "law-firm",
+    keyword: "corporate law firm Panama cited by AI assistants for company formation",
+    brief: "A corporate law firm asks how AI assistants answer an investor who wants to open a company in Panama, and what the firm's site must say plainly to be quoted.",
+  },
+  {
+    lane: "accounting",
+    keyword: "accounting firm Panama visible in ChatGPT answers for expat business owners",
+    brief: "An accounting firm asks what an expat business owner sees when asking an AI assistant for an accountant in Panama, and what the firm can fix on its own site first.",
+  },
+  {
+    lane: "school",
+    keyword: "private international school Panama how AI assistants recommend schools to relocating families",
+    brief: "A private school asks how AI assistants describe schools to a family moving to Panama, and which facts on the school's own pages decide whether it is mentioned.",
+  },
+  {
+    lane: "language-school",
+    keyword: "Spanish school for expats Panama appear in AI assistant answers",
+    brief: "A Spanish school for adults asks why AI assistants recommend directories instead of the school itself, and what to publish so the assistant can quote it directly.",
+  },
+  {
+    lane: "hotel",
+    keyword: "boutique hotel Panama recommended by ChatGPT and Google AI Mode",
+    brief: "A boutique hotel owner asks how AI assistants pick hotels to suggest, why booking sites win today, and what the hotel's own site needs so it can be cited.",
+  },
+  {
+    lane: "restaurant",
+    keyword: "restaurant Panama City showing up when tourists ask AI where to eat",
+    brief: "A restaurant owner asks what an AI assistant reads before answering where to eat in Panama City, and which simple changes on the restaurant's site matter most.",
+  },
+  {
+    lane: "coworking",
+    keyword: "coworking space Panama recommended by AI assistants to digital nomads",
+    brief: "A coworking space asks how to become the place AI assistants name to remote workers arriving in Panama, and how to check whether it is happening.",
+  },
+  {
+    lane: "veterinary",
+    keyword: "veterinary clinic Panama found by expats through AI assistants",
+    brief: "A veterinary clinic asks how expats moving with pets find a vet through AI assistants, and what the clinic's page must state so the assistant trusts it.",
+  },
+  {
+    lane: "eye-clinic",
+    keyword: "eye clinic Panama LASIK patients abroad asking AI assistants",
+    brief: "An eye clinic asks how foreign patients researching eye surgery through AI assistants decide where to go, and what the clinic controls in that answer.",
+  },
+  {
+    lane: "fertility",
+    keyword: "fertility clinic Panama visibility in AI answers for international patients",
+    brief: "A fertility clinic asks how AI assistants talk about clinics to international patients, and how to present credentials and answers plainly enough to be quoted.",
+  },
+  {
+    lane: "dermatology",
+    keyword: "cosmetic dermatology clinic Panama cited by ChatGPT",
+    brief: "A cosmetic dermatology clinic asks why AI assistants describe some clinics in detail and skip others, and which pages to write first.",
+  },
+  {
+    lane: "tour-operator",
+    keyword: "tour operator Panama recommended by AI trip planners",
+    brief: "A tour operator asks how AI trip planners choose which tours to suggest in Panama, and what its own site must contain to be part of the plan.",
+  },
+  {
+    lane: "coffee-tour",
+    keyword: "coffee farm tour Boquete recommended by AI assistants to travelers",
+    brief: "A coffee farm in Boquete asks how travelers using AI assistants discover farm tours, and what the farm's page must say so the assistant can recommend it.",
+  },
+  {
+    lane: "wedding",
+    keyword: "wedding planner Panama found through ChatGPT by couples abroad",
+    brief: "A wedding planner asks how couples abroad ask AI assistants for a planner in Panama, and what proof and answers the planner's site should show.",
+  },
+  {
+    lane: "moving",
+    keyword: "international moving company Panama visible in AI assistant answers",
+    brief: "A moving company asks how a family planning a move asks an AI assistant for movers, and how the company can become a quoted option.",
+  },
+  {
+    lane: "property-management",
+    keyword: "property management company Panama recommended to foreign owners by AI",
+    brief: "A property manager asks how foreign owners use AI assistants to find someone to run a rental, and what a trustworthy answer needs from the manager's site.",
+  },
+  {
+    lane: "insurance",
+    keyword: "insurance broker Panama for expats appear in ChatGPT answers",
+    brief: "An insurance broker asks what an expat sees when asking an AI assistant for health insurance help in Panama, and what the broker can publish so it is named.",
+  },
+  {
+    lane: "visa-consultant",
+    keyword: "residency and visa consultant Panama cited by AI assistants",
+    brief: "A residency consultant asks why AI assistants send people to government pages and forums, and how a consultant's plain answers can become the cited source.",
+  },
+  {
+    lane: "fitness",
+    keyword: "yoga or fitness studio Panama City found through AI assistants",
+    brief: "A fitness studio asks how newcomers ask AI assistants where to train, and what small facts on the studio's page change whether it is mentioned.",
+  },
+  {
+    lane: "category",
+    keyword: "why good Google reviews do not get a business into ChatGPT answers",
+    brief: "A business owner with strong Google reviews asks why AI assistants still do not mention the business, and what an assistant needs beyond reviews.",
+  },
+  {
+    lane: "category",
+    keyword: "should a small business pay an agency for GEO or fix it alone",
+    brief: "A small business owner asks whether to pay an agency for AI search visibility or start alone, and which checks are worth doing before spending anything.",
+  },
+  {
+    lane: "category",
+    keyword: "how long until ChatGPT notices changes to a business website",
+    brief: "A business owner asks how long it takes before AI assistants reflect changes to the website, and how to check progress without guessing.",
+  },
+  {
+    lane: "category",
+    keyword: "does a business need Spanish and English pages to be cited by AI assistants in Latin America",
+    brief: "A business in Latin America asks whether AI assistants answer differently in Spanish and English, and whether both languages are needed on its site.",
+  },
+  {
+    lane: "category",
+    keyword: "what is llms.txt and does a small business website need one",
+    brief: "A business owner hears about llms.txt and asks what it is in plain words, whether it helps AI assistants, and what to do before worrying about it.",
+  },
+  {
+    lane: "category",
+    keyword: "business with only Instagram and no website invisible to AI assistants",
+    brief: "A business that lives on Instagram asks why AI assistants never recommend it, and what the smallest website it needs looks like.",
+  },
+  {
+    lane: "category",
+    keyword: "what a business owner should ask before hiring someone for AI search visibility",
+    brief: "A business owner asks what questions separate a real AI visibility specialist from someone selling buzzwords, and how to check the work after a month.",
+  },
+  {
+    lane: "category",
+    keyword: "how AI assistants decide which local business to recommend",
+    brief: "A local business owner asks in plain words how ChatGPT, Perplexity and Google AI Mode decide whom to recommend, and which parts of that the owner controls.",
+  },
 ];
 
 function buyerStatePath(): string {
@@ -1173,6 +1315,40 @@ function parseArticle(raw: string): { title: string; markdown: string } | null {
   return null;
 }
 
+/**
+ * 24 Dec 2026 (Elena): the reader is a business owner or a non-engineer employer. Technical words may stay
+ * (they show the work is real) but each must be explained the first time; raw error text never goes in the
+ * prose; an effort claim ("two days of engineering time") must come from the evidence, and words dodge the
+ * digit-based grounding gate, so they are refused here. Code blocks are not checked.
+ */
+const READER_JARGON: RegExp[] = [
+  /\bPM2\b/, /\bIMAP\b/, /\bwebhooks?\b/i, /\bendpoints?\b/i, /\bpayloads?\b/i, /\bJSON\b/, /\bcron\b/i,
+  /\bregex\b/i, /\bheap\b/i, /\bOOM\b/, /\bembeddings?\b/i, /\bcosine\b/i, /\bvector store\b/i, /\bmTLS\b/,
+  /\bTTL\b/, /\bidempoten\w*/i, /\brace condition\b/i, /\bprocess manager\b/i, /\bSIGTERM\b/, /\bsockets?\b/i,
+  /\bstack trace\b/i, /\bfail[- ]closed\b/i, /\bpgvector\b/i, /\bRAG\b/, /\bLangGraph\b/i, /\bLangChain\b/i,
+  /\bdeterministic\b/i, /\borchestration\b/i, /\bLLM\b/, /\bschema\b/i, /\bJSON-LD\b/i,
+  /\bcrawlers?\b/i, /\bcanonical\b/i, /\bfallback\b/i, /\bretries\b/i, /\blatency\b/i, /\bthroughput\b/i,
+  /\blogrotate\b/i, /\bNode\.js\b/i, /\bmemory leak\b/i, /\bresource leaks?\b/i,
+];
+const EXPLAIN_CUE = /\(|—|–|\bwhich (?:means|is|keeps|lets|stops|makes)\b|\bmeaning\b|\bthat is\b|\bin plain words\b|\bi\.e\.|\bin other words\b|\bsimply put\b|\b(?:a|the) (?:tool|program|file|list|setting|service|step|way) (?:that|which)\b/i;
+export function readerGateProblems(markdown: string): string[] {
+  const prose = markdown.replace(/```[\s\S]*?```/g, " ").replace(/`[^`\n]*`/g, " ");
+  const problems: string[] = [];
+  const rawError = prose.match(/\b[A-Z][A-Za-z]+(?:Error|Exception)\b|\bE[A-Z]{5,}\b|\bTraceback\b|\bimaplib\.|\bat [\w.]+ \(\/|\bHTTP [45]\d\d\b(?![^.]*\b(?:means|meaning|which)\b)/);
+  if (rawError) problems.push(`raw error text in the prose ("${rawError[0]}")`);
+  const effort = prose.match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|a few|several|many|countless)\s+(?:full\s+)?(?:hours?|days?|weeks?|months?)\s+of\s+(?:engineering|developer|debugging|work|effort|time)\b/i);
+  if (effort) problems.push(`effort claim not taken from the evidence ("${effort[0]}")`);
+  const unexplained: string[] = [];
+  for (const re of READER_JARGON) {
+    const m = re.exec(prose);
+    if (!m) continue;
+    const around = prose.slice(m.index, m.index + m[0].length + 140);
+    if (!EXPLAIN_CUE.test(around.slice(m[0].length))) unexplained.push(m[0]);
+  }
+  if (unexplained.length >= 2) problems.push(`technical terms used without a plain explanation: ${unexplained.slice(0, 6).join(", ")}`);
+  return problems;
+}
+
 function validateArticle(markdown: string): { ok: true } | { ok: false; reason: string } {
   if (markdown.length < 1400) {
     return { ok: false, reason: `Body too short (${markdown.length} chars); need ≥1400 for substance.` };
@@ -1192,6 +1368,10 @@ function validateArticle(markdown: string): { ok: true } | { ok: false; reason: 
     if (re.test(markdown)) {
       return { ok: false, reason: `Banned generic phrase matched: ${re}` };
     }
+  }
+  const reader = readerGateProblems(markdown);
+  if (reader.length) {
+    return { ok: false, reason: `Reader gate (business owner must understand it): ${reader.join("; ")}. Explain each technical term in plain words the first time, remove raw error text, and drop effort claims the evidence does not hold.` };
   }
   return { ok: true };
 }
@@ -1494,9 +1674,14 @@ export async function runDailyDevToPost(deps: { anthropic: Anthropic; model: str
     // is about what actually happened; keep the rotation keyword only as SEO
     // fallback, with every digit stripped so the model cannot copy it.
     // 28 Oct 2026: a buyer question, while the list lasts, beats an angle about this system.
-    buyer = pickBuyerQuestion();
-    // 4 Dec 2026 (Elena): achievement first, keyword second — the story is a real piece of today's work.
-    achievement = buyer ? null : await pickAchievementFirst(deps.anthropic, evidence, gscQueries);
+    // 24 Dec 2026 (Elena): a verified wiki incident is today's real story and goes first; a commit-only day
+    // is never published as a work note — that day answers a buyer question instead (or derives a plain angle).
+    achievement = await pickAchievementFirst(deps.anthropic, evidence, gscQueries);
+    if (achievement?.kind === "commit") {
+      console.log("📰 Commit-only achievement — no work-note post; answering a buyer question instead");
+      achievement = null;
+    }
+    buyer = achievement ? null : pickBuyerQuestion();
     let derived = buyer || achievement ? null : await deriveAngleFromEvidence(deps.anthropic, evidence, recentTitles);
     // 15 Oct 2026: the model only sees the last 30 titles, so it proposed "GA4 sync zero rows" — published 6 Sep —
     // and every retry rewrote that same article. Check the angle against the WHOLE corpus and re-derive once.
@@ -1551,7 +1736,7 @@ ${buyer ? BUYER_RULE_5 : SYSTEM_RULE_5}
 
 ${buyer
   ? "Write for the business owner who asked the question; a developer may read it too, so name each concept once and explain it plainly."
-  : "Write for developers and technical founders, and keep it readable for a\nnon-engineer business owner: name the concept, then explain it plainly."}`;
+  : "Write for business owners and employers who are not engineers first; a developer may read it too.\nKeep a few real technical terms so the work is visible, but explain each one in plain words the first\ntime it appears. Never paste raw error text or log lines into the prose. No effort or time claims\n(hours, days, weeks of work) unless that exact figure is in the evidence."}`;
   } else {
     baseUserPrompt = `Target SEO keyword (natural use, not stuffing): "${keyword}"
 
@@ -1580,6 +1765,11 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
   let parsed: ReturnType<typeof parseArticle> | null = null;
   const adoptEvidenceFallback = (why: string): boolean => {
     if (!evidence) return false;
+    // 24 Dec 2026 (Elena): no more one-line work notes padded with a process dump. Silence beats a note nobody can read.
+    if ((process.env.BLOG_EVIDENCE_FALLBACK ?? "false") !== "true") {
+      console.log(`📰 Evidence fallback off (${why}) — no work-note post`);
+      return false;
+    }
     const fb = composeEvidenceFallbackArticle(evidence, { keyword, story: achievement?.kind === "commit" ? achievement.story : undefined });
     const fv = validateArticle(fb.markdown);
     const fg = verifyArticleAgainstEvidence(fb.markdown, evidence);
