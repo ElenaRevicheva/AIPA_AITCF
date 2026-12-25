@@ -76,8 +76,17 @@ function printIdentity(result) {
  * exposes it: two routes with the same <title> are one page to an AI engine.
  */
 function findIdentityCollisions(audited) {
-  const byTitle = new Map();
+  // 25 Dec 2026: a forwarding address (espaluz.lat -> app.espaluz.lat) lands on the SAME page, so it is
+  // one page, not a copy. Rows that land on the same final URL count once; the enforced one is kept.
+  const norm = (u) => String(u || '').toLowerCase().replace(/[?#].*$/, '').replace(/\/+$/, '');
+  const byLanding = new Map();
   for (const row of audited) {
+    const k = norm(row.finalUrl || row.url);
+    const prev = byLanding.get(k);
+    if (!prev || (!prev.enforce && row.enforce)) byLanding.set(k, row);
+  }
+  const byTitle = new Map();
+  for (const row of byLanding.values()) {
     const title = (row.identity?.title ?? '').trim().toLowerCase();
     if (!title) continue;
     if (!byTitle.has(title)) byTitle.set(title, []);
@@ -97,7 +106,7 @@ async function main() {
     try {
       const r = await runVisibilityAudit(url);
       if (enforce) worst = Math.min(worst, r.score);
-      audited.push({ url, enforce, identity: r.identity });
+      audited.push({ url, enforce, identity: r.identity, finalUrl: r.finalUrl });
       const cats = r.categories.map((c) => `${c.id}:${c.score}`).join(' ');
       const blocked = r.aiEngines.filter((e) => e.crawlable === 'blocked').map((e) => e.crawler);
       console.log(`${r.grade.padEnd(2)} ${String(r.score).padStart(3)}/100  ${url}${enforce ? '' : '  (report-only)'}`);
