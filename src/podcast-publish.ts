@@ -33,7 +33,10 @@ export function podcastMeta(): PodcastMeta {
     // no personal address lives in source. The derived fallback only exists so a fresh checkout still emits a valid feed.
     email: process.env.PODCAST_EMAIL?.trim() || process.env.MARKETING_INQUIRY_TO?.trim() || `podcast@${new URL(site).hostname.replace(/^podcast\./, '')}`,
     siteUrl: site,
-    coverUrl: `${site}/cover.png`,
+    // 25 Dec 2026: a NEW filename, light RGB JPEG (<500 KB). Spotify/Apple cache artwork by URL, so the Oct 29 redesign
+    // never reached Spotify while the feed kept pointing at cover.png (4.6 MB RGBA). Next redesign → next filename.
+    // cover.png stays in the repo for old links; podcast-site-rebuild.cjs writes both from the same lockup.
+    coverUrl: `${site}/cover-2026.jpg`,
     heroUrl: `${site}/hero.jpg`,            // 29 Oct 2026: Atuona still (Luma) behind the landing hero
     language: process.env.PODCAST_LANG?.trim() || 'en',
     category: process.env.PODCAST_CATEGORY?.trim() || 'Technology',

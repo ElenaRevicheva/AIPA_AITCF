@@ -40,7 +40,10 @@ const pub = require('../dist/podcast-publish.js');
   } else if (fs.existsSync(path.join(repo, 'cover-source.jpg'))) {
     square = fs.readFileSync(path.join(repo, 'cover-source.jpg'));
   }
-  out('cover.png', await pub.generateCoverPng(meta, square));
+  const coverPng = await pub.generateCoverPng(meta, square);
+  out('cover.png', coverPng);
+  // The feed's artwork (meta.coverUrl → cover-2026.jpg, 25 Dec 2026): same picture, RGB, no alpha, under 500 KB for Spotify/Apple.
+  out(path.basename(new URL(meta.coverUrl).pathname), await sharp(coverPng).flatten({ background: '#020617' }).resize(1500, 1500).jpeg({ quality: 80, mozjpeg: true }).toBuffer());
 
   out('index.html', feed.generateIndexHtml(meta, manifest));
   out('feed.xml', feed.generateFeedXml(meta, manifest));
