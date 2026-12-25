@@ -58,11 +58,19 @@ function lane(dealname) {
 }
 
 async function hs(body) {
-  const r = await fetch('https://api.hubapi.com/crm/v3/objects/deals/search', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
+  // 25 Dec 2026: died every Monday on "HubSpot 429 … secondly limit" (outcomes.json stuck at 2 Dec). Same wait-and-retry
+  // as hs-audit-apply-kit.cjs: honour Retry-After, else 1.5 s, 3 s, 4.5 s, 6 s.
+  let r;
+  for (let attempt = 0; ; attempt++) {
+    r = await fetch('https://api.hubapi.com/crm/v3/objects/deals/search', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (r.status !== 429 || attempt >= 4) break;
+    await r.text();
+    await new Promise((res) => setTimeout(res, Number(r.headers.get('retry-after')) * 1000 || 1500 * (attempt + 1)));
+  }
   if (!r.ok) throw new Error(`HubSpot ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return r.json();
 }
