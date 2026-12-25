@@ -576,6 +576,8 @@ Pere/Titi context: the Telegram kids bot only plays stored `heroes/` clips; new 
 
 **✅ 9 Dec 19:09 UTC: VJH mail watch reads EVERY Zoho folder + AI-only data-buyer alert (Elena's go; VJH `7cc43fe`, live md5 = git, `vibejobhunter` restarted 19:09:25, backups `~/_session-backups/vjh-*.bak-202612091909`).** Zoho filters had moved 205 mails in 30 days into Notification/Newsletter, which the detector never opened (Teamtailor + Ashby hiring mail, every DataVendor roundup). DataVendor mail: fixed rule, no model: Telegram "💰 Data buyer" only when it is about her listing or names AI products/agent traces/AI-built code; silent for manual-code buyers (her rule). Never a hiring deal. Dry run on 18 real mails: 3 alert, 15 silent. Do NOT widen it to all DataVendor mail: she said it would flood Telegram.
 
+🚨 25 Dec: PUBLIC aideazz.xyz/atlas/finder shows INVENTED evidence in "crowded lanes" (fake advertisers, placeholder ad-library URLs like ?id=1234567890, counts larger than what was captured). Cause: whitespace src/angles.ts normalize() trusts the model. Fix proposed to Elena (keep only what was captured), NOT done; do not cite finder results as proof until fixed.
+
 ## 1. The session board — claim before you touch
 
 There is no file locking. This table is the substitute, and it works only because both
