@@ -711,6 +711,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+
+### 🎙️ 25 Dec — podcast artwork for Spotify · Claude Code · DONE
+- **DONE:** feed artwork moved from `cover.png` (4.6 MB RGBA, same URL since May) to `cover-2026.jpg` (374 KB RGB, same picture). Spotify/Apple cache artwork by URL, so the 29 Oct redesign never reached them. `src/podcast-publish.ts` `coverUrl` + `podcast-site-rebuild.cjs` writes both files. cto-aipa `19a16beb` deployed (dist md5 `55a108d9…` = Oracle, pm2 restarted); podcast repo `419b353`.
+- **VERIFIED BY:** live feed names `cover-2026.jpg` (x2), file 200 `image/jpeg`, 13 episodes, `podcastMeta().coverUrl` on Oracle = new URL.
+- **NEXT:** Spotify re-reads the feed by itself (up to ~24 h). Next redesign → a NEW filename again, never overwrite in place.
+- **RISK / TRAP:** a 7-commit episode burst left 4everland "Queued" for 1 h today; fix = dashboard → aideazz-podcast → ⋮ → Redeploy (an empty commit does not unstick it).
 ### ✅ 24 Dec ~11:50 UTC — review page can confirm CTO AIPA facts; notes work on the phone (Elena's go) · no Oracle change
 - **DONE:** resilience doc §1.1 re-checked from production logs (18 rows dated 24 Dec, 4 rows added: code review, AI failover, research commands, memory). Private review page updated: finger-size note controls on a phone, an unsaved note survives a reload, the cloud's quick answer is labelled "not checked live" and no longer closes a note.
 - **RULE:** after answering a note with live proof, write the fact back into its row in `ORACLE_ALL_PRODUCTS_RESILIENCE.md` and rebuild the page. Answers left only as notes made the page a month old.
