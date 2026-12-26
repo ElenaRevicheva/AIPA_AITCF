@@ -138,6 +138,23 @@ if (require.main === module && (!HS || !VIS || (!SERP && !BD_OK))) {
 }
 
 const DRY = process.argv.includes('--dry');
+
+// 26 Dec 2026 (Elena approved): every deal this machine creates also writes ONE counting line into
+// crm_event_log, so the /ops team diagram counts Atlas hand-offs (it showed 1 while HubSpot had 8).
+// It goes straight to the log, NOT through /api/crm-event (that endpoint creates deals: doubles).
+// Runs in a short child process so an open database pool can never keep this script alive.
+// Never fails the run: a counting line is a nice-to-have, the deal is the work.
+function logHandover(p) {
+  if (DRY) return;
+  try {
+    require('child_process').execFileSync(process.execPath, ['-e',
+      "require('dotenv').config({path:require('path').join(process.argv[1],'..','.env')});" +
+      "require(require('path').join(process.argv[1],'..','dist','database')).saveCrmEventLog(JSON.parse(process.argv[2]))" +
+      ".then(r=>{console.log('crm_event_log',r);process.exit(0)}).catch(()=>process.exit(0))",
+      path.join(__dirname, '..', 'x'), JSON.stringify({ source: 'atlas', type: 'deal_staged', status: 'created', ...p })],
+      { cwd: path.join(__dirname, '..'), timeout: 60000, stdio: 'ignore' });
+  } catch { /* counting only */ }
+}
 const MAX_NEW = (() => {
   const n = Number(process.env.LEAD_MAX_NEW || 8);
   return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 8; // a typo must never make the run uncapped
@@ -1362,6 +1379,7 @@ async function stageLead(lead, audit, angle) {
       () => {},
     );
   }
+  if (deal?.id) logHandover({ pipeline: 'client', stream: 'client', hubspot_deal_id: String(deal.id), hubspot_contact_id: contact?.id ? String(contact.id) : null });
 
   // A TASK, due today. Added Aug 17 2026 — the machine created contact, deal and
   // note but never a task, so a staged lead only existed if Elena happened to
@@ -1521,6 +1539,7 @@ async function stageEspaluzLead(lead, code, pick = null) {
   const deal = await hs('POST', '/crm/v3/objects/deals', {
     properties: { dealname: dealName, dealstage: STAGE_ACT_TODAY, pipeline: 'default', hubspot_owner_id: OWNER, description: lineStamp },
   });
+  if (deal?.id) logHandover({ pipeline: 'client', stream: 'espaluz', hubspot_deal_id: String(deal.id), hubspot_contact_id: contact?.id ? String(contact.id) : null });
   if (contact?.id && deal?.id) {
     await hs('PUT', `/crm/v4/objects/deals/${deal.id}/associations/default/contacts/${contact.id}`, undefined).catch(() => {});
   }
@@ -1632,6 +1651,7 @@ async function stageNoWebsiteLead(c) {
     properties: { dealname: dealName, dealstage: STAGE_ACT_TODAY, pipeline: 'default', hubspot_owner_id: OWNER },
   });
   if (!deal?.id) throw new Error('deal not created');
+  logHandover({ pipeline: 'client', stream: 'client', hubspot_deal_id: String(deal.id), hubspot_company_id: company?.id ? String(company.id) : null });
   if (company?.id) {
     await hs('PUT', `/crm/v4/objects/deals/${deal.id}/associations/default/companies/${company.id}`, undefined).catch(() => {});
   }
