@@ -91,7 +91,7 @@ async function check(name, fn) {
     const a = src.indexOf("const READER_JARGON"), b = src.indexOf("export function readerGateProblems");
     const c = src.indexOf("function validateArticle");
     const ts = require("typescript");
-    const js = ts.transpileModule(src.slice(a, c).replace("export function", "function") + "\nmodule.exports = { readerGateProblems };", { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+    const js = ts.transpileModule(src.slice(a, c).replace(/export function/g, "function") + "\nmodule.exports = { readerGateProblems, explainReaderTerms, READER_JARGON };", { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
     const m = { exports: {} }; new Function("module", "exports", js)(m, m.exports);
     const g = m.exports.readerGateProblems;
     assert.ok(b > a && c > b);
@@ -100,6 +100,21 @@ async function check(name, fn) {
     assert.ok(g("PM2 restarted it and the heap grew while the cron kept firing.").some((p) => /without a plain explanation/.test(p)));
     assert.deepStrictEqual(g("PM2 (the program that keeps my agents running) restarted it. The cron (a timer that starts a job every day) kept firing."), []);
     assert.deepStrictEqual(g("A dental clinic owner wants patients abroad to find the clinic when they ask ChatGPT."), []);
+
+    // 28 Dec 2026: the three words that cost the day's post are explained in place, not sent back for a rewrite.
+    const x = m.exports.explainReaderTerms;
+    const draft = "## Why the crawler matters\n\nEach **payload** is small. The schema markup is missing on the page.\n\nSee https://aideazz.xyz/schema and `crawler` first. A crawler-friendly page gets read.";
+    assert.ok(g(draft).length);
+    const fixed = x(draft);
+    assert.deepStrictEqual(g(fixed.markdown), []);
+    assert.ok(fixed.markdown.startsWith("## Why the crawler matters\n"), "heading untouched");
+    assert.ok(fixed.markdown.includes("**payload** (the data") && fixed.markdown.includes("schema markup (an agreed") && fixed.markdown.includes("crawler-friendly (a program"), fixed.markdown);
+    assert.ok(fixed.markdown.includes("https://aideazz.xyz/schema and `crawler` first"), "links and code untouched");
+    assert.deepStrictEqual(x(fixed.markdown).added, [], "second pass adds nothing");
+    for (const [, plain] of m.exports.READER_JARGON) assert.ok(!/\d/.test(plain), "explanations carry no numbers");
+    const heavy = "The webhook, the payload, the regex, the heap, the socket, the latency and the throughput all matter to us.";
+    assert.deepStrictEqual(x(heavy).added, [], "a developer article is still refused");
+    assert.ok(g(heavy).length);
   });
 
   if (failed) {

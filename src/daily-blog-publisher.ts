@@ -1345,16 +1345,84 @@ function parseArticle(raw: string): { title: string; markdown: string } | null {
  * prose; an effort claim ("two days of engineering time") must come from the evidence, and words dodge the
  * digit-based grounding gate, so they are refused here. Code blocks are not checked.
  */
-const READER_JARGON: RegExp[] = [
-  /\bPM2\b/, /\bIMAP\b/, /\bwebhooks?\b/i, /\bendpoints?\b/i, /\bpayloads?\b/i, /\bJSON\b/, /\bcron\b/i,
-  /\bregex\b/i, /\bheap\b/i, /\bOOM\b/, /\bembeddings?\b/i, /\bcosine\b/i, /\bvector store\b/i, /\bmTLS\b/,
-  /\bTTL\b/, /\bidempoten\w*/i, /\brace condition\b/i, /\bprocess manager\b/i, /\bSIGTERM\b/, /\bsockets?\b/i,
-  /\bstack trace\b/i, /\bfail[- ]closed\b/i, /\bpgvector\b/i, /\bRAG\b/, /\bLangGraph\b/i, /\bLangChain\b/i,
-  /\bdeterministic\b/i, /\borchestration\b/i, /\bLLM\b/, /\bschema\b/i, /\bJSON-LD\b/i,
-  /\bcrawlers?\b/i, /\bcanonical\b/i, /\bfallback\b/i, /\bretries\b/i, /\blatency\b/i, /\bthroughput\b/i,
-  /\blogrotate\b/i, /\bNode\.js\b/i, /\bmemory leak\b/i, /\bresource leaks?\b/i,
+const READER_JARGON: Array<[RegExp, string]> = [
+  [/\bPM2\b/, "the program that keeps my agents running"],
+  [/\bIMAP\b/, "the standard way a program reads a mailbox"],
+  [/\bwebhooks?\b/i, "an automatic message one system sends another when something happens"],
+  [/\bendpoints?\b/i, "an address where one program answers another"],
+  [/\bpayloads?\b/i, "the data carried inside a message between programs"],
+  [/\bJSON-LD\b/i, "hidden labels in a page that tell machines who you are and what you offer"],
+  [/\bJSON\b(?!-LD)/, "a plain text format programs use to exchange data"],
+  [/\bcron(?: jobs?)?\b/i, "a timer that starts a job on schedule"],
+  [/\bregex\b/i, "a search pattern for text"],
+  [/\bheap\b/i, "the working memory a program uses"],
+  [/\bOOM\b/, "running out of memory"],
+  [/\bembeddings?\b/i, "text turned into numbers so a machine can compare meaning"],
+  [/\bcosine(?: similarity| distance)?\b/i, "a score of how close two meanings are"],
+  [/\bvector store\b/i, "a database that searches by meaning"],
+  [/\bmTLS\b/, "a connection where both sides prove who they are"],
+  [/\bTTL\b/, "how long a saved copy stays valid"],
+  [/\bidempoten\w*/i, "doing it twice has the same effect as doing it once"],
+  [/\brace condition\b/i, "two jobs colliding because both run at the same moment"],
+  [/\bprocess manager\b/i, "the program that starts and restarts other programs"],
+  [/\bSIGTERM\b/, "the signal that asks a program to stop"],
+  [/\bsockets?\b/i, "an open line between two programs"],
+  [/\bstack trace\b/i, "the list of steps that led to an error"],
+  [/\bfail[- ]closed\b/i, "when in doubt, it stops instead of going ahead"],
+  [/\bpgvector\b/i, "a database add-on that searches by meaning"],
+  [/\bRAG\b/, "the AI looks things up in your documents before it answers"],
+  [/\bLangGraph\b/i, "a toolkit for building AI agents step by step"],
+  [/\bLangChain\b/i, "a toolkit for connecting AI models to other tools"],
+  [/\bdeterministic\b/i, "the same input always gives the same result"],
+  [/\borchestration\b/i, "coordinating several programs so they work as one"],
+  [/\bLLMs?\b/, "the kind of AI behind ChatGPT"],
+  [/\bschema(?: markup)?\b/i, "an agreed layout that tells a machine what each piece of information is"],
+  [/\bcrawlers?\b/i, "a program that reads web pages for search engines and AI assistants"],
+  [/\bcanonical(?: (?:URL|link|tag|version|page))?\b/i, "the one version marked as the original"],
+  [/\bfallback\b/i, "the backup used when the first choice fails"],
+  [/\bretries\b/i, "automatic repeat attempts"],
+  [/\blatency\b/i, "the waiting time before an answer"],
+  [/\bthroughput\b/i, "how much work gets done in a given time"],
+  [/\blogrotate\b/i, "a tool that archives old log files"],
+  [/\bNode\.js\b/i, "the engine that runs the program"],
+  [/\bmemory leak\b/i, "a program that slowly uses up memory and never gives it back"],
+  [/\bresource leaks?\b/i, "something opened and never closed, until the machine runs out"],
 ];
 const EXPLAIN_CUE = /\(|—|–|\bwhich (?:means|is|keeps|lets|stops|makes)\b|\bmeaning\b|\bthat is\b|\bin plain words\b|\bi\.e\.|\bin other words\b|\bsimply put\b|\b(?:a|the) (?:tool|program|file|list|setting|service|step|way) (?:that|which)\b/i;
+/** Code, headings and web addresses blanked out, same length, so a position here is a position in the article. */
+function readerProse(markdown: string): string {
+  const blank = (m: string) => " ".repeat(m.length);
+  return markdown.replace(/```[\s\S]*?```/g, blank).replace(/`[^`\n]*`/g, blank).replace(/^#{1,6} .*$/gm, blank)
+    .replace(/https?:\/\/[^\s)>\]]+/g, blank);
+}
+function unexplainedTerms(markdown: string): Array<{ term: string; end: number; plain: string }> {
+  const prose = readerProse(markdown);
+  const out: Array<{ term: string; end: number; plain: string }> = [];
+  for (const [re, plain] of READER_JARGON) {
+    const m = re.exec(prose);
+    if (!m) continue;
+    const end = m.index + m[0].length;
+    if (!EXPLAIN_CUE.test(prose.slice(end, m.index + m[0].length + 140))) out.push({ term: m[0], end, plain });
+  }
+  return out;
+}
+/**
+ * 28 Dec 2026: four rewrites from scratch each brought a NEW set of unexplained words, so the day had no post.
+ * A draft with a few unexplained terms is now kept and each term gets its fixed plain-words explanation at first
+ * use (no model involved, nothing to invent). Above the cap it is a developer article: still refused and rewritten.
+ */
+const MAX_TERMS_TO_EXPLAIN = 6;
+export function explainReaderTerms(markdown: string): { markdown: string; added: string[] } {
+  const terms = unexplainedTerms(markdown);
+  if (!terms.length || terms.length > MAX_TERMS_TO_EXPLAIN) return { markdown, added: [] };
+  let out = markdown;
+  for (const t of [...terms].sort((x, y) => y.end - x.end)) {
+    // Step past the rest of a hyphenated word and any closing bold/italic/quote mark.
+    const tail = (/^(?:-\w+)*(?:\*{1,3}|_{1,2}|["”])?(?!\w)/.exec(out.slice(t.end)) || [""])[0].length;
+    out = out.slice(0, t.end + tail) + ` (${t.plain})` + out.slice(t.end + tail);
+  }
+  return { markdown: out, added: terms.map((t) => t.term) };
+}
 export function readerGateProblems(markdown: string): string[] {
   const prose = markdown.replace(/```[\s\S]*?```/g, " ").replace(/`[^`\n]*`/g, " ");
   const problems: string[] = [];
@@ -1362,13 +1430,7 @@ export function readerGateProblems(markdown: string): string[] {
   if (rawError) problems.push(`raw error text in the prose ("${rawError[0]}")`);
   const effort = prose.match(/\b(?:one|two|three|four|five|six|seven|eight|nine|ten|a few|several|many|countless)\s+(?:full\s+)?(?:hours?|days?|weeks?|months?)\s+of\s+(?:engineering|developer|debugging|work|effort|time)\b/i);
   if (effort) problems.push(`effort claim not taken from the evidence ("${effort[0]}")`);
-  const unexplained: string[] = [];
-  for (const re of READER_JARGON) {
-    const m = re.exec(prose);
-    if (!m) continue;
-    const around = prose.slice(m.index, m.index + m[0].length + 140);
-    if (!EXPLAIN_CUE.test(around.slice(m[0].length))) unexplained.push(m[0]);
-  }
+  const unexplained = unexplainedTerms(markdown).map((t) => t.term);
   if (unexplained.length >= 2) problems.push(`technical terms used without a plain explanation: ${unexplained.slice(0, 6).join(", ")}`);
   return problems;
 }
@@ -1827,6 +1889,9 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
           ? "\n\nCRITICAL: The previous draft used numbers that are not in the evidence (" + lastValidationError + ").\n" +
             renderLicensedNumbersForPrompt(evidence) +
             "\nRewrite from scratch. Copy licensed numbers exactly. Do not copy numbers from the angle, the keyword, or older posts. If a point needs a number you do not have, omit the point. FAQ answers may say \"I do not have that measured\"."
+        : lastValidationError.startsWith("Reader gate")
+          ? "\n\nCRITICAL: The previous draft was refused. " + lastValidationError +
+            "\nWrite for a business owner with no technical background: use everyday words instead of technical terms wherever you can."
           : "\n\nCRITICAL: The previous attempt failed quality gate - " + lastValidationError +
           ". Do NOT use that phrase anywhere in the article.";
     const userPrompt = baseUserPrompt + forbiddenNote;
@@ -1848,6 +1913,11 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
     parsed = parseArticle(rawText);
     if (!parsed) throw new Error("Could not parse TITLE/MARKDOWN from model output");
 
+    const explained = explainReaderTerms(parsed.markdown);
+    if (explained.added.length) {
+      console.log(`📰 Plain-words explanations added on first use: ${explained.added.join(", ")}`);
+      parsed.markdown = explained.markdown;
+    }
     const v = validateArticle(parsed.markdown);
     if (v.ok) {
       // Grounding gate. The style gate above asks "is this well written?"; this
@@ -1885,6 +1955,8 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
       console.warn(`📰 Grounding gate rejected attempt ${attempt}: ${g.reason}`);
       const salvaged = salvageArticleAgainstEvidence(parsed.markdown, evidence);
       if (salvaged.ok) {
+        // Salvage may have removed the paragraph that held an explanation.
+        salvaged.markdown = explainReaderTerms(salvaged.markdown).markdown;
         const sv = validateArticle(salvaged.markdown);
         if (sv.ok) {
           parsed = { title: parsed.title, markdown: salvaged.markdown };
