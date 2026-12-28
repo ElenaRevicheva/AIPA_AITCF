@@ -2765,18 +2765,34 @@
     "phone": "573027796688"
   },
   "servicios-de-contabilidad-en-panama-c-s-a-atlas": {
-    "company": "Servicios de contabilidad en panama - C.S.A.",
+    "company": "C.S.A. Servicios de Contabilidad",
     "email": "info@csapty.com",
     "emailDraft": "docs/selling/drafts/servicios-de-contabilidad-en-panama-c-s-a-atlas-email.txt",
     "dealId": "64049913958",
-    "phone": "5072606043"
+    "phone": "5072606043",
+    "score": 87,
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "servicios-de-contabilidad-en-panama-c-s-a-atlas-fu": {
-    "company": "Servicios de contabilidad en panama - C.S.A.",
+    "company": "C.S.A. Servicios de Contabilidad",
     "email": "info@csapty.com",
     "emailDraft": "docs/selling/drafts/servicios-de-contabilidad-en-panama-c-s-a-atlas-fu-email.txt",
     "dealId": "64049913958",
-    "phone": "5072606043"
+    "phone": "5072606043",
+    "score": 87,
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "alexander-torrenegra": {
     "phone": "",
@@ -3114,22 +3130,36 @@
     "draft": "docs/selling/drafts/plastic-surgery-in-colombia-atlas-fu.txt"
   },
   "cirujana-pl-stica-jenny-diaz-atlas": {
-    "company": "Cirujana Plástica Jenny Diaz",
+    "company": "Dra. Jenny Díaz, Cirujana Plástica",
     "email": "jennydiazcirujanaplastica@gmail.com",
-    "score": 74,
+    "score": 81,
     "dealId": "64517188268",
     "phone": "573174321486",
     "emailDraft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas-email.txt",
-    "draft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas.txt"
+    "draft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "cirujana-pl-stica-jenny-diaz-atlas-fu": {
-    "company": "Cirujana Plástica Jenny Diaz",
+    "company": "Dra. Jenny Díaz, Cirujana Plástica",
     "email": "jennydiazcirujanaplastica@gmail.com",
-    "score": 74,
+    "score": 81,
     "dealId": "64517188268",
     "phone": "573174321486",
     "emailDraft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas-fu-email.txt",
-    "draft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas-fu.txt"
+    "draft": "docs/selling/drafts/cirujana-pl-stica-jenny-diaz-atlas-fu.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "megan-hud-datavendor": {
     "company": "HUD / DataVendor - Megan Chang",
@@ -3236,40 +3266,68 @@
     "emailDraft": "docs/selling/drafts/find-plastic-surgeons-and-cosmetic-professionals-atlas-fu-email.txt"
   },
   "my-medical-vacations-medical-tourism-cancun-mexi-atlas": {
-    "company": "My Medical Vacations: Medical Tourism Cancun Mexico",
+    "company": "My Medical Vacations",
     "email": "info@mymedicalvacations.com",
     "score": 87,
     "dealId": "64744947788",
     "phone": "5219982432021",
     "emailDraft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas-email.txt",
-    "draft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas.txt"
+    "draft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "my-medical-vacations-medical-tourism-cancun-mexi-atlas-fu": {
-    "company": "My Medical Vacations: Medical Tourism Cancun Mexico",
+    "company": "My Medical Vacations",
     "email": "info@mymedicalvacations.com",
     "score": 87,
     "dealId": "64744947788",
     "phone": "5219982432021",
     "emailDraft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas-fu-email.txt",
-    "draft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas-fu.txt"
+    "draft": "docs/selling/drafts/my-medical-vacations-medical-tourism-cancun-mexi-atlas-fu.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "discover-the-benefits-of-medical-tourism-at-hosp-atlas": {
-    "company": "Discover the benefits of Medical Tourism at Hospital Galenia",
+    "company": "Hospital Galenia",
     "email": "info@hospitalgalenia.com",
-    "score": 82,
+    "score": 86,
     "dealId": "64742070908",
     "phone": "529982224363",
     "emailDraft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas-email.txt",
-    "draft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas.txt"
+    "draft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "discover-the-benefits-of-medical-tourism-at-hosp-atlas-fu": {
-    "company": "Discover the benefits of Medical Tourism at Hospital Galenia",
+    "company": "Hospital Galenia",
     "email": "info@hospitalgalenia.com",
-    "score": 82,
+    "score": 86,
     "dealId": "64742070908",
     "phone": "529982224363",
     "emailDraft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas-fu-email.txt",
-    "draft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas-fu.txt"
+    "draft": "docs/selling/drafts/discover-the-benefits-of-medical-tourism-at-hosp-atlas-fu.txt",
+    "cc": "elena.revicheva2016@gmail.com",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/AIdeazz_AI_Growth_Operator_2026_ES.pdf",
+        "filename": "AIdeazz_AI_Growth_Operator_2026_ES.pdf"
+      }
+    ]
   },
   "all-inclusive-plastic-surgery-packages-in-cancun-atlas": {
     "company": "All-Inclusive Plastic Surgery Packages in Cancun, Mexico",
@@ -6446,5 +6504,229 @@
     "phone": "50622152204",
     "cc": "elena.revicheva2016@gmail.com",
     "emailDraft": "docs/selling/drafts/blue-valley-school-espaluz-fu-email.txt"
+  },
+  "lincoln-school-espaluz": {
+    "company": "Lincoln School",
+    "email": "info@lincoln.ed.cr",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309296429",
+    "phone": "50622476600",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/lincoln-school-espaluz-email.txt",
+    "draft": "docs/selling/drafts/lincoln-school-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "lincoln-school-espaluz-fu": {
+    "company": "Lincoln School",
+    "email": "info@lincoln.ed.cr",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309296429",
+    "phone": "50622476600",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/lincoln-school-espaluz-fu-email.txt"
+  },
+  "tree-of-life-international-school-espaluz": {
+    "company": "Tree of Life International School",
+    "email": "info@treeoflifelearning.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309308191",
+    "phone": "50640809633",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/tree-of-life-international-school-espaluz-email.txt",
+    "draft": "docs/selling/drafts/tree-of-life-international-school-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "tree-of-life-international-school-espaluz-fu": {
+    "company": "Tree of Life International School",
+    "email": "info@treeoflifelearning.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309308191",
+    "phone": "50640809633",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/tree-of-life-international-school-espaluz-fu-email.txt"
+  },
+  "host-relocation-espaluz": {
+    "company": "Host Relocation",
+    "email": "contacto@hostrelocation.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309394099",
+    "phone": "524423649402",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/host-relocation-espaluz-email.txt",
+    "draft": "docs/selling/drafts/host-relocation-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "host-relocation-espaluz-fu": {
+    "company": "Host Relocation",
+    "email": "contacto@hostrelocation.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309394099",
+    "phone": "524423649402",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/host-relocation-espaluz-fu-email.txt"
+  },
+  "mestre-m-xico-relocation-s-c-espaluz": {
+    "company": "Mestre México Relocation S.C.",
+    "email": "contact@mestrerelocation.com.mx",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309564765",
+    "phone": "525580374882",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mestre-m-xico-relocation-s-c-espaluz-email.txt",
+    "draft": "docs/selling/drafts/mestre-m-xico-relocation-s-c-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "mestre-m-xico-relocation-s-c-espaluz-fu": {
+    "company": "Mestre México Relocation S.C.",
+    "email": "contact@mestrerelocation.com.mx",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309564765",
+    "phone": "525580374882",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/mestre-m-xico-relocation-s-c-espaluz-fu-email.txt"
+  },
+  "medell-n-expats-espaluz": {
+    "company": "Medellín Expats",
+    "email": "colombiaexpats@hotmail.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309676116",
+    "phone": "573105082718",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/medell-n-expats-espaluz-email.txt",
+    "draft": "docs/selling/drafts/medell-n-expats-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "medell-n-expats-espaluz-fu": {
+    "company": "Medellín Expats",
+    "email": "colombiaexpats@hotmail.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309676116",
+    "phone": "573105082718",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/medell-n-expats-espaluz-fu-email.txt"
+  },
+  "expatgroup-co-espaluz": {
+    "company": "expatgroup.co",
+    "email": "sales@expatgroup.co",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309702238",
+    "phone": "19547993692",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/expatgroup-co-espaluz-email.txt",
+    "draft": "docs/selling/drafts/expatgroup-co-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "expatgroup-co-espaluz-fu": {
+    "company": "expatgroup.co",
+    "email": "sales@expatgroup.co",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309702238",
+    "phone": "19547993692",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/expatgroup-co-espaluz-fu-email.txt"
+  },
+  "settling-in-medellin-espaluz": {
+    "company": "Settling IN Medellin",
+    "email": "info@settlingin.com.co",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309253381",
+    "phone": "573043411237",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/settling-in-medellin-espaluz-email.txt",
+    "draft": "docs/selling/drafts/settling-in-medellin-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "settling-in-medellin-espaluz-fu": {
+    "company": "Settling IN Medellin",
+    "email": "info@settlingin.com.co",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309253381",
+    "phone": "573043411237",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/settling-in-medellin-espaluz-fu-email.txt"
+  },
+  "stanford-baker-associates-espaluz": {
+    "company": "Stanford Baker & Associates",
+    "email": "info@stanfordbaker.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309342098",
+    "phone": "573218642275",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/stanford-baker-associates-espaluz-email.txt",
+    "draft": "docs/selling/drafts/stanford-baker-associates-espaluz.txt",
+    "line": "pain_point",
+    "attachments": [
+      {
+        "path": "docs/selling/attachments/Elena_Revicheva_Professional_Outlook_2026_ES.pdf",
+        "filename": "Elena_Revicheva_Professional_Outlook_2026_ES.pdf"
+      }
+    ]
+  },
+  "stanford-baker-associates-espaluz-fu": {
+    "company": "Stanford Baker & Associates",
+    "email": "info@stanfordbaker.com",
+    "offer": "espaluz",
+    "code": "f20261228a739",
+    "dealId": "70309342098",
+    "phone": "573218642275",
+    "cc": "elena.revicheva2016@gmail.com",
+    "emailDraft": "docs/selling/drafts/stanford-baker-associates-espaluz-fu-email.txt"
   }
 }
