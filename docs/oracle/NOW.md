@@ -721,6 +721,11 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
+### ⚖️ 28 Dec ~15:30 UTC — VJH judge reads 4,000 chars of a posting, not 1,500 (VJH `c6438ef`) · Claude Code · DONE
+- **DONE:** one number in `src/core/llm_judge.py`. A one-country residency line at char 2,049 ("Conditions: … based in <one country> only") was cut off, so the judge passed a job it never saw the rule of. 41 of 516 stored postings state residency only after char 1,500. Elena's screenshot reason on that deal was already learned by `judge_feedback_sync.py` (13:17 UTC, "screenshots read 1").
+- **VERIFIED BY:** laptop = GitHub = Oracle md5 `c8f7fdf1…`; `serpapi-jobs` restarted after the copy; replay of that posting → REJECT on criterion 2; daily harness `RESULT: PASS (daily) — 1901 passed`. Backup on Oracle `llm_judge.py.bak-20261228`.
+- **RISK / DELIBERATE:** decision-memory embeds `1 failed` = OpenAI `credit_balance_exhausted`; it retries hourly and heals at top-up. Do NOT swap to a free embedder (would re-embed all 136 = second version). Full-suite live tests `test_provider_chain` ×2 + `test_dead_claude…` fail on the OLD code too (paid providers out of credit) — not this change.
+
 ### 🎙️ 25 Dec — podcast artwork for Spotify · Claude Code · DONE
 - **DONE:** feed artwork moved from `cover.png` (4.6 MB RGBA, same URL since May) to `cover-2026.jpg` (374 KB RGB, same picture). Spotify/Apple cache artwork by URL, so the 29 Oct redesign never reached them. `src/podcast-publish.ts` `coverUrl` + `podcast-site-rebuild.cjs` writes both files. cto-aipa `19a16beb` deployed (dist md5 `55a108d9…` = Oracle, pm2 restarted); podcast repo `419b353`.
 - **VERIFIED BY:** live feed names `cover-2026.jpg` (x2), file 200 `image/jpeg`, 13 episodes, `podcastMeta().coverUrl` on Oracle = new URL.
