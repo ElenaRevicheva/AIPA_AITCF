@@ -115,6 +115,14 @@ async function check(name, fn) {
     const heavy = "The webhook, the payload, the regex, the heap, the socket, the latency and the throughput all matter to us.";
     assert.deepStrictEqual(x(heavy).added, [], "a developer article is still refused");
     assert.ok(g(heavy).length);
+    // Last try: every listed word is explained, so vocabulary alone never costs the day.
+    const last = x(heavy, Infinity);
+    assert.ok(last.added.length >= 7);
+    assert.deepStrictEqual(g(last.markdown), []);
+    assert.ok(g("ValueError came back from the server.").length && x("ValueError came back from the server.", Infinity).added.length === 0, "raw errors are still refused on the last try");
+    for (const w of ["microdata", "robots.txt", "client-side JavaScript", "structured data"]) assert.deepStrictEqual(x(w + " matters here.").added, [w]);
+    assert.ok(/attempt === MAX_GENERATION_ATTEMPTS \? Infinity : MAX_TERMS_TO_EXPLAIN/.test(src), "cap lifted only on the last try");
+    assert.ok(/lastValidationError = `unreadable answer[\s\S]{0,80}continue;/.test(src), "a broken answer is retried");
   });
 
   if (failed) {

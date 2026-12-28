@@ -1387,6 +1387,19 @@ const READER_JARGON: Array<[RegExp, string]> = [
   [/\bNode\.js\b/i, "the engine that runs the program"],
   [/\bmemory leak\b/i, "a program that slowly uses up memory and never gives it back"],
   [/\bresource leaks?\b/i, "something opened and never closed, until the machine runs out"],
+  // 28 Dec 2026: words that reached a published post unexplained.
+  [/\bmicrodata\b/i, "hidden labels inside a page that machines can read"],
+  [/\brobots\.txt\b/i, "a small file that tells visiting programs which pages they may read"],
+  [/\b(?:XML )?sitemaps?\b/i, "a list of all the pages on a site, made for search engines"],
+  [/\bstructured data\b/i, "facts about a business written so that machines can read them"],
+  [/\b(?:client-side )?JavaScript\b/i, "code that builds parts of a page inside the visitor's browser"],
+  [/\b(?:raw |semantic )?HTML5?\b/, "the basic code a web page is made of"],
+  [/\buser agents?\b/i, "the name a visiting program gives itself"],
+  [/\bmeta (?:tags?|descriptions?|headers?)\b/i, "a short hidden note about the page for search engines"],
+  [/\bOpen Graph(?: tags?)?\b/i, "labels that decide how a link looks when it is shared"],
+  [/\bknowledge graph\b/i, "a map of known people, places and businesses that machines consult"],
+  [/\bcorpora\b|\bcorpus\b/i, "the large collection of texts an AI learns from"],
+  [/\bAPIs?\b/, "a way for one program to ask another for something"],
 ];
 const EXPLAIN_CUE = /\(|—|–|\bwhich (?:means|is|keeps|lets|stops|makes)\b|\bmeaning\b|\bthat is\b|\bin plain words\b|\bi\.e\.|\bin other words\b|\bsimply put\b|\b(?:a|the) (?:tool|program|file|list|setting|service|step|way) (?:that|which)\b/i;
 /** Code, headings and web addresses blanked out, same length, so a position here is a position in the article. */
@@ -1412,9 +1425,9 @@ function unexplainedTerms(markdown: string): Array<{ term: string; end: number; 
  * use (no model involved, nothing to invent). Above the cap it is a developer article: still refused and rewritten.
  */
 const MAX_TERMS_TO_EXPLAIN = 6;
-export function explainReaderTerms(markdown: string): { markdown: string; added: string[] } {
+export function explainReaderTerms(markdown: string, cap = MAX_TERMS_TO_EXPLAIN): { markdown: string; added: string[] } {
   const terms = unexplainedTerms(markdown);
-  if (!terms.length || terms.length > MAX_TERMS_TO_EXPLAIN) return { markdown, added: [] };
+  if (!terms.length || terms.length > cap) return { markdown, added: [] };
   let out = markdown;
   for (const t of [...terms].sort((x, y) => y.end - x.end)) {
     // Step past the rest of a hyphenated word and any closing bold/italic/quote mark.
@@ -1880,6 +1893,8 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
     achievement?.kind === "commit" && adoptEvidenceFallback("commit-only achievement — written story needs a wiki incident");
 
   for (let attempt = 1; !commitOnlyNote && attempt <= MAX_GENERATION_ATTEMPTS; attempt++) {
+    // Last try (Elena, 28 Dec 2026): explain every listed word rather than lose the day over vocabulary.
+    const explainCap = attempt === MAX_GENERATION_ATTEMPTS ? Infinity : MAX_TERMS_TO_EXPLAIN;
     const forbiddenNote = !lastValidationError
       ? ""
       : lastValidationError.startsWith("near-duplicate")
@@ -1889,6 +1904,8 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
           ? "\n\nCRITICAL: The previous draft used numbers that are not in the evidence (" + lastValidationError + ").\n" +
             renderLicensedNumbersForPrompt(evidence) +
             "\nRewrite from scratch. Copy licensed numbers exactly. Do not copy numbers from the angle, the keyword, or older posts. If a point needs a number you do not have, omit the point. FAQ answers may say \"I do not have that measured\"."
+        : lastValidationError.startsWith("unreadable answer")
+          ? "\n\nCRITICAL: The previous answer could not be read. Return exactly the envelope asked for: <TITLE>...</TITLE> then <MARKDOWN>...</MARKDOWN>."
         : lastValidationError.startsWith("Reader gate")
           ? "\n\nCRITICAL: The previous draft was refused. " + lastValidationError +
             "\nWrite for a business owner with no technical background: use everyday words instead of technical terms wherever you can."
@@ -1908,12 +1925,16 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
       articleSystem,
       userPrompt,
     );
-    if (!rawText) throw new Error("Empty model response (Anthropic + Groq both returned empty)");
+    // One empty or broken answer is a failed try, not a lost day.
+    parsed = rawText ? parseArticle(rawText) : null;
+    if (!parsed) {
+      const why = rawText ? "Could not parse TITLE/MARKDOWN from model output" : "Empty model response (Anthropic + Groq both returned empty)";
+      if (attempt === MAX_GENERATION_ATTEMPTS) throw new Error(`${why} (failed after ${MAX_GENERATION_ATTEMPTS} attempts)`);
+      lastValidationError = `unreadable answer — ${why}`;
+      continue;
+    }
 
-    parsed = parseArticle(rawText);
-    if (!parsed) throw new Error("Could not parse TITLE/MARKDOWN from model output");
-
-    const explained = explainReaderTerms(parsed.markdown);
+    const explained = explainReaderTerms(parsed.markdown, explainCap);
     if (explained.added.length) {
       console.log(`📰 Plain-words explanations added on first use: ${explained.added.join(", ")}`);
       parsed.markdown = explained.markdown;
@@ -1956,7 +1977,7 @@ Write the article for developers and technical founders. Ground in AIdeazz reali
       const salvaged = salvageArticleAgainstEvidence(parsed.markdown, evidence);
       if (salvaged.ok) {
         // Salvage may have removed the paragraph that held an explanation.
-        salvaged.markdown = explainReaderTerms(salvaged.markdown).markdown;
+        salvaged.markdown = explainReaderTerms(salvaged.markdown, explainCap).markdown;
         const sv = validateArticle(salvaged.markdown);
         if (sv.ok) {
           parsed = { title: parsed.title, markdown: salvaged.markdown };
