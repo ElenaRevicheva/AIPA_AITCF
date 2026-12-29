@@ -725,6 +725,12 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
+### ✉️ 29 Dec ~11:00 UTC — 12 Atlas first-contact emails sent by the one-click sender · Claude Code · DONE
+- **DONE:** Elena approved in chat sending the Atlas deals in 🔥 I Act TODAY. Sent 12 via `POST /go/outreach-email/<slug>/send` (8 EspaLuz partner letters + 4 AI Growth Operator letters, 25 Dec kits): each has a Resend id, Cc Elena, a PDF, the email logged on the deal, and the deal in ⏳ Sent. One deal logged the email but stayed in I Act TODAY → stage moved by hand, with a note carrying the Resend id. The duplicate hiring deal (same posting, title + " - Jobs") was closed as her no.
+- **HELD, not sent:** 2 letters from the 31 Aug kit (no Cc, no PDF: never refreshed on 25 Dec); 1 deal marked ⚠️ NO ENVIAR (a software company, not a clinic); 8 no-website leads (WhatsApp only, laptop, with a "search the name first" check).
+- **VERIFIED BY:** 12 send pages "Email enviado" + Resend id; 12 Cc copies in Elena's Gmail (5.5–6.7 MB each = PDF attached); 12 deals read back in `decisionmakerboughtin`.
+- **NEXT:** follow-up tasks are due +4 days (2 Jan). Watch replies and bounces. Elena decides whether the 2 old-kit letters get the 25 Dec refresh and whether the WhatsApp leads go out.
+
 ### ⚖️ 28 Dec ~19:49 UTC — VJH judge reads 4,000 chars of a posting, not 1,500 (VJH `c6438ef`) · Claude Code · DONE
 - **corrects:** time was "~15:30 UTC" — now 19:48:57 UTC, because `pm2 jlist` serpapi-jobs `pm_uptime` (the restart that loaded the fix). The 18:56 UTC re-staged duplicate of the same posting (new deal, title differed by " - Jobs") ran on the OLD code — not a failure of the fix. OPEN, reported only: a posting she already closed (same URL) can be re-staged when its title text differs.
 - **DONE:** one number in `src/core/llm_judge.py`. A one-country residency line at char 2,049 ("Conditions: … based in <one country> only") was cut off, so the judge passed a job it never saw the rule of. 41 of 516 stored postings state residency only after char 1,500. Elena's screenshot reason on that deal was already learned by `judge_feedback_sync.py` (13:17 UTC, "screenshots read 1").
