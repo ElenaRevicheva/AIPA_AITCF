@@ -6728,5 +6728,14 @@
     "phone": "573218642275",
     "cc": "elena.revicheva2016@gmail.com",
     "emailDraft": "docs/selling/drafts/stanford-baker-associates-espaluz-fu-email.txt"
+  },
+  "oracle-support-payg-upgrade": {
+    "phone": "",
+    "draft": "docs/selling/drafts/private/oracle-support-payg-upgrade-email.txt",
+    "company": "Oracle Cloud",
+    "email": "oraclehelp_ww@oracle.com",
+    "emailDraft": "docs/selling/drafts/private/oracle-support-payg-upgrade-email.txt",
+    "dealId": "62736577432",
+    "cc": "aipa@aideazz.xyz"
   }
 }
