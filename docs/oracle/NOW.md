@@ -725,7 +725,8 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
-### ⚖️ 28 Dec ~15:30 UTC — VJH judge reads 4,000 chars of a posting, not 1,500 (VJH `c6438ef`) · Claude Code · DONE
+### ⚖️ 28 Dec ~19:49 UTC — VJH judge reads 4,000 chars of a posting, not 1,500 (VJH `c6438ef`) · Claude Code · DONE
+- **corrects:** time was "~15:30 UTC" — now 19:48:57 UTC, because `pm2 jlist` serpapi-jobs `pm_uptime` (the restart that loaded the fix). The 18:56 UTC re-staged duplicate of the same posting (new deal, title differed by " - Jobs") ran on the OLD code — not a failure of the fix. OPEN, reported only: a posting she already closed (same URL) can be re-staged when its title text differs.
 - **DONE:** one number in `src/core/llm_judge.py`. A one-country residency line at char 2,049 ("Conditions: … based in <one country> only") was cut off, so the judge passed a job it never saw the rule of. 41 of 516 stored postings state residency only after char 1,500. Elena's screenshot reason on that deal was already learned by `judge_feedback_sync.py` (13:17 UTC, "screenshots read 1").
 - **VERIFIED BY:** laptop = GitHub = Oracle md5 `c8f7fdf1…`; `serpapi-jobs` restarted after the copy; replay of that posting → REJECT on criterion 2; daily harness `RESULT: PASS (daily) — 1901 passed`. Backup on Oracle `llm_judge.py.bak-20261228`.
 - **RISK / DELIBERATE:** decision-memory embeds `1 failed` = OpenAI `credit_balance_exhausted`; it retries hourly and heals at top-up. Do NOT swap to a free embedder (would re-embed all 136 = second version). Full-suite live tests `test_provider_chain` ×2 + `test_dead_claude…` fail on the OLD code too (paid providers out of credit) — not this change.
