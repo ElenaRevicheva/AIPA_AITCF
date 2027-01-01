@@ -18,6 +18,7 @@ import path from 'path';
 import type { Express, Request, Response } from 'express';
 import { getQueue, setQueueStatus, getQueueCounts, getQueueItemById, type QueueStatus } from './daily-queue';
 import { getRecordTimeline } from './record-timeline';
+import { addNoteToDeal } from './hubspot-client';
 import { QUEUE_PAGE } from './queue-page';
 import { getPoolConnection } from './database';
 
@@ -134,7 +135,9 @@ export function registerQueueRoutes(app: Express): void {
   });
 
   app.post('/queue/api/act', async (req: Request, res: Response) => {
-    const { id, status } = (req.body || {}) as { id?: string; status?: string };
+    const { id, status, reason: rawReason } = (req.body || {}) as { id?: string; status?: string; reason?: unknown };
+    // 1 Jan 2027 (Elena: "make Skip ask why"): her one-line reason, typed at the Skip click. Optional.
+    const reason = typeof rawReason === 'string' ? rawReason.replace(/\s+/g, ' ').trim().slice(0, 500) : '';
     if (!id || !/^[0-9A-Fa-f]{32}$/.test(id)) return res.status(400).json({ error: 'bad id' });
     if (!status || !ALLOWED.includes(status as QueueStatus)) return res.status(400).json({ error: 'bad status' });
     try {
@@ -146,7 +149,7 @@ export function registerQueueRoutes(app: Express): void {
       let hubspot = 'not touched';
       if (ok && (status === 'done' || status === 'skipped')) {
         const item = await getQueueItemById(id);
-        if (item?.lane === 'hiring' && item.hubspotDealId) hubspot = await writeBackJob(item.hubspotDealId, status);
+        if (item?.lane === 'hiring' && item.hubspotDealId) hubspot = await writeBackJob(item.hubspotDealId, status, status === 'skipped' ? reason : '');
       }
       return res.json({ ok, hubspot });
     } catch (e) {
@@ -164,7 +167,7 @@ export function registerQueueRoutes(app: Express): void {
  * are appended to ~/_session-backups/crm-writeback.jsonl BEFORE the change, so any click can be
  * put back exactly. Returns a line the page shows her — never a silent failure.
  */
-async function writeBackJob(dealId: string, status: 'done' | 'skipped'): Promise<string> {
+async function writeBackJob(dealId: string, status: 'done' | 'skipped', reason = ''): Promise<string> {
   const HS = 'https://api.hubapi.com';
   const H = { Authorization: `Bearer ${process.env.HUBSPOT_API_KEY}`, 'Content-Type': 'application/json' };
   try {
@@ -175,7 +178,9 @@ async function writeBackJob(dealId: string, status: 'done' | 'skipped'): Promise
     const today = new Date().toISOString().slice(0, 10);
     const props: Record<string, string> = status === 'done'
       ? { dealstage: 'decisionmakerboughtin' }
-      : { dealstage: 'closedlost', closed_lost_reason: `Elena skipped it in her CRM ${today} — forget forever (her own verdict)` };
+      : { dealstage: 'closedlost', closed_lost_reason: reason
+          ? `Elena ${today}: ${reason}`
+          : `Elena skipped it in her CRM ${today} — forget forever (her own verdict)` };
     const dir = path.join(process.env.HOME || '.', '_session-backups');
     fs.mkdirSync(dir, { recursive: true });
     fs.appendFileSync(path.join(dir, 'crm-writeback.jsonl'), JSON.stringify({
@@ -184,8 +189,15 @@ async function writeBackJob(dealId: string, status: 'done' | 'skipped'): Promise
     }) + '\n');
     const u = await fetch(`${HS}/crm/v3/objects/deals/${dealId}`, { method: 'PATCH', headers: H, body: JSON.stringify({ properties: props }) });
     if (!u.ok) return `HubSpot not updated (${u.status}) — move it there by hand`;
-    console.log(`[queue] write-back deal ${dealId}: qualifiedtobuy -> ${props.dealstage}`);
-    return status === 'done' ? 'HubSpot moved to ⏳ Sent — passive wait' : 'HubSpot moved to ❌ Closed (your verdict)';
+    console.log(`[queue] write-back deal ${dealId}: qualifiedtobuy -> ${props.dealstage}${reason ? ' (with her reason)' : ''}`);
+    if (status === 'done') return 'HubSpot moved to ⏳ Sent — passive wait';
+    if (!reason) return 'HubSpot moved to ❌ Closed (your verdict)';
+    // VJH's hourly judge_feedback_sync learns her taste from NOTES on the deal, not from the close reason,
+    // so her words go into one note too (same helper the apply kit uses). The deal is already closed if this fails.
+    const noteId = await addNoteToDeal(dealId, `Elena ${today}: ${reason}`).catch(() => null);
+    console.log(`[queue] reason note on deal ${dealId}: ${noteId ? 'saved ' + noteId : 'NOT saved'}`);
+    return noteId ? 'HubSpot moved to ❌ Closed, your reason saved for VibeJobHunter'
+      : 'HubSpot moved to ❌ Closed — your reason is in the close reason, the note did not save';
   } catch (e) {
     console.error('[queue] write-back failed:', e);
     return 'HubSpot not updated (no answer) — move it there by hand';
