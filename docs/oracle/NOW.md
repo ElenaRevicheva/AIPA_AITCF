@@ -611,7 +611,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code | 1 Jan ~17:40 | /ops Skip asks "why?" (Elena's yes) | `src/queue-routes.ts`, `aideazz/public/ops/index.html`; pm2 `cto-aipa` restart | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -736,12 +735,11 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
-### 🔁 1 Jan 2027 ~17:20 UTC — /ops Skip asks "why?" · APPROVED by Elena, BUILD on the laptop session · Claude Code · NOT STARTED
-- **DONE (read-only):** /ops has ONE HubSpot write: the job-card Did it (→ ⏳ Sent) / Skip (→ closed lost, fixed sentence), `writeBackJob` in `src/queue-routes.ts` since `3cf6ca12` (31 Oct). It never fired: no `~/_session-backups/crm-writeback.jsonl`, 0 deals with its wording, 0 `POST /queue/api/act` in 14 days of nginx logs. She closes jobs in the HubSpot phone app because Skip takes no reason.
-- **NEXT (Elena: "Yes, make Skip ask why when I'm on laptop"):** Skip on a JOB card asks for one line. `writeBackJob` writes that line into `closed_lost_reason` AND adds ONE note on the deal (the same notes call the kit uses). VJH `judge_feedback_sync.py` reads reasons from NOTES (`_rejection_reason`), not from the close reason, so without the note VJH learns nothing. Keep the guard (only if still `qualifiedtobuy`) and the backup line. An empty reason falls back to today's sentence. Client cards unchanged.
-- **Where:** the page she uses is `aideazz/public/ops/index.html` (`act()`, around line 424). `src/queue-page.ts` is a second copy: check which one is served before editing. Plus `src/queue-routes.ts` (`/queue/api/act` passes `reason`).
-- **VERIFIED BY (to do):** one real Skip with a reason on a job she really rejects → backup line written, deal closed with her words, the note visible, and the next hourly `judge_feedback_sync` ledger shows "her reason: …" for that deal. Deploy: build, scp named files, `pm2 restart cto-aipa --update-env`, md5 = commit; 4everland for the page.
-- **RISK:** low. It is one function and one page. Oracle account credits are still unresolved (decision 15 Jan).
+### 🔁 1 Jan 2027 ~17:35 UTC — /ops job Skip asks "why?" · LIVE (cto-aipa `9f0580dc`, aideazz `679668f`) · Claude Code · waiting for her first real Skip
+- **DONE:** on a JOB card Skip opens one line ("Why skip this job?"). `writeBackJob` (`src/queue-routes.ts`) writes `Elena <date>: <reason>` to `closed_lost_reason` AND one note on the deal (`addNoteToDeal`), because VJH `judge_feedback_sync.py` learns reasons from NOTES only. Same guard (acts only while still `qualifiedtobuy`) and the same backup line. Empty reason = the old sentence; Cancel = nothing skipped; Did it and client cards unchanged. Before this, the write-back had never fired in production: she closes jobs in the HubSpot phone app because Skip took no reason.
+- **VERIFIED BY:** fake-HubSpot test, 6 cases pass (reason, empty, Did it, already moved, client card, bad input). VJH `_rejection_reason` reads the note as "her reason" (a reason needs 3+ words). Oracle `dist/queue-routes.js` md5 = build of `9f0580dc` (f66df2f0…), `pm2 restart cto-aipa --update-env` at 17:30:23 UTC is newer than the file (17:30:18), `/queue/api/today` 200, a bad `/queue/api/act` gets 400. aideazz.xyz/ops serves the prompt. Backup of the old file: `~/_session-backups/queue-routes.js.bak-20270101-skipwhy`.
+- **NEXT:** her first real Skip with a reason → check `~/_session-backups/crm-writeback.jsonl`, the deal (closed lost, her words, the note), and the next hourly VJH ledger line "her reason: …".
+- **RISK:** `src/queue-page.ts` (the old `/queue/` page on Oracle) is a second copy of the page and was NOT changed: its Skip still sends no reason and keeps the old sentence.
 
 ### 🧵 1 Jan 2027 ~13:30 UTC — ask-first now runs BY ITSELF in Claude Code (laptop only) · Claude Code · DONE
 - **DONE:** a Claude Code `UserPromptSubmit` hook in the laptop's user settings hands each message (60+ chars) to the existing
