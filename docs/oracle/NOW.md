@@ -485,6 +485,7 @@ destroying each other's work.
 **💳 28 Oct — video wallets, read from each vendor API (Elena: no top-ups, use what is there). Probe = `scripts/_tmp-atuona-balances.cjs` pattern (dotenv from `~/cto-aipa`, prints balances only):**
 | Wallet | Atuona lanes it bills | Balance 28 Oct | Buys (list price) |
 |---|---|---|---|
+| Claude Code (kids kinder reading) | 1 Jan 2027 | ascent-saas-builder `espaluz-chat` (kinder units, reading goal), `Classroom.tsx` if needed | reading ladder for kinder; Elena: "Sure, do it" |
 | **Runway** (`whitespace/.env`, `GET /v1/organization`) | `/visualize runway`; Pere/Titi `rw1.py` incl. `kling3.0_pro`, `seedance2_5` | **1229 credits** ($0.01 each) | ~20 Gen-4.5 5 s clips (60) · ~8 Seedance 2.5 720p (150) |
 | **Luma platform** (`agents.lumalabs.ai/v1/credits`) | `/visualize luma`, Director's Cut, `/imagine luma` | **350 credits** (credit→USD rate not published; Ray 3.2 list: 720p 5 s $0.30, 10 s $0.90, 1080p 5 s $1.20) | unverified count — treat as a few 720p clips |
 | **DeepSeek** (`/user/balance`) | `/visualize deepseek` is a text DIRECTOR only (writes the motion line, then the chain renders) | **$11.87** | text only, no video |
