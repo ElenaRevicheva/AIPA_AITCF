@@ -615,7 +615,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (CRM) | 1 Jan 2027 ~19:10 | /ops: read-only Trello panel (urgent + dated cards from the month boards); Elena approved | `src/queue-routes.ts`, `aideazz/public/ops/index.html`, pm2 cto-aipa restart | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -739,6 +738,11 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+
+### 📅 1 Jan 2027 ~19:25 UTC — /ops "Dated" tab: urgent + dated Trello cards, READ ONLY · LIVE (cto-aipa `52f608b7`, aideazz `5e58270`)
+- **DONE:** `GET /queue/api/trello` (same nginx basic auth as /ops; 401 without it, checked) → `fetchDatedTrelloCards()` in `src/trello-kanban.ts`: "Kira …" boards only; this month's Just for Today + open cards dated 30 days back → 31 days ahead, not ticked done, not in a Done column; 2-min cache. **Nothing writes to Trello.** The page's Dated tab shows them in Panama time with the colour (red family / orange business) and a link to the card.
+- **VERIFIED BY:** Oracle md5 = local for the 4 files (dist+src queue-routes, trello-kanban); pm2 restart 19:20:34 UTC (files 19:20:22); localhost call → 16 cards (8 coming, 8 date passed, 6 boards); `/queue/api/today` still 200; aideazz.xyz/ops serves the new tab. Backups: `~/_session-backups/trello-panel-20270101/`.
+- **NEXT (only on her yes):** step 2 = one write-back button. **RISK:** Cita is family/medical. It's shown only because /queue/ is password-protected; never make this route public. Recycled month boards keep old dates, so "date passed" cards are real leftovers, not a bug.
 
 ### 🔄 1 Jan 2027 ~18:10 UTC — week sync audit (25 Dec → 1 Jan) · Claude Code · DONE
 - **DONE:** all 106 compiled `dist/*.js` on Oracle = a fresh build of `main` (line endings ignored). `sync-check.sh` does NOT check `dist/` (untracked), so this was checked separately. Copied to Oracle (backups in `~/_session-backups/sync-20270101/`): `scripts/podcast-site-rebuild.cjs` (still on the old cover: a hand re-run would have put it back), `src/podcast-publish.ts`, `src/blog-evidence.ts`, `src/daily-blog-publisher.ts` (`test-blog-buyer-mode.cjs` failed on Oracle only because src lagged; it passes now), `scripts/visibility-self-audit.cjs`, `scripts/test-blog-buyer-mode.cjs`, 3 docs. Oracle `~/aideazz` fast-forwarded 13 commits (it was clean). Laptop `atlas-captures` (+4) and `aideazz-podcast` (+9) pulled. The podcast's 30 Oct local edits are kept in `git stash` plus `D:/aideazz/_session-backups/podcast-local-20261030-edits`. The laptop-only WhatsApp `%5F` link note is pushed.
