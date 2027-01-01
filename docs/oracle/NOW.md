@@ -735,6 +735,13 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
+### 🔁 1 Jan 2027 ~17:20 UTC — /ops Skip asks "why?" · APPROVED by Elena, BUILD on the laptop session · Claude Code · NOT STARTED
+- **DONE (read-only):** /ops has ONE HubSpot write: the job-card Did it (→ ⏳ Sent) / Skip (→ closed lost, fixed sentence), `writeBackJob` in `src/queue-routes.ts` since `3cf6ca12` (31 Oct). It never fired: no `~/_session-backups/crm-writeback.jsonl`, 0 deals with its wording, 0 `POST /queue/api/act` in 14 days of nginx logs. She closes jobs in the HubSpot phone app because Skip takes no reason.
+- **NEXT (Elena: "Yes, make Skip ask why when I'm on laptop"):** Skip on a JOB card asks for one line. `writeBackJob` writes that line into `closed_lost_reason` AND adds ONE note on the deal (the same notes call the kit uses). VJH `judge_feedback_sync.py` reads reasons from NOTES (`_rejection_reason`), not from the close reason, so without the note VJH learns nothing. Keep the guard (only if still `qualifiedtobuy`) and the backup line. An empty reason falls back to today's sentence. Client cards unchanged.
+- **Where:** the page she uses is `aideazz/public/ops/index.html` (`act()`, around line 424). `src/queue-page.ts` is a second copy: check which one is served before editing. Plus `src/queue-routes.ts` (`/queue/api/act` passes `reason`).
+- **VERIFIED BY (to do):** one real Skip with a reason on a job she really rejects → backup line written, deal closed with her words, the note visible, and the next hourly `judge_feedback_sync` ledger shows "her reason: …" for that deal. Deploy: build, scp named files, `pm2 restart cto-aipa --update-env`, md5 = commit; 4everland for the page.
+- **RISK:** low. It is one function and one page. Oracle account credits are still unresolved (decision 15 Jan).
+
 ### 🧵 1 Jan 2027 ~13:30 UTC — ask-first now runs BY ITSELF in Claude Code (laptop only) · Claude Code · DONE
 - **DONE:** a Claude Code `UserPromptSubmit` hook in the laptop's user settings hands each message (60+ chars) to the existing
   ask-first search and gives the agent the answer before it starts. Same search, same memory, free, local; never blocks a message.
