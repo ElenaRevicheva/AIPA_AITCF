@@ -1,5 +1,7 @@
 # NOW — the shared session between Cursor and Claude Code
 
+**🎒 1 Jan 2027 Claude Code: BOTS STAY FREE-FIRST WHILE THE KIDS CLASSROOM IS IN USE, LIVE (Elena: "sounds super - do it!").** `scripts/model-tier.cjs` (hourly cron): if a classroom row exists in the last 48 h the tier stays `free`; 48 h without class and with Claude credit = all bots go to Claude by themselves. So `MODEL_TIER=free` WITH Claude credit is intentional now: do not "fix" it. Classroom unreadable = old behaviour. Undo: backup `~/_session-backups/20270101-model-tier/` on Oracle. No service restarted.
+
 **🧪 30 Dec 22:40 UTC Claude Code: STANDBY SERVER TESTED, NOTHING MOVED.** Production is still Oracle. A new empty server (other provider, paid until 30 Jan 2027, no auto-renew) passed: CTO AIPA database login, restore of 5 databases with equal row counts, all bots' programs load. Every bot there is OFF: NEVER start one, a second copy sends double messages. OPEN: WhatsApp link of OpenClaw, real messages. NEXT (Elena, 30 Dec): wait for the current provider until Fri 15 Jan 2027, prepare meanwhile; switch proposed Sat 16 Jan, earlier only if production stops, always on Elena's yes. Plan: private repo `docs/07-planning-tracking/2026-12-30_SERVER_MOVE_PLAN_HOSTINGER.md`.
 
 **🔴 28 Dec 21:35 UTC Claude Code: THE CLOUD CREDITS OF THE LIVE SERVER ENDED TODAY; UPGRADE IS BLOCKED ON THE PROVIDER'S SIDE.** All services were up at 19:30 UTC, but the server is a paid machine type and may be reclaimed. DONE: cause proven in the console (payment form refuses: "No available payment method found for this payment"); private laptop backup of databases, settings and bot data, checksums verified; Elena's email to the provider sent. NEXT: the provider's answer (Elena adds the card herself), then a budget alert; plan B = move to the free ARM server, NOT approved to build yet. VERIFIED BY: row counts against the nightly dump, sha256, sent mail. RISK: the backup is a snapshot, no trial restore done; CTO AIPA's Oracle database is not in it. Do not resize, stop or recreate the server. Details: agent memory `project_oracle_trial_ended_20261228`.
@@ -611,7 +613,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (model-tier rule) | 1 Jan 2027 18:19 | Hourly model check: bots stay free-first while the kids classroom was used in the last 48 h (Elena: "do it") | `scripts/model-tier.cjs` + its Oracle copy, no restarts | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**

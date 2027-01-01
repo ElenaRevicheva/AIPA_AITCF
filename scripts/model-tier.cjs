@@ -193,6 +193,30 @@ const FLEET_ENVS = ['VibeJobHunterAIPA_AIMCF', 'EspaLuzWhatsApp', 'EspaLuzFamily
   .map((d) => path.join(HOME, d, '.env'));
 
 const STATE = path.join(HOME, '.openclaw', 'private', 'model-tier.json');
+/**
+ * 1 Jan 2027 (Elena: "other agents are not given chances to use Claude … only if the kids' classroom is not used"): all
+ * keys draw on one Claude balance, so while the kids classroom was used in the last 48 h the bots stay free-first and the
+ * class (which asks Claude first by itself) gets the credit. Reads only the time of the newest lesson row.
+ * Returns that time, or null = not used OR could not be read: then everything works exactly as before this rule.
+ */
+const CLASSROOM_HOURS = 48;
+async function classroomLastUsed() {
+  const forced = arg('classroom');   // test only: used | idle
+  if (forced) return forced === 'used' ? new Date().toISOString() : null;
+  try {
+    const env = fs.readFileSync(ENV, 'utf8');
+    const val = (k) => ((env.match(new RegExp(`^${k}=(.*)$`, 'm')) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
+    const url = val('ESPALUZ_SUPABASE_URL'), key = val('ESPALUZ_SUPABASE_SERVICE_KEY');
+    if (!url || !key) throw new Error('ESPALUZ_SUPABASE_URL / _SERVICE_KEY missing');
+    const since = new Date(Date.now() - CLASSROOM_HOURS * 3600e3).toISOString();
+    const r = await fetch(`${url}/rest/v1/learning_sessions?select=created_at&session_type=in.(classroom,classroom_ru)` +
+      `&created_at=gte.${since}&order=created_at.desc&limit=1`,
+      { headers: { apikey: key, authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return ((await r.json())[0] || {}).created_at || null;
+  } catch (e) { console.log(`classroom check failed, rule skipped: ${String(e.message).slice(0, 80)}`); return null; }
+}
+
 function current() {
   try { return JSON.parse(fs.readFileSync(STATE, 'utf8')).tier; } catch { /* first run */ }
   const env = fs.readFileSync(ENV, 'utf8');
@@ -215,6 +239,10 @@ function current() {
     if (p.state === 'no-credit' && want !== 'free') d = { tier: 'free', why: `Claude refused a live 1-token check (${p.note}): credit balance too low` };
     console.log(`${new Date().toISOString()} live Claude check: ${p.state} (${p.note})`);
     try { reportOthers(await probeOthers()); } catch (e) { console.log(`report-only check failed: ${String(e.message).slice(0, 80)}`); }
+    if ((d ? d.tier : now) !== 'free') {
+      const used = await classroomLastUsed();
+      if (used) d = { tier: 'free', why: `the kids classroom was used in the last ${CLASSROOM_HOURS} h (${used.slice(0, 16)} UTC), so it keeps the Claude credit` };
+    }
     // 25 Oct (Elena: "no daily garbage about my credits"): daily check, but it acts and messages ONLY on a change.
     if (!d || d.tier === now) return console.log(`${new Date().toISOString()} tier stays ${now}${d ? ` (${d.why})` : ' (no billing email in 45 days)'}`);
     tier = d.tier; why = d.why;
