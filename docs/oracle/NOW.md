@@ -1,5 +1,7 @@
 # NOW — the shared session between Cursor and Claude Code
 
+**🏫 1 Jan 2027 19:16 UTC Claude Code: 3 KIDS CLASSROOM FIXES (ascent `06063e7`, Elena: "make those 3 fixes").** LIVE in `espaluz-chat` (push did not deploy; deployed by CLI, live source = commit): heroes never promise to show things; a finished grade (Unit 12 day 4) leads to the next (`kidsGradeNow`). **NEEDS Lovable Publish (Elena):** the "class finished" screen that stays, with tomorrow's unit and 3 buttons. NEXT: after Publish, check the live bundle for "Seguir charlando".
+
 **🎒 1 Jan 2027 Claude Code: BOTS STAY FREE-FIRST WHILE THE KIDS CLASSROOM IS IN USE, LIVE (Elena: "sounds super - do it!").** `scripts/model-tier.cjs` (hourly cron): if a classroom row exists in the last 48 h the tier stays `free`; 48 h without class and with Claude credit = all bots go to Claude by themselves. So `MODEL_TIER=free` WITH Claude credit is intentional now: do not "fix" it. Classroom unreadable = old behaviour. Undo: backup `~/_session-backups/20270101-model-tier/` on Oracle. No service restarted.
 
 **🧪 30 Dec 22:40 UTC Claude Code: STANDBY SERVER TESTED, NOTHING MOVED.** Production is still Oracle. A new empty server (other provider, paid until 30 Jan 2027, no auto-renew) passed: CTO AIPA database login, restore of 5 databases with equal row counts, all bots' programs load. Every bot there is OFF: NEVER start one, a second copy sends double messages. OPEN: WhatsApp link of OpenClaw, real messages. NEXT (Elena, 30 Dec): wait for the current provider until Fri 15 Jan 2027, prepare meanwhile; switch proposed Sat 16 Jan, earlier only if production stops, always on Elena's yes. Plan: private repo `docs/07-planning-tracking/2026-12-30_SERVER_MOVE_PLAN_HOSTINGER.md`.
@@ -614,7 +616,6 @@ agents keep it honest.
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
 | Claude Code (CRM) | 1 Jan 2027 ~19:10 | /ops: read-only Trello panel (urgent + dated cards from the month boards); Elena approved | `src/queue-routes.ts`, `aideazz/public/ops/index.html`, pm2 cto-aipa restart | — |
-| Claude Code (kids classroom) | 1 Jan 2027 ~19:00 | Three small classroom fixes Elena approved: end-of-class screen with next unit, no promises to show things, next grade after Unit 12 | ascent-saas-builder `espaluz-chat/index.ts`, `kids_tidy.ts`, `src/pages/Classroom.tsx` | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
