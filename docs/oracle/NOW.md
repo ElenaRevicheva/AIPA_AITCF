@@ -611,6 +611,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (main) | 1 Jan 2027 12:50 | Oracle DB login expired (ORA-28001 since 31 Dec 20:41 UTC): renew password, /ops page shows errors not zeros, standby ADB backup log permission | Oracle `~/cto-aipa/.env` (DB_PASSWORD only) + `pm2 restart cto-aipa`; standby `/home/ubuntu/cto-aipa/.env`, `/var/standby/adb/backup.log`; aideazz `public/ops/index.html` | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
