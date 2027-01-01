@@ -613,6 +613,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (kids classroom) | 1 Jan 2027 ~19:00 | Three small classroom fixes Elena approved: end-of-class screen with next unit, no promises to show things, next grade after Unit 12 | ascent-saas-builder `espaluz-chat/index.ts`, `kids_tidy.ts`, `src/pages/Classroom.tsx` | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
