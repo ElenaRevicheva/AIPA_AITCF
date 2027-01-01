@@ -273,7 +273,7 @@ export async function fetchTodaysTrelloTasks(): Promise<string> {
 // asked for, and /queue/ sits behind nginx basic auth. Nothing is ever written to Trello from here.
 // Scope: her own "Kira …" boards only (project boards are backlogs whose old dates would read as overdue).
 // Kept: cards in the current month's "Just for Today" column, and open cards with a due date from
-// DATED_PAST_DAYS (30) ago to DATED_AHEAD_DAYS (31) ahead that are not ticked done and not in a Done column.
+// the start of today (Panama) to DATED_AHEAD_DAYS (31) ahead that are not ticked done and not in a Done column.
 
 export interface DatedTrelloCard {
   name: string;
@@ -286,7 +286,9 @@ export interface DatedTrelloCard {
   url: string;
 }
 
-const DATED_PAST_DAYS = 30;  // a date that passed in the last month is shown as "date passed" (recycled boards keep them)
+// Elena, 1 Jan 2027: show only what she still has to do. A date before today is never shown
+// (recycled month boards keep old dates; she does not re-date them). Panama = UTC-5, no DST.
+const PANAMA_OFFSET_MS = 5 * 3_600_000;
 const DATED_AHEAD_DAYS = 31;
 const DONE_LIST_PATTERNS = ['сделано', 'gane', 'done'];
 let datedCache: { at: number; data: { cards: DatedTrelloCard[]; boards: string[]; checked_at: string } } | null = null;
@@ -297,7 +299,7 @@ export async function fetchDatedTrelloCards(now = new Date()): Promise<{ cards: 
   const all = await fetchBoards();
   const own = all.filter(b => /^kira\b/i.test(b.name.trim()));
   const current = findCurrentMonthBoard(own, now);
-  const from = now.getTime() - DATED_PAST_DAYS * 86_400_000;
+  const from = Math.floor((now.getTime() - PANAMA_OFFSET_MS) / 86_400_000) * 86_400_000 + PANAMA_OFFSET_MS; // start of today, Panama
   const to = now.getTime() + DATED_AHEAD_DAYS * 86_400_000;
   type RawCard = { name: string; due: string | null; dueComplete: boolean; idList: string; labels: { color: string }[]; shortUrl: string };
   const cards: DatedTrelloCard[] = [];
