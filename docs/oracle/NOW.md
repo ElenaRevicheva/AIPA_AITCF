@@ -735,6 +735,15 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
+### 🧵 1 Jan 2027 ~13:30 UTC — ask-first now runs BY ITSELF in Claude Code (laptop only) · Claude Code · DONE
+- **DONE:** a Claude Code `UserPromptSubmit` hook in the laptop's user settings hands each message (60+ chars) to the existing
+  ask-first search and gives the agent the answer before it starts. Same search, same memory, free, local; never blocks a message.
+  The nightly memory job already commits + pushes `agent-memory/` (private repo) by itself: nothing changed there.
+- **VERIFIED BY:** a real `claude -p` run answered "I got the ASK-FIRST context"; the hook log wrote `ok`. Setup, proof, undo:
+  private repo `tools/weft-patches/README.md` (0008).
+- **Cursor:** no hooks there; Cursor still reads `agent-memory/MEMORY.md` by contract 11. Oracle bots unaffected.
+- **RISK:** each message waits ~5-7 s for the search. A lesson written today is found after the next 03:00 rebuild.
+
 ### 🔑 1 Jan 2027 ~12:40 UTC — CTO AIPA database login renewed; /ops shows errors, not zeros · Claude Code · DONE
 - **DONE:** the Autonomous DB login expired (ORA-28001 from 31 Dec 20:41 UTC, a password date, not the credits); /ops printed "0 open items" for 16 h. New password set on Elena's yes, written to Oracle `~/cto-aipa/.env` and the standby's copy (both backed up `.env.bak-20270101-ora28001`), PM2 restarted. /ops now shows a red "NOT real" line when the job list fails (aideazz `9329ccd`). Standby ADB backup log was root-owned so the 03:10 cron (user ubuntu) never ran: chowned, re-run OK.
 - **VERIFIED BY:** hourly sync `2027-01-01T12:35 I Act TODAY: 1 hiring deals … kit copied 1/1`; /ops live read: 1 employer, 15 clients, 4 drafts, 966 closed; standby `ADB BACKUP OK 24 tables 34903 rows`; PM2 env fingerprint = .env fingerprint.
