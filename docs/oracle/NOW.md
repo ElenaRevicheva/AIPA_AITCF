@@ -1,6 +1,6 @@
 # NOW — the shared session between Cursor and Claude Code
 
-**🏫 1 Jan 2027 19:16 UTC Claude Code: 3 KIDS CLASSROOM FIXES (ascent `06063e7`, Elena: "make those 3 fixes").** LIVE in `espaluz-chat` (push did not deploy; deployed by CLI, live source = commit): heroes never promise to show things; a finished grade (Unit 12 day 4) leads to the next (`kidsGradeNow`). **NEEDS Lovable Publish (Elena):** the "class finished" screen that stays, with tomorrow's unit and 3 buttons. NEXT: after Publish, check the live bundle for "Seguir charlando".
+**🏫 1 Jan 2027 19:16 UTC Claude Code: 3 KIDS CLASSROOM FIXES (ascent `06063e7`, Elena: "make those 3 fixes").** LIVE in `espaluz-chat` (push did not deploy; deployed by CLI, live source = commit): heroes never promise to show things; a finished grade (Unit 12 day 4) leads to the next (`kidsGradeNow`). Published by Elena, checked 19:32 UTC (bundle `index-C6i7Y63q.js`): the "class finished" screen stays, with the next unit and 3 buttons. NEXT: see it in a real finished class.
 
 **🎒 1 Jan 2027 Claude Code: BOTS STAY FREE-FIRST WHILE THE KIDS CLASSROOM IS IN USE, LIVE (Elena: "sounds super - do it!").** `scripts/model-tier.cjs` (hourly cron): if a classroom row exists in the last 48 h the tier stays `free`; 48 h without class and with Claude credit = all bots go to Claude by themselves. So `MODEL_TIER=free` WITH Claude credit is intentional now: do not "fix" it. Classroom unreadable = old behaviour. Undo: backup `~/_session-backups/20270101-model-tier/` on Oracle. No service restarted.
 
