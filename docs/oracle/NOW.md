@@ -1,5 +1,7 @@
 # NOW — the shared session between Cursor and Claude Code
 
+**📖 1 Jan 2027 22:06 UTC Claude Code: KINDER READS BY HERSELF (ascent `d91714e`, Elena: "Sure, do it").** LIVE in `espaluz-chat`, `generate-voice`, `voice-to-text` (live source = commit). Kinder on the web page only: a word is shown as `👀 «word»` and never spoken, the child tries first, help after one miss, left alone after two; the reading star = she said it; pencil strokes are trace-only. Ladder + rules: `kids_units_plus.ts` (`KIDS_KINDER_READ`). Units, themes, progress, 1st/2nd grade, Russian class and bots unchanged. **NEEDS Lovable Publish** for the big word on the page (`Classroom.tsx`); works before it in normal size. VERIFIED BY: 10 unit tests, a simulated class, live silent-voice call. RISK: no real child turn yet; the microphone was tested with adult synthetic voices only (`mi` came back as `Me`, accepted).
+
 **🏫 1 Jan 2027 19:16 UTC Claude Code: 3 KIDS CLASSROOM FIXES (ascent `06063e7`, Elena: "make those 3 fixes").** LIVE in `espaluz-chat` (push did not deploy; deployed by CLI, live source = commit): heroes never promise to show things; a finished grade (Unit 12 day 4) leads to the next (`kidsGradeNow`). Published by Elena, checked 19:32 UTC (bundle `index-C6i7Y63q.js`): the "class finished" screen stays, with the next unit and 3 buttons. NEXT: see it in a real finished class.
 
 **🎒 1 Jan 2027 Claude Code: BOTS STAY FREE-FIRST WHILE THE KIDS CLASSROOM IS IN USE, LIVE (Elena: "sounds super - do it!").** `scripts/model-tier.cjs` (hourly cron): if a classroom row exists in the last 48 h the tier stays `free`; 48 h without class and with Claude credit = all bots go to Claude by themselves. So `MODEL_TIER=free` WITH Claude credit is intentional now: do not "fix" it. Classroom unreadable = old behaviour. Undo: backup `~/_session-backups/20270101-model-tier/` on Oracle. No service restarted.
@@ -616,7 +618,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (kids kinder reading) | 1 Jan 2027 | kinder reading ladder; Elena: "Sure, do it" | ascent-saas-builder `espaluz-chat` (kinder units, reading goal), `Classroom.tsx`/`TracePad.tsx` if needed | |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
