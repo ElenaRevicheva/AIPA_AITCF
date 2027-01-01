@@ -147,6 +147,43 @@
       "port": 8765
     },
     {
+      "name": "ascent-dist-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--yes",
+        "serve",
+        "-s",
+        "D:/aideazz/ascent-saas-builder/dist",
+        "-l",
+        "4193"
+      ],
+      "port": 4193
+    },
+    {
+      "name": "espaluz-docs-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4194",
+        "--directory",
+        "D:/aideazz/ai-cofounders/cto-aipa/docs/espaluz"
+      ],
+      "port": 4194
+    },
+    {
+      "name": "talkinghead-proto",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4195",
+        "--directory",
+        "C:/Users/kirav/AppData/Local/Temp/claude/7ba6d334364518fd/92733e3c-dbaa-411a-9880-df98ca0fc98e/scratchpad/th"
+      ],
+      "port": 4195
+    },
+    {
       "name": "podcast-preview",
       "runtimeExecutable": "npx",
       "runtimeArgs": [

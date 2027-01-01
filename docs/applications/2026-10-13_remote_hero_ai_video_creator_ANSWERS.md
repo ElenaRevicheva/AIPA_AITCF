@@ -81,12 +81,17 @@ More films, including Crimson Escape: https://atuona.xyz/aifilmstudio/
 
 *3.* Yes. The post lists ~$2,500 (up to $3,500) at the top and ~$3,000 (up to $4,000) further down. I'm comfortable within that and would aim for the upper part, since I already run the full pipeline and track cost per video. 9–5 EST is my local time in Panama.
 
-My Professional Outlook, with how I work: https://aideazz.xyz/Elena_Revicheva_Professional_Outlook_2026.pdf
+My Professional Outlook, with how I work: https://aideazz.xyz/Elena%5FRevicheva%5FProfessional%5FOutlook%5F2026.pdf
 
 Thank you!
 Elena
 
 ---
+
+### ⚠️ WhatsApp trap: underscores in a URL break the link
+WhatsApp reads `_text_` as italics, so `Elena_Revicheva_Professional_Outlook_2026.pdf` was not tappable (Elena, 14 Oct). Any link with
+`_` goes out with `%5F` instead: `https://aideazz.xyz/Elena%5FRevicheva%5FProfessional%5FOutlook%5F2026.pdf` serves the same file
+(md5 5ae45870…5060 for both, `%PDF-1.4`). Do NOT use `/outlook` or `/outlook.pdf`: both return the 40 KB site fallback, not the PDF.
 
 ### Sources for the 14 Oct additions (verified this session)
 - Links: oEmbed 200 for y1ZhWyqJW0w, kUrKw61Uo4Q, Tg9N0PprsaI, e0rMKnH-noI, 5w8AaYea1qA (Elena also sent these as verified).
