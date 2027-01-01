@@ -611,6 +611,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (classroom model) | 1 Jan 2027 ~18:00 | Sonnet 5.6 first in the kids classroom (Elena: "wire Sonnet 5.6 into the classroom instead of 4.6") | ascent-saas-builder `supabase/functions/espaluz-chat/index.ts` only | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
