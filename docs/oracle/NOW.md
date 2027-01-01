@@ -743,7 +743,17 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
-### 📅 1 Jan 2027 ~19:25 UTC — /ops "Dated" tab: urgent + dated Trello cards, READ ONLY · LIVE (cto-aipa `52f608b7`, aideazz `5e58270`)
+### 📅 1 Jan 2027 ~23:05 UTC — VJH job search was STARVED 30 Dec → 1 Jan (Bright Data balance -$0.01), now fixed + guarded
+- DONE: Elena topped up Bright Data ($10). Every Google-jobs search had answered `401 Customer not found` since 30 Dec; runs logged
+  "Done — new jobs: 0" like a quiet day; HubSpot got 0 VJH-SERP deals 30 Dec–1 Jan (3–7/day before). First runs after the top-up:
+  30 + 10 new jobs (none passed the fit gate yet — normal). VJH `63d4dc4`: `_credit_reminder()` in `serpapi_jobs_ingest.py` —
+  Telegram ONCE when balance < $2, ONCE every 3 days while empty, ONCE when back. Tested (4 messages over a full 4-day cycle).
+- VERIFIED BY: Oracle md5 = GitHub (b06c6855…), daily eval harness PASS 1901, state file `brightdata_credit_alert.json` written with no alert.
+  One run costs ~$0.04 → $10 lasts ~4 months at 2 runs/day. cto-aipa's own Bright Data calls (BD-SERP) share this account, so the same reminder covers them.
+- RISK: `evals/test_provider_bypass.py::test_dead_claude_is_called_once_then_skipped` fails in a FULL run under MODEL_TIER=free (not in the daily set; untouched).
+  source: claude-code a1a4cb61-fb63-4f3f-8354-ed05917e5d74 (Elena's top-up screenshot + "a reasonable reminder, not spamming me 24/7").
+
+📅 1 Jan 2027 ~19:25 UTC — /ops "Dated" tab: urgent + dated Trello cards, READ ONLY · LIVE (cto-aipa `52f608b7`, aideazz `5e58270`)
   - **Update ~21:40 UTC (cto-aipa `5af0c1ff`, aideazz `b57ed52`):** Elena: never re-date, show only what she still has to do. Past dates are no longer shown (window = start of today Panama → +31 days; Just for Today stays). Live: 8 cards, 0 past. Her December board is now named March. source: claude-code a1a4cb61-fb63-4f3f-8354-ed05917e5d74 (her message of 1 Jan, 'do not redate anything').
 - **DONE:** `GET /queue/api/trello` (same nginx basic auth as /ops; 401 without it, checked) → `fetchDatedTrelloCards()` in `src/trello-kanban.ts`: "Kira …" boards only; this month's Just for Today + open cards dated 30 days back → 31 days ahead, not ticked done, not in a Done column; 2-min cache. **Nothing writes to Trello.** The page's Dated tab shows them in Panama time with the colour (red family / orange business) and a link to the card.
 - **VERIFIED BY:** Oracle md5 = local for the 4 files (dist+src queue-routes, trello-kanban); pm2 restart 19:20:34 UTC (files 19:20:22); localhost call → 16 cards (8 coming, 8 date passed, 6 boards); `/queue/api/today` still 200; aideazz.xyz/ops serves the new tab. Backups: `~/_session-backups/trello-panel-20270101/`.
