@@ -82,6 +82,18 @@ export function registerQueueRoutes(app: Express): void {
     }
   });
 
+  // 1 Jan 2027: the Trello panel — urgent + dated cards from her "Kira …" boards, READ ONLY
+  // (src/trello-kanban.ts fetchDatedTrelloCards, 2-minute cache). Nothing here writes to Trello.
+  app.get('/queue/api/trello', async (_req: Request, res: Response) => {
+    try {
+      const { fetchDatedTrelloCards } = await import('./trello-kanban');
+      res.set('cache-control', 'no-store').json(await fetchDatedTrelloCards());
+    } catch (e) {
+      console.error('[queue] trello failed:', (e as Error).message?.slice(0, 200));
+      res.status(503).json({ error: 'Trello not reachable', detail: (e as Error).message?.replace(/key=[^&\s]+|token=[^&\s]+/g, '…').slice(0, 160) });
+    }
+  });
+
   // Record page data: history first, then the draft. The id is looked up server
   // side rather than taking the email as a query param -- a recipient address is
   // personal data and does not belong in a URL, a log line or a referrer header.

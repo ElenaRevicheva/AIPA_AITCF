@@ -264,3 +264,66 @@ export async function fetchTodaysTrelloTasks(): Promise<string> {
     return '';
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// /ops CRM: urgent + dated cards, READ ONLY (1 Jan 2027, Elena: "firstly we should just read from
+// Trello and copy towards my CRM only urgent, dated, appointed stuff")
+// ─────────────────────────────────────────────────────────────────────────────
+// Unlike the briefing above, the Cita column IS read here: her dated appointments are exactly what she
+// asked for, and /queue/ sits behind nginx basic auth. Nothing is ever written to Trello from here.
+// Scope: her own "Kira …" boards only (project boards are backlogs whose old dates would read as overdue).
+// Kept: cards in the current month's "Just for Today" column, and open cards with a due date from
+// DATED_PAST_DAYS (30) ago to DATED_AHEAD_DAYS (31) ahead that are not ticked done and not in a Done column.
+
+export interface DatedTrelloCard {
+  name: string;
+  due: string | null;
+  overdue: boolean;
+  urgent: boolean;        // in the current month's "Just for Today" column
+  board: string;
+  list: string;
+  colors: string[];       // Trello label colours (red = family, orange = business)
+  url: string;
+}
+
+const DATED_PAST_DAYS = 30;  // a date that passed in the last month is shown as "date passed" (recycled boards keep them)
+const DATED_AHEAD_DAYS = 31;
+const DONE_LIST_PATTERNS = ['сделано', 'gane', 'done'];
+let datedCache: { at: number; data: { cards: DatedTrelloCard[]; boards: string[]; checked_at: string } } | null = null;
+
+export async function fetchDatedTrelloCards(now = new Date()): Promise<{ cards: DatedTrelloCard[]; boards: string[]; checked_at: string }> {
+  if (datedCache && Date.now() - datedCache.at < 2 * 60_000) return datedCache.data;
+  trelloBase(); // throws a clear error when the key or token is missing
+  const all = await fetchBoards();
+  const own = all.filter(b => /^kira\b/i.test(b.name.trim()));
+  const current = findCurrentMonthBoard(own, now);
+  const from = now.getTime() - DATED_PAST_DAYS * 86_400_000;
+  const to = now.getTime() + DATED_AHEAD_DAYS * 86_400_000;
+  type RawCard = { name: string; due: string | null; dueComplete: boolean; idList: string; labels: { color: string }[]; shortUrl: string };
+  const cards: DatedTrelloCard[] = [];
+  await Promise.all(own.map(async b => {
+    const [lists, raw] = await Promise.all([
+      trelloGet<{ id: string; name: string }[]>(`/boards/${b.id}/lists?filter=open&fields=id,name`),
+      trelloGet<RawCard[]>(`/boards/${b.id}/cards?filter=open&fields=name,due,dueComplete,idList,labels,shortUrl`),
+    ]);
+    const listName = new Map(lists.map(l => [l.id, l.name]));
+    for (const c of raw) {
+      const list = listName.get(c.idList);
+      if (!list) continue; // card sits in an archived column
+      const lower = list.toLowerCase();
+      if (DONE_LIST_PATTERNS.some(p => lower.includes(p))) continue;
+      const urgent = b.id === current?.id && lower.includes('just for today');
+      const dueMs = c.due ? Date.parse(c.due) : NaN;
+      const dated = !c.dueComplete && Number.isFinite(dueMs) && dueMs >= from && dueMs <= to;
+      if (!urgent && !dated) continue;
+      cards.push({
+        name: c.name, due: c.due, overdue: dated && dueMs < now.getTime(), urgent, board: b.name, list,
+        colors: (c.labels || []).map(l => l.color).filter(Boolean), url: c.shortUrl,
+      });
+    }
+  }));
+  cards.sort((a, b) => (a.due ? Date.parse(a.due) : Infinity) - (b.due ? Date.parse(b.due) : Infinity));
+  const data = { cards, boards: own.map(b => b.name), checked_at: new Date().toISOString() };
+  datedCache = { at: Date.now(), data };
+  return data;
+}
