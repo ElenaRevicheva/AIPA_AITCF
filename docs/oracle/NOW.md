@@ -611,7 +611,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (main) | 1 Jan 2027 12:50 | Oracle DB login expired (ORA-28001 since 31 Dec 20:41 UTC): renew password, /ops page shows errors not zeros, standby ADB backup log permission | Oracle `~/cto-aipa/.env` (DB_PASSWORD only) + `pm2 restart cto-aipa`; standby `/home/ubuntu/cto-aipa/.env`, `/var/standby/adb/backup.log`; aideazz `public/ops/index.html` | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -735,6 +734,12 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+
+### 🔑 1 Jan 2027 ~12:40 UTC — CTO AIPA database login renewed; /ops shows errors, not zeros · Claude Code · DONE
+- **DONE:** the Autonomous DB login expired (ORA-28001 from 31 Dec 20:41 UTC, a password date, not the credits); /ops printed "0 open items" for 16 h. New password set on Elena's yes, written to Oracle `~/cto-aipa/.env` and the standby's copy (both backed up `.env.bak-20270101-ora28001`), PM2 restarted. /ops now shows a red "NOT real" line when the job list fails (aideazz `9329ccd`). Standby ADB backup log was root-owned so the 03:10 cron (user ubuntu) never ran: chowned, re-run OK.
+- **VERIFIED BY:** hourly sync `2027-01-01T12:35 I Act TODAY: 1 hiring deals … kit copied 1/1`; /ops live read: 1 employer, 15 clients, 4 drafts, 966 closed; standby `ADB BACKUP OK 24 tables 34903 rows`; PM2 env fingerprint = .env fingerprint.
+- **RISK / trap:** PM2 stores its OWN DB_PASSWORD; dotenv does not override it → after any .env password change, `export DB_PASSWORD=…; pm2 restart cto-aipa --update-env` or you get ORA-01017. Next expiry **27 Dec 2027** (calendar reminder 13 Dec 2027).
+- **NEXT:** none. Team tab 5/6 = Algom's `algom-stream` crash-loop (known, untouched).
 
 ### ✉️ 29 Dec ~11:00 UTC — 12 Atlas first-contact emails sent by the one-click sender · Claude Code · DONE
 - **DONE:** Elena approved in chat sending the Atlas deals in 🔥 I Act TODAY. Sent 12 via `POST /go/outreach-email/<slug>/send` (8 EspaLuz partner letters + 4 AI Growth Operator letters, 25 Dec kits): each has a Resend id, Cc Elena, a PDF, the email logged on the deal, and the deal in ⏳ Sent. One deal logged the email but stayed in I Act TODAY → stage moved by hand, with a note carrying the Resend id. The duplicate hiring deal (same posting, title + " - Jobs") was closed as her no.
