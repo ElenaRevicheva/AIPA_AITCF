@@ -288,6 +288,21 @@ async function fetchStructured(jobUrl: string): Promise<string> {
     if (body) return body.slice(0, MAX_JD_CHARS);
   }
 
+  // idnext.io job pages are a JS app (57 chars of HTML); the same text comes from its public job API (2 Jan 2027).
+  const idn = jobUrl.match(/idnext\.io\/jobs\/[^/?]+\/([^/?#]+)/i);
+  if (idn?.[1]) {
+    const j = (await getJson(`https://www.idnext.io/api/v1/jobs/${encodeURIComponent(idn[1])}`)) as Record<string, unknown> | null;
+    if (j?.title) {
+      const list = (k: string) => (Array.isArray(j[k]) ? (j[k] as unknown[]).map(x => `- ${x}`).join('\n') : '');
+      const body = [
+        j.title, j.location, j.salary_range, j.company_overview, j.role_overview,
+        'Responsibilities:', list('responsibilities'), 'Must-have:', list('requirements_must_have'),
+        'Nice-to-have:', list('requirements_nice_to_have'), 'Interview process:', list('interview_process'),
+      ].filter(x => typeof x === 'string' && x.trim()).join('\n\n');
+      if (body) return body.slice(0, MAX_JD_CHARS);
+    }
+  }
+
   return '';
 }
 
