@@ -673,6 +673,11 @@ Every item below is a real failure that shipped. Two minutes, before any new wor
 3. **Did the last change produce OUTPUT, not just run?** This is the one that bites.
    A source logged "197 jobs" hourly for a full day and delivered zero. Grep the *result*
    line, never the *ran* line.
+   **For VJH the output that counts is Elena's job funnel** (Elena, 2 Jan 2027: "help me make things done, not just sending me cards").
+   Read it yourself, never send it to her: `ssh oracle-cto-aipa 'grep -A5 SCOREBOARD ~/logs/followup-radar.log | tail -6'`
+   (jobs reached / applied / companies wrote back / interview invites, 24 h / 7 d / 30 d). Act on the gap in this session:
+   0 fitting jobs in 24 h → find why VJH's search is dry (log result lines, Bright Data balance); jobs reached but not applied →
+   make sure each has a full kit and tell her which one to apply to first; a company wrote back → the radar's "your move" line gets a draft reply.
 4. **Is any claim on the board stale?** Older than 2h with no commit → release it.
 5. **Check the DELIBERATE list below before "fixing" anything that looks broken.**
 
