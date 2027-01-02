@@ -1,5 +1,7 @@
 # NOW — the shared session between Cursor and Claude Code
 
+**💳 2 Jan 2027 12:20 UTC Claude Code: ESPALUZ PAYMENTS CHECKED + 3 SMALL FIXES (Elena: "fix both and all these").** Checked live: classroom refuses strangers; the web copy of payments is refreshed every 10 min and matches PayPal. LIVE: (1) `espaluz-truth-sync.py` counts website trials (14-day clock, twin of `get_user_subscription_status`) and treats `.mailosaur.net` as tests; (2) `generate-voice` (ascent `581772b`) gives Pere and Titi only to a signed-in person or a bot with the shared secret; both bots send it (Familybot `6f964b0`, WhatsApp `3f12f53`, restarted 12:18); ordinary voice stays open for the no-account trial chat. **WAITS FOR ELENA'S YES ON THE TEXT:** trial-ending email to web-only families, built inside `espaluz-people-watch.mjs`, OFF; turn on with `ESPALUZ_TRIAL_REMINDER=on` in cto-aipa/.env; preview `--dry`. RISK: no outside customer has ever paid on the web, so the full purchase path is unproven.
+
 **📖 1 Jan 2027 22:06 UTC Claude Code: KINDER READS BY HERSELF (ascent `d91714e`, Elena: "Sure, do it").** LIVE in `espaluz-chat`, `generate-voice`, `voice-to-text` (live source = commit). Kinder on the web page only: a word is shown as `👀 «word»` and never spoken, the child tries first, help after one miss, left alone after two; the reading star = she said it; pencil strokes are trace-only. Ladder + rules: `kids_units_plus.ts` (`KIDS_KINDER_READ`). Units, themes, progress, 1st/2nd grade, Russian class and bots unchanged. **NEEDS Lovable Publish** for the big word on the page (`Classroom.tsx`); works before it in normal size. VERIFIED BY: 10 unit tests, a simulated class, live silent-voice call. RISK: no real child turn yet; the microphone was tested with adult synthetic voices only (`mi` came back as `Me`, accepted).
 
 **🏫 1 Jan 2027 19:16 UTC Claude Code: 3 KIDS CLASSROOM FIXES (ascent `06063e7`, Elena: "make those 3 fixes").** LIVE in `espaluz-chat` (push did not deploy; deployed by CLI, live source = commit): heroes never promise to show things; a finished grade (Unit 12 day 4) leads to the next (`kidsGradeNow`). Published by Elena, checked 19:32 UTC (bundle `index-C6i7Y63q.js`): the "class finished" screen stays, with the next unit and 3 buttons. NEXT: see it in a real finished class.
@@ -619,7 +621,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (web trials + voice lock) | 2 Jan 2027 12:25 | count web trials, lock Pere/Titi voices, trial reminder (OFF until Elena approves the text) | `scripts/espaluz-truth-sync.py`, `scripts/espaluz-people-watch.mjs`, ascent `generate-voice`, Familybot `main.py`, WhatsApp `kids_lessons.py` (both bots restart once) | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
