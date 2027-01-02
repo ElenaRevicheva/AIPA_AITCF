@@ -20,7 +20,9 @@
  *   cached — scripts/lib/company-research.cjs) and, on new deals, the tailored CV + 🛡️ defense note.
  *
  * RULES IT WILL NOT BREAK:
- *   · Additive. It never rewrites or deletes an existing note — the stub stays underneath.
+ *   · One version of each part (2 Jan 2027, Elena: "just one correct version"). A rebuild REPLACES the kit's own
+ *     ✅ letter / 📋 Comet / 🛡️ note in place, after backing up its exact body and attachments (backupNote). Notes the
+ *     kit did not write (her ✉️ letters, VJH's notes and stubs, the 📌 posting) are never changed.
  *   · It never invents. No readable posting → no letter, and the audit alerts. A letter written
  *     from a job title alone is the stub with better grammar.
  *   · Idempotent. A deal that already has a real letter is skipped.
@@ -282,7 +284,7 @@ function cvLineHtml(cv) {
   // 12 Oct 2026: the independent reviewer's doubt (cv-compose `fit_note`) used to live only in the JSON on Oracle while
   // this line said "use this one" — the CodeRoad v1 case. It now travels with the file, so a machine CV never hides its caveat.
   return `<p>${CV_MARK}: <strong>${esc(cv.name)}</strong> — use this one. `
-    + 'Its headings are this posting\'s own duties; every line under them comes from your reviewed CVs. Earlier CVs stay attached for the record.'
+    + 'Its headings are this posting\'s own duties; every line under them comes from your reviewed CVs.'
     + (cv.fitNote ? `<br>⚠️ <em>Its reviewer's note: ${esc(cv.fitNote)}</em> — read the CV as that hiring manager would before sending; say the gap before they find it.` : '')
     + '</p>';
 }
@@ -347,6 +349,31 @@ function backupNote(n) {
     hs_attachment_ids: n.properties.hs_attachment_ids || '', hs_note_body: n.properties.hs_note_body || '' }) + '\n');
 }
 
+// 2 Jan 2027 (Elena: "it irritates greatly to search for the right actual version every time"): the kit's own notes of one
+// kind — the note's text STARTS with the mark (the 🎯 note only mentions "the ✅ READY TO SEND note", so it never matches).
+const ownNotes = (notes, mark) => notes.filter((n) => text(n.properties.hs_note_body).startsWith(mark))
+  .sort((a, b) => String(b.properties.hs_timestamp || '').localeCompare(String(a.properties.hs_timestamp || '')));
+/** Replace the newest kit note of this kind in place (backed up first), or create it when the deal has none. */
+async function putOwnNote(d, notes, mark, properties) {
+  const [mine] = ownNotes(notes, mark);
+  if (mine) {
+    backupNote(mine);
+    await hs('PATCH', `/crm/v3/objects/notes/${mine.id}`, { properties });
+    return { id: mine.id, replaced: true };
+  }
+  const note = await hs('POST', '/crm/v3/objects/notes', {
+    properties, associations: [{ to: { id: d.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 214 }] }],
+  });
+  return { id: note.id, replaced: false };
+}
+/** A CV the kit built or a lane CV (HubSpot may add "-1" or "_<4 digits>" to its name) — never a hand-built one. */
+function isKitCv(name) {
+  const n = String(name || '').toLowerCase();
+  const base = n.replace(/-\d+\.pdf$/, '.pdf').replace(/_\d{4}\.pdf$/, '.pdf');
+  const kit = kitCvNames();
+  return Boolean(n) && (LANE_CV_NAMES.has(n) || LANE_CV_NAMES.has(base) || kit.has(n) || kit.has(base));
+}
+
 /**
  * Every note of the deal that carries a CV also carries THIS one (feedback 29 Sep: one current CV wherever she
  * looks). ADDITIVE ONLY (Elena, 11 Oct 2026: "do not wipe anything already existing — just make additive
@@ -358,9 +385,11 @@ async function addCvToNotes(notes, fileId, alsoNoteId) {
     const { all, cv } = await cvIdsOn(n);
     const must = String(n.id) === String(alsoNoteId);
     if (!cv.length && !must) continue;
-    if (all.includes(String(fileId))) continue;
+    // One current CV per note (2 Jan 2027): older KIT / lane CVs come off; a hand-built CV and any other file stay.
+    const keep = all.filter((id) => !(cv.includes(id) && isKitCv(fileNames.get(id))) && id !== String(fileId));
+    if (all.includes(String(fileId)) && keep.length === all.length - 1) continue;
     backupNote(n);
-    await hs('PATCH', `/crm/v3/objects/notes/${n.id}`, { properties: { hs_attachment_ids: [...all, String(fileId)].join(';') } });
+    await hs('PATCH', `/crm/v3/objects/notes/${n.id}`, { properties: { hs_attachment_ids: [...keep, String(fileId)].join(';') } });
     changed++;
   }
   return changed;
@@ -399,10 +428,8 @@ async function defensePass(d, notes, bodies, title, company, jobUrl) {
   // The CV line goes right under the title, where the old one sat.
   html = html.replace('</strong>', () => `</strong>${cvLineHtml(cv)}`);
   if (APPLY) {
-    await hs('POST', '/crm/v3/objects/notes', {
-      properties: { hs_note_body: html, hs_timestamp: new Date().toISOString(), ...(fileId ? { hs_attachment_ids: String(fileId) } : {}) },
-      associations: [{ to: { id: d.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 214 }] }],
-    });
+    await putOwnNote(d, notes, DEFENSE_MARK,
+      { hs_note_body: html, hs_timestamp: new Date().toISOString(), hs_attachment_ids: fileId ? String(fileId) : '' });
     if (fileId) {
       if (cv.shaped) await addCvToNotes(notes, fileId);
       DEAL_CV.set(String(d.id), fileId);
@@ -436,10 +463,9 @@ async function cvPass(d, notes, bodies, title, company, jobUrl) {
     // never name a file that is not attached (code review, 11 Oct 2026). Each note is backed up before its PATCH.
     changed = await addCvToNotes(notes, up.id, shield.id);
     const body = String(shield.properties.hs_note_body || '');
-    // Additive: the new line goes ABOVE the old "📎 Tailored CV attached…" paragraph, which stays as it was;
-    // a 🛡️ note without one gets the line under its title.
-    const old = body.match(/<p[^>]*>\s*📎[\s\S]*?<\/p>/);
-    const next = old ? body.replace(old[0], () => cvLineHtml(cv) + old[0]) : body.replace('</strong>', () => `</strong>${cvLineHtml(cv)}`);
+    // One CV line (2 Jan 2027): every older "📎 …" CV paragraph goes (the note is backed up below); the new one sits
+    // under the title. A stacked list of "use this one" lines made her hunt for the right file.
+    const next = body.replace(/<p[^>]*>\s*📎[\s\S]*?<\/p>/g, '').replace('</strong>', () => `</strong>${cvLineHtml(cv)}`);
     backupNote(shield);
     await hs('PATCH', `/crm/v3/objects/notes/${shield.id}`, { properties: { hs_note_body: next } });
     DEAL_CV.set(String(d.id), up.id);
@@ -503,14 +529,18 @@ async function rolePass(d, bodies, title, company, jobUrl) {
  * HubSpot is open. Built from the same letter + link the page would use (newest note first, never the brief),
  * and the cached Perplexity brief, so it costs $0. A deal whose letter is written this run gets it next run.
  */
-async function cometPass(d, notes, title, company, jobUrl, hadComet) {
-  if (hadComet) return 'had';
+async function cometPass(d, notes, title, company, jobUrl, force) {
   const parsed = notes
     .filter((n) => { const t = text(n.properties.hs_note_body); return !t.includes(BRIEF_MARK) && !t.includes(COMET_MARK); })
     .sort((a, b) => String(b.properties.hs_timestamp || '').localeCompare(String(a.properties.hs_timestamp || '')))
     .map((n) => parseNote(n.properties.hs_note_body));
   const withLetter = parsed.find((p) => p.letter && !p.boilerplate);
   if (!withLetter) return 'wait';
+  // 2 Jan 2027: one 📋 note per deal, and it must quote the CURRENT letter. It is rebuilt only when it quotes an older one
+  // (a letter rewrite used to leave the prompt pasting the old letter) or on --recompose; then it replaces itself in place.
+  const [mine] = ownNotes(notes, COMET_MARK);
+  const quotes = (html) => text(html).includes(text(esc(withLetter.letter)).slice(0, 160));
+  if (mine && !force && quotes(mine.properties.hs_note_body)) return 'had';
   const url = jobUrl || (parsed.find((p) => p.url) || {}).url || '';
   const research = await researcher.research(company, title);
   const prompt = cometPrompt({ url, title, company, research, letter: withLetter.letter, boilerplate: false });
@@ -520,13 +550,10 @@ async function cometPass(d, notes, title, company, jobUrl, hadComet) {
     '<p>──────────</p>',
     `<p>${esc(prompt).split('\n').join('<br>')}</p>`,
   ].join('');
-  if (APPLY) {
-    await hs('POST', '/crm/v3/objects/notes', {
-      properties: { hs_note_body: html, hs_timestamp: new Date().toISOString() },
-      associations: [{ to: { id: d.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 214 }] }],
-    });
-  }
-  console.log(`  ${APPLY ? '📋 added' : '· would add'} comet ${company.slice(0, 22).padEnd(24)} ${title.slice(0, 40)}`);
+  // Never a loop: a prompt that would not itself pass the check is not written over one already there.
+  if (mine && !quotes(html)) { console.log(`  ✖ comet ${company.slice(0, 22)} new prompt does not quote the letter; kept the old one`); return 'had'; }
+  if (APPLY) await putOwnNote(d, notes, COMET_MARK, { hs_note_body: html, hs_timestamp: new Date().toISOString() });
+  console.log(`  ${APPLY ? (mine ? '↻ replaced' : '📋 added') : (mine ? '· would replace' : '· would add')} comet ${company.slice(0, 22).padEnd(24)} ${title.slice(0, 40)}`);
   return 'added';
 }
 
@@ -574,7 +601,6 @@ async function briefPass(d, bodies, title, company) {
         : [];
       // The 📋 Comet note quotes the letter and lists links — no pass below may read it as the letter or the posting.
       const bodies = notes.map((n) => n.properties.hs_note_body || '').filter((b) => !text(b).includes(COMET_MARK));
-      const hadComet = notes.some((n) => text(n.properties.hs_note_body).includes(COMET_MARK));
       // A hand-staged job (29 Sep 2026: Allied Revenue was staged by hand and got no CV or defense) joins
       // only when a note carries JOB_MARK. [HIRING-MANUAL] also names recruiter-outreach deals, and a CV
       // headed with a recruiter's name is worse than none. From then on a hand-staged job gets exactly what
@@ -601,7 +627,7 @@ async function briefPass(d, bodies, title, company) {
       // hand-written ✉️ letter, counts as "has a letter"; VJH's ⚠️ draft is superseded, not rewritten.
       if (bodies.some((b) => (text(b).includes(READY_MARK) || text(b).includes('✉️ COVER LETTER')) && !staleVoice(b)) && !REWRITE_LETTER) {
         ok++;
-        try { comet[await cometPass(d, notes, title, company, jobUrl, hadComet && !RECOMPOSE)]++; }
+        try { comet[await cometPass(d, notes, title, company, jobUrl, RECOMPOSE)]++; }
         catch (e) { comet.failed++; console.log(`  ✖ comet ${company.slice(0, 22)} ${String(e.message).slice(0, 110)}`); }
         continue;
       }
@@ -638,17 +664,16 @@ async function briefPass(d, bodies, title, company) {
             ? '<p><em>The CV for this posting (same file as on the 🛡️ note) is attached to this note. The older stub note below is superseded.</em></p>'
             : '<p><em>CV for this lane is attached to this note. The older stub note below is superseded.</em></p>',
         ].join('');
-        const note = await hs('POST', '/crm/v3/objects/notes', {
-          properties: { hs_note_body: body, hs_timestamp: new Date().toISOString() },
-          associations: [{ to: { id: d.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 214 }] }],
-        });
         // 11 Oct 2026: the deal's own CV when this run built one — never a second, generic CV next to it.
-        if (DEAL_CV.has(String(d.id))) await addNoteAttachments(note.id, [DEAL_CV.get(String(d.id))]);
-        else {
+        let cvId = DEAL_CV.get(String(d.id));
+        if (!cvId) {
           const { cv } = laneFor(title);
           if (!cvIds.has(cv)) cvIds.set(cv, (await uploadOutreachFile(path.join(CV_DIR, cv), cv)).id);
-          await addNoteAttachments(note.id, [cvIds.get(cv)]);
+          cvId = cvIds.get(cv);
         }
+        // 2 Jan 2027: a rewrite replaces the kit's own ✅ letter (backed up first) instead of adding a second one.
+        const put = await putOwnNote(d, notes, READY_MARK, { hs_note_body: body, hs_timestamp: new Date().toISOString(), hs_attachment_ids: String(cvId) });
+        if (put.replaced) console.log(`  ↻ letter replaced in place (old one backed up) ${company.slice(0, 22)}`);
       }
       wrote++;
       console.log(`  ${APPLY ? '✓ wrote' : '· would'} ${company.slice(0, 22).padEnd(24)} ${title.slice(0, 40).padEnd(42)} jd=${drafted.jdChars} ${via}`);
