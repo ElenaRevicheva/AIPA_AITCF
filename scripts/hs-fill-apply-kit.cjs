@@ -216,8 +216,9 @@ async function buildCv({ d, title, company, jd, summary, shapedOnly = false }) {
   }
   let why = curated ?`${lane} posting — built on your curated ${lane} CV; the composer's line bank holds engineering/ops lines only` : '';
   // Already built for THIS deal (a dry run, or a run whose HubSpot write failed): reuse it — the model is paid once.
+  // --recompose skips this cache: it exists to build again after the bank changed (2 Jan 2027, the cache silently won).
   const cachedJson = path.join(AUTO_DIR, shapedName.replace(/\.pdf$/, '.json'));
-  if (!curated) try {
+  if (!curated && !RECOMPOSE) try {
     const prev = JSON.parse(fs.readFileSync(cachedJson, 'utf8'));
     if (String(prev._deal) === String(d.id) && prev._composed && prev._composed.shape === CV_SHAPE
       && fs.existsSync(path.join(AUTO_DIR, shapedName))) {
