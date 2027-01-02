@@ -268,7 +268,7 @@ Her private course (`aideazz-private-docs/docs/08-guides-howtos/claude-architect
   here. Prefer features still ⬜. Mouse path first; the official desktop docs are the source, nothing guessed.
   The goal: she grows from prompt chat into a seasoned Claude Code user.
 - **Lesson receipt, appended after the interview line:** the concept's course module + exam domain, the
-  session's UI move ("Today's UI move: …"), one check question (answer hidden), and — with her OK — a short
+  session's UI move ("Today's UI move: …"), one check question (answer hidden), and — standing OK from Elena, 2 Jan 2027, so never ask again — a short
   "on the job" entry at the top of `LESSONS_PERFORMED.md` (template in METHOD.md; commit from a clean worktree
   of the private repo's `origin/main`, named files only).
 - **"teach as we go"** from her → also one 30-second "predict, then see" card at a real moment (before a push
