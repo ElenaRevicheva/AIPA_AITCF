@@ -621,7 +621,6 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
-| Claude Code (main) | 2 Jan 2027 14:00 | Apply kit: a rebuild replaces its own note (letter / Comet / technical defense) instead of stacking a copy; then tidy 7 job deals with duplicates (Elena's yes, backups first) | `scripts/hs-fill-apply-kit.cjs`, maybe `scripts/lib/comet-prompt.cjs`; HubSpot notes on 7 hiring deals; cron apply-kit | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
@@ -745,6 +744,17 @@ git log keeps the record.
 # PART 2 — CURRENT STATE
 
 ## 🤝 HANDOFF
+
+### 📅 2 Jan 2027 ~14:15 UTC — apply kit keeps ONE version of each part (Elena's yes)
+- **DONE:** `hs-fill-apply-kit.cjs` (e03187d7): a rebuild REPLACES the kit's own ✅ letter / 📋 Comet / 🛡️ note in place
+  (old body + attachments backed up first, as `backupNote` always did), one current kit CV per note (hand-built CVs stay),
+  one CV line on the 🛡️ note, and the Comet prompt is refreshed only when it quotes an older letter. Her notes and VJH's
+  are never touched. A one-off tidy removed the older copies on the open deals (backed up on the server). Deals already
+  sent or closed kept every letter and CV, because one of them is what she actually sent; only duplicate Comets came off.
+- **VERIFIED BY:** forced Comet rebuild: note count unchanged, same note, new time; forced letter rewrite: letter count
+  unchanged; after a letter edit the next run logged "↻ replaced comet" and the run after "already had 1" (no loop);
+  quote check on 44 kits: 0 misfires; audit ✓ in every column; /ops "kit copied 3/3".
+- **RISK:** a deal sent BEFORE a rebuild keeps several letters on purpose. Do not "tidy" sent deals.
 
 ### 📅 2 Jan 2027 ~12:15 UTC — apply kit now reads idnext.io postings; one CV-bank line waits for Elena
 - **DONE:** `src/cover-letter.ts` `fetchStructured` reads idnext.io jobs from its public job API (the page is a JS app, 57 chars), same
