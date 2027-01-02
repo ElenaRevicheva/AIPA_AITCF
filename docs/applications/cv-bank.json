@@ -506,7 +506,8 @@
     },
     {
       "id": "b-x-client-research-delivery",
-      "src": "elena-2027-01-02 + private case file 27 Nov 2026 (final audit 26 Nov)",
+      "voice": "executive",
+      "src":"elena-2027-01-02 + private case file 27 Nov 2026 (final audit 26 Nov)",
       "text": "**A paid client engagement, delivered in 18 days.** A consulting firm sent nine research questions. My AI engines researched in parallel but only pointed to sources: every figure was checked against a saved copy of its source with a fingerprint, so the client could verify each claim without me. 147 findings, each labelled verified, single source, estimate or conflicting; 240 of 240 fingerprints matched. Delivered as a 52-page report, a 14-slide deck and a bilingual review page; the client paid and said more projects would follow.",
       "must": "\\b(consulting|consultancy|consultant|advisory|clients?)\\b",
       "not_title": "film|video|designer|writer|support",

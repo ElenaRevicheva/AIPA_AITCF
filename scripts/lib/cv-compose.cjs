@@ -165,9 +165,11 @@ async function composeCv({ title, company, jd, lane, pitch = '', cvName, bank, l
   const OWN = plain && X.own_headings && Array.isArray(X.own_headings.names) && X.own_headings.names.length ? X.own_headings.names : null;
   const AF = plain && X.ai_first && Array.isArray(X.ai_first.summary) && X.ai_first.summary.length && aiFirstRole(title) ? X.ai_first : null;
   if (AF) log('  ⓘ compose: an AI role — her AI work first, executive years after it');
-  const extras = plain ? [] : postingExtras(title, posting, bank);
+  // 2 Jan 2027 (Elena): a gated line marked `"voice": "executive"` may also enter her voice; the work-record lines she
+  // cut from CV version 3 carry no such mark and stay out of it.
+  const extras = postingExtras(title, posting, bank).filter((x) => !plain || x.voice === 'executive');
   if (extras.length) log(`  ⓘ compose: ${extras.length} extra line(s) fit this posting: ${extras.map((x) => x.id).join(', ')}`);
-  const bullets = plain ? [...X.bullets] : [...bank.bullets, ...extras];
+  const bullets = plain ? [...X.bullets, ...extras] : [...bank.bullets, ...extras];
   const byId = Object.fromEntries(bullets.map((b) => [b.id, b]));
   const pool = (list) => Object.fromEntries((list || []).map((x) => [x.id, x]));
   const P = {
