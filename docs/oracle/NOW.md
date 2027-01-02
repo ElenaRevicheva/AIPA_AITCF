@@ -743,6 +743,16 @@ git log keeps the record.
 
 ## 🤝 HANDOFF
 
+### 📅 2 Jan 2027 ~12:15 UTC — apply kit now reads idnext.io postings; one CV-bank line waits for Elena
+- **DONE:** `src/cover-letter.ts` `fetchStructured` reads idnext.io jobs from its public job API (the page is a JS app, 57 chars), same
+  pattern as Greenhouse/Ashby. Commit 0b719e2b, dist md5 05fc4d72 laptop = Oracle, cto-aipa restarted. A hand-staged job deal got its full
+  kit (audit ✓ in every column) plus a ✍️ corrections note with Elena's own answers.
+- **OPEN (Elena's move):** a new gated `extras` line in `docs/applications/cv-bank.json` (id `b-x-client-research-delivery`, anonymised
+  paid research engagement) is **uncommitted on the laptop only**: the push to this public repo was held for her OK. Oracle still has the
+  old bank. If she approves: commit + push + scp, then `hs-fill-apply-kit.cjs --apply --only=<deal> --backfill-cv` (or `--recompose`).
+  If she declines: `git checkout` is NOT allowed by anyone else; ask her, the line is hers.
+- **RISK:** the letter generator wrote two ✅ notes in one `--recompose` run; the older one merges two roles (flagged in the ✍️ note).
+
 ### 📅 1 Jan 2027 ~23:05 UTC — VJH job search was STARVED 30 Dec → 1 Jan (Bright Data balance -$0.01), now fixed + guarded
 - DONE: Elena topped up Bright Data ($10). Every Google-jobs search had answered `401 Customer not found` since 30 Dec; runs logged
   "Done — new jobs: 0" like a quiet day; HubSpot got 0 VJH-SERP deals 30 Dec–1 Jan (3–7/day before). First runs after the top-up:
