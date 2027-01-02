@@ -621,6 +621,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (main) | 2 Jan 2027 14:00 | Apply kit: a rebuild replaces its own note (letter / Comet / technical defense) instead of stacking a copy; then tidy 7 job deals with duplicates (Elena's yes, backups first) | `scripts/hs-fill-apply-kit.cjs`, maybe `scripts/lib/comet-prompt.cjs`; HubSpot notes on 7 hiring deals; cron apply-kit | — |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
