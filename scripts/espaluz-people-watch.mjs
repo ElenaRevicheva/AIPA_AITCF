@@ -174,7 +174,8 @@ async function digest(state) {
 // OFF until Elena approves the text: ESPALUZ_TRIAL_REMINDER=on in cto-aipa/.env. `--dry` prints and sends nothing.
 const trialEmail = (name, end) => {
   const day = (l) => new Date(end).toLocaleDateString(l, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Panama' });
-  const hi = String(name || '').trim().split(/\s+/)[0];
+  const first = String(name || '').trim().split(/\s+/)[0];
+  const hi = first === first.toUpperCase() ? first.charAt(0) + first.slice(1).toLowerCase() : first;   // "MARIA" typed in capitals
   const link = 'https://app.espaluz.lat/?utm_source=trial-email#pricing';
   return { subject: 'Your EspaLuz free days end soon / Tus días gratis de EspaLuz terminan pronto',
     text: `Hi${hi ? ' ' + hi : ''},
