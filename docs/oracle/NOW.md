@@ -619,6 +619,7 @@ agents keep it honest.
 
 | Agent | Claimed (UTC) | Working on | Touching (files / services) | Last commit |
 |---|---|---|---|---|
+| Claude Code (web trials + voice lock) | 2 Jan 2027 12:25 | count web trials, lock Pere/Titi voices, trial reminder (OFF until Elena approves the text) | `scripts/espaluz-truth-sync.py`, `scripts/espaluz-people-watch.mjs`, ascent `generate-voice`, Familybot `main.py`, WhatsApp `kids_lessons.py` (both bots restart once) | - |
 | Claude Code (side session) | 23 Nov ~17:00 | WhatsApp → HubSpot activity: PLAN only, waiting on Elena's OK (`docs/crm/WHATSAPP_TO_HUBSPOT_PLAN_2026-11-23.md`) | will touch: `src/hubspot-client.ts` (new helper), `src/telegram-bot.ts` (`/wa`), new `scripts/hs-log-wa.cjs`, new EspaLuzWhatsApp cron script. Nothing yet. | — |
 
 **Rules**
