@@ -296,9 +296,18 @@ else:
     try:
         web_users = sb('/auth/v1/admin/users?per_page=1000').get('users', [])
         email_of = {u['id']: (u.get('email') or '').lower() for u in web_users}
+        testers = {(t.get('email') or '').lower(): ts(t.get('access_until')) for t in sb('/rest/v1/play_testers?select=email,access_until')}
         for u in web_users:
-            P.add(key_em(u.get('email')), 'saas.auth', platform='web', first_seen=ts(u.get('created_at')),
-                  last_active=ts(u.get('last_sign_in_at')),
+            # 2 Jan 2027: every web account gets 14 free days, but no trial was recorded here, so the report said "0 active
+            # trials" while a real newcomer was in one. Same clock as get_user_subscription_status (change one, change both).
+            # Bot twins (family.espaluz.lat) are counted on their bot; an account never opened has no trial.
+            mail, born, t0, t1 = (u.get('email') or '').lower(), ts(u.get('created_at')), None, None
+            if born and u.get('last_sign_in_at') and not mail.endswith('@family.espaluz.lat'):
+                t0 = born
+                t1 = max(d for d in (ts((u.get('app_metadata') or {}).get('trial_until')) or born + timedelta(days=14),
+                                     testers.get(mail)) if d)
+            P.add(key_em(u.get('email')), 'saas.auth', platform='web', first_seen=born,
+                  last_active=ts(u.get('last_sign_in_at')), trial_start=t0, trial_end=t1,
                   name=(u.get('user_metadata') or {}).get('full_name'))
         sessions = {}
         for s in sb('/rest/v1/learning_sessions?select=user_id,created_at'):
@@ -397,7 +406,7 @@ for keys in P.groups():
         internal = 'owner phone / Telegram'
     elif not real_ids:
         internal = 'no valid id: ' + '; '.join(issues)
-    elif all(k.endswith(('@example.com', '@test.com')) for k in real_ids if k.startswith('em:')) and all(k.startswith('em:') for k in real_ids):
+    elif all(k.endswith(('@example.com', '@test.com', '.mailosaur.net')) for k in real_ids if k.startswith('em:')) and all(k.startswith('em:') for k in real_ids):
         internal = 'test email'
     elif not (get('trial_start') or get('last_active') or any(str(m).isdigit() and int(m) > 0 for m in get('messages'))):
         internal = 'no usage on record (no trial, no message, no activity) — a leftover, not a user'

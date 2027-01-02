@@ -168,11 +168,66 @@ async function digest(state) {
   return telegram(text);
 }
 
+// 3. Web families whose free days end within 2 days -> ONE email (2 Jan 2027). The bots already remind their own families
+// (payment_reminder_loop); a web-only family heard nothing. Who counts, when the trial ends and who paid all come from
+// truth_people (espaluz-truth-sync.py), so tests, owners and bot families are already out.
+// OFF until Elena approves the text: ESPALUZ_TRIAL_REMINDER=on in cto-aipa/.env. `--dry` prints and sends nothing.
+const trialEmail = (name, end) => {
+  const day = (l) => new Date(end).toLocaleDateString(l, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Panama' });
+  const hi = String(name || '').trim().split(/\s+/)[0];
+  const link = 'https://app.espaluz.lat/?utm_source=trial-email#pricing';
+  return { subject: 'Your EspaLuz free days end soon / Tus días gratis de EspaLuz terminan pronto',
+    text: `Hi${hi ? ' ' + hi : ''},
+
+Your free EspaLuz days end on ${day('en-US')}. Nothing will be charged: we don't have your card.
+
+To keep the lessons, the family chat and the kids classroom with Pere and Titi, EspaLuz Family is $11 a month for your family. You can cancel any time:
+${link}
+
+Questions? Just reply to this email. A person reads it.
+
+---
+
+Hola${hi ? ' ' + hi : ''}:
+
+Tus días gratis de EspaLuz terminan el ${day('es-PA')}. No se te cobrará nada: no tenemos tu tarjeta.
+
+Para seguir con las lecciones, el chat familiar y la clase de los niños con Pere y Titi, EspaLuz Family cuesta $11 al mes para tu familia. Puedes cancelar cuando quieras:
+${link}
+
+¿Preguntas? Responde a este correo. Lo lee una persona.
+
+Elena, EspaLuz` };
+};
+async function trialReminders(state) {
+  const on = ENV.ESPALUZ_TRIAL_REMINDER === 'on';
+  const hour = new Date().getUTCHours();
+  if (!DRY && (!on || hour < 14 || hour > 23)) return 0;            // daytime in Panama, like the bots
+  const rows = sql("SELECT person_key, display_name, trial_end FROM truth_people WHERE counted AND person_key LIKE 'em:%%' " +
+    "AND trial_state='active' AND paid_state='not_paid' AND trial_end BETWEEN now() AND now() + %s::interval ORDER BY trial_end",
+    [DRY ? '15 days' : '2 days']);
+  let sent = 0;
+  for (const [key, name, end] of rows) {
+    const to = key.slice(3);
+    if (state.trialMail?.[to]) continue;
+    const m = trialEmail(name, end);
+    if (DRY) { console.log(`--- would email ${to.replace(/(^.).*(@.*$)/, '$1…$2')} two days before ${end}\n${m.subject}\n${m.text}`); continue; }
+    (state.trialMail ||= {})[to] = new Date().toISOString(); saveState(state);   // marked first: never twice
+    const r = await fetch('https://api.resend.com/emails', { method: 'POST',
+      headers: { Authorization: `Bearer ${ENV.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: ENV.ESPALUZ_MAIL_FROM || 'EspaLuz <aipa@aideazz.xyz>', to: [to], subject: m.subject, text: m.text }) });
+    console.log(`people-watch: trial email ${r.status} ${r.ok ? (await r.json()).id : (await r.text()).slice(0, 160)}`);
+    if (r.ok) sent++;
+  }
+  return sent;
+}
+
 async function main() {
   const state = loadState();
   if (DIGEST) { await digest(state); saveState(state); return; }
   const human = await needsHuman(state);
   const web = await webSignups(state);
+  await trialReminders(state).catch((e) => console.error('people-watch: trial reminder', e.message));
   saveState(state);
   if (human || web || DRY) console.log(`people-watch: needs-human sent ${human}, web deals ${web}`);
 }
