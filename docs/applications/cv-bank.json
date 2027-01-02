@@ -503,6 +503,15 @@
       "not_title": "support|film|video|customer|sales rep|designer|writer",
       "min": 2,
       "when": ["ambigu|undefined problem|unclear|zero to one", "\\bdiscovery\\b|ai strateg|\\b(consulting|consultant|advisory|advising)\\b|solutions? architect", "\\b(ai|digital|business|process|operational) transformation|\\bai (adoption|enablement|implementation)\\b|change management", "process (re)?design|(map|redesign|document)\\w* (the |existing |current |business )?(workflows?|process)|workflow (mapping|design|discovery)", "pain points?|inefficienc|bottleneck"]
+    },
+    {
+      "id": "b-x-client-research-delivery",
+      "src": "elena-2027-01-02 + private case file 27 Nov 2026 (final audit 26 Nov)",
+      "text": "**A paid client engagement, delivered in 18 days.** A consulting firm sent nine research questions. My AI engines researched in parallel but only pointed to sources: every figure was checked against a saved copy of its source with a fingerprint, so the client could verify each claim without me. 147 findings, each labelled verified, single source, estimate or conflicting; 240 of 240 fingerprints matched. Delivered as a 52-page report, a 14-slide deck and a bilingual review page; the client paid and said more projects would follow.",
+      "must": "\\b(consulting|consultancy|consultant|advisory|clients?)\\b",
+      "not_title": "film|video|designer|writer|support",
+      "min": 2,
+      "when": ["\\b(consulting|consultancy|consultant|advisory)\\b|client[- ]facing", "\\bresearch\\b|due diligence|\\breport(s|ing)?\\b", "\\bevals?\\b|verif|fact[- ]check|provenance|\\bsources?\\b", "hand-?offs?|runbook|documentation|docs\\b", "\\bdeliver(y|ed|ing)?\\b|engagements?|sprints?"]
     }
   ],
   "roles": {
