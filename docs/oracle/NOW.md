@@ -755,7 +755,8 @@ git log keeps the record.
   cron never passes it). All three files md5 laptop = Oracle. The deal's rebuilt CV carries the line.
 - **Trap:** moving a deal's cached CV json aside makes the kit treat the CV as hand-built. Use `--backfill-cv --recompose`, never a move.
 - **Repos:** EspaLuzWhatsApp, EspaLuzFamilybot, openclaw-vibejob-shortlist are PRIVATE on purpose (family names, keys in history) but
-  `sop-ai-ops.html` links them (404 for a visitor). Fix the links, never the visibility.
+  `sop-ai-ops.html` linked them (404 for a visitor). FIXED on her yes (aideazz aaa1d99, EN+ES, verified live 12:51 UTC): EspaLuz
+  rows link app.espaluz.lat, OpenClaw keeps its live bot link; every repo link left on the page answers 200. Never flip the visibility.
 - **RISK:** the letter generator wrote two ✅ notes in one `--recompose` run; the older one merges two roles (flagged in the ✍️ note).
 
 ### 📅 1 Jan 2027 ~23:05 UTC — VJH job search was STARVED 30 Dec → 1 Jan (Bright Data balance -$0.01), now fixed + guarded
