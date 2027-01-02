@@ -749,10 +749,13 @@ git log keeps the record.
 - **DONE:** `src/cover-letter.ts` `fetchStructured` reads idnext.io jobs from its public job API (the page is a JS app, 57 chars), same
   pattern as Greenhouse/Ashby. Commit 0b719e2b, dist md5 05fc4d72 laptop = Oracle, cto-aipa restarted. A hand-staged job deal got its full
   kit (audit ✓ in every column) plus a ✍️ corrections note with Elena's own answers.
-- **OPEN (Elena's move):** a new gated `extras` line in `docs/applications/cv-bank.json` (id `b-x-client-research-delivery`, anonymised
-  paid research engagement) is **uncommitted on the laptop only**: the push to this public repo was held for her OK. Oracle still has the
-  old bank. If she approves: commit + push + scp, then `hs-fill-apply-kit.cjs --apply --only=<deal> --backfill-cv` (or `--recompose`).
-  If she declines: `git checkout` is NOT allowed by anyone else; ask her, the line is hers.
+- **DONE (Elena approved the push):** gated `extras` line `b-x-client-research-delivery` (anonymised paid research engagement) in
+  `cv-bank.json` (3d5f2de6), marked `"voice": "executive"` so it can enter her executive-voice CV (2e7ce6d9, `cv-compose.cjs`; the
+  work-record extras she cut on 15 Dec carry no mark and stay out). `--recompose` now really bypasses the per-deal CV cache (552e83bd;
+  cron never passes it). All three files md5 laptop = Oracle. The deal's rebuilt CV carries the line.
+- **Trap:** moving a deal's cached CV json aside makes the kit treat the CV as hand-built. Use `--backfill-cv --recompose`, never a move.
+- **Repos:** EspaLuzWhatsApp, EspaLuzFamilybot, openclaw-vibejob-shortlist are PRIVATE on purpose (family names, keys in history) but
+  `sop-ai-ops.html` links them (404 for a visitor). Fix the links, never the visibility.
 - **RISK:** the letter generator wrote two ✅ notes in one `--recompose` run; the older one merges two roles (flagged in the ✍️ note).
 
 ### 📅 1 Jan 2027 ~23:05 UTC — VJH job search was STARVED 30 Dec → 1 Jan (Bright Data balance -$0.01), now fixed + guarded
